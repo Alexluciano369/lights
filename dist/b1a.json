@@ -1,0 +1,432 @@
+[
+ {
+  "slug": "cherry-hill-nj",
+  "name": "Cherry Hill",
+  "state": "NJ",
+  "county": "Camden County",
+  "region": "historic",
+  "neighborhoods": [
+   "Barclay Farm",
+   "Kingston Estates",
+   "Erlton",
+   "Woodcrest",
+   "Chapel Hill"
+  ],
+  "landmarks": [
+   "Cherry Hill Mall",
+   "Barclay Farmstead",
+   "Croft Farm",
+   "Route 70 corridor"
+  ],
+  "climate": "Heavy tree canopy from mature oaks and maples drops seasonal debris that clogs unprotected gutters. Winter ice dams are common on north-facing rooflines.",
+  "nearby": [
+   "Haddonfield",
+   "Voorhees",
+   "Marlton",
+   "Pennsauken"
+  ]
+ },
+ {
+  "slug": "voorhees-nj",
+  "name": "Voorhees",
+  "state": "NJ",
+  "county": "Camden County",
+  "region": "historic",
+  "neighborhoods": [
+   "Sturbridge Lakes",
+   "Signal Hill",
+   "Alluvium",
+   "Centennial",
+   "Osage"
+  ],
+  "landmarks": [
+   "Voorhees Town Center",
+   "Connolly Park",
+   "Virtua Health Center"
+  ],
+  "climate": "Tree-lined streets in Voorhees drop oak, maple, and pine debris throughout the year, and heavy summer thunderstorms overwhelm undersized downspouts.",
+  "nearby": [
+   "Cherry Hill",
+   "Marlton",
+   "Gibbsboro",
+   "Berlin"
+  ]
+ },
+ {
+  "slug": "mount-laurel-nj",
+  "name": "Mount Laurel",
+  "state": "NJ",
+  "county": "Burlington County",
+  "region": "historic",
+  "neighborhoods": [
+   "Bridlewood",
+   "Larchmont",
+   "Rancocas Woods",
+   "Ramblewood",
+   "Holiday Village"
+  ],
+  "landmarks": [
+   "Laurel Acres Park",
+   "Rancocas Creek Greenway",
+   "Mount Laurel Library"
+  ],
+  "climate": "Wooded developments in Mount Laurel produce constant leaf, twig, and pine-needle load; poorly protected gutters overflow onto foundations in fall storms.",
+  "nearby": [
+   "Marlton",
+   "Moorestown",
+   "Cherry Hill",
+   "Medford"
+  ]
+ },
+ {
+  "slug": "marlton-nj",
+  "name": "Marlton",
+  "state": "NJ",
+  "county": "Burlington County",
+  "region": "pinelands",
+  "neighborhoods": [
+   "Sanctuary",
+   "Kings Grant",
+   "Heritage Village",
+   "Willowbrook"
+  ],
+  "landmarks": [
+   "Promenade at Sagemore",
+   "Marlton Lakes",
+   "Route 70 corridor"
+  ],
+  "climate": "Older wooded neighborhoods in Marlton have overhanging oaks that shed heavy acorn and leaf load, forcing frequent cleanings without micro-mesh protection.",
+  "nearby": [
+   "Medford",
+   "Mount Laurel",
+   "Voorhees",
+   "Cherry Hill"
+  ]
+ },
+ {
+  "slug": "moorestown-nj",
+  "name": "Moorestown",
+  "state": "NJ",
+  "county": "Burlington County",
+  "region": "historic",
+  "neighborhoods": [
+   "Downtown Moorestown",
+   "The Reserve",
+   "Laurel Creek",
+   "Country Club Estates"
+  ],
+  "landmarks": [
+   "Moorestown Mall",
+   "Strawbridge Lake",
+   "Perkins Center for the Arts"
+  ],
+  "climate": "Mature street trees along Main Street and older estate lots make Moorestown one of the highest-debris towns in Burlington County.",
+  "nearby": [
+   "Mount Laurel",
+   "Cinnaminson",
+   "Maple Shade",
+   "Cherry Hill"
+  ]
+ },
+ {
+  "slug": "haddonfield-nj",
+  "name": "Haddonfield",
+  "state": "NJ",
+  "county": "Camden County",
+  "region": "historic",
+  "neighborhoods": [
+   "Downtown Haddonfield",
+   "Tavistock",
+   "Elizabeth Haddon",
+   "Central School"
+  ],
+  "landmarks": [
+   "Kings Highway shopping district",
+   "Historic Indian King Tavern",
+   "Haddonfield PATCO station"
+  ],
+  "climate": "Haddonfield's tree-shaded streets and historic homes with original woodwork demand protective gutters that stop debris without damaging century-old fascia.",
+  "nearby": [
+   "Cherry Hill",
+   "Collingswood",
+   "Barrington",
+   "Haddon Township"
+  ]
+ },
+ {
+  "slug": "medford-nj",
+  "name": "Medford",
+  "state": "NJ",
+  "county": "Burlington County",
+  "region": "pinelands",
+  "neighborhoods": [
+   "Medford Lakes",
+   "Taunton Forge",
+   "Centennial Pines",
+   "Kings Grant"
+  ],
+  "landmarks": [
+   "Freedom Park",
+   "Kirby's Mill",
+   "Medford Lakes Colony"
+  ],
+  "climate": "Pine Barrens ecology surrounds Medford — pine needles blanket rooftops and clog standard gutter systems within weeks in fall.",
+  "nearby": [
+   "Marlton",
+   "Mount Laurel",
+   "Tabernacle",
+   "Shamong"
+  ]
+ },
+ {
+  "slug": "philadelphia-pa",
+  "name": "Philadelphia",
+  "state": "PA",
+  "county": "Philadelphia County",
+  "region": "urban",
+  "neighborhoods": [
+   "Chestnut Hill",
+   "Mount Airy",
+   "Manayunk",
+   "Roxborough",
+   "Center City",
+   "Northeast Philadelphia"
+  ],
+  "landmarks": [
+   "Fairmount Park",
+   "Wissahickon Valley",
+   "Chestnut Hill business district"
+  ],
+  "climate": "Row homes and detached properties in Chestnut Hill, Mount Airy, and Roxborough see intense leaf load from mature street trees and freeze-thaw ice risk on shorter roofs.",
+  "nearby": [
+   "Cheltenham",
+   "Bala Cynwyd",
+   "Jenkintown",
+   "Bensalem"
+  ]
+ },
+ {
+  "slug": "gloucester-township-nj",
+  "name": "Gloucester Township",
+  "state": "NJ",
+  "county": "Camden County",
+  "region": "wooded",
+  "neighborhoods": [
+   "Blackwood",
+   "Glendora",
+   "Chews Landing",
+   "Erial",
+   "Grenloch"
+  ],
+  "landmarks": [
+   "Timber Creek Park",
+   "Blackwood business district",
+   "Route 42 corridor"
+  ],
+  "climate": "Gloucester Township's post-war developments back onto dense woodland belts — steady acorn, oak, and mixed-hardwood debris loads clog unprotected gutters every fall.",
+  "nearby": [
+   "Sewell",
+   "Voorhees",
+   "Cherry Hill",
+   "Deptford"
+  ]
+ },
+ {
+  "slug": "sewell-nj",
+  "name": "Sewell",
+  "state": "NJ",
+  "county": "Gloucester County",
+  "region": "wooded",
+  "neighborhoods": [
+   "Nutley Farm",
+   "Whitman Square",
+   "Salina Meadows",
+   "Hurffville"
+  ],
+  "landmarks": [
+   "Rowan University",
+   "Washington Township lakes",
+   "Eli Whitney Elementary corridor"
+  ],
+  "climate": "Sewell lots hold their original oaks and maples right over the roofline — leaf, acorn, and helicopter-seed loads back-pitch gutters through a long fall season.",
+  "nearby": [
+   "Deptford",
+   "Mullica Hill",
+   "Turnersville",
+   "Gloucester Township"
+  ]
+ },
+ {
+  "slug": "cinnaminson-nj",
+  "name": "Cinnaminson",
+  "state": "NJ",
+  "county": "Burlington County",
+  "region": "historic",
+  "neighborhoods": [
+   "New Albany",
+   "Cinnaminson Harbor",
+   "Pewitt Woods",
+   "Windsor Pointe"
+  ],
+  "landmarks": [
+   "Cinnaminson Public Library",
+   "Lenola Road corridor",
+   "Delaware River frontage"
+  ],
+  "climate": "Cinnaminson's Delaware River frontage and mature oak streets keep gutters under constant leaf and seed pressure from spring pollen through late-fall drop.",
+  "nearby": [
+   "Moorestown",
+   "Riverton",
+   "Palmyra",
+   "Mount Laurel"
+  ]
+ },
+ {
+  "slug": "haddon-township-nj",
+  "name": "Haddon Township",
+  "state": "NJ",
+  "county": "Camden County",
+  "region": "historic",
+  "neighborhoods": [
+   "West Collingswood",
+   "Saddlertown",
+   "Bantom Run",
+   "Frog Ponds"
+  ],
+  "landmarks": [
+   "Kendall Center",
+   "Newton Creek",
+   "Haddon Township Library"
+  ],
+  "climate": "Tight Haddon Township lots are shaded by the same century-old tree canopy that defines the borough — heavy leaf drop reaches the gutters before the leaves reach the street.",
+  "nearby": [
+   "Haddonfield",
+   "Collingswood",
+   "Cherry Hill",
+   "Audubon"
+  ]
+ },
+ {
+  "slug": "deptford-nj",
+  "name": "Deptford",
+  "state": "NJ",
+  "county": "Gloucester County",
+  "region": "wooded",
+  "neighborhoods": [
+   "Clements Bridge",
+   "Good Intent",
+   "Salina",
+   "Blackwood Terrace"
+  ],
+  "landmarks": [
+   "Deptford Mall",
+   "Adelphia Restaurant corridor",
+   "Woodbury Creek"
+  ],
+  "climate": "Deptford's mix of ranch colonials and newer developments backing to woodland belts sees heavy leaf and acorn loads with every October storm.",
+  "nearby": [
+   "Sewell",
+   "Woodbury",
+   "Gloucester Township",
+   "Turnersville"
+  ]
+ },
+ {
+  "slug": "collingswood-nj",
+  "name": "Collingswood",
+  "state": "NJ",
+  "county": "Camden County",
+  "region": "historic",
+  "neighborhoods": [
+   "Downtown Collingswood",
+   "Lathers Woods",
+   "Knights Hill",
+   "Collings Manor"
+  ],
+  "landmarks": [
+   "Collingswood Farmers Market",
+   "Knight Park",
+   "Haddon Avenue restaurant row"
+  ],
+  "climate": "Collingswood's compact historic blocks sit under the same mature sycamore and maple canopy that shades Haddon Avenue — leaf drop fills unprotected gutters within weeks each October.",
+  "nearby": [
+   "Haddon Township",
+   "Haddonfield",
+   "Pennsauken",
+   "Oaklyn"
+  ]
+ },
+ {
+  "slug": "pennsauken-nj",
+  "name": "Pennsauken",
+  "state": "NJ",
+  "county": "Camden County",
+  "region": "urban",
+  "neighborhoods": [
+   "Delair",
+   "East Pennsauken",
+   "Biedeman",
+   "Malboro"
+  ],
+  "landmarks": [
+   "Pennsauken Country Club",
+   "Cooper River",
+   "Route 130 corridor"
+  ],
+  "climate": "Pennsauken's mix of post-war ranches and newer developments along the Cooper River sees heavy maple and oak debris load, especially on lots backing to the greenway.",
+  "nearby": [
+   "Cherry Hill",
+   "Merchantville",
+   "Camden",
+   "Maple Shade"
+  ]
+ },
+ {
+  "slug": "mount-ephraim-nj",
+  "name": "Mount Ephraim",
+  "state": "NJ",
+  "county": "Camden County",
+  "region": "urban",
+  "neighborhoods": [
+   "Mount Ephraim borough",
+   "Bellmawr Park",
+   "Kings Court"
+  ],
+  "landmarks": [
+   "Mount Ephraim Borough Hall",
+   "New Brooklyn Road corridor",
+   "Bellmawr Recreation Park"
+  ],
+  "climate": "Tight Mount Ephraim lots lose the tree shade war — overhanging cedars and maples put debris directly on the roof, and short runs to the downspout clog fast without protection.",
+  "nearby": [
+   "Gloucester Township",
+   "Bellmawr",
+   "Audubon",
+   "Haddon Township"
+  ]
+ },
+ {
+  "slug": "burlington-nj",
+  "name": "Burlington",
+  "state": "NJ",
+  "county": "Burlington County",
+  "region": "historic",
+  "neighborhoods": [
+   "Burlington City historic district",
+   "New Yorkshire",
+   "Rose Ert"
+  ],
+  "landmarks": [
+   "Burlington City riverfront",
+   "Tourjohn Historic District",
+   "High Street corridor"
+  ],
+  "climate": "Delaware River frontage and one of Burlington County's oldest tree stocks keep gutters packed with oak, sycamore, and cottonwood debris every fall.",
+  "nearby": [
+   "Willingboro",
+   "Florence",
+   "Cinnaminson",
+   "Bristol"
+  ]
+ }
+]

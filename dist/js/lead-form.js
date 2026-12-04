@@ -1,6 +1,8 @@
 (function () {
   var toggle = document.querySelector(".nav-toggle");
   var nav = document.querySelector(".primary-nav");
+  // TODO: Alex to paste the real Google review link here (Business Profile -> Ask for reviews)
+  var REVIEW_URL = "https://TODO-add-google-review-link/";
   if (toggle && nav) {
     toggle.addEventListener("click", function () {
       var open = nav.classList.toggle("open");
@@ -47,7 +49,10 @@
       submitLead(payload)
         .then(function (accepted) {
           if (accepted) {
-            if (status) { status.className = "form-status ok"; status.textContent = "Thank you—Alex will text or call you within 5 minutes."; }
+            if (status) {
+              status.className = "form-status ok";
+              status.innerHTML = "Thank you—Alex will text or call you within 5 minutes. <br><a href=\"" + REVIEW_URL + "\" target=\"_blank\" rel=\"noopener noreferrer\">Leave us a Google review</a>";
+            }
             try {
               if (typeof window.cgLead === "function") {
                 window.cgLead(form, { event_category: "lead", event_label: payload.service || "unknown", form_name: "service_page_form" });
