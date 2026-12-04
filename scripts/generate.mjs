@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { cities, REGION_NOTES, ECO_PROFILES } from "../data/cities.mjs";
 import { services, serviceMap } from "../data/services.mjs";
 import { testimonials } from "../data/testimonials.mjs";
+import { counties, countyForTown } from "../data/counties.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = resolve(ROOT, "dist");
@@ -63,6 +64,47 @@ function placeFromServiceAreaSlug(slug) {
   return `${city}, ${state}`;
 }
 
+function addServiceAreasNavLink(html) {
+  let target = null;
+  for (const m of html.matchAll(/<nav\b([^>]*)>[\s\S]*?<\/nav>/gi)) {
+    if (!/breadcrumb/i.test(m[1])) {
+      target = m;
+      break;
+    }
+  }
+  target ??= html.match(/<div class="nav">[\s\S]*?<\/div>/);
+  if (!target || /href="\/locations"/.test(target[0])) return html;
+  let block = target[0];
+  if (/<a href="\/?service-areas"/.test(block)) {
+    block = block.replace(/<a href="\/?service-areas"/, '<a href="/locations"');
+  } else if (/class="nav-link">Outdoor Lighting<\/a>/.test(block)) {
+    block = block.replace(/class="nav-link">Outdoor Lighting<\/a>/, (m) => `${m} <a href="/locations" class="nav-link">Service Areas</a>`);
+  } else {
+    const reviews = block.match(/<a href="\/?reviews(?:\.html)?"([^>]*)>/);
+    if (!reviews) return html;
+    const sep = block.includes("&nbsp;") ? " &nbsp; " : " ";
+    block = block.replace(reviews[0], () => `<a href="/locations"${reviews[1]}>Service Areas</a>${sep}${reviews[0]}`);
+  }
+  return html.slice(0, target.index) + block + html.slice(target.index + target[0].length);
+}
+
+function addFooterLinks(html) {
+  const found = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i);
+  if (!found || found[0].includes("footer-towns")) return html;
+  let foot = found[0];
+  if (/<h4>Company<\/h4>/.test(foot)) {
+    if (!/href="\/locations"/.test(foot)) foot = foot.replace(/<h4>Company<\/h4>\s*<ul[^>]*>/, (m) => `${m}<li><a href="/locations">Service Areas</a></li>`);
+    foot = foot.replace('<div class="legal">', () => `${footerTownList({ onDark: true })}<div class="legal">`);
+  } else {
+    const links = foot.match(/<div class="footer-links"[^>]*>[\s\S]*?<\/div>/);
+    if (!links) return html;
+    let block = links[0];
+    if (!/href="\/locations"/.test(block)) block = block.replace(/<\/div>$/, ' <a href="/locations" class="footer-link">Service Areas</a></div>');
+    foot = foot.replace(links[0], () => block + footerTownList({ linkClass: "footer-link" }));
+  }
+  return html.replace(found[0], () => foot);
+}
+
 async function postProcessHtmlTree(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
   for (const entry of entries) {
@@ -80,9 +122,19 @@ async function postProcessHtmlTree(dir) {
     const rel = relative(OUT, abs).replaceAll("\\", "/");
     const cityMatch = rel.match(/^service-areas\/([^/]+)\.html$/);
 
-    if (cityMatch) {
+    if (rel !== "north-wales-pa-gutter-guards.html") {
+      html = addServiceAreasNavLink(html);
+      html = addFooterLinks(html);
+    }
+
+    if (cityMatch && countyForTown.has(cityMatch[1]) && !html.includes("/service-areas/county/")) {
+      const county = countyForTown.get(cityMatch[1]);
+      html = html.replace(/<\/main>/i, () => `<p style="text-align:center;padding:1rem 1rem 2rem"><a href="/service-areas/county/${county.slug}">More gutter services across ${county.name}, ${county.state} &rarr;</a></p></main>`);
+    }
+
+    if (cityMatch && !cities.some((c) => c.slug === cityMatch[1])) {
       const place = placeFromServiceAreaSlug(cityMatch[1]);
-      const title = `Gutter Guards ${place} | Free Estimate`;
+      const title = `Gutter Services in ${place} | ${BIZ_NAME}`;
       const description = `Owner-installed micro-mesh gutter guards in ${place}. Free estimate, gutter repair and permanent roofline lighting. Call 856-874-6640.`;
       html = html.replace(/<title>[^<]*<\/title>/i, `<title>${title}</title>`);
       html = html.replace(/<meta name="description" content="[^"]*">/i, `<meta name="description" content="${description}">`);
@@ -361,7 +413,7 @@ function header() {
 <a href="/gutters">Gutter Guards</a>
 <a href="/lighting">Outdoor Lighting</a>
 <a href="/gutter-services">Services</a>
-<a href="/service-areas">Service Areas</a>
+<a href="/locations">Service Areas</a>
 <a href="/reviews">Reviews</a>
 <a href="/blog">Blog</a>
 </nav>
@@ -442,6 +494,13 @@ ${services
 </form>`;
 }
 
+function footerTownList({ linkClass = "", onDark = false } = {}) {
+  const cls = linkClass ? ` class="${linkClass}"` : "";
+  return `<div class="footer-towns" style="max-width:1100px;margin:1.5rem auto 1rem;padding:0 1rem;text-align:center;line-height:1.9"><strong${onDark ? ' style="color:#fff"' : ""}>Gutter Guards by Town:</strong> ${cities
+    .map((c) => `<a href="/locations/${c.slug}/gutter-guards"${cls}>${esc(c.name)}, ${esc(c.state)}</a>`)
+    .join(" &middot; ")}</div>`;
+}
+
 function footer() {
   return `<footer class="footer">
 <div class="container">
@@ -469,6 +528,7 @@ ${cities.slice(0, 8).map((c) => `<li><a href="/service-areas/${c.slug}">${esc(c.
 <h4>Company</h4>
 <ul style="list-style:none;display:grid;gap:0.4rem">
 <li><a href="/gutters">Best Gutter Guards Near Me</a></li>
+<li><a href="/locations">Service Areas</a></li>
 <li><a href="/reviews">Reviews</a></li>
 <li><a href="/faq">FAQ</a></li>
 <li><a href="/blog">Blog</a></li>
@@ -477,6 +537,7 @@ ${cities.slice(0, 8).map((c) => `<li><a href="/service-areas/${c.slug}">${esc(c.
 </ul>
 </div>
 </div>
+${footerTownList({ onDark: true })}
 <div class="legal">
 <span>&copy; 2009&ndash;${new Date().getFullYear()} ${esc(BIZ_NAME)}. All rights reserved.</span>
 <span>Cherry Hill, NJ 08002 &middot; NJ HIC + PA HIC insured</span>
@@ -643,7 +704,7 @@ function serviceCityPage(city, service) {
   const canonical = `${SITE}/locations/${city.slug}/${service.slug}`;
   const isGuards = service.slug === "gutter-guards";
   const title = isGuards
-    ? `Best Gutter Guards | ${city.name}, ${city.state}`
+    ? `Gutter Guards in ${city.name}, ${city.state} | CleanGutters`
     : `${service.shortName} | ${city.name}, ${city.state}`;
   const description = isGuards
     ? truncateWords(`LeafBlaster Pro micro-mesh gutter guards in ${city.name}, ${city.state}. Owner-installed with a transferable lifetime warranty. Free estimate: ${PHONE}.`)
@@ -691,7 +752,7 @@ function serviceCityPage(city, service) {
 </div>
 <div id="quote">${quoteForm({ city, service, heading: `Free ${service.shortName} quote in ${city.name}` })}</div>
 </div></section>` +
-    `<section class="trust-strip"><div class="container row"><span><strong>${esc(city.county || city.stateFull)}</strong>${city.county ? ` &middot; ${esc(city.stateFull)}` : ""}</span><span><strong>Zip codes:</strong> ${city.zips.map((z) => esc(z)).join(", ")}</span><span><strong>Neighborhoods:</strong> ${city.neighborhoods.slice(0, 3).map((n) => esc(n)).join(", ")}</span>${nearbyText ? `<span><strong>Also near:</strong> ${esc(nearbyText)}</span>` : ""}</div></section>` +
+    `<section class="trust-strip"><div class="container row"><span><strong>${countyForTown.has(city.slug) ? `<a href="/service-areas/county/${countyForTown.get(city.slug).slug}" style="color:inherit;text-decoration:underline">${esc(city.county)}</a>` : esc(city.county || city.stateFull)}</strong>${city.county ? ` &middot; ${esc(city.stateFull)}` : ""}</span><span><strong>Zip codes:</strong> ${city.zips.map((z) => esc(z)).join(", ")}</span><span><strong>Neighborhoods:</strong> ${city.neighborhoods.slice(0, 3).map((n) => esc(n)).join(", ")}</span>${nearbyText ? `<span><strong>Also near:</strong> ${esc(nearbyText)}</span>` : ""}</div></section>` +
     `<main id="main">
 ${ecoContext(city)}
 ${nearbyText ? `<section class="section"><div class="container"><p style="max-width:75ch">The same ${esc(city.name)} crew routes through nearby <strong>${esc(nearbyText)}</strong> most weeks, so ${esc(city.county || city.stateFull)} homeowners get consistent pricing and scheduling on ${esc(service.shortName.toLowerCase())} projects.</p></div></section>` : ""}
@@ -759,6 +820,99 @@ ${otherServices
   return html;
 }
 
+function serviceAreaTownHub(city) {
+  const canonical = `${SITE}/service-areas/${city.slug}`;
+  const title = `Gutter Services in ${city.name}, ${city.state} | ${BIZ_NAME}`;
+  const description = truncateWords(`Gutter guards, gutter cleaning, seamless gutters and permanent lighting in ${city.name}, ${city.state}. Owner-installed by Alex. Free estimate: ${PHONE}.`, 160);
+  const county = countyForTown.get(city.slug);
+  const crumbs = [
+    { name: "Home", href: "/", item: `${SITE}/` },
+    { name: "Service Areas", href: "/locations", item: `${SITE}/locations` },
+    ...(county ? [{ name: `${county.name}, ${county.state}`, href: `/service-areas/county/${county.slug}`, item: `${SITE}/service-areas/county/${county.slug}` }] : []),
+    { name: `${city.name}, ${city.state}`, href: canonical, item: canonical },
+  ];
+  const sameCounty = cities.filter((c) => c.slug !== city.slug && c.county === city.county && c.state === city.state);
+  const jsonLdBlocks = [
+    jsonLd(localBusinessSchema(city, canonical)),
+    jsonLd(breadcrumbSchema(crumbs.map((c) => ({ name: c.name, item: c.item })))),
+  ];
+  return (
+    head({ title, description, canonical, ogImage: `${SITE}/${city.hero}`, jsonLdBlocks, geo: city }) +
+    header() +
+    breadcrumbs(crumbs.map((c) => ({ name: c.name, href: c.href }))) +
+    `<section class="hero"><div class="container" style="grid-template-columns:1fr"><div>
+<p class="eyebrow">${esc(city.county)} &middot; ${esc(city.stateFull)}</p>
+<h1>Gutter Services in ${esc(city.name)}, ${esc(city.state)}</h1>
+<p class="lead">${esc(city.climate)} Choose a service below for the ${esc(city.name)} details, common questions and a free written estimate from Alex.</p>
+<div class="cta-row"><a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a><a href="/locations/${city.slug}/gutter-guards" class="btn btn-outline">Gutter guards in ${esc(city.name)}</a></div>
+</div></div></section>
+<main id="main">
+<section class="section"><div class="container">
+<h2>Our services in ${esc(city.name)}</h2>
+<div class="service-grid">
+${services
+  .map(
+    (s) => `<article class="service-card"><h3>${esc(s.shortName)}</h3><p>${esc(s.tagline)}</p><a class="link" href="/locations/${city.slug}/${s.slug}">${esc(s.shortName)} in ${esc(city.name)} &rarr;</a></article>`
+  )
+  .join("")}
+</div>
+</div></section>
+<section class="section section-alt"><div class="container">
+<h2>Where we work in ${esc(city.name)}</h2>
+<p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Neighborhoods:</p>
+<div class="chip-list" style="margin-bottom:1rem">${city.neighborhoods.map((n) => `<span class="chip">${esc(n)}</span>`).join("")}</div>
+<p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Zip codes:</p>
+<div class="zip-list" style="margin-bottom:1.5rem">${city.zips.map((z) => `<span>${esc(z)}</span>`).join("")}</div>
+<p style="max-width:75ch">${county ? `${esc(city.name)} is part of our <a href="/service-areas/county/${county.slug}" style="color:var(--brand-navy);font-weight:600;text-decoration:underline">${esc(county.name)}, ${esc(county.state)} service area</a>.` : `${esc(city.name)} is one of the towns we serve in ${esc(city.county)}.`}${sameCounty.length ? ` Nearby: ${sameCounty.map((c) => `<a href="/service-areas/${c.slug}" style="color:var(--brand-navy);text-decoration:underline">${esc(c.name)}</a>`).join(", ")}.` : ""} <a href="/locations" style="color:var(--brand-navy);text-decoration:underline">See every service area</a>.</p>
+</div></section>
+</main>` +
+    footer()
+  );
+}
+
+function countyHub(county) {
+  const canonical = `${SITE}/service-areas/county/${county.slug}`;
+  const label = `${county.name}, ${county.state}`;
+  const title = `Gutter Guards & Gutter Services in ${label}`;
+  const crumbs = [
+    { name: "Home", href: "/", item: `${SITE}/` },
+    { name: "Service Areas", href: "/locations", item: `${SITE}/locations` },
+    { name: label, href: canonical, item: canonical },
+  ];
+  const towns = county.towns.map((slug) => {
+    const city = cities.find((c) => c.slug === slug);
+    const name = city ? city.name : placeFromServiceAreaSlug(slug).replace(/, [A-Z]{2}$/, "");
+    return { slug, name, city };
+  });
+  const business = {
+    ...localBusinessSchema(null, canonical),
+    areaServed: { "@type": "AdministrativeArea", name: `${county.name}, ${county.stateFull}` },
+  };
+  const jsonLdBlocks = [jsonLd(business), jsonLd(breadcrumbSchema(crumbs.map((c) => ({ name: c.name, item: c.item }))))];
+  return (
+    head({ title, description: county.description, canonical, ogImage: `${SITE}/hero-friendly-gutter-protection.jpg`, jsonLdBlocks }) +
+    header() +
+    breadcrumbs(crumbs.map((c) => ({ name: c.name, href: c.href }))) +
+    `<section class="hero"><div class="container" style="grid-template-columns:1fr"><div>
+<p class="eyebrow">County service area &middot; ${esc(county.stateFull)}</p>
+<h1>Gutter Guards &amp; Gutter Services in ${esc(label)}</h1>
+${county.intro.map((p) => `<p class="lead">${esc(p)}</p>`).join("\n")}
+<div class="cta-row"><a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a><a href="/locations" class="btn btn-outline">All service areas</a></div>
+</div></div></section>
+<main id="main"><section class="section"><div class="container">
+<h2>${esc(county.name)} towns we serve</h2>
+<div class="service-grid">
+${towns
+  .map(
+    (t) => `<article class="service-card"><h3>${esc(t.name)}, ${esc(county.state)}</h3><a class="link" href="/service-areas/${t.slug}">Gutter services in ${esc(t.name)} &rarr;</a>${t.city ? `<a class="link" href="/locations/${t.slug}/gutter-guards">Gutter guards in ${esc(t.name)} &rarr;</a>` : ""}</article>`
+  )
+  .join("")}
+</div>
+</div></section></main>` +
+    footer()
+  );
+}
+
 function locationsIndex() {
   const canonical = `${SITE}/locations`;
   const title = `Service Areas | ${BIZ_NAME}`;
@@ -783,13 +937,21 @@ function locationsIndex() {
 </div><div>${quoteForm({ city: null, service: null, heading: "Not sure which city?", sub: "Tell us your address and we'll route the closest crew." })}</div></div></section>
 <main id="main"><section class="section"><div class="container">
 <h2>Choose your city</h2>
+${[...new Set(cities.map((c) => `${c.county}, ${c.state}`))]
+  .map((label) => {
+    const group = cities.filter((c) => `${c.county}, ${c.state}` === label);
+    const hub = countyForTown.get(group[0].slug);
+    return `<h3 style="margin:2rem 0 1rem">${esc(label)}</h3>
+${hub ? `<p style="margin-bottom:1rem"><a href="/service-areas/county/${hub.slug}" style="color:var(--brand-navy);font-weight:600;text-decoration:underline">All ${esc(hub.name)} towns we serve &rarr;</a></p>` : ""}
 <div class="service-grid">
-${cities
+${group
   .map(
-    (c) => `<article class="service-card"><h3>${esc(c.name)}, ${esc(c.state)}</h3><p>${esc(c.zips.join(" &middot; "))}</p><a class="link" href="/service-areas/${c.slug}">Explore ${esc(c.name)} services &rarr;</a></article>`
+    (c) => `<article class="service-card"><h4 style="color:var(--brand-navy);font-size:1.15rem">${esc(c.name)}, ${esc(c.state)}</h4><p>${esc(c.zips.join(", "))}</p><a class="link" href="/locations/${c.slug}/gutter-guards">Gutter guards in ${esc(c.name)} &rarr;</a></article>`
   )
   .join("")}
-</div>
+</div>`;
+  })
+  .join("\n")}
 </div></section></main>` +
     footer();
   return html;
@@ -1105,7 +1267,13 @@ async function run() {
   count++;
   htmlRedirects.push(await writePage("blog/gutter-guards-vs-cleaning-south-jersey", blogGutterGuardsVsCleaning()));
   count++;
+  for (const county of counties) {
+    htmlRedirects.push(await writePage(`service-areas/county/${county.slug}`, countyHub(county)));
+    count++;
+  }
   for (const city of cities) {
+    await write(`service-areas/${city.slug}.html`, serviceAreaTownHub(city));
+    count++;
     for (const service of services) {
       htmlRedirects.push(await writePage(`locations/${city.slug}/${service.slug}`, serviceCityPage(city, service)));
       count++;
