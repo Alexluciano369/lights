@@ -168,7 +168,7 @@ const FOUNDING_DATE = "2009";
 const BIZ_NAME = "CleanGutters Lighting";
 const BIZ_ADDR = { city: "Cherry Hill", region: "NJ", postal: "08002", country: "US" };
 const BIZ_GEO = { lat: 39.9346, lng: -75.0307 };
-const AGG_RATING = { value: "5.0", count: "45" };
+const AGG_RATING = { value: "4.98", count: "47" };
 const SOCIAL_PROFILES = [
   "https://www.facebook.com/profile.php?id=61583698254672",
   "https://www.instagram.com/cleangutterslighting/",
@@ -636,7 +636,7 @@ function cityHub(city) {
 <div class="badges">
 <span class="badge">Certified LeafBlaster Pro Installer</span>
 <span class="badge">Lifetime Workmanship Warranty</span>
-<span class="badge">4.9 &starf; from 45+ homeowners</span>
+<span class="badge">${AGG_RATING.value} from ${AGG_RATING.count} Google reviews</span>
 </div>
 <div class="cta-row">
 <a href="#quote" class="btn btn-primary">Get free estimate</a>
@@ -743,7 +743,7 @@ function serviceCityPage(city, service) {
 <div class="badges">
 <span class="badge">Certified installer</span>
 <span class="badge">Lifetime workmanship warranty</span>
-<span class="badge">${AGG_RATING.value} &starf; from ${AGG_RATING.count} Google reviews</span>
+<span class="badge">${AGG_RATING.value} from ${AGG_RATING.count} Google reviews</span>
 </div>
 <div class="cta-row">
 <a href="#quote" class="btn btn-primary">Get free estimate</a>
@@ -986,7 +986,7 @@ function gutterGuardsHub() {
 <div class="badges">
 <span class="badge">LeafBlaster Pro certified</span>
 <span class="badge">Lifetime workmanship warranty</span>
-<span class="badge">${AGG_RATING.value} &starf; from ${AGG_RATING.count} Google reviews</span>
+<span class="badge">${AGG_RATING.value} from ${AGG_RATING.count} Google reviews</span>
 </div>
 <div class="cta-row">
 <a href="#quote" class="btn btn-primary">Get free gutter guard estimate</a>
