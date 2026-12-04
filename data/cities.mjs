@@ -262,7 +262,7 @@ export const ECO_PROFILES = {
     features: [
       { title: "Handles heavy leaf load", body: "Rigid mesh withstands the weight of wet oak leaves and acorns without dishing or sagging into the {{cityName}} trough." },
       { title: "Blocks pine needles", body: "50-micron 316 stainless aperture stops every pitch-pine and white-pine needle that reaches the roofline." },
-      { title: "Lifetime no-clog warranty", body: "Every LeafBlaster Pro install in {{cityName}} is backed by a manufacturer no-clog warranty and our own lifetime workmanship warranty." },
+      { title: "Lifetime transferable warranty", body: "Every LeafBlaster Pro install in {{cityName}} is backed by CleanGutters' lifetime transferable warranty, in writing, plus Gutterglove's 40-year limited parts warranty on the LeafBlaster Pro micro-mesh." },
     ],
   },
   historic: {

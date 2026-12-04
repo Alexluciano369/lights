@@ -820,7 +820,7 @@ function gutterGuardsHub() {
 <div>
 <p class="eyebrow">Certified LeafBlaster Pro installer &middot; since 2009</p>
 <h1>Top-Rated Gutter Guard Installation in South Jersey &amp; Eastern PA</h1>
-<p class="lead">Best gutter guards near me? ${esc(BIZ_NAME)} installs LeafBlaster Pro micro-mesh gutter guards with a lifetime no-clog warranty. Permanent gutter guard solutions engineered for oak leaves, pine needles, and shingle grit \u2014 backed by a lifetime workmanship warranty from our family-owned crew.</p>
+<p class="lead">Best gutter guards near me? ${esc(BIZ_NAME)} installs LeafBlaster Pro micro-mesh gutter guards, backed by CleanGutters' lifetime transferable warranty, in writing, plus Gutterglove's 40-year limited parts warranty on the LeafBlaster Pro micro-mesh. Permanent gutter guard solutions engineered for oak leaves, pine needles, and shingle grit \u2014 backed by a lifetime workmanship warranty from our family-owned crew.</p>
 <div class="badges">
 <span class="badge">LeafBlaster Pro certified</span>
 <span class="badge">Lifetime workmanship warranty</span>

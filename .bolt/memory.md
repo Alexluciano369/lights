@@ -9,31 +9,31 @@
 
 ## Brand personality & voice
 
-- Local, trustworthy, warranty-forward. Anchor text is descriptive/local ("Gutter guards in Marlton"), never generic ("click here").
-- Town pages reference real neighborhoods/landmarks and local climate; copy is unique per page, never duplicated.
-- Reviews section heading is fixed as "What Our Customers Say"; reviewers labeled with their real town only — never fabricate local claims. Never invent jobs, photos, or prices — use clear TODO placeholders ("TODO: Alex to add real photos and job details", pricing placeholder).
-- Warranty phrasing convention: CleanGutters' lifetime transferable warranty (in writing) is ours; the 40-year limited parts warranty belongs to Gutterglove on LeafBlaster Pro micro-mesh (10 years coastal, labor not included); Oelo lighting covered by Oelo's own written warranty. Avoid "blanket lifetime" phrasing — removed site-wide.
+- Local, trustworthy, warranty-forward. Anchor text descriptive/local; town pages reference real landmarks and climate; copy unique per page, never duplicated.
+- Reviews heading fixed as "What Our Customers Say"; reviewers labeled with real town only. Never fabricate jobs, photos, or prices — use clear TODO placeholders.
+- Warranty phrasing: CleanGutters' lifetime transferable warranty (in writing) is ours; the 40-year limited parts warranty belongs to Gutterglove on LeafBlaster Pro; Oelo lighting covered by Oelo's own written warranty. No "blanket lifetime" phrasing site-wide.
 
 ## Visual design & UX direction
 
-- Design must remain untouched through content restructures — changes limited to navigation, sections, and links unless asked. Home-page copy edits are similarly scoped ("change nothing else").
-- Gutter-guards town pages follow a 10-section template: H1 "Gutter Guard Installation in <Town>, <State>" + county intro; town-specific "why" section; jobs placeholder (3 photo slots + case-study frame); "Owner-installed by Alex"; pricing placeholder; "What Our Customers Say"; FAQ; nearby-towns links; CTA (click-to-call, quote form, "Free estimate, owner-installed, lifetime transferable warranty"); shared Google Maps embed of the Cherry Hill shop (keyless embed form; CSP headers updated in all three declarations).
-- Per-town copy lives in dedicated copy data modules; the guard template is wired into `scripts/generate.mjs`.
-- Home page has "The CleanGutters Lighting Advantage" section (heading "Long-Term Peace of Mind" retained) and a "Micro-Mesh Gutter Protection Systems" card with bullet list.
+- Design untouched through content restructures — changes limited to nav, sections, links. Home-page copy edits are narrowly scoped ("change nothing else").
+- Gutter-guards town pages use a 10-section template (H1 + county intro, town-specific "why", jobs placeholder, owner-installed, pricing placeholder, reviews, FAQ, nearby towns, CTA with click-to-call/quote form, Cherry Hill Maps embed with CSP headers in all three declarations).
+- Per-town copy lives in dedicated data modules; guard template wired into `scripts/generate.mjs`. Home page has "The CleanGutters Lighting Advantage" section and a "Micro-Mesh Gutter Protection Systems" card.
 
 ## Decisions, constraints & rationale
 
-- Home page warranty wording standardized: Advantage paragraph now states lifetime transferable warranty in writing + Gutterglove 40-year limited parts warranty on LeafBlaster Pro + Oelo written warranty; card bullet changed to "Lifetime transferable warranty + 40-year Gutterglove parts warranty".
-- Site-wide phrase audit done: "blanket lifetime" eliminated (only existed in old home paragraph; rebuild cleared it). "40-year" appears in 9 places across 3 pages (home, `/gutters` meta/FAQ/schema/comparison table, `/gutterglove-vs-leaffilter` comparisons), all correctly attributing 40 years to Gutterglove's manufacturer warranty — no conflicts.
-- `/locations/<town>/gutter-guards` pages rebuilt with ≥900 words unique copy each; uniqueness measured by 5-word shingles over per-town data (intro + why + FAQs) — shared template sections excluded from overlap checks.
-- Service schema: areaServed = that town, provider = home-page LocalBusiness; FAQPage schema on every guard page.
-- Preserve every existing URL; `/service-areas/<town>` are short town hubs linking to `/locations/<town>/<service>` detail pages; `/service-areas` 301s to `/locations`.
-- Detail-page title pattern: "<Service> in <Town>, <ST> | Lifetime Transferable Warranty | CleanGutters", shortened to "Lifetime Warranty" when needed (< 60 chars). All titles/H1s site-wide unique.
-- Every town page links to its county hub, `/locations`, `/gutters`, and 3–5 neighboring towns' guard pages; neighbor backfill uses nearest towns by coordinates when a county has too few towns.
-- Generator is single source of truth; stale static folders deleted/regenerated; old `/gutter-guards` 301s to `/gutters`. Sitemap: 441 URLs, excludes redirected paths.
+- Latest publish cycle (scope: fix listed issues only):
+  - Home "Gutter Guard Installation Near You": removed 9 dead links (/locations/sewell-nj, abington-pa, cinnaminson-nj, deptford-nj, gloucester-township-nj, haddon-township-nj, main-line-pa, richboro-pa, yardley-pa `/gutter-guards`); kept working links.
+  - Home head deduplicated — one `<title>`, one canonical; the duplicate canonical had been dropping the homepage from sitemap.xml, now restored.
+  - Home JSON-LD `sameAs`: three TODO placeholder URLs deleted.
+  - Warranty wording replaced sitewide (guards page, 12 town pages, generated benefit cards, /faq, services page, Medford search description, each in visible text + hidden search data) with: "CleanGutters' lifetime transferable warranty, in writing, plus Gutterglove's 40-year limited parts warranty on the LeafBlaster Pro micro-mesh." Exception: 3 mentions on /gutterglove-vs-leaffilter describing LeafFilter's own no-clog guarantee were intentionally left.
+  - Broken-link check (189 pages): 16 internal 404s remain — on 5 old/redirecting pages (old /gutter-guards, Cherry Hill, Mount Laurel, Moorestown, Philadelphia) pointing to `/service-areas/<town>/<service>` paths; correct pages exist under `/locations/<town>/<service>`. Unfixed — awaiting user go-ahead.
+- Warranty conventions: Gutterglove's 40-year manufacturer warranty correctly attributed in 9 places across home, `/gutters`, and `/gutterglove-vs-leaffilter`.
+- Town guard pages: ≥900 words unique copy each; uniqueness via 5-word shingles on per-town data only. Service schema areaServed = town; FAQPage schema on every guard page. Preserve every existing URL; `/service-areas` 301s to `/locations`; detail titles "<Service> in <Town>, <ST> | Lifetime Transferable Warranty | CleanGutters" (shortened if <60 chars); all titles/H1s unique. Each town page links to county hub, `/locations`, `/gutters`, and 3–5 neighbors (coordinate-based backfill).
+- Generator is single source of truth; stale static folders deleted/regenerated. Current build: 12-town version, sitemap 171 URLs.
 
 ## Open questions & assumptions
 
-- Assumed all 74 towns get full 4-service detail pages, beyond the ~17 priority towns originally listed.
-- Pending: Alex to supply real job photos/details and pricing ranges for TODO placeholders; user to Publish and re-submit sitemap in Search Console.
-- Open decision: `/gutters` and `/gutterglove-vs-leaffilter` never mention the lifetime transferable warranty — user may want that language added there for consistency.
+- Broken-link fix pending user approval: repoint 16 old `/service-areas/<town>/<service>` links to `/locations/<town>/<service>`.
+- Assumed all 74 towns eventually get full 4-service detail pages (currently 12-town build).
+- Pending: Alex to supply real job photos/details and pricing ranges for TODO placeholders; user to click Publish and re-submit sitemap in Search Console.
+- Open: whether to add lifetime transferable warranty language to `/gutters` and `/gutterglove-vs-leaffilter` for consistency.

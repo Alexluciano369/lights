@@ -14,7 +14,7 @@ export const services = [
     heroPitch:
       "Stainless-steel micro-mesh keeps every leaf, pine needle, shingle grit, and seed pod out of your gutters — while letting every drop of rainwater in.",
     benefits: [
-      { title: "Lifetime performance warranty", body: "LeafBlaster Pro is a stainless-steel screen backed by a transferable lifetime no-clog warranty." },
+      { title: "Lifetime performance warranty", body: "LeafBlaster Pro is a stainless-steel screen backed by CleanGutters' lifetime transferable warranty, in writing, plus Gutterglove's 40-year limited parts warranty on the LeafBlaster Pro micro-mesh." },
       { title: "Handles pine needles", body: "50-micron mesh blocks the smallest debris in South Jersey and Pine Barrens communities." },
       { title: "Installed in one day", body: "Most homes are fully protected before sundown — no messy multi-day install." },
       { title: "Certified installer since 2009", body: "Factory-trained and certified — we install to spec so the warranty stays valid." },
@@ -41,7 +41,7 @@ export const services = [
       },
       {
         q: "Is there a warranty?",
-        a: "LeafBlaster Pro carries a lifetime transferable no-clog performance warranty, and we back our install with a lifetime workmanship warranty. If it ever clogs on us, we come back and fix it — free.",
+        a: "CleanGutters' lifetime transferable warranty, in writing, plus Gutterglove's 40-year limited parts warranty on the LeafBlaster Pro micro-mesh. If it ever clogs on us, we come back and fix it — free.",
       },
       {
         q: "How long does installation take in {{cityName}}?",
