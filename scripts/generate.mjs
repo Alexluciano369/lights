@@ -7,6 +7,15 @@ import { services, serviceMap } from "../data/services.mjs";
 import { testimonials } from "../data/testimonials.mjs";
 import { counties, countyForTown } from "../data/counties.mjs";
 import { townGuardPages } from "../data/town-guard-copy.mjs";
+import { extraTowns } from "../data/extra-towns.mjs";
+import { extraTownGuardPages } from "../data/extra-town-copy.mjs";
+
+const guardCopy = { ...townGuardPages, ...extraTownGuardPages };
+
+const linkOnlyPeers = [
+  { slug: "collingswood-nj", name: "Collingswood", state: "NJ", county: "Camden County" },
+  { slug: "king-of-prussia-pa", name: "King of Prussia", state: "PA", county: "Montgomery County" },
+];
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = resolve(ROOT, "dist");
@@ -865,18 +874,26 @@ const PAIR_FOR = {
   "toms-river-nj": 3,
 };
 
+function pairForTown(slug) {
+  if (PAIR_FOR[slug]) return PAIR_FOR[slug];
+  let hash = 0;
+  for (const ch of slug) hash = (hash + ch.charCodeAt(0)) % 3;
+  return hash + 1;
+}
+
 function jobImg(photo) {
   return `<img src="${photo.src}" alt="${esc(photo.alt)}" width="${photo.w}" height="${photo.h}" loading="lazy" decoding="async">`;
 }
 
 function serviceAreaTownHub(city) {
-  const copy = townGuardPages[city.slug];
+  const copy = guardCopy[city.slug];
   if (!copy) throw new Error(`Missing town guard copy for ${city.slug}`);
   const canonical = `${SITE}/service-areas/${city.slug}`;
   const title = `Gutter Guards in ${city.name}, ${city.state} | Owner-Installed`;
   const description = city.slug === "princeton-nj"
     ? "Owner-installed micro-mesh gutter guards in Princeton, NJ. Free estimate, gutter repair and permanent roofline lighting. Call 856-874-6640."
     : `Owner-installed micro-mesh gutter guards in ${city.name}, ${city.state}. Lifetime transferable warranty. 4.98 from 47 Google reviews. Free estimate: ${PHONE}.`;
+  if (description.length > 160) throw new Error(`Description over 160 for ${city.slug}: ${description.length}`);
   const county = countyForTown.get(city.slug);
   const crumbs = [
     { name: "Home", href: "/", item: `${SITE}/` },
@@ -884,13 +901,16 @@ function serviceAreaTownHub(city) {
     ...(county ? [{ name: `${county.name}, ${county.state}`, href: `/service-areas/county/${county.slug}`, item: `${SITE}/service-areas/county/${county.slug}` }] : []),
     { name: `${city.name}, ${city.state}`, href: canonical, item: canonical },
   ];
-  const sameCounty = cities.filter((c) => c.slug !== city.slug && c.county === city.county && c.state === city.state);
+  const isExtra = extraTowns.some((t) => t.slug === city.slug);
+  const peers = isExtra ? [...cities, ...extraTowns, ...linkOnlyPeers] : cities;
+  const sameCounty = peers.filter((c) => c.slug !== city.slug && c.county === city.county && c.state === city.state);
   const guards = serviceMap["gutter-guards"];
   const faqs = localCityFaqs(city, guards);
   const reviews = townReviews(city);
-  const pairId = PAIR_FOR[city.slug] || 2;
+  const pairId = pairForTown(city.slug);
   const pair = JOB_PAIRS[pairId];
-  const cityIndex = Math.max(0, cities.findIndex((c) => c.slug === city.slug));
+  const extraIndex = extraTowns.findIndex((c) => c.slug === city.slug);
+  const cityIndex = extraIndex >= 0 ? extraIndex : Math.max(0, cities.findIndex((c) => c.slug === city.slug));
   const grid = [JOB_GRID[cityIndex % JOB_GRID.length], JOB_GRID[(cityIndex + 2) % JOB_GRID.length]];
   const regionNote = REGION_NOTES[city.region] || REGION_NOTES.wooded;
   const serviceLd = {
@@ -956,8 +976,9 @@ ${guards.process.map((step) => `<li>${esc(step)}</li>`).join("")}
 <div class="service-grid">
 ${services.map((s) => {
   const isGuards = s.slug === "gutter-guards";
-  const href = isGuards ? "/gutters" : `/locations/${city.slug}/${s.slug}`;
-  const label = isGuards ? "gutter guard installation" : `${s.shortName} in ${city.name}`;
+  const globalHref = s.slug === "permanent-outdoor-lighting" ? "/lighting" : `/${s.slug}`;
+  const href = isGuards ? "/gutters" : isExtra ? globalHref : `/locations/${city.slug}/${s.slug}`;
+  const label = isGuards ? "gutter guard installation" : isExtra ? s.shortName : `${s.shortName} in ${city.name}`;
   const blurb = isGuards ? "Owner-installed LeafBlaster Pro micro-mesh on suitable existing gutters." : s.tagline;
   return `<article class="service-card"><h3>${esc(s.shortName)}</h3><p>${esc(blurb)}</p><a class="link" href="${href}">${esc(label)} &rarr;</a></article>`;
 }).join("")}
@@ -998,7 +1019,7 @@ ${faqBlock(faqs, { cityName: city.name, state: city.state })}
 function countyHub(county) {
   const canonical = `${SITE}/service-areas/county/${county.slug}`;
   const label = `${county.name}, ${county.state}`;
-  const title = `Gutter Guards & Gutter Services in ${label}`;
+  const title = `Gutter Guards in ${label} | Owner-Installed`;
   const crumbs = [
     { name: "Home", href: "/", item: `${SITE}/` },
     { name: "Service Areas", href: "/locations", item: `${SITE}/locations` },
@@ -1020,7 +1041,7 @@ function countyHub(county) {
     breadcrumbs(crumbs.map((c) => ({ name: c.name, href: c.href }))) +
     `<section class="hero"><div class="container" style="grid-template-columns:1fr"><div>
 <p class="eyebrow">County service area &middot; ${esc(county.stateFull)}</p>
-<h1>Gutter Guards &amp; Gutter Services in ${esc(label)}</h1>
+<h1>Gutter Guards in ${esc(label)}</h1>
 ${county.intro.map((p) => `<p class="lead">${esc(p)}</p>`).join("\n")}
 <div class="cta-row"><a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a><a href="/locations" class="btn btn-outline">All service areas</a></div>
 </div></div></section>
@@ -1333,7 +1354,17 @@ async function listHtml(dir, out = []) {
   return out;
 }
 
-async function sitemapXml() {
+function readLastmods(xml) {
+  const map = new Map();
+  for (const block of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const loc = (block[1].match(/<loc>([^<]+)<\/loc>/) || [])[1];
+    const last = (block[1].match(/<lastmod>([^<]+)<\/lastmod>/) || [])[1] || null;
+    if (loc) map.set(loc, last);
+  }
+  return map;
+}
+
+async function sitemapXml(previousLastmod, touchedLocs) {
   const redirected = new Set(
     (await readFile(join(OUT, "_redirects"), "utf8"))
       .split("\n")
@@ -1354,7 +1385,9 @@ async function sitemapXml() {
     const loc = SITE + path;
     if (canonicals.length !== 1 || canonicals[0] !== loc) continue;
     const modified = html.match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})/) || html.match(/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})/);
-    urls.push({ loc, lastmod: modified ? modified[1] : null });
+    let lastmod = previousLastmod.has(loc) ? previousLastmod.get(loc) : modified ? modified[1] : null;
+    if (touchedLocs.has(loc)) lastmod = "2026-12-05";
+    urls.push({ loc, lastmod });
   }
   urls.sort((a, b) => (a.loc === SITE + "/" ? -1 : b.loc === SITE + "/" ? 1 : a.loc.localeCompare(b.loc)));
   const body = urls
@@ -1376,10 +1409,52 @@ Sitemap: ${SITE}/sitemap.xml
 `;
 }
 
+const SITEMAP_TOUCHED_PATHS = [
+  "/gutter-services",
+  "/services",
+  "/lighting",
+  "/service-areas/county/camden-county-nj",
+  "/service-areas/county/burlington-county-nj",
+  "/service-areas/county/gloucester-county-nj",
+  "/service-areas/collingswood-nj",
+  "/4th-july-led-lighting-nj",
+  "/oelo-lighting-color-themes",
+  "/july-gutter-guard-install-nj",
+  "/permanent-vs-traditional-lighting",
+  "/summer-backyard-led-lighting",
+  "/gutter-guard-roi-south-jersey",
+  "/pine-needles-gutters-micro-mesh-solution",
+  "/gutter-repair",
+  "/top-5-gutter-guard-mistakes-nj-homeowners",
+  "/oelo-vs-gemstone-vs-trimlight",
+];
+
 async function run() {
+  let previousLastmod = new Map();
+  const prevSitemap = join(OUT, "sitemap.xml");
+  if (existsSync(prevSitemap)) previousLastmod = readLastmods(await readFile(prevSitemap, "utf8"));
+  const touchedLocs = new Set([
+    ...SITEMAP_TOUCHED_PATHS.map((path) => SITE + path),
+    ...extraTowns.map((city) => `${SITE}/service-areas/${city.slug}`),
+  ]);
+
+  const keptBlogJson = new Set();
+  const prevBlogDir = join(OUT, "content/blog");
+  if (existsSync(prevBlogDir)) {
+    for (const name of await readdir(prevBlogDir)) {
+      if (name.endsWith(".json")) keptBlogJson.add(name);
+    }
+  }
+
   if (existsSync(OUT)) await rm(OUT, { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
   await copyStaticAssets();
+  const blogDir = join(OUT, "content/blog");
+  if (existsSync(blogDir) && keptBlogJson.size) {
+    for (const name of await readdir(blogDir)) {
+      if (name.endsWith(".json") && !keptBlogJson.has(name)) await rm(join(blogDir, name));
+    }
+  }
 
   const ryzeArticles = await loadRyzeArticles();
   let count = 0;
@@ -1410,12 +1485,31 @@ async function run() {
       count++;
     }
   }
+  for (const city of extraTowns) {
+    if (!guardCopy[city.slug]) throw new Error(`Missing town guard copy for ${city.slug}`);
+    await write(`service-areas/${city.slug}.html`, serviceAreaTownHub(city));
+    count++;
+  }
   const redirectsFile = join(OUT, "_redirects");
   const redirects = (await readFile(redirectsFile, "utf8")).replace(/\s*$/, "\n");
   await writeFile(redirectsFile, redirects + htmlRedirects.join("\n") + "\n", "utf8");
   await write("robots.txt", robotsTxt());
   await postProcessHtmlTree(OUT);
-  await write("sitemap.xml", await sitemapXml());
+  for (const city of extraTowns) {
+    const rel = `service-areas/${city.slug}.html`;
+    await writeFile(join(ROOT, rel), await readFile(join(OUT, rel), "utf8"));
+  }
+  const sitemap = await sitemapXml(previousLastmod, touchedLocs);
+  const builtLocs = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
+  if (previousLastmod.size) {
+    for (const loc of previousLastmod.keys()) {
+      if (!builtLocs.has(loc)) throw new Error(`Sitemap dropped ${loc}`);
+    }
+    for (const loc of builtLocs) {
+      if (!previousLastmod.has(loc)) throw new Error(`Sitemap added ${loc}`);
+    }
+  }
+  await write("sitemap.xml", sitemap);
   console.log(`Built dist/ with ${count} generated pages plus sitemap.xml, redirects, tracking, and robots.txt.`);
 }
 
