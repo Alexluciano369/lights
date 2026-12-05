@@ -6,6 +6,7 @@ import { cities, REGION_NOTES, ECO_PROFILES } from "../data/cities.mjs";
 import { services, serviceMap } from "../data/services.mjs";
 import { testimonials } from "../data/testimonials.mjs";
 import { counties, countyForTown } from "../data/counties.mjs";
+import { townGuardPages } from "../data/town-guard-copy.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = resolve(ROOT, "dist");
@@ -15,6 +16,7 @@ const SKIP_TOP = new Set([
   "node_modules",
   "scripts",
   "data",
+  ".github",
   "supabase",
   ".env",
   ".env.example",
@@ -132,14 +134,13 @@ async function postProcessHtmlTree(dir) {
       html = html.replace(/<\/main>/i, () => `<p style="text-align:center;padding:1rem 1rem 2rem"><a href="/service-areas/county/${county.slug}">More gutter services across ${county.name}, ${county.state} &rarr;</a></p></main>`);
     }
 
+    if (cityMatch && !/href="\/gutters"[^>]*>[^<]*gutter guard installation/i.test(html)) {
+      html = html.replace(/<\/main>/i, () => `<p style="text-align:center;padding:0 1rem 1.5rem">Alex handles <a href="/gutters">gutter guard installation</a> himself and writes the estimate after an on-site inspection.</p></main>`);
+    }
+
     if (cityMatch && !cities.some((c) => c.slug === cityMatch[1])) {
-      const place = placeFromServiceAreaSlug(cityMatch[1]);
-      const title = `Gutter Services in ${place} | ${BIZ_NAME}`;
-      const description = `Owner-installed micro-mesh gutter guards in ${place}. Free estimate, gutter repair and permanent roofline lighting. Call 856-874-6640.`;
-      html = html.replace(/<title>[^<]*<\/title>/i, `<title>${title}</title>`);
-      html = html.replace(/<meta name="description" content="[^"]*">/i, `<meta name="description" content="${description}">`);
-      html = html.replace(/<meta property="og:title" content="[^"]*">/i, `<meta property="og:title" content="${title}">`);
-      html = html.replace(/<meta property="og:description" content="[^"]*">/i, `<meta property="og:description" content="${description}">`);
+      // Titles and descriptions stay as written in the source file.
+      // Today's generator was replacing them with generic "Gutter Services" titles.
       if (!/<link[^>]+rel=["']icon["']/i.test(html)) {
         html = html.replace(/<\/head>/i, '<link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"></head>');
       }
@@ -301,7 +302,7 @@ function serviceSchema(service, city, canonical) {
     ? services.map((s) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name: s.shortName },
-        url: `${SITE}/locations/${city.slug}/${s.slug}`,
+        url: s.slug === "gutter-guards" ? `${SITE}/service-areas/${city.slug}` : `${SITE}/locations/${city.slug}/${s.slug}`,
       }))
     : services.map((s) => ({
         "@type": "Offer",
@@ -432,6 +433,11 @@ function breadcrumbs(items) {
     .join("")}</ol></nav></div>`;
 }
 
+function townReviews(city) {
+  const name = city.name.toLowerCase();
+  return testimonials.filter((t) => t.city.toLowerCase().startsWith(name));
+}
+
 function reviewsFor(citySlug, serviceSlug) {
   const city = testimonials.filter((t) => t.city.toLowerCase().startsWith(cities.find((c) => c.slug === citySlug).name.toLowerCase()));
   const svc = serviceSlug ? testimonials.filter((t) => t.service === serviceSlug) : [];
@@ -497,7 +503,7 @@ ${services
 function footerTownList({ linkClass = "", onDark = false } = {}) {
   const cls = linkClass ? ` class="${linkClass}"` : "";
   return `<div class="footer-towns" style="max-width:1100px;margin:1.5rem auto 1rem;padding:0 1rem;text-align:center;line-height:1.9"><strong${onDark ? ' style="color:#fff"' : ""}>Gutter Guards by Town:</strong> ${cities
-    .map((c) => `<a href="/locations/${c.slug}/gutter-guards"${cls}>${esc(c.name)}, ${esc(c.state)}</a>`)
+    .map((c) => `<a href="/service-areas/${c.slug}"${cls}>${esc(c.name)}, ${esc(c.state)}</a>`)
     .join(" &middot; ")}</div>`;
 }
 
@@ -656,7 +662,7 @@ ${nearbyText ? `<section class="section"><div class="container"><p style="max-wi
 <div class="service-grid">
 ${services
   .map(
-    (s) => `<article class="service-card"><h3>${esc(s.shortName)} in ${esc(city.name)}, ${esc(city.state)}</h3><p>${esc(s.tagline)}</p><a class="link" href="/locations/${city.slug}/${s.slug}">${esc(s.slug === "gutter-guards" ? `LeafBlaster Pro Gutter Guard Installation in ${city.name}` : `${s.shortName} in ${city.name}`)} &rarr;</a></article>`
+    (s) => `<article class="service-card"><h3>${esc(s.shortName)} in ${esc(city.name)}, ${esc(city.state)}</h3><p>${esc(s.tagline)}</p><a class="link" href="${s.slug === "gutter-guards" ? `/service-areas/${city.slug}` : `/locations/${city.slug}/${s.slug}`}">${esc(s.slug === "gutter-guards" ? `Gutter guards in ${city.name}` : `${s.shortName} in ${city.name}`)} &rarr;</a></article>`
   )
   .join("")}
 </div>
@@ -798,7 +804,7 @@ ${faqBlock(combinedFaqs, ctx)}
 <div class="service-grid">
 ${otherServices
   .map(
-    (s) => `<article class="service-card"><h3>${esc(s.shortName)}</h3><p>${esc(s.tagline)}</p><a class="link" href="/locations/${city.slug}/${s.slug}">${esc(s.slug === "gutter-guards" ? `LeafBlaster Pro Gutter Guard Installation in ${city.name}` : `${s.shortName} in ${city.name}`)} &rarr;</a></article>`
+    (s) => `<article class="service-card"><h3>${esc(s.shortName)}</h3><p>${esc(s.tagline)}</p><a class="link" href="${s.slug === "gutter-guards" ? `/service-areas/${city.slug}` : `/locations/${city.slug}/${s.slug}`}">${esc(s.slug === "gutter-guards" ? `Gutter guards in ${city.name}` : `${s.shortName} in ${city.name}`)} &rarr;</a></article>`
   )
   .join("")}
 </div>
@@ -820,10 +826,57 @@ ${otherServices
   return html;
 }
 
+const JOB_PAIRS = {
+  1: {
+    before: { src: "/gutter-guard-before-leaf-filled-gutter-1.jpg", w: 900, h: 1200, alt: "Open gutter packed with leaves before gutter guard installation" },
+    after: { src: "/gutter-guard-after-micro-mesh-installed-same-roofline-1.jpg", w: 676, h: 1200, alt: "Same roofline after micro-mesh gutter guards were installed by CleanGutters Lighting" },
+    sameRoofline: true,
+  },
+  2: {
+    before: { src: "/gutter-before-clogged-with-leaves-and-debris-2.jpg", w: 900, h: 1200, alt: "Gutter clogged with leaves and sticks that cause overflow" },
+    after: { src: "/gutter-after-leafblaster-pro-micro-mesh-guard-2.jpg", w: 900, h: 1200, alt: "LeafBlaster Pro stainless micro-mesh gutter guard installed on a home" },
+  },
+  3: {
+    before: { src: "/gutter-before-open-gutter-fall-leaves-3.jpg", w: 900, h: 1200, alt: "Unprotected gutter collecting fall leaves" },
+    after: { src: "/gutter-after-micro-mesh-guard-installed-home-3.jpg", w: 900, h: 1200, alt: "Micro-mesh gutter guard installed along the gutter line of a home" },
+  },
+};
+
+const JOB_GRID = [
+  { src: "/micro-mesh-gutter-guard-close-up-stainless-steel.jpg", w: 900, h: 1200, alt: "Close-up of stainless-steel micro-mesh gutter guard on a roofline" },
+  { src: "/installer-holding-leafblaster-pro-micro-mesh-gutter-guard.jpg", w: 900, h: 1200, alt: "Installer holding a section of LeafBlaster Pro micro-mesh gutter guard" },
+  { src: "/micro-mesh-gutter-guard-installed-roofline-close-up.jpg", w: 900, h: 1200, alt: "Micro-mesh gutter guard installed over a window with clean gutter line" },
+  { src: "/gutter-guard-installed-over-backyard-deck.jpg", w: 900, h: 1200, alt: "Gutter guards installed above a backyard deck so leaves stay out" },
+  { src: "/gutter-guard-installed-tree-lined-home.jpg", w: 900, h: 1200, alt: "Gutter guard installed on a home surrounded by mature trees" },
+];
+
+const PAIR_FOR = {
+  "cherry-hill-nj": 1,
+  "mount-laurel-nj": 1,
+  "moorestown-nj": 1,
+  "voorhees-nj": 2,
+  "marlton-nj": 3,
+  "haddonfield-nj": 3,
+  "medford-nj": 2,
+  "philadelphia-pa": 3,
+  "bensalem-pa": 2,
+  "wilmington-de": 3,
+  "princeton-nj": 2,
+  "toms-river-nj": 3,
+};
+
+function jobImg(photo) {
+  return `<img src="${photo.src}" alt="${esc(photo.alt)}" width="${photo.w}" height="${photo.h}" loading="lazy" decoding="async">`;
+}
+
 function serviceAreaTownHub(city) {
+  const copy = townGuardPages[city.slug];
+  if (!copy) throw new Error(`Missing town guard copy for ${city.slug}`);
   const canonical = `${SITE}/service-areas/${city.slug}`;
-  const title = `Gutter Services in ${city.name}, ${city.state} | ${BIZ_NAME}`;
-  const description = truncateWords(`Gutter guards, gutter cleaning, seamless gutters and permanent lighting in ${city.name}, ${city.state}. Owner-installed by Alex. Free estimate: ${PHONE}.`, 160);
+  const title = `Gutter Guards in ${city.name}, ${city.state} | Owner-Installed`;
+  const description = city.slug === "princeton-nj"
+    ? "Owner-installed micro-mesh gutter guards in Princeton, NJ. Free estimate, gutter repair and permanent roofline lighting. Call 856-874-6640."
+    : `Owner-installed micro-mesh gutter guards in ${city.name}, ${city.state}. Lifetime transferable warranty. 4.98 from 47 Google reviews. Free estimate: ${PHONE}.`;
   const county = countyForTown.get(city.slug);
   const crumbs = [
     { name: "Home", href: "/", item: `${SITE}/` },
@@ -832,30 +885,87 @@ function serviceAreaTownHub(city) {
     { name: `${city.name}, ${city.state}`, href: canonical, item: canonical },
   ];
   const sameCounty = cities.filter((c) => c.slug !== city.slug && c.county === city.county && c.state === city.state);
+  const guards = serviceMap["gutter-guards"];
+  const faqs = localCityFaqs(city, guards);
+  const reviews = townReviews(city);
+  const pairId = PAIR_FOR[city.slug] || 2;
+  const pair = JOB_PAIRS[pairId];
+  const cityIndex = Math.max(0, cities.findIndex((c) => c.slug === city.slug));
+  const grid = [JOB_GRID[cityIndex % JOB_GRID.length], JOB_GRID[(cityIndex + 2) % JOB_GRID.length]];
+  const regionNote = REGION_NOTES[city.region] || REGION_NOTES.wooded;
+  const serviceLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `Gutter Guards in ${city.name}, ${city.state}`,
+    serviceType: "Gutter Guard Installation",
+    description,
+    provider: { "@id": SITE + "/#business", "@type": "HomeAndConstructionBusiness", name: BIZ_NAME },
+    areaServed: { "@type": "City", name: `${city.name}, ${city.state}` },
+    url: canonical,
+  };
   const jsonLdBlocks = [
     jsonLd(localBusinessSchema(city, canonical)),
+    jsonLd(serviceLd),
     jsonLd(breadcrumbSchema(crumbs.map((c) => ({ name: c.name, item: c.item })))),
+    jsonLd(faqSchema(faqs, { cityName: city.name, state: city.state })),
   ];
+  const nearby = (city.nearbyTowns || []).slice(0, 4);
+
   return (
     head({ title, description, canonical, ogImage: `${SITE}/${city.hero}`, jsonLdBlocks, geo: city }) +
     header() +
     breadcrumbs(crumbs.map((c) => ({ name: c.name, href: c.href }))) +
-    `<section class="hero"><div class="container" style="grid-template-columns:1fr"><div>
-<p class="eyebrow">${esc(city.county)} &middot; ${esc(city.stateFull)}</p>
-<h1>Gutter Services in ${esc(city.name)}, ${esc(city.state)}</h1>
-<p class="lead">${esc(city.climate)} Choose a service below for the ${esc(city.name)} details, common questions and a free written estimate from Alex.</p>
-<div class="cta-row"><a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a><a href="/locations/${city.slug}/gutter-guards" class="btn btn-outline">Gutter guards in ${esc(city.name)}</a></div>
+    `<section class="hero hero-guard"><div class="container"><div>
+<p class="eyebrow">Owner-installed micro-mesh &middot; ${esc(city.name)}, ${esc(city.state)}</p>
+<h1>Gutter Guards in ${esc(city.name)}, ${esc(city.state)}</h1>
+<p class="lead">${esc(copy.lead)}</p>
+<div class="cta-row">
+<a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a>
+<a href="#quote" class="btn btn-outline">Get Free Estimate</a>
+</div>
+<p class="hero-rating">${AGG_RATING.value} from ${AGG_RATING.count} Google reviews &middot; in business since ${FOUNDING_DATE}</p>
 </div></div></section>
 <main id="main">
 <section class="section"><div class="container">
+${copy.paragraphs.map((para) => `<p style="max-width:75ch;margin-bottom:0.9rem">${esc(para)}</p>`).join("")}
+<p style="max-width:75ch;margin-bottom:0.9rem">${esc(regionNote)}</p>
+<p style="max-width:75ch;margin-bottom:0.9rem">${esc(city.climate)}</p>
+<p style="max-width:75ch">The full <a href="/gutters">gutter guard installation</a> page covers the inspection, the mesh, and the written warranties. This page is the ${esc(city.name)} detail.</p>
+${city.slug === "princeton-nj" ? `<p style="max-width:75ch;margin-top:0.9rem">If the gutters need work before a guard makes sense, start with <a href="/locations/princeton-nj/gutter-cleaning">gutter cleaning in Princeton</a> or <a href="/gutter-repair">gutter repair</a>. Both are quoted in writing after Alex sees the house.</p>` : ""}
+</div></section>
+<section class="section section-alt"><div class="container">
+<h2>Real gutter guard work</h2>
+<div class="ba-grid">
+<figure class="ba-card">${jobImg(pair.before)}<span class="ba-chip">Before</span></figure>
+<figure class="ba-card">${jobImg(pair.after)}<span class="ba-chip ba-chip-after">After</span></figure>
+</div>
+${pair.sameRoofline ? `<p style="max-width:75ch">Same roofline, before and after micro-mesh gutter guards.</p>` : ""}
+<div class="photo-grid photo-grid-two">
+${grid.map((photo) => `<figure class="ba-card">${jobImg(photo)}</figure>`).join("")}
+</div>
+</div></section>
+<section class="section"><div class="container">
+<h2>How a ${esc(city.name)} guard installation goes</h2>
+<ol style="margin-top:1rem;padding-left:1.25rem;display:grid;gap:0.6rem;max-width:75ch">
+${guards.process.map((step) => `<li>${esc(step)}</li>`).join("")}
+</ol>
+<p style="max-width:75ch;margin-top:1rem">CleanGutters' lifetime transferable workmanship warranty is in writing and includes the free re-fix promise. Gutterglove's 40-year limited parts warranty covers the LeafBlaster Pro micro-mesh. Alex goes through both documents before work is scheduled. The number you approve is a free written estimate after an on-site inspection.</p>
+</div></section>
+<section class="section section-alt"><div class="container">
 <h2>Our services in ${esc(city.name)}</h2>
 <div class="service-grid">
-${services
-  .map(
-    (s) => `<article class="service-card"><h3>${esc(s.shortName)}</h3><p>${esc(s.tagline)}</p><a class="link" href="/locations/${city.slug}/${s.slug}">${esc(s.shortName)} in ${esc(city.name)} &rarr;</a></article>`
-  )
-  .join("")}
+${services.map((s) => {
+  const isGuards = s.slug === "gutter-guards";
+  const href = isGuards ? "/gutters" : `/locations/${city.slug}/${s.slug}`;
+  const label = isGuards ? "gutter guard installation" : `${s.shortName} in ${city.name}`;
+  const blurb = isGuards ? "Owner-installed LeafBlaster Pro micro-mesh on suitable existing gutters." : s.tagline;
+  return `<article class="service-card"><h3>${esc(s.shortName)}</h3><p>${esc(blurb)}</p><a class="link" href="${href}">${esc(label)} &rarr;</a></article>`;
+}).join("")}
 </div>
+</div></section>
+<section class="section"><div class="container">
+<h2>${reviews.length ? `What a ${esc(city.name)} customer wrote` : `${AGG_RATING.value} from ${AGG_RATING.count} Google reviews`}</h2>
+${reviews.length ? reviewGrid(reviews) : `<p>${AGG_RATING.value} from ${AGG_RATING.count} Google reviews.</p>`}
 </div></section>
 <section class="section section-alt"><div class="container">
 <h2>Where we work in ${esc(city.name)}</h2>
@@ -863,7 +973,22 @@ ${services
 <div class="chip-list" style="margin-bottom:1rem">${city.neighborhoods.map((n) => `<span class="chip">${esc(n)}</span>`).join("")}</div>
 <p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Zip codes:</p>
 <div class="zip-list" style="margin-bottom:1.5rem">${city.zips.map((z) => `<span>${esc(z)}</span>`).join("")}</div>
-<p style="max-width:75ch">${county ? `${esc(city.name)} is part of our <a href="/service-areas/county/${county.slug}" style="color:var(--brand-navy);font-weight:600;text-decoration:underline">${esc(county.name)}, ${esc(county.state)} service area</a>.` : `${esc(city.name)} is one of the towns we serve in ${esc(city.county)}.`}${sameCounty.length ? ` Nearby: ${sameCounty.map((c) => `<a href="/service-areas/${c.slug}" style="color:var(--brand-navy);text-decoration:underline">${esc(c.name)}</a>`).join(", ")}.` : ""} <a href="/locations" style="color:var(--brand-navy);text-decoration:underline">See every service area</a>.</p>
+<p style="max-width:75ch">${county ? `${esc(city.name)} is part of our <a href="/service-areas/county/${county.slug}">${esc(county.name)}, ${esc(county.state)} service area</a>.` : `${esc(city.name)} is one of the towns we serve in ${esc(city.county)}.`} ${nearby.length ? `Nearby towns on the same route: ${esc(nearby.join(", "))}.` : ""} ${sameCounty.length ? `More ${esc(city.county)} pages: ${sameCounty.map((c) => `<a href="/service-areas/${c.slug}">${esc(c.name)}</a>`).join(", ")}.` : ""} <a href="/locations">All service areas</a>.</p>
+</div></section>
+<section class="section"><div class="container">
+<h2>Questions from ${esc(city.name)} homeowners</h2>
+${faqBlock(faqs, { cityName: city.name, state: city.state })}
+</div></section>
+<section class="section section-alt" id="quote"><div class="container split">
+<div>
+<h2>Free estimate in ${esc(city.name)}, ${esc(city.state)}</h2>
+<p>Every estimate is free, on site, and written down before any work is scheduled. Call ${PHONE} or send the form.</p>
+<div class="cta-row" style="margin-top:1rem">
+<a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a>
+<a href="mailto:${EMAIL}" class="btn btn-outline" style="color:var(--brand-navy);border-color:var(--brand-navy)">Email us</a>
+</div>
+</div>
+<div>${quoteForm({ city, service: guards, heading: `Free estimate in ${city.name}` })}</div>
 </div></section>
 </main>` +
     footer()
@@ -904,7 +1029,7 @@ ${county.intro.map((p) => `<p class="lead">${esc(p)}</p>`).join("\n")}
 <div class="service-grid">
 ${towns
   .map(
-    (t) => `<article class="service-card"><h3>${esc(t.name)}, ${esc(county.state)}</h3><a class="link" href="/service-areas/${t.slug}">Gutter services in ${esc(t.name)} &rarr;</a>${t.city ? `<a class="link" href="/locations/${t.slug}/gutter-guards">Gutter guards in ${esc(t.name)} &rarr;</a>` : ""}</article>`
+    (t) => `<article class="service-card"><h3>${esc(t.name)}, ${esc(county.state)}</h3><a class="link" href="/service-areas/${t.slug}">Gutter guards in ${esc(t.name)} &rarr;</a></article>`
   )
   .join("")}
 </div>
@@ -946,7 +1071,7 @@ ${hub ? `<p style="margin-bottom:1rem"><a href="/service-areas/county/${hub.slug
 <div class="service-grid">
 ${group
   .map(
-    (c) => `<article class="service-card"><h4 style="color:var(--brand-navy);font-size:1.15rem">${esc(c.name)}, ${esc(c.state)}</h4><p>${esc(c.zips.join(", "))}</p><a class="link" href="/locations/${c.slug}/gutter-guards">Gutter guards in ${esc(c.name)} &rarr;</a></article>`
+    (c) => `<article class="service-card"><h4 style="color:var(--brand-navy);font-size:1.15rem">${esc(c.name)}, ${esc(c.state)}</h4><p>${esc(c.zips.join(", "))}</p><a class="link" href="/service-areas/${c.slug}">Gutter guards in ${esc(c.name)} &rarr;</a></article>`
   )
   .join("")}
 </div>`;
@@ -1012,7 +1137,7 @@ ${benefitGrid(svc.benefits)}
 <p class="eyebrow">Local gutter guard coverage</p>
 <h2>Permanent gutter guard solutions across NJ, PA &amp; DE</h2>
 <div class="service-grid">
-${cities.map((c) => `<article class="service-card"><h3>Gutter Guards in ${esc(c.name)}, ${esc(c.state)}</h3><p>${esc(c.zips.slice(0, 3).join(" \u00b7 "))}</p><a class="link" href="/locations/${c.slug}/gutter-guards">Gutter guard installation in ${esc(c.name)} &rarr;</a></article>`).join("")}
+${cities.map((c) => `<article class="service-card"><h3>Gutter Guards in ${esc(c.name)}, ${esc(c.state)}</h3><p>${esc(c.zips.slice(0, 3).join(" \u00b7 "))}</p><a class="link" href="/service-areas/${c.slug}">Gutter guards in ${esc(c.name)} &rarr;</a></article>`).join("")}
 </div>
 </div></section>
 
@@ -1175,6 +1300,7 @@ function ryzeArticlePage(a) {
 <p class="eyebrow">Published <time datetime="${esc(a.published_at)}">${esc(longDate(a.published_at))}</time></p>
 ${a.image?.url ? `<img src="${esc(a.image.url)}" alt="${esc(a.image.alt || a.title)}" style="width:100%;height:auto;border-radius:12px;margin:1rem 0 1.5rem">` : ""}
 <div class="ryze-article">${a.body_html}</div>
+${/gutter-guard/i.test(a.slug) ? `<p>See our <a href="/gutters">gutter guard installation</a> page for LeafBlaster Pro micro-mesh and a free on-site estimate.</p>` : ""}
 <p style="margin-top:2rem"><a href="/blog">&larr; Back to all articles</a></p>
 </div></article></main>` +
     footer()
@@ -1274,7 +1400,12 @@ async function run() {
   for (const city of cities) {
     await write(`service-areas/${city.slug}.html`, serviceAreaTownHub(city));
     count++;
+    htmlRedirects.push(`/locations/${city.slug}/gutter-guards /service-areas/${city.slug} 301!`);
+    htmlRedirects.push(`/locations/${city.slug}/gutter-guards.html /service-areas/${city.slug} 301!`);
+    await rm(resolve(OUT, "locations", city.slug, "gutter-guards.html"), { force: true });
+    await rm(resolve(OUT, "locations", city.slug, "gutter-guards"), { recursive: true, force: true });
     for (const service of services) {
+      if (service.slug === "gutter-guards") continue;
       htmlRedirects.push(await writePage(`locations/${city.slug}/${service.slug}`, serviceCityPage(city, service)));
       count++;
     }
