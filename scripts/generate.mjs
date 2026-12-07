@@ -7,6 +7,7 @@ import { services, serviceMap } from "../data/services.mjs";
 import { testimonials } from "../data/testimonials.mjs";
 import { counties, countyForTown } from "../data/counties.mjs";
 import { townGuardPages } from "../data/town-guard-copy.mjs";
+import { coreTownDetail } from "../data/core-town-detail.mjs";
 import { extraTowns } from "../data/extra-towns.mjs";
 import { extraTownGuardPages } from "../data/extra-town-copy.mjs";
 
@@ -542,7 +543,7 @@ ${cities.slice(0, 8).map((c) => `<li><a href="/service-areas/${c.slug}">${esc(c.
 <div>
 <h4>Company</h4>
 <ul style="list-style:none;display:grid;gap:0.4rem">
-<li><a href="/gutters">Best Gutter Guards Near Me</a></li>
+<li><a href="/gutters">Gutter Guards</a></li>
 <li><a href="/locations">Service Areas</a></li>
 <li><a href="/reviews">Reviews</a></li>
 <li><a href="/faq">FAQ</a></li>
@@ -885,9 +886,112 @@ function jobImg(photo) {
   return `<img src="${photo.src}" alt="${esc(photo.alt)}" width="${photo.w}" height="${photo.h}" loading="lazy" decoding="async">`;
 }
 
+function coreServiceAreaPage({ city, copy, canonical, title, description, crumbs, jsonLdBlocks, faqs, guards, reviews, county, nearby, sameCounty }) {
+  const photos = copy.photos;
+  const countySentence = county
+    ? `${esc(copy.routeLead)} <a href="/service-areas/county/${county.slug}">${esc(copy.countyAnchor)}</a>.`
+    : esc(copy.routeLead);
+  const nearbyText = nearby
+    .map((name) => {
+      const peer = [...cities, ...extraTowns, ...linkOnlyPeers].find((c) => c.name === name);
+      return peer ? `<a href="/service-areas/${peer.slug}">${esc(name)}</a>` : esc(name);
+    })
+    .join(", ");
+  const sameCountyLinks = sameCounty.map((c) => `<a href="/service-areas/${c.slug}">${esc(c.name)}</a>`).join(", ");
+  // Town testimonials in data/testimonials.mjs are shown when the city matches.
+  // TODO: real {Town} review
+  const reviewHtml = reviews.length
+    ? `<h2>${esc(copy.reviewTitle)}</h2>${reviewGrid(reviews)}`
+    : `<h2>${AGG_RATING.value} from ${AGG_RATING.count} Google reviews</h2>${reviewGrid(testimonials.slice(0, 3))}`;
+  const caption = copy.workCaption && photos.same ? `<p style="max-width:75ch">${esc(copy.workCaption)}</p>` : "";
+
+  return (
+    head({ title, description, canonical, ogImage: `${SITE}/${city.hero}`, jsonLdBlocks, geo: city }) +
+    header() +
+    breadcrumbs(crumbs.map((c) => ({ name: c.name, href: c.href }))) +
+    `<section class="hero hero-guard"><div class="container"><div>
+<p class="eyebrow">${esc(copy.eyebrow)}</p>
+<h1>Gutter Guards in ${esc(city.name)}, ${esc(city.state)}</h1>
+<p class="lead">${esc(copy.lead)}</p>
+<div class="cta-row">
+<a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a>
+<a href="#quote" class="btn btn-outline">Get Free Estimate</a>
+</div>
+<p class="hero-rating">${AGG_RATING.value} from ${AGG_RATING.count} Google reviews &middot; in business since ${FOUNDING_DATE}</p>
+</div></div></section>
+<main id="main">
+<section class="section"><div class="container">
+${copy.paragraphs.map((para) => `<p style="max-width:75ch;margin-bottom:0.9rem">${esc(para)}</p>`).join("")}
+<p style="max-width:75ch;margin-bottom:0.9rem">${esc(copy.housing)}</p>
+<p style="max-width:75ch;margin-bottom:0.9rem">${esc(copy.trees)}</p>
+<p style="max-width:75ch;margin-bottom:0.9rem">${esc(city.climate)}</p>
+<p style="max-width:75ch;margin-bottom:0.9rem">${esc(copy.places)}</p>
+<p style="max-width:75ch">${esc(copy.installBefore)}<a href="/gutters">gutter guard installation</a>${esc(copy.installAfter)}</p>
+${city.slug === "princeton-nj" ? `<p style="max-width:75ch;margin-top:0.9rem">If the gutters need work before a guard makes sense, start with <a href="/locations/princeton-nj/gutter-cleaning">gutter cleaning in Princeton</a> or <a href="/gutter-repair">gutter repair</a>. Both are quoted in writing after Alex sees the house.</p>` : ""}
+</div></section>
+<section class="section section-alt"><div class="container">
+<h2>${esc(copy.workTitle)}</h2>
+<div class="ba-grid">
+<figure class="ba-card">${jobImg(photos.before)}<span class="ba-chip">Before</span></figure>
+<figure class="ba-card">${jobImg(photos.after)}<span class="ba-chip ba-chip-after">After</span></figure>
+</div>
+${caption}
+<div class="photo-grid photo-grid-two">
+${photos.more.map((photo) => `<figure class="ba-card">${jobImg(photo)}</figure>`).join("")}
+</div>
+</div></section>
+<section class="section"><div class="container">
+<h2>${esc(copy.stepsTitle)}</h2>
+<ol style="margin-top:1rem;padding-left:1.25rem;display:grid;gap:0.6rem;max-width:75ch">
+${copy.steps.map((step) => `<li>${esc(step)}</li>`).join("")}
+</ol>
+<p style="max-width:75ch;margin-top:1rem">${esc(copy.warranty)}</p>
+</div></section>
+<section class="section section-alt"><div class="container">
+<h2>${esc(copy.servicesTitle)}</h2>
+<div class="service-grid">
+${services.map((s) => {
+  const href = s.slug === "gutter-guards" ? "/gutters" : `/locations/${city.slug}/${s.slug}`;
+  return `<article class="service-card"><h3>${esc(s.shortName)}</h3><p>${esc(copy.serviceBlurbs[s.slug])}</p><a class="link" href="${href}">${esc(copy.serviceLinks[s.slug])} &rarr;</a></article>`;
+}).join("")}
+</div>
+</div></section>
+<section class="section"><div class="container">
+${reviewHtml}
+</div></section>
+<section class="section section-alt"><div class="container">
+<h2>${esc(copy.placesTitle)}</h2>
+<p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Neighborhoods:</p>
+<div class="chip-list" style="margin-bottom:1rem">${city.neighborhoods.map((n) => `<span class="chip">${esc(n)}</span>`).join("")}</div>
+<p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Zip codes:</p>
+<div class="zip-list" style="margin-bottom:1.5rem">${city.zips.map((z) => `<span>${esc(z)}</span>`).join("")}</div>
+<p style="max-width:75ch">${countySentence} ${esc(copy.nearbyLead)} ${nearbyText}. ${sameCounty.length ? `${esc(copy.moreLead)} ${sameCountyLinks}.` : ""} <a href="/locations">All service areas</a>.</p>
+</div></section>
+<section class="section"><div class="container">
+<h2>${esc(copy.faqTitle)}</h2>
+${faqBlock(faqs, { cityName: city.name, state: city.state })}
+</div></section>
+<section class="section section-alt" id="quote"><div class="container split">
+<div>
+<h2>${esc(copy.estimateTitle)}</h2>
+<p>${esc(copy.estimate)}</p>
+<div class="cta-row" style="margin-top:1rem">
+<a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a>
+<a href="mailto:${EMAIL}" class="btn btn-outline" style="color:var(--brand-navy);border-color:var(--brand-navy)">Email us</a>
+</div>
+</div>
+<div>${quoteForm({ city, service: guards, heading: `Free estimate in ${city.name}` })}</div>
+</div></section>
+</main>` +
+    footer()
+  );
+}
+
 function serviceAreaTownHub(city) {
-  const copy = guardCopy[city.slug];
-  if (!copy) throw new Error(`Missing town guard copy for ${city.slug}`);
+  const detail = coreTownDetail[city.slug];
+  const base = guardCopy[city.slug];
+  if (!base) throw new Error(`Missing town guard copy for ${city.slug}`);
+  const copy = detail ? { ...base, ...detail } : base;
   const canonical = `${SITE}/service-areas/${city.slug}`;
   const title = `Gutter Guards in ${city.name}, ${city.state} | Owner-Installed`;
   const description = city.slug === "princeton-nj"
@@ -905,7 +1009,7 @@ function serviceAreaTownHub(city) {
   const peers = isExtra ? [...cities, ...extraTowns, ...linkOnlyPeers] : cities;
   const sameCounty = peers.filter((c) => c.slug !== city.slug && c.county === city.county && c.state === city.state);
   const guards = serviceMap["gutter-guards"];
-  const faqs = localCityFaqs(city, guards);
+  const faqs = copy.faqs || localCityFaqs(city, guards);
   const reviews = townReviews(city);
   const pairId = pairForTown(city.slug);
   const pair = JOB_PAIRS[pairId];
@@ -930,6 +1034,12 @@ function serviceAreaTownHub(city) {
     jsonLd(faqSchema(faqs, { cityName: city.name, state: city.state })),
   ];
   const nearby = (city.nearbyTowns || []).slice(0, 4);
+
+  if (detail) {
+    return coreServiceAreaPage({
+      city, copy, canonical, title, description, crumbs, jsonLdBlocks, faqs, guards, reviews, county, nearby, sameCounty,
+    });
+  }
 
   return (
     head({ title, description, canonical, ogImage: `${SITE}/${city.hero}`, jsonLdBlocks, geo: city }) +
@@ -1386,7 +1496,8 @@ async function sitemapXml(previousLastmod, touchedLocs) {
     if (canonicals.length !== 1 || canonicals[0] !== loc) continue;
     const modified = html.match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})/) || html.match(/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})/);
     let lastmod = previousLastmod.has(loc) ? previousLastmod.get(loc) : modified ? modified[1] : null;
-    if (touchedLocs.has(loc)) lastmod = "2026-12-05";
+    if (CORE_TOWN_REFRESH.has(loc)) lastmod = "2026-12-07";
+    else if (touchedLocs.has(loc)) lastmod = "2026-12-05";
     urls.push({ loc, lastmod });
   }
   urls.sort((a, b) => (a.loc === SITE + "/" ? -1 : b.loc === SITE + "/" ? 1 : a.loc.localeCompare(b.loc)));
@@ -1408,6 +1519,23 @@ Disallow: /_restore/
 Sitemap: ${SITE}/sitemap.xml
 `;
 }
+
+const CORE_TOWN_REFRESH = new Set(
+  [
+    "cherry-hill-nj",
+    "voorhees-nj",
+    "mount-laurel-nj",
+    "marlton-nj",
+    "moorestown-nj",
+    "haddonfield-nj",
+    "medford-nj",
+    "philadelphia-pa",
+    "bensalem-pa",
+    "wilmington-de",
+    "princeton-nj",
+    "toms-river-nj",
+  ].map((slug) => `${SITE}/service-areas/${slug}`)
+);
 
 const SITEMAP_TOUCHED_PATHS = [
   "/gutter-services",
@@ -1510,7 +1638,86 @@ async function run() {
     }
   }
   await write("sitemap.xml", sitemap);
+  await injectBlogPostRedirect(OUT);
   console.log(`Built dist/ with ${count} generated pages plus sitemap.xml, redirects, tracking, and robots.txt.`);
+}
+
+const BLOG_POST_DENY = new Set([
+  "index",
+  "404",
+  "blog",
+  "gutters",
+  "lighting",
+  "gutter-services",
+  "services",
+  "gutter-cleaning",
+  "gutter-installation",
+  "gutter-repair",
+  "downspout-services",
+  "fascia-soffit-repair",
+  "seamless-gutters",
+  "same-day-gutter-service",
+  "reviews",
+  "faq",
+  "privacy",
+  "terms",
+  "service-areas",
+  "locations",
+  "north-wales-pa-gutter-guards",
+]);
+
+async function collectPublishedPosts(dir, map = new Map(), prefix = "") {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+    const abs = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      await collectPublishedPosts(abs, map, rel);
+      continue;
+    }
+    if (!entry.isFile() || !entry.name.endsWith(".html")) continue;
+    const html = await readFile(abs, "utf8");
+    const head = html.split(/<\/head>/i)[0] || "";
+    if (/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(head)) continue;
+    let slug = null;
+    let url = null;
+    if (rel.startsWith("blog/") && rel.endsWith(".html") && !rel.slice("blog/".length, -".html".length).includes("/")) {
+      slug = rel.slice("blog/".length, -".html".length);
+      url = `/blog/${slug}`;
+    } else if (rel.startsWith("blog/") && rel.endsWith("/index.html")) {
+      slug = rel.slice("blog/".length, -"/index.html".length);
+      if (!slug.includes("/")) url = `/blog/${slug}`;
+      else slug = null;
+    } else if (!rel.includes("/") && rel.endsWith(".html")) {
+      slug = rel.slice(0, -".html".length);
+      if (!BLOG_POST_DENY.has(slug)) url = `/${slug}`;
+    }
+    if (!slug || !url) continue;
+    if (!map.has(slug) || url.startsWith("/blog/")) map.set(slug, url);
+  }
+  return map;
+}
+
+async function injectBlogPostRedirect(outDir) {
+  const blogFile = join(outDir, "blog.html");
+  if (!existsSync(blogFile)) return;
+  const posts = Object.fromEntries(await collectPublishedPosts(outDir));
+  const script = `<script>
+(function () {
+  var raw = new URLSearchParams(window.location.search).get("post");
+  if (raw == null) return;
+  var slug = raw.trim().toLowerCase().replace(/^\\/+|\\/+$/g, "").replace(/\\.html$/i, "");
+  var posts = ${JSON.stringify(posts)};
+  window.location.replace(posts[slug] || "/blog");
+})();
+</script>`;
+  const stamp = (file) =>
+    readFile(file, "utf8").then((html) => {
+      html = html.replace(/<script>\s*\(function \(\) \{\s*var raw = new URLSearchParams\(window\.location\.search\)\.get\("post"\);[\s\S]*?<\/script>/, "");
+      if (!html.includes("</head>")) throw new Error(`${file} has no </head>`);
+      return writeFile(file, html.replace("</head>", `${script}</head>`), "utf8");
+    });
+  await stamp(blogFile);
+  await stamp(join(ROOT, "blog.html"));
 }
 
 run().catch((err) => {
