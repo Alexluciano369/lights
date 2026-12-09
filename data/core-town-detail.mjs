@@ -234,7 +234,7 @@ export const coreTownDetail = {
       "Measure the long front gutter and the shorter rear run separately.",
       "Note acorns, oak tassels, and pine needles, because a screen that already failed here usually failed on the small debris.",
       "Call out a rear run that has pulled off the fascia before any mesh is priced.",
-      "LeafBlaster Pro goes on the aluminum that is worth keeping. Alex writes it on site and installs it himself.",
+      "The micro-mesh goes on the aluminum that is worth keeping. Alex writes it on site and installs it himself.",
     ],
     warranty: "Marlton customers get the same two documents as every other town, read on the driveway: CleanGutters' written lifetime transferable workmanship warranty with a free re-fix if the guard clogs, and Gutterglove's limited 40-year parts coverage on the LeafBlaster Pro micro-mesh. Neither one is a substitute for repairing a gutter that has left the fascia.",
     servicesTitle: "When a Marlton house needs more than mesh",

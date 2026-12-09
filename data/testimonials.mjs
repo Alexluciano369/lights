@@ -5,8 +5,6 @@ export const testimonials = [
     body: "The permanent LED lighting is a game changer. We ran Fourth of July, Eagles green on Sundays, and warm white every other night. Neighbors keep asking who did it." },
   { name: "Susan K.", city: "Moorestown, NJ", rating: 5, service: "seamless-gutters",
     body: "New 6-inch seamless gutters in bronze to match our trim. They look like they came with the house. No more overflowing in heavy summer storms." },
-  { name: "Michael T.", city: "Mount Laurel, NJ", rating: 5, service: "gutter-cleaning",
-    body: "Fast, careful, insured. They bagged every leaf, flushed the downspouts, and sent a photo report of two hangers that needed re-securing. Fair price too." },
   { name: "Rachel P.", city: "Marlton, NJ", rating: 5, service: "gutter-guards",
     body: "We had three quotes and CleanGutters Lighting was the only one who explained why micro-mesh mattered for the acorns in Marlton. Zero clogs a year later." },
   { name: "Anthony D.", city: "Haddonfield, NJ", rating: 5, service: "seamless-gutters",

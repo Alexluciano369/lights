@@ -10,13 +10,13 @@ import { townGuardPages } from "../data/town-guard-copy.mjs";
 import { coreTownDetail } from "../data/core-town-detail.mjs";
 import { extraTowns } from "../data/extra-towns.mjs";
 import { extraTownGuardPages } from "../data/extra-town-copy.mjs";
+import { newTowns } from "../data/new-towns.mjs";
+import { townFacts } from "../data/town-facts.mjs";
+import { ZONES, zoneFor } from "../data/zones.mjs";
+import { townRoofNotes } from "../data/town-roof-notes.mjs";
+import { priorityTownExtra } from "../data/priority-town-extra.mjs";
 
 const guardCopy = { ...townGuardPages, ...extraTownGuardPages };
-
-const linkOnlyPeers = [
-  { slug: "collingswood-nj", name: "Collingswood", state: "NJ", county: "Camden County" },
-  { slug: "king-of-prussia-pa", name: "King of Prussia", state: "PA", county: "Montgomery County" },
-];
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = resolve(ROOT, "dist");
@@ -158,8 +158,8 @@ async function postProcessHtmlTree(dir) {
         html = html.replace(/<\/head>/i, '<meta property="og:image" content="https://cleangutterslighting.com/hero-friendly-gutter-protection.webp"><meta property="og:image:alt" content="Owner-installed micro-mesh gutter protection on a local home"><meta name="twitter:card" content="summary_large_image"></head>');
       }
     } else if (rel === "service-areas.html") {
-      const title = "Gutter Service Areas | NJ, PA, DE & MD";
-      const description = "Owner-installed gutter guards, cleaning, repair and permanent roofline lighting across South Jersey, Eastern PA, Delaware and Northeast Maryland.";
+      const title = "Gutter Guard Service Areas | 170+ NJ, PA & DE Towns";
+      const description = "Micro-mesh gutter guards installed by the owner in 170+ towns across NJ, PA and DE, from Cherry Hill to Morristown and Lancaster. Free estimate: 856-874-6640.";
       html = html.replace(/<title>[^<]*<\/title>/i, `<title>${title}</title>`);
       html = html.replace(/<meta name="description" content="[^"]*">/i, `<meta name="description" content="${description}">`);
     }
@@ -179,7 +179,6 @@ const FOUNDING_DATE = "2009";
 const BIZ_NAME = "CleanGutters Lighting";
 const BIZ_ADDR = { city: "Cherry Hill", region: "NJ", postal: "08002", country: "US" };
 const BIZ_GEO = { lat: 39.9346, lng: -75.0307 };
-const AGG_RATING = { value: "4.98", count: "47" };
 const SOCIAL_PROFILES = [
   "https://www.facebook.com/profile.php?id=61583698254672",
   "https://www.instagram.com/cleangutterslighting/",
@@ -254,8 +253,8 @@ function localBusinessSchema(city, canonical) {
     "@type": "HomeAndConstructionBusiness",
     "@id": SITE + "/#business",
     name: BIZ_NAME,
-    description: "Gutter guard installation, LeafBlaster Pro micro-mesh gutter guards, seamless gutters, gutter cleaning, and permanent LED outdoor lighting across South Jersey, Eastern PA, and Delaware.",
-    keywords: "gutter guards, gutter guard installation, gutter guards near me, LeafBlaster Pro micro-mesh gutter guards, permanent outdoor lighting, seamless gutters, gutter cleaning",
+    description: "Professionally installed micro-mesh gutter guards, gutter cleaning, seamless gutters and permanent LED roofline lighting across New Jersey, Eastern Pennsylvania and Delaware.",
+    keywords: "gutter guards, gutter guard installation, micro mesh gutter guards, gutter guards near me, gutter cleaning, seamless gutters, permanent outdoor lighting",
     url: SITE,
     telephone: PHONE_INTL,
     email: EMAIL,
@@ -272,7 +271,6 @@ function localBusinessSchema(city, canonical) {
     },
     geo: { "@type": "GeoCoordinates", latitude: city ? city.lat : BIZ_GEO.lat, longitude: city ? city.lng : BIZ_GEO.lng },
     openingHoursSpecification,
-    aggregateRating: { "@type": "AggregateRating", ratingValue: AGG_RATING.value, reviewCount: AGG_RATING.count },
     areaServed,
     sameAs: SOCIAL_PROFILES,
     ...(canonical ? { mainEntityOfPage: canonical } : {}),
@@ -523,7 +521,7 @@ function footer() {
 <div class="grid">
 <div>
 <h4>${esc(BIZ_NAME)}</h4>
-<p>Certified GutterGlove &amp; LeafBlaster Pro installer since 2009. Permanent Oelo LED roofline lighting. Serving South Jersey, Eastern Pennsylvania, and Delaware.</p>
+<p>Owner-installed micro-mesh gutter guards since 2009. Gutter cleaning, seamless gutters and permanent LED roofline lighting. Serving New Jersey, Eastern Pennsylvania and Delaware.</p>
 <p style="margin-top:0.75rem"><a href="tel:${PHONE_TEL}" style="color:#ffd700;font-weight:800">${PHONE}</a></p>
 <p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
 </div>
@@ -556,7 +554,7 @@ ${cities.slice(0, 8).map((c) => `<li><a href="/service-areas/${c.slug}">${esc(c.
 ${footerTownList({ onDark: true })}
 <div class="legal">
 <span>&copy; 2009&ndash;${new Date().getFullYear()} ${esc(BIZ_NAME)}. All rights reserved.</span>
-<span>Cherry Hill, NJ 08002 &middot; NJ HIC + PA HIC insured</span>
+<span>Cherry Hill, NJ 08002</span>
 </div>
 </div>
 </footer>
@@ -580,7 +578,7 @@ ${p.paragraphs.map((para) => `<p style="max-width:75ch;margin-bottom:0.9rem">${e
 <div class="benefit-grid" style="margin-top:1.5rem">
 ${p.features.map((f) => `<article class="benefit-card"><h3>${esc(interp(f.title, ctx))}</h3><p>${esc(interp(f.body, ctx))}</p></article>`).join("")}
 </div>
-<p style="max-width:75ch;margin-top:1.25rem;color:var(--brand-navy)"><strong>Recommended for ${esc(city.name)}:</strong> ${esc(interp(p.solution, ctx))} <a href="/gutters" style="color:var(--brand-navy);font-weight:600;text-decoration:underline">LeafBlaster Pro Gutter Guard Installation in ${esc(city.name)} &rarr;</a></p>
+<p style="max-width:75ch;margin-top:1.25rem;color:var(--brand-navy)"><strong>Recommended for ${esc(city.name)}:</strong> ${esc(interp(p.solution, ctx))} <a href="/gutters" style="color:var(--brand-navy);font-weight:600;text-decoration:underline">Gutter guard installation in ${esc(city.name)} &rarr;</a></p>
 </div></section>`;
 }
 
@@ -591,129 +589,17 @@ function localCityFaqs(city, service) {
   return [
     {
       q: `Why do standard gutter screens fail against ${city.name}'s tree canopy?`,
-      a: `${p.challenge} In ${city.name}, ${stateCode}, that is exactly why we install LeafBlaster Pro 316 stainless micro-mesh instead of a slotted screen or foam insert.`,
+      a: `${p.challenge} In ${city.name}, ${stateCode}, that is why we install 316 stainless micro-mesh instead of a slotted screen or foam insert.`,
     },
     {
       q: `How do freeze-thaw cycles and winter weather in ${countyName} affect micro-mesh guards?`,
-      a: `${countyName} sees repeated freeze-thaw cycles from December through March. Rigid 316 stainless micro-mesh, mounted on a powder-coated aluminum sub-frame, does not warp, sag, or crack under ice load — the reason we install LeafBlaster Pro exclusively on ${city.name} homes rather than pop-in plastic or foam inserts.`,
+      a: `${countyName} sees repeated freeze-thaw cycles from December through March. Rigid 316 stainless micro-mesh, mounted on a powder-coated aluminum sub-frame, does not warp, sag, or crack under ice load — the reason we install stainless micro-mesh on ${city.name} homes rather than pop-in plastic or foam inserts.`,
     },
     {
       q: `Do you provide same-day estimates and installation in ${city.name}, ${stateCode}?`,
       a: `Yes. Free written estimates in ${city.name}, ${stateCode} are typically delivered the same day you call, and gutter cleaning can often be scheduled the same day before noon. ${service ? `${service.shortName} installs` : "Gutter guard, seamless gutter, and permanent lighting installs"} in ${city.name} are usually booked within 3–7 business days. Call ${PHONE} to lock in a slot.`,
     },
   ];
-}
-
-function cityHub(city) {
-  const canonical = `${SITE}/locations/${city.slug}`;
-  const title = `Gutter Guards & Permanent Lighting in ${city.name}, ${city.state} | ${BIZ_NAME}`.slice(0, 60);
-  const description = `Certified LeafBlaster Pro gutter guards, seamless gutters, cleaning, and permanent LED lighting in ${city.name}, ${city.state}. Free estimate — call ${PHONE}.`;
-  const ogImage = `${SITE}/${city.hero}`;
-  const crumbs = [
-    { name: "Home", href: "/", item: `${SITE}/` },
-    { name: "Service Areas", href: "/service-areas", item: `${SITE}/service-areas` },
-    { name: `${city.name}, ${city.state}`, href: canonical, item: canonical },
-  ];
-  const regionNote = REGION_NOTES[city.region] || REGION_NOTES.wooded;
-  const nearby = (city.nearbyTowns || []).slice(0, 4);
-  const nearbyText = nearby.length ? nearby.join(", ") : "";
-  const faqs = [
-    ...localCityFaqs(city, null),
-    {
-      q: `What services does ${BIZ_NAME} offer in ${city.name}, ${city.state}?`,
-      a: `We install LeafBlaster Pro micro-mesh gutter guards, seamless 5\" and 6\" aluminum gutters, permanent Oelo-style LED roofline lighting, and provide professional gutter cleaning and inspection throughout ${city.name}${city.county ? ` and the broader ${city.county} area` : ""}.`,
-    },
-    {
-      q: `Which ${city.name} neighborhoods do you serve?`,
-      a: `We cover every ${city.name} neighborhood including ${city.neighborhoods.join(", ")} and the ${city.zips.join(", ")} zip codes${nearbyText ? `, and route the same crews through nearby ${nearbyText}` : ""}.`,
-    },
-    {
-      q: `Are you insured to work in ${city.stateFull}?`,
-      a: `Yes. We carry full general liability, workers' comp, and required ${city.stateFull} home-improvement contractor registration. Certificates available on request.`,
-    },
-  ];
-  const jsonLdBlocks = [
-    jsonLd(localBusinessSchema(city, canonical)),
-    jsonLd(breadcrumbSchema(crumbs.map((c) => ({ name: c.name, item: c.item })))),
-    jsonLd(faqSchema(faqs, { cityName: city.name, state: city.state })),
-  ];
-
-  const reviews = reviewsFor(city.slug, null);
-
-  const html =
-    head({ title, description, canonical, ogImage, jsonLdBlocks, geo: city }) +
-    header() +
-    breadcrumbs(crumbs.map((c) => ({ name: c.name, href: c.href }))) +
-    `<section class="hero"><div class="container">
-<div>
-<p class="eyebrow">Serving ${esc(city.name)}, ${esc(city.state)} since 2009</p>
-<h1>Gutter Guards, Seamless Gutters &amp; Permanent Lighting in ${esc(city.name)}, ${esc(city.state)}</h1>
-<p class="lead">${esc(city.climate)} We install the systems that stop the problem — <a href="/gutters" style="color:inherit;text-decoration:underline">LeafBlaster Pro micro-mesh gutter guards</a>, oversized seamless gutters, permanent LED roofline lighting, and hand-cleaning done right.</p>
-<div class="badges">
-<span class="badge">Certified LeafBlaster Pro Installer</span>
-<span class="badge">Lifetime Workmanship Warranty</span>
-<span class="badge">${AGG_RATING.value} from ${AGG_RATING.count} Google reviews</span>
-</div>
-<div class="cta-row">
-<a href="#quote" class="btn btn-primary">Get free estimate</a>
-<a href="tel:${PHONE_TEL}" class="btn btn-outline">Call ${PHONE}</a>
-</div>
-</div>
-<div id="quote">${quoteForm({ city, service: null, heading: `Free estimate in ${city.name}`, sub: `Firm written quote. No pressure.` })}</div>
-</div></section>` +
-    `<section class="trust-strip"><div class="container row"><span><strong>${esc(city.county || "")}</strong>${city.county ? " &middot; " : ""}<strong>Zip codes served:</strong> ${city.zips.map((z) => esc(z)).join(", ")}</span><span><strong>Neighborhoods:</strong> ${city.neighborhoods.slice(0, 4).map((n) => esc(n)).join(", ")}</span>${nearbyText ? `<span><strong>Also near:</strong> ${esc(nearbyText)}</span>` : ""}</div></section>` +
-    `<main id="main">
-${ecoContext(city)}
-${nearbyText ? `<section class="section"><div class="container"><p style="max-width:75ch">The same ${esc(city.name)} crew also services nearby <strong>${esc(nearbyText)}</strong>, so scheduling routes stay tight and quotes stay consistent across ${esc(city.county || city.stateFull)}.</p></div></section>` : ""}
-
-<section class="section section-alt"><div class="container">
-<p class="eyebrow">Every service in ${esc(city.name)}</p>
-<h2>Choose your project</h2>
-<div class="service-grid">
-${services
-  .map(
-    (s) => `<article class="service-card"><h3>${esc(s.shortName)} in ${esc(city.name)}, ${esc(city.state)}</h3><p>${esc(s.tagline)}</p><a class="link" href="${s.slug === "gutter-guards" ? `/service-areas/${city.slug}` : `/locations/${city.slug}/${s.slug}`}">${esc(s.slug === "gutter-guards" ? `Gutter guards in ${city.name}` : `${s.shortName} in ${city.name}`)} &rarr;</a></article>`
-  )
-  .join("")}
-</div>
-</div></section>
-
-<section class="section section-alt"><div class="container">
-<p class="eyebrow">${esc(city.name)} homeowners &middot; ${AGG_RATING.value} average</p>
-<h2>What ${esc(city.name)} neighbors say</h2>
-${reviewGrid(reviews)}
-</div></section>
-
-<section class="section"><div class="container">
-<p class="eyebrow">${esc(city.name)}, ${esc(city.state)} coverage</p>
-<h2>Neighborhoods &amp; zip codes we serve in ${esc(city.name)}</h2>
-<p style="max-width:70ch;margin-bottom:1rem">We route crews to ${esc(city.name)} multiple times per week. If your street isn't listed, call ${PHONE} — we still serve it.</p>
-<p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Neighborhoods:</p>
-<div class="chip-list" style="margin-bottom:1rem">${city.neighborhoods.map((n) => `<span class="chip">${esc(n)}</span>`).join("")}</div>
-<p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Zip codes:</p>
-<div class="zip-list">${city.zips.map((z) => `<span>${esc(z)}</span>`).join("")}</div>
-</div></section>
-
-<section class="section section-alt"><div class="container">
-<p class="eyebrow">${esc(city.name)} FAQ</p>
-<h2>Common questions from ${esc(city.name)} homeowners</h2>
-${faqBlock(faqs, { cityName: city.name, state: city.state })}
-</div></section>
-
-<section class="section"><div class="container split">
-<div>
-<h2>Ready for a firm quote in ${esc(city.name)}?</h2>
-<p>Every estimate is free, on-site, and delivered in writing before any work is scheduled. Fifteen years of jobs in ${esc(city.name)}, ${esc(city.stateFull)} — from ${esc(city.landmarks[0])} to ${esc(city.landmarks[city.landmarks.length - 1])}.</p>
-<div class="cta-row" style="margin-top:1rem">
-<a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a>
-<a href="mailto:${EMAIL}" class="btn btn-outline" style="color:var(--brand-navy);border-color:var(--brand-navy)">Email us</a>
-</div>
-</div>
-<div>${quoteForm({ city, service: null, heading: `Book a ${city.name} estimate` })}</div>
-</div></section>
-</main>` +
-    footer();
-  return html;
 }
 
 function serviceCityPage(city, service) {
@@ -723,7 +609,7 @@ function serviceCityPage(city, service) {
     ? `Gutter Guards in ${city.name}, ${city.state} | CleanGutters`
     : `${service.shortName} | ${city.name}, ${city.state}`;
   const description = isGuards
-    ? truncateWords(`LeafBlaster Pro micro-mesh gutter guards in ${city.name}, ${city.state}. Owner-installed with a transferable lifetime warranty. Free estimate: ${PHONE}.`)
+    ? truncateWords(`Micro-mesh gutter guards in ${city.name}, ${city.state}. Owner-installed with a transferable lifetime warranty. Free estimate: ${PHONE}.`)
     : truncateWords(`${service.tagline} Serving ${city.name}, ${city.state}. Free written estimate: ${PHONE}.`);
   const ogImage = `${SITE}/${city.hero}`;
   const crumbs = [
@@ -754,12 +640,12 @@ function serviceCityPage(city, service) {
     `<section class="hero"><div class="container">
 <div>
 <p class="eyebrow">${esc(service.shortName)} &middot; ${esc(city.name)}, ${esc(city.state)}</p>
-<h1>${isGuards ? `Top-Rated Gutter Guards &amp; Installation in ${esc(city.name)}, ${esc(city.state)}` : `Premium ${esc(service.name)} in ${esc(city.name)}, ${esc(city.state)}`}</h1>
+<h1>${isGuards ? `Gutter Guard Installation in ${esc(city.name)}, ${esc(city.state)}` : `${esc(service.name)} in ${esc(city.name)}, ${esc(city.state)}`}</h1>
 <p class="lead">${esc(service.heroPitch)} ${esc(city.climate)}</p>
 <div class="badges">
-<span class="badge">Certified installer</span>
+<span class="badge">Owner-installed since ${FOUNDING_DATE}</span>
 <span class="badge">Lifetime workmanship warranty</span>
-<span class="badge">${AGG_RATING.value} from ${AGG_RATING.count} Google reviews</span>
+<span class="badge">Free written estimate</span>
 </div>
 <div class="cta-row">
 <a href="#quote" class="btn btn-primary">Get free estimate</a>
@@ -798,7 +684,7 @@ ${service.process.map((p) => `<li>${esc(p)}</li>`).join("")}
 
 <section class="section"><div class="container">
 <p class="eyebrow">${esc(city.name)}, ${esc(city.state)} reviews</p>
-<h2>${AGG_RATING.value}-star reviews from ${esc(city.name)} homeowners</h2>
+<h2>What ${esc(city.name)}-area homeowners say</h2>
 ${reviewGrid(reviews)}
 </div></section>
 
@@ -844,7 +730,7 @@ const JOB_PAIRS = {
   },
   2: {
     before: { src: "/gutter-before-clogged-with-leaves-and-debris-2.jpg", w: 900, h: 1200, alt: "Gutter clogged with leaves and sticks that cause overflow" },
-    after: { src: "/gutter-after-leafblaster-pro-micro-mesh-guard-2.jpg", w: 900, h: 1200, alt: "LeafBlaster Pro stainless micro-mesh gutter guard installed on a home" },
+    after: { src: "/gutter-after-leafblaster-pro-micro-mesh-guard-2.jpg", w: 900, h: 1200, alt: "Stainless micro-mesh gutter guard installed on a home" },
   },
   3: {
     before: { src: "/gutter-before-open-gutter-fall-leaves-3.jpg", w: 900, h: 1200, alt: "Unprotected gutter collecting fall leaves" },
@@ -854,7 +740,7 @@ const JOB_PAIRS = {
 
 const JOB_GRID = [
   { src: "/micro-mesh-gutter-guard-close-up-stainless-steel.jpg", w: 900, h: 1200, alt: "Close-up of stainless-steel micro-mesh gutter guard on a roofline" },
-  { src: "/installer-holding-leafblaster-pro-micro-mesh-gutter-guard.jpg", w: 900, h: 1200, alt: "Installer holding a section of LeafBlaster Pro micro-mesh gutter guard" },
+  { src: "/installer-holding-leafblaster-pro-micro-mesh-gutter-guard.jpg", w: 900, h: 1200, alt: "Installer holding a section of stainless micro-mesh gutter guard" },
   { src: "/micro-mesh-gutter-guard-installed-roofline-close-up.jpg", w: 900, h: 1200, alt: "Micro-mesh gutter guard installed over a window with clean gutter line" },
   { src: "/gutter-guard-installed-over-backyard-deck.jpg", w: 900, h: 1200, alt: "Gutter guards installed above a backyard deck so leaves stay out" },
   { src: "/gutter-guard-installed-tree-lined-home.jpg", w: 900, h: 1200, alt: "Gutter guard installed on a home surrounded by mature trees" },
@@ -886,95 +772,516 @@ function jobImg(photo) {
   return `<img src="${photo.src}" alt="${esc(photo.alt)}" width="${photo.w}" height="${photo.h}" loading="lazy" decoding="async">`;
 }
 
-function coreServiceAreaPage({ city, copy, canonical, title, description, crumbs, jsonLdBlocks, faqs, guards, reviews, county, nearby, sameCounty }) {
-  const photos = copy.photos;
-  const countySentence = county
-    ? `${esc(copy.routeLead)} <a href="/service-areas/county/${county.slug}">${esc(copy.countyAnchor)}</a>.`
-    : esc(copy.routeLead);
-  const nearbyText = nearby
-    .map((name) => {
-      const peer = [...cities, ...extraTowns, ...linkOnlyPeers].find((c) => c.name === name);
-      return peer ? `<a href="/service-areas/${peer.slug}">${esc(name)}</a>` : esc(name);
-    })
-    .join(", ");
-  const sameCountyLinks = sameCounty.map((c) => `<a href="/service-areas/${c.slug}">${esc(c.name)}</a>`).join(", ");
-  // Town testimonials in data/testimonials.mjs are shown when the city matches.
-  // TODO: real {Town} review
-  const reviewHtml = reviews.length
-    ? `<h2>${esc(copy.reviewTitle)}</h2>${reviewGrid(reviews)}`
-    : `<h2>${AGG_RATING.value} from ${AGG_RATING.count} Google reviews</h2>${reviewGrid(testimonials.slice(0, 3))}`;
-  const caption = copy.workCaption && photos.same ? `<p style="max-width:75ch">${esc(copy.workCaption)}</p>` : "";
+// ---------------------------------------------------------------------------
+// Town gutter guard pages (/service-areas/{slug}). Rebuilt Dec 9, 2026.
+// Keyword direction (Google Ads Keyword Planner, NJ+PA+DE): "gutter guards" 5,400/mo,
+// "gutter guard installation" 880, "micro mesh gutter guards" 720. Brand names
+// (LeafBlaster Pro 70, Gutterglove 30) appear once per page, in the warranty note.
+// No ratings, review counts, job counts or license/insurance wording on these pages.
+// ---------------------------------------------------------------------------
+
+const ALL_TOWNS = (() => {
+  const seen = new Set();
+  const out = [];
+  for (const t of [...cities, ...extraTowns, ...newTowns]) {
+    if (seen.has(t.slug)) continue;
+    seen.add(t.slug);
+    out.push(t);
+  }
+  return out;
+})();
+const TOWN_BY_SLUG = new Map(ALL_TOWNS.map((t) => [t.slug, t]));
+const TOWN_BY_NAME = new Map(ALL_TOWNS.map((t) => [t.name.toLowerCase(), t]));
+
+function hashSlug(slug, salt = "") {
+  let h = 2166136261;
+  for (const ch of salt + slug) h = Math.imul(h ^ ch.charCodeAt(0), 16777619) >>> 0;
+  return h;
+}
+const pick = (arr, slug, salt) => arr[hashSlug(slug, salt) % arr.length];
+
+function milesBetween(a, b) {
+  const R = 3958.8;
+  const toRad = (d) => (d * Math.PI) / 180;
+  const dLat = toRad(b.lat - a.lat);
+  const dLng = toRad(b.lng - a.lng);
+  const x = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(x));
+}
+
+// Delaware and South Jersey are only connected by the Delaware Memorial Bridge,
+// so straight-line distance across the bay would list towns that are a long drive apart.
+const DE_MEMORIAL_BRIDGE = { lat: 39.689, lng: -75.519 };
+function driveMiles(a, b) {
+  const pair = [a.state, b.state].sort().join("-");
+  if (pair === "DE-NJ") return milesBetween(a, DE_MEMORIAL_BRIDGE) + milesBetween(DE_MEMORIAL_BRIDGE, b);
+  return milesBetween(a, b);
+}
+// Core-town detail fields often restate the intro paragraphs. Drop sentences that mostly repeat one already on the page.
+function dedupeAgainst(extra, base) {
+  const words = (t) => new Set(String(t).toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 3));
+  const split = (t) => String(t).split(/(?<=[.!?])\s+(?=[A-Z0-9"'])/);
+  const seen = base.flatMap(split).map(words);
+  const out = [];
+  for (const para of extra) {
+    const kept = split(para).filter((sent) => {
+      const w = words(sent);
+      if (w.size === 0) return false;
+      const dup = seen.some((b) => { let i = 0; for (const x of w) if (b.has(x)) i++; return i / w.size >= 0.4; });
+      if (!dup) seen.push(w);
+      return !dup;
+    });
+    if (kept.length) out.push(kept.join(" "));
+  }
+  return out;
+}
+
+function nearestTowns(city, n = 6) {
+  return ALL_TOWNS.filter((t) => t.slug !== city.slug && t.lat && t.lng)
+    .map((t) => ({ t, d: driveMiles(city, t) }))
+    .sort((a, b) => a.d - b.d)
+    .slice(0, n)
+    .map((x) => x.t);
+}
+
+// Sentences in older copy that talked about the website itself rather than the town.
+const META_SENTENCE = /County is the county\.|are the landmarks\.|is the center people name\.|\bpage\b|is not written as|is written as|written from|\bpins?\b(?! oak)|shows up in searches|is not an? [A-Z][\w'-]*( [A-Z][\w'-]*)* (house|roof|address)|not a roof|landmark, not|describe a downspout|\bsheet\b(?!s over)|measurement|copy an? [A-Z][\w-]* note|separate notes|follows the ladder|follows (the inspection|repairs)\.|community name the caller|\bplaces (both|the old|Rockville)|is the address|the address he|writes (the|that) address|writes the [A-Z][\w ]* side|estimate names the address|is in the habit|not a citywide figure|Alex measures the one he is on|He measures each side\.|He will not\.|He traces that tie-in\.|He checks miters\.|He installs (it|that guard) himself\.|Call 856-874-6640\.?$|wants to see which stoop|another person reading a note/;
+const SHORT_HE = /^(He|Alex) \w+( \w+){0,3}\.$/;
+function cleanCopy(text) {
+  const parts = String(text || "").split(/(?<=[.!?])\s+(?=[A-Z0-9"'])/);
+  return parts
+    .filter((s) => !META_SENTENCE.test(s) && !SHORT_HE.test(s.trim()))
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function townCopyFor(city) {
+  if (city.lead && city.paragraphs) return { lead: city.lead, paragraphs: city.paragraphs, faqs: city.faqs || [] };
+  const base = guardCopy[city.slug];
+  if (!base) throw new Error(`Missing town guard copy for ${city.slug}`);
+  return base;
+}
+
+const KIND_LABEL = {
+  township: "township",
+  borough: "borough",
+  city: "city",
+  town: "town",
+  village: "village",
+  "census-designated place": "community",
+  "unincorporated community": "community",
+};
+
+function townFactsLine(city) {
+  const f = townFacts[city.slug] || {};
+  const kind = KIND_LABEL[f.kind] || "community";
+  const county = city.county ? `${city.county}, ${city.stateFull}` : city.stateFull;
+  const pop = f.pop2020 ? `, with about ${f.pop2020.toLocaleString("en-US")} residents in the 2020 Census` : "";
+  const seat = f.countySeat ? ` It is the seat of ${city.county}.` : "";
+  const est = f.est ? ` Its history goes back to ${f.est}.` : "";
+  return `${city.name} is a ${kind} in ${county}${pop}.${seat}${est}`;
+}
+
+function scheduleLine(city, miles) {
+  const m = Math.round(miles / 5) * 5 || 5;
+  if (miles < 4) return `Our shop is in ${city.name}, so estimates here are the quickest to schedule.`;
+  if (miles < 12) return `It is about ${m} miles from our Cherry Hill base, so ${city.name} estimates are usually easy to fit in.`;
+  if (miles < 30) return `It is roughly ${m} miles from our Cherry Hill base, a regular part of the weekly schedule.`;
+  if (miles < 55) return `It is roughly ${m} miles from Cherry Hill, so ${city.name} estimates are booked on set days with nearby towns.`;
+  return `At roughly ${m} miles from Cherry Hill, ${city.name} is toward the outer edge of our area. Estimates are grouped on scheduled days so the drive makes sense, and they are still free.`;
+}
+
+function townTitle(city) {
+  const loc = `${city.name}, ${city.state}`;
+  const opts = [
+    `Gutter Guards in ${loc} | Micro-Mesh Installation`,
+    `Gutter Guards in ${loc} | Micro-Mesh Installed`,
+    `Gutter Guards in ${loc} | Micro-Mesh`,
+    `Gutter Guards in ${loc}`,
+  ];
+  return opts.find((t) => t.length <= 60) || opts[opts.length - 1];
+}
+
+function townDescription(city) {
+  const loc = `${city.name}, ${city.state}`;
+  const hood = (city.neighborhoods || []).filter((n) => !/^the /i.test(n) && n.length < 26);
+  const zone = ZONES[zoneFor(city)];
+  const tree = zone.trees[hashSlug(city.slug, "t") % zone.trees.length];
+  const tails = [
+    hood.length >= 2 ? `, from ${hood[0]} to ${hood[1]}` : null,
+    hood.length >= 1 ? `, including ${hood[0]}` : null,
+    ` under ${tree} and other trees`,
+    "",
+  ].filter((t) => t !== null);
+  const leads = [
+    (t) => `Professionally installed micro-mesh gutter guards for ${loc} homes${t}. Maintenance-free gutters. Free estimate: ${PHONE}.`,
+    (t) => `Micro-mesh gutter guards installed in ${loc}${t}. Keep gutters maintenance-free. Free on-site estimate: ${PHONE}.`,
+    (t) => `Stainless micro-mesh gutter guards for ${loc}${t}, professionally installed. Maintenance-free gutters. Free estimate: ${PHONE}.`,
+  ];
+  const lead = pick(leads, city.slug, "d");
+  for (const t of tails) {
+    const d = lead(t);
+    if (d.length <= 160) return d;
+  }
+  return `Micro-mesh gutter guards in ${loc}. Free estimate: ${PHONE}.`;
+}
+
+const COST_INTROS = [
+  (T) => `There is no honest flat price without seeing the house. For an average home with about 200 to 250 feet of gutter, professionally installed micro-mesh usually lands somewhere around $2,000 to $4,000. Where a ${T} job falls in that range comes down to a few things:`,
+  (T) => `Most homeowners want a number before anyone climbs a ladder. A fair rule of thumb: an average house with 200 to 250 feet of gutter usually comes in around $2,000 to $4,000 for professionally installed micro-mesh. On a ${T} house, these are what move it up or down:`,
+  (T) => `Price follows the house, not the zip code. As a starting point, micro-mesh on a typical home with roughly 200 to 250 feet of gutter tends to run about $2,000 to $4,000 installed. For ${T} homes, the estimate is built from these pieces:`,
+];
+const COST_ITEMS = [
+  [
+    ["Footage.", "Every run is measured, including porches, additions and garages."],
+    ["Height and pitch.", "Two- and three-story eaves and steep roofs take more setup."],
+    ["Gutter condition.", "Sagging runs, leaking seams or soft fascia get repaired first and are listed on their own line."],
+    ["Downspouts.", "Clogged or undersized downspouts are flushed or upsized so water leaves the gutter as fast as the mesh lets it in."],
+  ],
+  [
+    ["Total length of gutter.", "Front, back, porch roofs and any detached garage are all measured."],
+    ["How high the gutters are.", "A ranch goes faster than a tall colonial with a steep back roof."],
+    ["What shape the gutters are in.", "Repairs to hangers, seams or wood behind the gutter are priced separately so you can see them."],
+    ["Water flow.", "Downspouts that are clogged or too small are cleared or replaced so the gutter can drain."],
+  ],
+  [
+    ["Linear feet.", "The more gutter on the house, the more mesh it needs."],
+    ["Access.", "Roof height, pitch and what sits below the gutter, such as decks or landscaping, affect setup time."],
+    ["Repairs first.", "Loose or leaking sections are fixed before a guard goes on, and those repairs are itemized."],
+    ["Downspout work.", "Every downspout is flushed, and any that cannot keep up are upsized."],
+  ],
+];
+const COST_OUTROS = [
+  `The <a href="/gutter-guards-cost">gutter guard cost guide</a> explains each factor. For the real number on your house, the <a href="#quote">free estimate</a> is done on site and written before anything is scheduled.`,
+  `More detail on pricing is in the <a href="/gutter-guards-cost">gutter guard cost guide</a>. The exact price for your home comes from a <a href="#quote">free on-site estimate</a>, in writing.`,
+  `Read the <a href="/gutter-guards-cost">gutter guard cost guide</a> for how each factor plays out, then book a <a href="#quote">free estimate</a> for a written price on your house.`,
+];
+
+function costDrivers(city) {
+  const T = city.name;
+  const intro = pick(COST_INTROS, city.slug, "ci")(T);
+  const items = pick(COST_ITEMS, city.slug, "cl");
+  const outro = pick(COST_OUTROS, city.slug, "co");
+  const heads = [`What a ${T} gutter guard estimate depends on`, `Gutter guard cost in ${T}`, `How ${T} gutter guard prices are figured`];
+  return `<section class="section"><div class="container">
+<h2>${esc(pick(heads, city.slug, "ch"))}</h2>
+<p style="max-width:75ch;margin-bottom:0.9rem">${esc(intro)}</p>
+<ul style="max-width:75ch;padding-left:1.25rem;display:grid;gap:0.4rem">
+${items.map(([k, v]) => `<li><strong>${esc(k)}</strong> ${esc(v)}</li>`).join("\n")}
+</ul>
+<p style="max-width:75ch;margin-top:0.9rem">${outro}</p>
+</div></section>`;
+}
+
+const PROCESS_VARIANTS = [
+  [
+    "Free on-site assessment and roof pitch measurement",
+    "Debris cleanout and inspection of every foot of existing gutter",
+    "Realignment, resealing, and downspout flush",
+    "Stainless micro-mesh installation fastened to the gutter",
+    "Final water test and cleanup",
+  ],
+  [
+    "Alex walks the house, measures every run and checks the roof edge",
+    "Gutters are scooped out and flushed so the inspection is honest",
+    "Loose hangers are reset, seams resealed and downspouts cleared",
+    "Micro-mesh panels are cut to fit and screwed to the gutter lip",
+    "Water is run through the system and the yard is cleaned up",
+  ],
+  [
+    "Free estimate with measurements and photos of problem spots",
+    "Full cleanout of the existing gutters and downspouts",
+    "Repairs and re-pitching where the gutter needs it",
+    "Stainless micro-mesh installed under the first shingle course",
+    "Hose test of every run before Alex leaves",
+  ],
+];
+
+const BRAND_NOTES = [
+  "The guard Alex installs is Gutterglove's LeafBlaster Pro stainless micro-mesh, which carries the manufacturer's 40-year limited parts warranty. CleanGutters adds its own lifetime transferable workmanship warranty in writing, including a free return if the guard itself clogs. Both documents are reviewed with you before work is scheduled.",
+  "Two warranties come with the job. The mesh itself, Gutterglove's LeafBlaster Pro, has a 40-year limited parts warranty from the manufacturer. The installation has CleanGutters' lifetime transferable workmanship warranty, and if the guard clogs, Alex comes back at no charge. You get both in writing.",
+  "Every installation is covered in writing twice: by CleanGutters' lifetime transferable workmanship warranty, which includes a free return visit if the guard clogs, and by the 40-year limited parts warranty on the Gutterglove LeafBlaster Pro mesh. Alex goes over both before the job is booked.",
+];
+
+function priorityExtraSection(city) {
+  const blocks = priorityTownExtra[city.slug];
+  if (!blocks) return "";
+  // Paragraph strings may contain a vetted internal <a> link; everything else is escaped.
+  const safe = (t) => esc(t).replace(/&lt;a href=&quot;(\/[a-z0-9\-\/]+)&quot;&gt;([^&<]+)&lt;\/a&gt;/g, '<a href="$1">$2</a>');
+  return blocks.map((b) => `<section class="section"><div class="container">
+<h2>${esc(b.h2)}</h2>
+${b.p.map((t) => `<p style="max-width:75ch;margin-bottom:0.9rem">${safe(t)}</p>`).join("\n")}
+</div></section>`).join("\n");
+}
+
+function zoneSection(city) {
+  const key = zoneFor(city);
+  const z = ZONES[key];
+  const ctx = { T: city.name, county: city.county || city.stateFull };
+  const fill = (s) => s.replace(/\{(\w+)\}/g, (_, k) => ctx[k] ?? "");
+  const trees = pick(z.treeText, city.slug, "tree");
+  const weather = pick(z.weatherText, city.slug, "wx");
+  const climate = city.climate && !/leafblaster|gutterglove/i.test(city.climate) ? cleanCopy(city.climate) : "";
+  return `<section class="section section-alt"><div class="container">
+<p class="eyebrow">${esc(z.label)} &middot; ${esc(city.name)}, ${esc(city.state)}</p>
+<h2>Trees, storms and winter in ${esc(city.name)}</h2>
+<p style="max-width:75ch;margin-bottom:0.9rem">${esc(fill(trees))}</p>
+<p style="max-width:75ch;margin-bottom:0.9rem">${esc(fill(weather))}</p>
+${climate ? `<p style="max-width:75ch;margin-bottom:0.9rem">${esc(climate)}</p>` : ""}
+<p style="max-width:75ch"><strong>What we recommend in ${esc(city.name)}:</strong> ${esc(z.bestGuard)} See how <a href="/types-of-gutter-guards">micro-mesh compares with screens, foam and brush guards</a>.</p>
+</div></section>`;
+}
+
+function glanceSection(city, miles) {
+  const f = townFacts[city.slug] || {};
+  const z = ZONES[zoneFor(city)];
+  const cards = [
+    ["County", city.county ? `${city.county}, ${city.state}` : city.stateFull],
+    f.pop2020 ? ["Population (2020 Census)", f.pop2020.toLocaleString("en-US")] : null,
+    ["From our Cherry Hill base", miles < 4 ? "Home base" : `About ${Math.max(5, Math.round(miles / 5) * 5)} miles`],
+    (city.zips || []).length ? ["ZIP codes", city.zips.join(", ")] : null,
+    ["Common trees over roofs", z.trees.slice(0, 3).join(", ")],
+    ["Estimate", "Free, on site, written by the owner"],
+  ].filter(Boolean);
+  return `<div class="service-grid" style="margin-top:1.25rem">${cards
+    .map(([k, v]) => `<article class="service-card"><h3>${esc(k)}</h3><p>${esc(v)}</p></article>`)
+    .join("")}</div>`;
+}
+
+function generatedFaqs(city, miles, copyFaqs) {
+  const loc = `${city.name}, ${city.state}`;
+  const z = ZONES[zoneFor(city)];
+  const nearby = nearestTowns(city, 3).map((t) => t.name);
+  const v = (salt, arr) => pick(arr, city.slug, salt);
+  const T = city.name;
+  const pool = [
+    {
+      q: v("q0", [`How much do gutter guards cost in ${loc}?`, `What do gutter guards cost in ${loc}?`, `How much is gutter guard installation in ${T}?`]),
+      a: v("a0", [
+        `For an average home with about 200 to 250 feet of gutter, professionally installed micro-mesh usually runs around $2,000 to $4,000. Footage, roof height, pitch and any repairs move the price. The exact number for a ${T} home comes from a free on-site estimate.`,
+        `A typical house with 200 to 250 feet of gutter usually falls around $2,000 to $4,000 for micro-mesh, installed. Taller homes, steep roofs and gutters that need repair cost more. Alex measures your ${T} house and writes the price at a free estimate.`,
+        `Most average-size homes land in the $2,000 to $4,000 range for professionally installed micro-mesh, based on about 200 to 250 feet of gutter. Your ${T} price depends on footage, height and gutter condition, and it is written up at a free on-site visit.`,
+      ]),
+    },
+    {
+      q: v("q1", [`What kind of gutter guard works best in ${T}?`, `Which gutter guard is best for ${T} homes?`, `What is the best gutter guard for ${loc}?`]),
+      a: v("a1", [
+        `${z.bestGuard} Screens and foam inserts cost less up front but tend to let small debris through or hold it.`,
+        `${z.bestGuard} Cheaper screens, foam and brush inserts either let fine debris in or trap it, so they end up needing cleaning anyway.`,
+        `${z.bestGuard} The comparison with screens, foam and brushes is laid out in our guide to types of gutter guards.`,
+      ]),
+    },
+    {
+      q: v("q2", [`Do you install gutter guards in ${T} and nearby towns?`, `Do you serve ${T}, ${city.state}?`, `Will you come out to ${T} for an estimate?`]),
+      a: `Yes. ${scheduleLine(city, miles)}${nearby.length ? ` Nearby towns on the same days include ${nearby.join(", ")}.` : ""}`,
+    },
+    {
+      q: v("q3", [`Are gutter guards worth it for a ${T} home?`, `Is it worth putting gutter guards on a house in ${T}?`, `Are micro-mesh gutter guards worth the money in ${T}?`]),
+      a: v("a3", [
+        `If trees overhang the roof or the gutters are hard to reach, usually yes. Micro-mesh turns repeated gutter cleanings into occasional rinsing, and it keeps water moving to the downspouts during storms. If your gutters are in the open with little debris, cleaning may be the cheaper choice, and the estimate will say so.`,
+        `For most homes with trees nearby, yes. Paying for cleanings twice a year or more adds up, and every cleaning is another ladder trip. If your house has little debris, regular cleaning can be the better deal, and Alex will tell you that at the estimate.`,
+        `It depends on the trees and the height of the house. Under heavy canopy or on two-story homes, guards usually pay for themselves compared with repeated cleanings. On an open lot with few trees, cleaning may be enough. Our guards-vs-cleaning comparison walks through the math.`,
+      ]),
+    },
+    {
+      q: v("q4", [`Will micro-mesh gutter guards handle ${T} winters?`, `What happens to gutter guards in ${T} snow and ice?`, `Do gutter guards cause ice problems in ${T}?`]),
+      a: v("a4", [
+        `Micro-mesh is fastened to the gutter and tucked under the shingle edge, so snow slides over it and it does not trap ice on a lip. No gutter guard prevents ice dams on its own, but a clear gutter lets meltwater drain.`,
+        `A rigid micro-mesh guard carries snow load without bending, and because it sits nearly flat under the shingle edge it does not create a ledge for ice. Ice dams come from attic heat and snow, so no guard stops them alone, but a clear gutter drains meltwater better than a clogged one.`,
+        `They hold up well. The mesh is screwed down, so ice and snow do not lift it, and the flat profile lets snow slide off. Any roof can still form ice dams in a hard winter, but keeping the gutter free of leaves gives meltwater somewhere to go.`,
+      ]),
+    },
+    {
+      q: v("q5", [`Is the estimate in ${T} really free?`, `Do you charge for a gutter guard estimate in ${T}?`, `Is there a cost to get a quote in ${T}?`]),
+      a: v("a5", [
+        `Yes. The on-site estimate and gutter inspection are free, with no obligation. You get a written price before anything is scheduled.`,
+        `No charge. Alex comes out, inspects and measures the gutters, and gives you a written price. There is no obligation to book.`,
+        `The estimate is free. It includes an inspection of the gutters and downspouts and a written price, and you decide afterward whether to go ahead.`,
+      ]),
+    },
+  ];
+  const own = (copyFaqs || [])
+    .map((f) => ({ q: cleanCopy(f.q), a: cleanCopy(f.a) }))
+    .filter((f) => f.q && f.a && !/clean or repair gutters in .+ before/i.test(f.q) && !/the same (as|quote as|job as)/i.test(f.q));
+  const ownQs = new Set(own.map((f) => f.q.toLowerCase()));
+  const start = hashSlug(city.slug, "faq") % pool.length;
+  const rotated = [...pool.slice(start), ...pool.slice(0, start)];
+  // Always keep cost and "do you install" questions; rotate the rest.
+  const must = [pool[0], pool[2]];
+  const rest = rotated.filter((f) => !must.includes(f));
+  const want = Math.max(6, own.length + 3);
+  const out = [...own];
+  for (const f of [...must, ...rest]) {
+    if (out.length >= want) break;
+    if (!ownQs.has(f.q.toLowerCase())) out.push(f);
+  }
+  return out;
+}
+
+function nearbyLinksSection(city, county) {
+  const near = nearestTowns(city, 6);
+  const named = (city.nearbyTowns || [])
+    .map((n) => TOWN_BY_NAME.get(n.toLowerCase()))
+    .filter((t) => t && t.slug !== city.slug && !near.includes(t));
+  const links = [...near, ...named].slice(0, 8);
+  const hoods = city.neighborhoods || [];
+  const marks = (city.landmarks || []).filter((l) => !hoods.includes(l));
+  return `<section class="section section-alt"><div class="container">
+<h2>Where we work in and around ${esc(city.name)}</h2>
+${hoods.length ? `<p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Neighborhoods:</p>
+<div class="chip-list" style="margin-bottom:1rem">${hoods.map((n) => `<span class="chip">${esc(n)}</span>`).join("")}</div>` : ""}
+${marks.length ? `<p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Landmarks:</p>
+<div class="chip-list" style="margin-bottom:1rem">${marks.map((n) => `<span class="chip">${esc(n)}</span>`).join("")}</div>` : ""}
+${(city.zips || []).length ? `<p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">ZIP codes:</p>
+<div class="zip-list" style="margin-bottom:1.5rem">${city.zips.map((z) => `<span>${esc(z)}</span>`).join("")}</div>` : ""}
+<p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Gutter guards in nearby towns:</p>
+<div class="chip-list" style="margin-bottom:1rem">${links.map((t) => `<a class="chip" href="/service-areas/${t.slug}">${esc(t.name)}, ${esc(t.state)}</a>`).join("")}</div>
+<p style="max-width:75ch">${county ? `${esc(city.name)} is part of our <a href="/service-areas/county/${county.slug}">${esc(county.name)}, ${esc(county.state)} service area</a>. ` : ""}<a href="/locations">See every town we serve</a>.</p>
+</div></section>`;
+}
+
+const SERVICE_BLURBS = {
+  "gutter-guards": [
+    "Professionally installed stainless micro-mesh gutter guards that keep gutters maintenance-free.",
+    "Micro-mesh guards fastened to your existing gutters after they are cleaned and checked.",
+    "Stainless micro-mesh that keeps leaves, needles and seeds out while rain goes through.",
+  ],
+  "permanent-outdoor-lighting": [
+    "Year-round programmable roofline lighting for holidays, game days and every night.",
+    "Permanent LED lights in a low-profile channel along the roofline, controlled from your phone.",
+    "Roofline lighting that stays up all year, so there are no more holiday ladder trips.",
+  ],
+  "gutter-cleaning": [
+    "Professional gutter cleanout with full inspection and downspout flush.",
+    "Hand cleaning, bagged debris and a downspout flush, with notes on anything that needs repair.",
+    "A full cleanout and flush when the gutters are not ready for guards yet.",
+  ],
+  "seamless-gutters": [
+    "Custom-formed, single-piece aluminum gutters cut on your driveway.",
+    "New seamless aluminum gutters where the old runs are past repair.",
+    "Seamless 5- and 6-inch gutters formed on site to fit each run.",
+  ],
+};
+
+function townGuardPage(city) {
+  const detail = coreTownDetail[city.slug];
+  const base = townCopyFor(city);
+  const copy = detail ? { ...base, ...detail } : base;
+  const canonical = `${SITE}/service-areas/${city.slug}`;
+  const loc = `${city.name}, ${city.state}`;
+  const title = townTitle(city);
+  const description = townDescription(city);
+  if (description.length > 160) throw new Error(`Description over 160 for ${city.slug}: ${description.length}`);
+  const county = countyForTown.get(city.slug);
+  const miles = milesBetween(BIZ_GEO, city);
+  const crumbs = [
+    { name: "Home", href: "/", item: `${SITE}/` },
+    { name: "Service Areas", href: "/locations", item: `${SITE}/locations` },
+    ...(county ? [{ name: `${county.name}, ${county.state}`, href: `/service-areas/county/${county.slug}`, item: `${SITE}/service-areas/county/${county.slug}` }] : []),
+    { name: loc, href: canonical, item: canonical },
+  ];
+  const guards = serviceMap["gutter-guards"];
+  const faqs = generatedFaqs(city, miles, copy.faqs);
+  const reviews = townReviews(city).filter((r) => !/leafblaster|gutterglove/i.test(r.body));
+  const pair = detail ? copy.photos : JOB_PAIRS[pairForTown(city.slug)];
+  const idx = hashSlug(city.slug, "img");
+  const grid = detail ? copy.photos.more : [JOB_GRID[idx % JOB_GRID.length], JOB_GRID[(idx + 2) % JOB_GRID.length]];
+  const lead = cleanCopy(copy.lead);
+  const paragraphs = (copy.paragraphs || []).map(cleanCopy).filter(Boolean);
+  const coreExtra = dedupeAgainst(detail ? [copy.housing, copy.trees, copy.places].map(cleanCopy).filter(Boolean) : townRoofNotes[city.slug] ? [townRoofNotes[city.slug]] : [], paragraphs);
+  const serviceLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: `Gutter Guard Installation in ${loc}`,
+    serviceType: "Gutter Guard Installation",
+    description,
+    provider: { "@id": SITE + "/#business", "@type": "HomeAndConstructionBusiness", name: BIZ_NAME, telephone: PHONE_INTL },
+    areaServed: {
+      "@type": "City",
+      name: loc,
+      ...(city.county ? { containedInPlace: { "@type": "AdministrativeArea", name: `${city.county}, ${city.stateFull}` } } : {}),
+    },
+    offers: { "@type": "Offer", name: "Free on-site gutter guard estimate", price: "0", priceCurrency: "USD" },
+    url: canonical,
+  };
+  const jsonLdBlocks = [
+    jsonLd(localBusinessSchema(city, canonical)),
+    jsonLd(serviceLd),
+    jsonLd(breadcrumbSchema(crumbs.map((c) => ({ name: c.name, item: c.item })))),
+    jsonLd(faqSchema(faqs, { cityName: city.name, state: city.state })),
+  ];
+  const steps = detail ? copy.steps : pick(PROCESS_VARIANTS, city.slug, "pr");
+  const eyebrow = detail ? copy.eyebrow : `${city.county || city.stateFull} · professionally installed micro-mesh`;
 
   return (
     head({ title, description, canonical, ogImage: `${SITE}/${city.hero}`, jsonLdBlocks, geo: city }) +
     header() +
     breadcrumbs(crumbs.map((c) => ({ name: c.name, href: c.href }))) +
     `<section class="hero hero-guard"><div class="container"><div>
-<p class="eyebrow">${esc(copy.eyebrow)}</p>
-<h1>Gutter Guards in ${esc(city.name)}, ${esc(city.state)}</h1>
-<p class="lead">${esc(copy.lead)}</p>
+<p class="eyebrow">${esc(eyebrow)}</p>
+<h1>Micro-Mesh Gutter Guards in ${esc(loc)}</h1>
+<p class="lead">${esc(lead)}</p>
 <div class="cta-row">
 <a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a>
 <a href="#quote" class="btn btn-outline">Get Free Estimate</a>
 </div>
-<p class="hero-rating">${AGG_RATING.value} from ${AGG_RATING.count} Google reviews &middot; in business since ${FOUNDING_DATE}</p>
+<p class="hero-rating">Free on-site estimate &middot; owner-installed since ${FOUNDING_DATE}</p>
 </div></div></section>
 <main id="main">
 <section class="section"><div class="container">
-${copy.paragraphs.map((para) => `<p style="max-width:75ch;margin-bottom:0.9rem">${esc(para)}</p>`).join("")}
-<p style="max-width:75ch;margin-bottom:0.9rem">${esc(copy.housing)}</p>
-<p style="max-width:75ch;margin-bottom:0.9rem">${esc(copy.trees)}</p>
-<p style="max-width:75ch;margin-bottom:0.9rem">${esc(city.climate)}</p>
-<p style="max-width:75ch;margin-bottom:0.9rem">${esc(copy.places)}</p>
-<p style="max-width:75ch">${esc(copy.installBefore)}<a href="/gutters">gutter guard installation</a>${esc(copy.installAfter)}</p>
-${city.slug === "princeton-nj" ? `<p style="max-width:75ch;margin-top:0.9rem">If the gutters need work before a guard makes sense, start with <a href="/locations/princeton-nj/gutter-cleaning">gutter cleaning in Princeton</a> or <a href="/gutter-repair">gutter repair</a>. Both are quoted in writing after Alex sees the house.</p>` : ""}
+<h2>Gutter guard installation for ${esc(city.name)} homes</h2>
+${[...paragraphs, ...coreExtra].map((p) => `<p style="max-width:75ch;margin-bottom:0.9rem">${esc(p)}</p>`).join("\n")}
+<p style="max-width:75ch;margin-bottom:0.9rem">${esc(townFactsLine(city))}${city.lead && city.paragraphs ? "" : ` ${esc(scheduleLine(city, miles))}`}</p>
+${glanceSection(city, miles)}
 </div></section>
-<section class="section section-alt"><div class="container">
-<h2>${esc(copy.workTitle)}</h2>
+${zoneSection(city)}
+${priorityExtraSection(city)}
+<section class="section"><div class="container">
+<h2>${detail ? esc(copy.workTitle) : "Micro-mesh gutter guard work"}</h2>
 <div class="ba-grid">
-<figure class="ba-card">${jobImg(photos.before)}<span class="ba-chip">Before</span></figure>
-<figure class="ba-card">${jobImg(photos.after)}<span class="ba-chip ba-chip-after">After</span></figure>
+<figure class="ba-card">${jobImg(pair.before)}<span class="ba-chip">Before</span></figure>
+<figure class="ba-card">${jobImg(pair.after)}<span class="ba-chip ba-chip-after">After</span></figure>
 </div>
-${caption}
+${pair.sameRoofline || pair.same ? `<p style="max-width:75ch">Same roofline, before and after micro-mesh gutter guards.</p>` : ""}
 <div class="photo-grid photo-grid-two">
-${photos.more.map((photo) => `<figure class="ba-card">${jobImg(photo)}</figure>`).join("")}
+${grid.map((photo) => `<figure class="ba-card">${jobImg(photo)}</figure>`).join("")}
 </div>
 </div></section>
-<section class="section"><div class="container">
-<h2>${esc(copy.stepsTitle)}</h2>
+${costDrivers(city)}
+<section class="section section-alt"><div class="container">
+<h2>${detail ? esc(copy.stepsTitle) : `How a ${esc(city.name)} gutter guard installation goes`}</h2>
 <ol style="margin-top:1rem;padding-left:1.25rem;display:grid;gap:0.6rem;max-width:75ch">
-${copy.steps.map((step) => `<li>${esc(step)}</li>`).join("")}
+${steps.map((step) => `<li>${esc(cleanCopy(step))}</li>`).join("")}
 </ol>
-<p style="max-width:75ch;margin-top:1rem">${esc(copy.warranty)}</p>
+<p style="max-width:75ch;margin-top:1rem">${esc(pick(BRAND_NOTES, city.slug, "bn"))}</p>
 </div></section>
-<section class="section section-alt"><div class="container">
-<h2>${esc(copy.servicesTitle)}</h2>
+<section class="section"><div class="container">
+<h2>Other gutter work in ${esc(city.name)}</h2>
 <div class="service-grid">
-${services.map((s) => {
-  const href = s.slug === "gutter-guards" ? "/gutters" : `/locations/${city.slug}/${s.slug}`;
-  return `<article class="service-card"><h3>${esc(s.shortName)}</h3><p>${esc(copy.serviceBlurbs[s.slug])}</p><a class="link" href="${href}">${esc(copy.serviceLinks[s.slug])} &rarr;</a></article>`;
-}).join("")}
+${services
+  .map((s) => {
+    const isGuards = s.slug === "gutter-guards";
+    const hasLocal = cities.some((c) => c.slug === city.slug) && !isGuards;
+    const href = isGuards ? "/gutters" : hasLocal ? `/locations/${city.slug}/${s.slug}` : s.slug === "permanent-outdoor-lighting" ? "/lighting" : `/${s.slug}`;
+    const label = isGuards ? "Gutter guard installation" : hasLocal ? `${s.shortName} in ${city.name}` : s.shortName;
+    const blurb = detail && copy.serviceBlurbs?.[s.slug] ? cleanCopy(copy.serviceBlurbs[s.slug]) : pick(SERVICE_BLURBS[s.slug] || [s.tagline], city.slug, "sb" + s.slug);
+    return `<article class="service-card"><h3>${esc(s.shortName)}</h3><p>${esc(blurb)}</p><a class="link" href="${href}">${esc(label)} &rarr;</a></article>`;
+  })
+  .join("")}
 </div>
+<p style="max-width:75ch;margin-top:1rem">Comparing options? Read <a href="/gutter-cleaning-vs-guards-cost">gutter guards vs. regular gutter cleaning</a> or <a href="/best-gutter-guards-pine-needles-nj">the best gutter guards for pine needles</a>.</p>
 </div></section>
+${reviews.length ? `<section class="section section-alt"><div class="container"><h2>What a ${esc(city.name)} customer wrote</h2>${reviewGrid(reviews)}</div></section>` : ""}
+${nearbyLinksSection(city, county)}
 <section class="section"><div class="container">
-${reviewHtml}
-</div></section>
-<section class="section section-alt"><div class="container">
-<h2>${esc(copy.placesTitle)}</h2>
-<p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Neighborhoods:</p>
-<div class="chip-list" style="margin-bottom:1rem">${city.neighborhoods.map((n) => `<span class="chip">${esc(n)}</span>`).join("")}</div>
-<p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Zip codes:</p>
-<div class="zip-list" style="margin-bottom:1.5rem">${city.zips.map((z) => `<span>${esc(z)}</span>`).join("")}</div>
-<p style="max-width:75ch">${countySentence} ${esc(copy.nearbyLead)} ${nearbyText}. ${sameCounty.length ? `${esc(copy.moreLead)} ${sameCountyLinks}.` : ""} <a href="/locations">All service areas</a>.</p>
-</div></section>
-<section class="section"><div class="container">
-<h2>${esc(copy.faqTitle)}</h2>
+<h2>Gutter guard questions from ${esc(city.name)} homeowners</h2>
 ${faqBlock(faqs, { cityName: city.name, state: city.state })}
 </div></section>
 <section class="section section-alt" id="quote"><div class="container split">
 <div>
-<h2>${esc(copy.estimateTitle)}</h2>
-<p>${esc(copy.estimate)}</p>
+<h2>Free gutter guard estimate in ${esc(loc)}</h2>
+<p>The estimate is free, on site, and written down before any work is scheduled. Call ${PHONE} or send the form and Alex will set a time.</p>
 <div class="cta-row" style="margin-top:1rem">
 <a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a>
 <a href="mailto:${EMAIL}" class="btn btn-outline" style="color:var(--brand-navy);border-color:var(--brand-navy)">Email us</a>
@@ -988,141 +1295,7 @@ ${faqBlock(faqs, { cityName: city.name, state: city.state })}
 }
 
 function serviceAreaTownHub(city) {
-  const detail = coreTownDetail[city.slug];
-  const base = guardCopy[city.slug];
-  if (!base) throw new Error(`Missing town guard copy for ${city.slug}`);
-  const copy = detail ? { ...base, ...detail } : base;
-  const canonical = `${SITE}/service-areas/${city.slug}`;
-  const title = `Gutter Guards in ${city.name}, ${city.state} | Owner-Installed`;
-  const description = city.metaDescription
-    ? city.metaDescription
-    : city.slug === "princeton-nj"
-    ? "Owner-installed micro-mesh gutter guards in Princeton, NJ. Free estimate, gutter repair and permanent roofline lighting. Call 856-874-6640."
-    : `Owner-installed micro-mesh gutter guards in ${city.name}, ${city.state}. Lifetime transferable warranty. 4.98 from 47 Google reviews. Free estimate: ${PHONE}.`;
-  if (description.length > 160) throw new Error(`Description over 160 for ${city.slug}: ${description.length}`);
-  const county = countyForTown.get(city.slug);
-  const crumbs = [
-    { name: "Home", href: "/", item: `${SITE}/` },
-    { name: "Service Areas", href: "/locations", item: `${SITE}/locations` },
-    ...(county ? [{ name: `${county.name}, ${county.state}`, href: `/service-areas/county/${county.slug}`, item: `${SITE}/service-areas/county/${county.slug}` }] : []),
-    { name: `${city.name}, ${city.state}`, href: canonical, item: canonical },
-  ];
-  const isExtra = extraTowns.some((t) => t.slug === city.slug);
-  const peers = isExtra ? [...cities, ...extraTowns, ...linkOnlyPeers] : cities;
-  const sameCounty = peers.filter((c) => c.slug !== city.slug && c.county === city.county && c.state === city.state);
-  const guards = serviceMap["gutter-guards"];
-  const faqs = copy.faqs || localCityFaqs(city, guards);
-  const reviews = townReviews(city);
-  const pairId = pairForTown(city.slug);
-  const pair = JOB_PAIRS[pairId];
-  const extraIndex = extraTowns.findIndex((c) => c.slug === city.slug);
-  const cityIndex = extraIndex >= 0 ? extraIndex : Math.max(0, cities.findIndex((c) => c.slug === city.slug));
-  const grid = [JOB_GRID[cityIndex % JOB_GRID.length], JOB_GRID[(cityIndex + 2) % JOB_GRID.length]];
-  const regionNote = REGION_NOTES[city.region] || REGION_NOTES.wooded;
-  const serviceLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: `Gutter Guards in ${city.name}, ${city.state}`,
-    serviceType: "Gutter Guard Installation",
-    description,
-    provider: { "@id": SITE + "/#business", "@type": "HomeAndConstructionBusiness", name: BIZ_NAME },
-    areaServed: { "@type": "City", name: `${city.name}, ${city.state}` },
-    url: canonical,
-  };
-  const jsonLdBlocks = [
-    jsonLd(localBusinessSchema(city, canonical)),
-    jsonLd(serviceLd),
-    jsonLd(breadcrumbSchema(crumbs.map((c) => ({ name: c.name, item: c.item })))),
-    jsonLd(faqSchema(faqs, { cityName: city.name, state: city.state })),
-  ];
-  const nearby = (city.nearbyTowns || []).slice(0, 4);
-
-  if (detail) {
-    return coreServiceAreaPage({
-      city, copy, canonical, title, description, crumbs, jsonLdBlocks, faqs, guards, reviews, county, nearby, sameCounty,
-    });
-  }
-
-  return (
-    head({ title, description, canonical, ogImage: `${SITE}/${city.hero}`, jsonLdBlocks, geo: city }) +
-    header() +
-    breadcrumbs(crumbs.map((c) => ({ name: c.name, href: c.href }))) +
-    `<section class="hero hero-guard"><div class="container"><div>
-<p class="eyebrow">Owner-installed micro-mesh &middot; ${esc(city.name)}, ${esc(city.state)}</p>
-<h1>Gutter Guards in ${esc(city.name)}, ${esc(city.state)}</h1>
-<p class="lead">${esc(copy.lead)}</p>
-<div class="cta-row">
-<a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a>
-<a href="#quote" class="btn btn-outline">Get Free Estimate</a>
-</div>
-<p class="hero-rating">${AGG_RATING.value} from ${AGG_RATING.count} Google reviews &middot; in business since ${FOUNDING_DATE}</p>
-</div></div></section>
-<main id="main">
-<section class="section"><div class="container">
-${copy.paragraphs.map((para) => `<p style="max-width:75ch;margin-bottom:0.9rem">${esc(para)}</p>`).join("")}
-${city.localFactsOnly ? "" : `<p style="max-width:75ch;margin-bottom:0.9rem">${esc(regionNote)}</p>\n`}${city.climate ? `<p style="max-width:75ch;margin-bottom:0.9rem">${esc(city.climate)}</p>\n` : ""}<p style="max-width:75ch">The full <a href="/gutters">gutter guard installation</a> page covers the inspection, the mesh, and the written warranties. This page is the ${esc(city.name)} detail.</p>${city.localFactsOnly ? `\n<p style="max-width:75ch;margin-top:0.9rem">If the gutters need work before a guard makes sense, start with <a href="/gutter-cleaning">gutter cleaning</a> or <a href="/gutter-repair">gutter repair</a>. Both are quoted in writing after Alex sees the house.</p>` : ""}
-${city.slug === "princeton-nj" ? `<p style="max-width:75ch;margin-top:0.9rem">If the gutters need work before a guard makes sense, start with <a href="/locations/princeton-nj/gutter-cleaning">gutter cleaning in Princeton</a> or <a href="/gutter-repair">gutter repair</a>. Both are quoted in writing after Alex sees the house.</p>` : ""}
-</div></section>
-<section class="section section-alt"><div class="container">
-<h2>Real gutter guard work</h2>
-<div class="ba-grid">
-<figure class="ba-card">${jobImg(pair.before)}<span class="ba-chip">Before</span></figure>
-<figure class="ba-card">${jobImg(pair.after)}<span class="ba-chip ba-chip-after">After</span></figure>
-</div>
-${pair.sameRoofline ? `<p style="max-width:75ch">Same roofline, before and after micro-mesh gutter guards.</p>` : ""}
-<div class="photo-grid photo-grid-two">
-${grid.map((photo) => `<figure class="ba-card">${jobImg(photo)}</figure>`).join("")}
-</div>
-</div></section>
-<section class="section"><div class="container">
-<h2>How a ${esc(city.name)} guard installation goes</h2>
-<ol style="margin-top:1rem;padding-left:1.25rem;display:grid;gap:0.6rem;max-width:75ch">
-${guards.process.map((step) => `<li>${esc(step)}</li>`).join("")}
-</ol>
-<p style="max-width:75ch;margin-top:1rem">CleanGutters' lifetime transferable workmanship warranty is in writing and includes the free re-fix promise. Gutterglove's 40-year limited parts warranty covers the LeafBlaster Pro micro-mesh. Alex goes through both documents before work is scheduled. The number you approve is a free written estimate after an on-site inspection.</p>
-</div></section>
-<section class="section section-alt"><div class="container">
-<h2>Our services in ${esc(city.name)}</h2>
-<div class="service-grid">
-${services.map((s) => {
-  const isGuards = s.slug === "gutter-guards";
-  const globalHref = s.slug === "permanent-outdoor-lighting" ? "/lighting" : `/${s.slug}`;
-  const href = isGuards ? "/gutters" : isExtra ? globalHref : `/locations/${city.slug}/${s.slug}`;
-  const label = isGuards ? "gutter guard installation" : isExtra ? s.shortName : `${s.shortName} in ${city.name}`;
-  const blurb = isGuards ? "Owner-installed LeafBlaster Pro micro-mesh on suitable existing gutters." : s.tagline;
-  return `<article class="service-card"><h3>${esc(s.shortName)}</h3><p>${esc(blurb)}</p><a class="link" href="${href}">${esc(label)} &rarr;</a></article>`;
-}).join("")}
-</div>
-</div></section>
-<section class="section"><div class="container">
-<h2>${reviews.length ? `What a ${esc(city.name)} customer wrote` : `${AGG_RATING.value} from ${AGG_RATING.count} Google reviews`}</h2>
-${reviews.length ? reviewGrid(reviews) : `<p>${AGG_RATING.value} from ${AGG_RATING.count} Google reviews.</p>`}
-</div></section>
-<section class="section section-alt"><div class="container">
-<h2>Where we work in ${esc(city.name)}</h2>
-<p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Neighborhoods:</p>
-<div class="chip-list" style="margin-bottom:1rem">${city.neighborhoods.map((n) => `<span class="chip">${esc(n)}</span>`).join("")}</div>
-${city.zips.length ? `<p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Zip codes:</p>\n<div class="zip-list" style="margin-bottom:1.5rem">${city.zips.map((z) => `<span>${esc(z)}</span>`).join("")}</div>` : ""}${city.localFactsOnly && nearby.length ? `\n<p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Nearby towns:</p>\n<div class="chip-list" style="margin-bottom:1rem">${nearby.map((n) => `<span class="chip">${esc(n)}</span>`).join("")}</div>` : ""}
-<p style="max-width:75ch">${county ? `${esc(city.name)} is part of our <a href="/service-areas/county/${county.slug}">${esc(county.name)}, ${esc(county.state)} service area</a>.` : `${esc(city.name)} is one of the towns we serve in ${esc(city.county)}.`} ${nearby.length ? `Nearby towns on the same route: ${esc(nearby.join(", "))}.` : ""} ${sameCounty.length ? `More ${esc(city.county)} pages: ${sameCounty.map((c) => `<a href="/service-areas/${c.slug}">${esc(c.name)}</a>`).join(", ")}.` : ""} <a href="/locations">All service areas</a>.</p>
-</div></section>
-<section class="section"><div class="container">
-<h2>Questions from ${esc(city.name)} homeowners</h2>
-${faqBlock(faqs, { cityName: city.name, state: city.state })}
-</div></section>
-<section class="section section-alt" id="quote"><div class="container split">
-<div>
-<h2>Free estimate in ${esc(city.name)}, ${esc(city.state)}</h2>
-<p>Every estimate is free, on site, and written down before any work is scheduled. Call ${PHONE} or send the form.</p>
-<div class="cta-row" style="margin-top:1rem">
-<a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a>
-<a href="mailto:${EMAIL}" class="btn btn-outline" style="color:var(--brand-navy);border-color:var(--brand-navy)">Email us</a>
-</div>
-</div>
-<div>${quoteForm({ city, service: guards, heading: `Free estimate in ${city.name}` })}</div>
-</div></section>
-</main>` +
-    footer()
-  );
+  return townGuardPage(city);
 }
 
 function countyHub(county) {
@@ -1238,91 +1411,10 @@ ${locationGroups()}
   return html;
 }
 
-function gutterGuardsHub() {
-  const canonical = `${SITE}/gutter-guards`;
-  const title = `Gutter Guards Near Me | LeafBlaster Pro Install`;
-  const description = `Top-rated gutter guard installation in South Jersey, Eastern PA & DE. LeafBlaster Pro micro-mesh gutter guards, lifetime warranty. Call ${PHONE}.`;
-  const ogImage = `${SITE}/hero-friendly-gutter-protection.jpg`;
-  const crumbs = [
-    { name: "Home", href: "/", item: `${SITE}/` },
-    { name: "Gutter Guards", href: canonical, item: canonical },
-  ];
-  const svc = serviceMap["gutter-guards"];
-  const ctx = { cityName: "South Jersey", state: "NJ", stateFull: "New Jersey" };
-  const jsonLdBlocks = [
-    jsonLd(localBusinessSchema(null, canonical)),
-    jsonLd(serviceSchema(svc, { name: "South Jersey", state: "NJ", stateFull: "New Jersey", slug: "cherry-hill-nj" }, canonical)),
-    jsonLd(breadcrumbSchema(crumbs.map((c) => ({ name: c.name, item: c.item })))),
-    jsonLd(faqSchema(svc.faqs, ctx)),
-  ];
-  const html =
-    head({ title, description, canonical, ogImage, jsonLdBlocks }) +
-    header() +
-    breadcrumbs(crumbs.map((c) => ({ name: c.name, href: c.href }))) +
-    `<section class="hero"><div class="container">
-<div>
-<p class="eyebrow">Certified LeafBlaster Pro installer &middot; since 2009</p>
-<h1>Top-Rated Gutter Guard Installation in South Jersey &amp; Eastern PA</h1>
-<p class="lead">Best gutter guards near me? ${esc(BIZ_NAME)} installs LeafBlaster Pro micro-mesh gutter guards, backed by CleanGutters' lifetime transferable warranty, in writing, plus Gutterglove's 40-year limited parts warranty on the LeafBlaster Pro micro-mesh. Permanent gutter guard solutions engineered for oak leaves, pine needles, and shingle grit \u2014 backed by a lifetime workmanship warranty from our family-owned crew.</p>
-<div class="badges">
-<span class="badge">LeafBlaster Pro certified</span>
-<span class="badge">Lifetime workmanship warranty</span>
-<span class="badge">${AGG_RATING.value} from ${AGG_RATING.count} Google reviews</span>
-</div>
-<div class="cta-row">
-<a href="#quote" class="btn btn-primary">Get free gutter guard estimate</a>
-<a href="tel:${PHONE_TEL}" class="btn btn-outline">Call ${PHONE}</a>
-</div>
-</div>
-<div id="quote">${quoteForm({ city: null, service: svc, heading: "Free gutter guard estimate", sub: "LeafBlaster Pro micro-mesh gutter guards \u2014 firm written quote." })}</div>
-</div></section>
-<main id="main">
-<section class="section"><div class="container">
-<p class="eyebrow">Why LeafBlaster Pro Micro-Mesh Gutter Guards</p>
-<h2>Best Gutter Guards Near Me \u2014 Built for the Northeast Roofline</h2>
-${benefitGrid(svc.benefits)}
-</div></section>
-
-<section class="section section-alt"><div class="container">
-<p class="eyebrow">Gutter guard installation process</p>
-<h2>How our gutter guard installation works</h2>
-<ol style="padding-left:1.25rem;display:grid;gap:0.6rem">${svc.process.map((p) => `<li>${esc(p)}</li>`).join("")}</ol>
-</div></section>
-
-<section class="section"><div class="container">
-<p class="eyebrow">Local gutter guard coverage</p>
-<h2>Permanent gutter guard solutions across NJ, PA &amp; DE</h2>
-<div class="service-grid">
-${cities.map((c) => `<article class="service-card"><h3>Gutter Guards in ${esc(c.name)}, ${esc(c.state)}</h3><p>${esc(c.zips.slice(0, 3).join(" \u00b7 "))}</p><a class="link" href="/service-areas/${c.slug}">Gutter guards in ${esc(c.name)} &rarr;</a></article>`).join("")}
-</div>
-</div></section>
-
-<section class="section section-alt"><div class="container">
-<p class="eyebrow">Gutter guard FAQ</p>
-<h2>Common questions about gutter guard installation</h2>
-${faqBlock(svc.faqs, ctx)}
-</div></section>
-
-<section class="section"><div class="container split">
-<div>
-<h2>Book your gutter guard installation</h2>
-<p>Every LeafBlaster Pro micro-mesh gutter guard estimate is free, on-site, and delivered in writing before any work is scheduled. Serving South Jersey, Eastern Pennsylvania, and Delaware.</p>
-<div class="cta-row" style="margin-top:1rem">
-<a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a>
-<a href="mailto:${EMAIL}" class="btn btn-outline" style="color:var(--brand-navy);border-color:var(--brand-navy)">Email us</a>
-</div>
-</div>
-<div>${quoteForm({ city: null, service: svc, heading: "Free gutter guard quote" })}</div>
-</div></section>
-</main>` +
-    footer();
-  return html;
-}
-
 function blogGutterGuardsVsCleaning() {
   const canonical = `${SITE}/blog/gutter-guards-vs-cleaning-south-jersey`;
   const title = `Best Gutter Guards Near Me: Why South Jersey Upgrades`;
-  const description = truncateWords(`Best gutter guards near me? See why South Jersey homeowners upgrade from cleaning to LeafBlaster Pro micro-mesh guards. Call ${PHONE}.`);
+  const description = truncateWords(`Best gutter guards near me? See why South Jersey homeowners upgrade from cleaning to micro-mesh gutter guards. Call ${PHONE}.`);
   const ogImage = `${SITE}/hero-friendly-gutter-protection.jpg`;
   const crumbs = [
     { name: "Home", href: "/", item: `${SITE}/` },
@@ -1341,7 +1433,7 @@ function blogGutterGuardsVsCleaning() {
     image: ogImage,
     datePublished: "2026-08-21",
     dateModified: new Date().toISOString().slice(0, 10),
-    keywords: "best gutter guards near me, gutter guards, gutter guard installation, LeafBlaster Pro micro-mesh gutter guards, permanent gutter guard solutions",
+    keywords: "best gutter guards near me, gutter guards, gutter guard installation, micro mesh gutter guards, gutter guards vs cleaning",
   };
   const jsonLdBlocks = [
     jsonLd(localBusinessSchema(null, canonical)),
@@ -1367,7 +1459,7 @@ function blogGutterGuardsVsCleaning() {
 </ul>
 <p>If heavy pine needles or maple helicopters drop between visits, an unexpected downpour can still overflow clogged gutters, leading to fascia rot, landscape erosion, and basement seepage before the next scheduled visit.</p>
 
-<h2>Why LeafBlaster Pro Micro-Mesh Gutter Guards Win</h2>
+<h2>Why Micro-Mesh Gutter Guards Win</h2>
 <p>Not all <a href="/gutters">gutter guards</a> perform equally. Cheap plastic covers, slotted vinyl shields, and large-gap wire mesh often trap debris on top or let fine pine needles and roof grit slip directly into the channel.</p>
 
 <h3>1. Zero-Maintenance Filtration</h3>
@@ -1383,10 +1475,10 @@ function blogGutterGuardsVsCleaning() {
 <p>While regular cleaning spreads costs out in recurring increments, professional micro-mesh <a href="/gutters">gutter guard installation</a> pays for itself in roughly 4 to 6 years \u2014 all while providing permanent peace of mind, a lifetime warranty, and lasting curb appeal.</p>
 
 <h2>Protect Your Home Today</h2>
-<p>Ready to retire your ladder? <strong>${esc(BIZ_NAME)}</strong> provides professional LeafBlaster Pro installation across South Jersey and Eastern PA.</p>
+<p>Ready to retire your ladder? <strong>${esc(BIZ_NAME)}</strong> provides professional micro-mesh gutter guard installation across New Jersey, Eastern PA and Delaware.</p>
 <p>Call <a href="tel:${PHONE_TEL}"><strong>${PHONE}</strong></a> or <a href="#quote" class="btn btn-primary" style="margin-left:0.5rem">Request a free estimate</a> today.</p>
 
-<div id="quote" style="margin-top:2rem">${quoteForm({ city: null, service: serviceMap["gutter-guards"], heading: "Get my free gutter guard estimate", sub: "LeafBlaster Pro micro-mesh gutter guards \u2014 firm written quote." })}</div>
+<div id="quote" style="margin-top:2rem">${quoteForm({ city: null, service: serviceMap["gutter-guards"], heading: "Get my free gutter guard estimate", sub: "Micro-mesh gutter guards \u2014 firm written quote." })}</div>
 </div></article>` +
     footer();
   return html;
@@ -1456,7 +1548,7 @@ function ryzeArticlePage(a) {
 <p class="eyebrow">Published <time datetime="${esc(a.published_at)}">${esc(longDate(a.published_at))}</time></p>
 ${a.image?.url ? `<img src="${esc(a.image.url)}" alt="${esc(a.image.alt || a.title)}" style="width:100%;height:auto;border-radius:12px;margin:1rem 0 1.5rem">` : ""}
 <div class="ryze-article">${a.body_html}</div>
-${/gutter-guard/i.test(a.slug) ? `<p>See our <a href="/gutters">gutter guard installation</a> page for LeafBlaster Pro micro-mesh and a free on-site estimate.</p>` : ""}
+${/gutter-guard/i.test(a.slug) ? `<p>See our <a href="/gutters">gutter guard installation</a> page for professionally installed micro-mesh and a free on-site estimate.</p>` : ""}
 <p style="margin-top:2rem"><a href="/blog">&larr; Back to all articles</a></p>
 </div></article></main>` +
     footer()
@@ -1521,7 +1613,8 @@ async function sitemapXml(previousLastmod, touchedLocs) {
     if (canonicals.length !== 1 || canonicals[0] !== loc) continue;
     const modified = html.match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})/) || html.match(/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})/);
     let lastmod = previousLastmod.has(loc) ? previousLastmod.get(loc) : modified ? modified[1] : null;
-    if (CORE_TOWN_REFRESH.has(loc)) lastmod = "2026-12-07";
+    if (REWRITE_DEC9.has(loc) || /\/service-areas\/[^/]+$/.test(loc) && !loc.includes("/county/")) lastmod = "2026-12-09";
+    else if (CORE_TOWN_REFRESH.has(loc)) lastmod = "2026-12-07";
     else if (NEW_SITEMAP_LOCS.has(loc)) lastmod = "2026-12-09";
     else if (touchedLocs.has(loc)) lastmod = "2026-12-05";
     urls.push({ loc, lastmod });
@@ -1645,6 +1738,15 @@ const NEW_SITEMAP_LOCS = new Set(
   ].map((slug) => `${SITE}/service-areas/${slug}`)
 );
 
+// Dec 9, 2026: new town pages (north/central NJ, more PA, Dover DE) and new topic pages.
+for (const t of newTowns) {
+  if (!["collingswood-nj", "king-of-prussia-pa"].includes(t.slug)) NEW_SITEMAP_LOCS.add(`${SITE}/service-areas/${t.slug}`);
+}
+for (const path of ["/gutter-guards-cost", "/types-of-gutter-guards"]) NEW_SITEMAP_LOCS.add(SITE + path);
+const REWRITE_DEC9 = new Set(
+  ["/", "/gutters", "/service-areas", "/locations", "/gutter-cleaning", "/gutter-cleaning-vs-guards-cost", "/best-gutter-guards-pine-needles-nj", "/gutter-guards-cost", "/types-of-gutter-guards"].map((p) => (p === "/" ? SITE + "/" : SITE + p))
+);
+
 const SITEMAP_TOUCHED_PATHS = [
   "/gutter-services",
   "/services",
@@ -1663,6 +1765,397 @@ const SITEMAP_TOUCHED_PATHS = [
   "/gutter-repair",
   "/top-5-gutter-guard-mistakes-nj-homeowners",
   "/oelo-vs-gemstone-vs-trimlight",
+];
+
+// ---------------------------------------------------------------------------
+// Topic pages (Dec 9, 2026). Search demand, NJ+PA+DE monthly (Google Ads Keyword Planner):
+// cost cluster ~850 (gutter guards cost 260, installation cost 260, price 260, how much 70);
+// types ~1,000 (screens 260, brush 170, foam 110, types 110, micro mesh 720 shared with towns);
+// pine needles 90; are gutter guards worth it 110; gutter cleaning service 3,600.
+// Prices used here are the ranges already published on this site; nothing new is promised.
+// ---------------------------------------------------------------------------
+
+function topicPage({ path, title, description, h1, eyebrow, lead, body, faqs, crumb, related = [] }) {
+  if (title.length > 60) throw new Error(`Title over 60 for ${path}: ${title.length}`);
+  if (description.length > 160) throw new Error(`Description over 160 for ${path}: ${description.length}`);
+  const canonical = `${SITE}/${path}`;
+  const crumbs = [
+    { name: "Home", href: "/", item: `${SITE}/` },
+    { name: "Gutter Guards", href: "/gutters", item: `${SITE}/gutters` },
+    { name: crumb, href: canonical, item: canonical },
+  ];
+  const guards = serviceMap["gutter-guards"];
+  const article = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: h1,
+    description,
+    mainEntityOfPage: canonical,
+    url: canonical,
+    author: { "@type": "Organization", name: BIZ_NAME },
+    publisher: { "@id": SITE + "/#business", "@type": "HomeAndConstructionBusiness", name: BIZ_NAME },
+    datePublished: "2026-12-09",
+    dateModified: "2026-12-09",
+  };
+  const jsonLdBlocks = [
+    jsonLd(localBusinessSchema(null, canonical)),
+    jsonLd(article),
+    jsonLd(breadcrumbSchema(crumbs.map((c) => ({ name: c.name, item: c.item })))),
+    jsonLd(faqSchema(faqs, {})),
+  ];
+  const relatedHtml = related.length
+    ? `<section class="section section-alt"><div class="container"><h2>Keep reading</h2><div class="service-grid">${related
+        .map(([href, name, blurb]) => `<article class="service-card"><h3>${esc(name)}</h3><p>${esc(blurb)}</p><a class="link" href="${href}">${esc(name)} &rarr;</a></article>`)
+        .join("")}</div></div></section>`
+    : "";
+  return (
+    head({ title, description, canonical, ogImage: `${SITE}/hero-friendly-gutter-protection.jpg`, jsonLdBlocks }) +
+    header() +
+    breadcrumbs(crumbs.map((c) => ({ name: c.name, href: c.href }))) +
+    `<section class="hero hero-guard"><div class="container"><div>
+<p class="eyebrow">${esc(eyebrow)}</p>
+<h1>${esc(h1)}</h1>
+<p class="lead">${esc(lead)}</p>
+<div class="cta-row">
+<a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a>
+<a href="#quote" class="btn btn-outline">Get Free Estimate</a>
+</div>
+<p class="hero-rating">Free on-site estimate &middot; owner-installed since ${FOUNDING_DATE}</p>
+</div></div></section>
+<main id="main">
+${body}
+<section class="section"><div class="container">
+<h2>Common questions</h2>
+${faqBlock(faqs, {})}
+</div></section>
+${relatedHtml}
+<section class="section section-alt" id="quote"><div class="container split">
+<div>
+<h2>Get a free gutter guard estimate</h2>
+<p>Alex inspects and measures your gutters, explains the options and writes the price before anything is scheduled. Serving New Jersey, Eastern Pennsylvania and Delaware. Call ${PHONE}.</p>
+<div class="cta-row" style="margin-top:1rem">
+<a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a>
+<a href="/service-areas" class="btn btn-outline" style="color:var(--brand-navy);border-color:var(--brand-navy)">Find your town</a>
+</div>
+</div>
+<div>${quoteForm({ city: null, service: guards, heading: "Free gutter guard estimate" })}</div>
+</div></section>
+</main>` +
+    footer()
+  );
+}
+
+const P = (t) => `<p style="max-width:75ch;margin-bottom:0.9rem">${t}</p>`;
+const SEC = (h, inner, alt = false) => `<section class="section${alt ? " section-alt" : ""}"><div class="container">\n<h2>${h}</h2>\n${inner}\n</div></section>`;
+const UL = (items) => `<ul style="max-width:75ch;padding-left:1.25rem;display:grid;gap:0.45rem;margin-bottom:0.9rem">${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
+const TABLE = (head, rows) =>
+  `<div style="overflow-x:auto;margin:1rem 0"><table style="width:100%;border-collapse:collapse;min-width:640px"><thead><tr>${head
+    .map((h) => `<th style="text-align:left;padding:0.6rem;border-bottom:2px solid var(--brand-navy)">${h}</th>`)
+    .join("")}</tr></thead><tbody>${rows
+    .map((r) => `<tr>${r.map((c) => `<td style="padding:0.6rem;border-bottom:1px solid #e5e7eb;vertical-align:top">${c}</td>`).join("")}</tr>`)
+    .join("")}</tbody></table></div>`;
+
+const TOWN_LINKS = `<p style="max-width:75ch">Local pages: <a href="/service-areas/cherry-hill-nj">Cherry Hill</a>, <a href="/service-areas/mount-laurel-nj">Mount Laurel</a>, <a href="/service-areas/princeton-nj">Princeton</a>, <a href="/service-areas/morristown-nj">Morristown</a>, <a href="/service-areas/philadelphia-pa">Philadelphia</a>, <a href="/service-areas/doylestown-pa">Doylestown</a>, <a href="/service-areas/wilmington-de">Wilmington</a> and <a href="/service-areas">every other town we serve</a>.</p>`;
+
+function costGuidePage() {
+  const faqs = [
+    { q: "How much do gutter guards cost?", a: "For an average home with about 200 to 250 feet of gutter, professionally installed micro-mesh usually costs around $2,000 to $4,000 in New Jersey, Pennsylvania and Delaware. Taller homes, steep roofs, complicated rooflines and gutters that need repair cost more. The exact price comes from an on-site measurement." },
+    { q: "Why do gutter guard quotes vary so much?", a: "Quotes differ in footage measured, guard type, whether repairs and downspout work are included, and how the price is presented. Ask every company for the measured footage, the guard material, what repairs are included and what the warranty covers, in writing." },
+    { q: "Are cheaper gutter guards worth it?", a: "Screens, foam and brush inserts cost much less up front, but they let fine debris through or hold it, so the gutters still need cleaning. Micro-mesh costs more because it is meant to make the gutters close to maintenance-free." },
+    { q: "Is the gutter guard estimate free?", a: "Yes. CleanGutters Lighting estimates are free and done on site. Alex inspects the gutters, measures every run and writes the price before anything is scheduled." },
+    { q: "Do I need new gutters before getting guards?", a: "Usually not. If the gutters pitch correctly and are firmly attached, guards go on the existing gutters. Sections that are failing are repaired or replaced first and listed separately on the estimate." },
+    { q: "How long until gutter guards pay for themselves?", a: "It depends on how often your gutters need cleaning. At $150 to $300 per professional cleaning, two cleanings a year cost $300 to $600. A $2,000 to $4,000 guard installation would take several years to break even on cost alone. Homes under heavy trees that need more frequent cleaning break even sooner, and the ladder trips you no longer make are part of the value." },
+  ];
+  const body =
+    SEC(
+      "The short answer",
+      P("For a typical house with about 200 to 250 feet of gutter, professionally installed stainless micro-mesh gutter guards usually cost around <strong>$2,000 to $4,000</strong>. That range covers most homes we see across South Jersey, central and north Jersey, the Philadelphia suburbs, the Lehigh Valley, Lancaster and Berks, and northern Delaware.") +
+        P("No honest installer can give you an exact number over the phone, because gutter guard pricing depends on the house. What follows are the things that move the price, so you can read any estimate, ours or anyone else's, and know what you are paying for.") +
+        P("Want the number for your house? The <a href=\"#quote\">estimate is free</a> and done on site.")
+    ) +
+    SEC(
+      "What drives gutter guard cost",
+      UL([
+        "<strong>Linear feet of gutter.</strong> This is the biggest factor. A ranch might have 150 feet; a large colonial with porches and a garage can have 300 or more.",
+        "<strong>Height and roof pitch.</strong> Two- and three-story eaves and steep roofs take more setup and more time on the ladder.",
+        "<strong>Roofline complexity.</strong> Valleys, dormers, porch roofs and inside corners each need cutting and fitting.",
+        "<strong>Gutter condition.</strong> Loose hangers, leaking seams, backward pitch or soft fascia should be fixed before a guard goes on. A good estimate lists those repairs on separate lines.",
+        "<strong>Downspouts.</strong> Clogged or undersized downspouts are flushed or upsized so the gutter can drain as fast as the mesh lets water in.",
+        "<strong>Guard type.</strong> Screens and foam are the cheapest up front. Stainless micro-mesh costs more and lasts longer. See <a href=\"/types-of-gutter-guards\">types of gutter guards compared</a>.",
+        "<strong>Roof type.</strong> Slate, tile, cedar or metal roofs may need a different mounting method than asphalt shingles.",
+      ]),
+      true
+    ) +
+    SEC(
+      "Gutter guard cost by type",
+      P("These are relative costs for the guard types you will see quoted. Exact prices vary by house and installer.") +
+        TABLE(
+          ["Guard type", "Up-front cost", "Fine debris and pine needles", "Ongoing maintenance"],
+          [
+            ["Stainless micro-mesh, professionally installed", "Highest of the common types", "Blocks them", "Occasional rinse in heavy-tree areas"],
+            ["Reverse-curve / solid cover", "High", "Can let fine debris in at the lip", "Debris can build inside over time"],
+            ["Perforated aluminum or vinyl screen", "Low to moderate", "Needles and seeds pass through", "Regular cleaning still needed"],
+            ["Foam insert", "Low", "Debris sits on and in the foam", "Needs removal and cleaning"],
+            ["Brush insert", "Low", "Needles and leaves tangle in the bristles", "Needs pulling and cleaning"],
+          ]
+        )
+    ) +
+    SEC(
+      "Gutter guards vs. paying for cleanings",
+      P("Professional gutter cleaning in our area usually runs about $150 to $300 per visit, depending on the house. Most homes under trees need at least two cleanings a year, and homes under pines or heavy oak canopy often need more.") +
+        P("Guards cost more up front, but they replace that recurring bill and the ladder trips that come with it. Whether they pay off for your house depends on how many trees are overhead and how often you are cleaning now. The full comparison is in <a href=\"/gutter-cleaning-vs-guards-cost\">gutter guards vs. regular gutter cleaning</a>.") +
+        P("If your house sits in the open with little debris, regular <a href=\"/gutter-cleaning\">gutter cleaning</a> may be the better deal, and we will tell you that at the estimate."),
+      true
+    ) +
+    SEC(
+      "How to compare gutter guard quotes",
+      UL([
+        "Ask for the measured footage, so you are comparing the same house.",
+        "Ask what the guard is made of: stainless micro-mesh, aluminum screen, plastic or foam.",
+        "Ask whether cleaning, repairs and downspout work are included or extra.",
+        "Ask who will do the installation: the person who measured, or a crew you have not met.",
+        "Get the warranty terms in writing, both for the product and for the workmanship.",
+      ]) +
+        P("Every CleanGutters Lighting estimate is free, on site and written by the owner, Alex, who also does the installation. Micro-mesh jobs carry a lifetime transferable workmanship warranty in writing and the manufacturer's limited parts warranty on the mesh.") +
+        P("Looking for Cherry Hill specifically? See <a href=\"/gutter-guard-cost-cherry-hill-nj\">gutter guard cost in Cherry Hill, NJ</a>.") +
+        TOWN_LINKS
+    );
+  return topicPage({
+    path: "gutter-guards-cost",
+    title: "Gutter Guards Cost in NJ, PA & DE | 2026 Price Guide",
+    description: "How much do gutter guards cost? Micro-mesh usually runs $2,000-$4,000 for an average home in NJ, PA and DE. See what drives price. Free estimate: 856-874-6640.",
+    h1: "How Much Do Gutter Guards Cost in New Jersey, Pennsylvania and Delaware?",
+    eyebrow: "Gutter guard cost guide · 2026",
+    lead: "Most homes with 200 to 250 feet of gutter pay about $2,000 to $4,000 for professionally installed micro-mesh. Here is what moves that number, and how to compare quotes.",
+    body,
+    faqs,
+    crumb: "Gutter Guard Cost",
+    related: [
+      ["/types-of-gutter-guards", "Types of gutter guards", "Micro-mesh vs. screens, foam and brush guards."],
+      ["/gutter-cleaning-vs-guards-cost", "Guards vs. cleaning", "Are gutter guards worth it compared with regular cleanings?"],
+      ["/best-gutter-guards-pine-needles-nj", "Best guards for pine needles", "What works under pines, and what does not."],
+    ],
+  });
+}
+
+function typesPage() {
+  const faqs = [
+    { q: "What is the best type of gutter guard?", a: "For most homes under trees, stainless steel micro-mesh. It blocks leaves, pine needles, seeds and roof grit while letting rain through, so the gutter stays close to maintenance-free. Cheaper types cost less up front but usually still need cleaning." },
+    { q: "What is a micro-mesh gutter guard?", a: "A panel of fine stainless steel mesh on a rigid frame that is fastened to the gutter and tucked under the edge of the roof. The openings are small enough to keep out pine needles and shingle grit, and water passes through by surface tension." },
+    { q: "Do foam gutter guards work?", a: "Foam inserts keep large leaves out at first, but small debris settles on and into the foam, and seeds can sprout in it. Most foam inserts need to be pulled out and cleaned or replaced." },
+    { q: "Are brush gutter guards any good?", a: "Brush inserts are cheap and easy to install, but leaves and needles tangle in the bristles. They have to be pulled and cleaned, which is close to the work of cleaning the gutter." },
+    { q: "What about gutter screens?", a: "Perforated aluminum or vinyl screens stop large leaves, but pine needles, seeds and grit go through the holes. Some plastic screens warp in heat or crack in cold." },
+    { q: "Do reverse-curve gutter covers work?", a: "Reverse-curve or solid covers guide water around a curved lip into the gutter. They can work well on some roofs, but in very heavy rain water can overshoot the lip, and fine debris can still get in over time." },
+  ];
+  const body =
+    SEC(
+      "Gutter guard types at a glance",
+      TABLE(
+        ["Type", "How it works", "Pine needles and seeds", "Winter", "Typical maintenance"],
+        [
+          ["<strong>Stainless micro-mesh</strong>", "Fine stainless mesh on a rigid frame, fastened to the gutter", "Blocked", "Rigid; snow slides off", "Occasional rinse"],
+          ["Reverse-curve / solid cover", "Water follows a curved lip into a slot", "Fine debris can enter at the slot", "Can ice at the lip", "Periodic cleaning inside"],
+          ["Screen (aluminum or vinyl)", "Perforated sheet over the gutter", "Pass through", "Plastic can crack", "Regular cleaning"],
+          ["Foam insert", "Foam block sits in the gutter", "Collect on and in foam", "Holds water and ice", "Remove and clean"],
+          ["Brush insert", "Bristle brush sits in the gutter", "Tangle in bristles", "Holds debris", "Pull and clean"],
+        ]
+      )
+    ) +
+    SEC(
+      "Micro-mesh gutter guards",
+      P("Micro-mesh is the type we install, and it is the type most homeowners in tree-heavy parts of New Jersey, Pennsylvania and Delaware end up with after trying something cheaper. A stainless steel mesh with very small openings sits on a rigid aluminum frame. The frame screws to the front of the gutter and tucks under the first course of shingles, so the guard follows the roof line and does not lift in wind.") +
+        P("Because the openings are so small, pine needles, maple seeds, oak flowers and shingle grit stay on top, where they dry and blow off. Water passes through the mesh and into the gutter. That is what makes micro-mesh close to maintenance-free rather than just lower-maintenance.") +
+        P("The trade-off is cost: professionally installed micro-mesh costs more than screens or inserts. See the <a href=\"/gutter-guards-cost\">gutter guard cost guide</a> for typical ranges.")
+    ) +
+    SEC(
+      "Screens",
+      P("Gutter screens are perforated sheets of aluminum, steel or vinyl laid over the gutter. They keep out large leaves and are inexpensive. The holes are big enough that pine needles, seeds and grit go through, and that debris builds up in the gutter where you cannot see it. Plastic screens can warp in summer heat and crack in winter. Screens can be a reasonable choice for a home with only a few large-leaf trees and no pines."),
+      true
+    ) +
+    SEC(
+      "Foam inserts",
+      P("Foam guards are triangular blocks that sit inside the gutter. They are among the cheapest options and easy to put in. Over time, small debris settles on top of and into the foam, water slows, and seeds can sprout. In winter, wet foam can hold ice. Most foam inserts need to be pulled out and cleaned or replaced every few years.")
+    ) +
+    SEC(
+      "Brush inserts",
+      P("Brush guards look like large bottle brushes laid in the gutter. They are simple and cheap, and they stop some leaves. Needles and leaves tangle in the bristles, though, so the brushes have to be pulled out and cleaned, which is close to the work of cleaning the gutter itself."),
+      true
+    ) +
+    SEC(
+      "Reverse-curve and solid covers",
+      P("Reverse-curve covers are solid panels with a rounded front edge. Water follows the curve into a narrow slot while leaves slide off. They can work well on some roofs. In very heavy rain, water can run past the curve instead of into the gutter, and fine debris can get into the slot over time. They are also more visible from the street than a flat micro-mesh guard.")
+    ) +
+    SEC(
+      "Which type is right for your house?",
+      UL([
+        "<strong>Pine trees nearby:</strong> micro-mesh. Needles go through screens and tangle in brushes. See <a href=\"/best-gutter-guards-pine-needles-nj\">best gutter guards for pine needles</a>.",
+        "<strong>Heavy oak and maple canopy:</strong> micro-mesh, because the spring seeds and flowers are what clog screens.",
+        "<strong>Two-story or hard-to-reach gutters:</strong> micro-mesh, since the point is to stop climbing ladders.",
+        "<strong>Few trees, one-story house:</strong> a screen or regular <a href=\"/gutter-cleaning\">gutter cleaning</a> may be enough.",
+      ]) +
+        P("Not sure? Alex will look at your trees and gutters during a free estimate and tell you honestly which option makes sense.") +
+        TOWN_LINKS,
+      true
+    );
+  return topicPage({
+    path: "types-of-gutter-guards",
+    title: "Types of Gutter Guards: Micro-Mesh vs Screens, Foam",
+    description: "Micro-mesh vs. screens, foam, brush and reverse-curve gutter guards: debris, pine needles, winter and upkeep. Free estimate in NJ, PA, DE: 856-874-6640.",
+    h1: "Types of Gutter Guards Compared: Micro-Mesh vs. Screens, Foam and Brushes",
+    eyebrow: "Gutter guard buyer's guide",
+    lead: "Five kinds of gutter guards are sold for homes in our area. Here is how each one works, what it does with leaves and pine needles, and how much upkeep it still needs.",
+    body,
+    faqs,
+    crumb: "Types of Gutter Guards",
+    related: [
+      ["/gutter-guards-cost", "Gutter guard cost", "What professionally installed micro-mesh usually costs, and why."],
+      ["/best-gutter-guards-pine-needles-nj", "Best guards for pine needles", "Why needles beat most guard types."],
+      ["/gutters", "Gutter guard installation", "How Alex installs micro-mesh on your gutters."],
+    ],
+  });
+}
+
+function pineNeedlesPage() {
+  const faqs = [
+    { q: "What is the best gutter guard for pine needles?", a: "Stainless steel micro-mesh. Its openings are smaller than a pine needle, so needles stay on top and blow or wash off instead of falling into the gutter or tangling in the guard." },
+    { q: "Do gutter guards work with pine trees?", a: "The right type does. Screens let needles through, foam holds them, and brushes tangle them. Micro-mesh is the type that keeps needles out." },
+    { q: "Will needles pile up on top of micro-mesh?", a: "On low-pitch roofs under heavy pines, some needles can rest on the mesh until wind or rain moves them. A rinse with a hose from the ground or a soft brush clears them. That is far less work than cleaning an open gutter." },
+    { q: "When do pine trees drop needles?", a: "Pines shed some needles all year, with heavier drops in late summer and fall. That is why homes under pines often need gutter cleaning more than twice a year." },
+    { q: "Do you install pine-needle gutter guards outside the Pinelands?", a: "Yes. We install micro-mesh across New Jersey, Eastern Pennsylvania and Delaware, including north Jersey towns with white pines and hemlocks and Delaware towns with loblolly pines." },
+  ];
+  const body =
+    SEC(
+      "Why pine needles beat most gutter guards",
+      P("A pine needle is long, thin and stiff. It is narrow enough to slide through the holes in a screen, stiff enough to stand up in foam, and the right shape to tangle in a brush insert. Once a few needles get into the gutter, they knit into a mat that traps water and everything else that falls on it.") +
+        P("That is why so many homeowners under pines say their gutter guards \"didn't work.\" Usually the guard was the wrong type for needles.")
+    ) +
+    SEC(
+      "Gutter guards ranked for pine needles",
+      TABLE(
+        ["Rank", "Guard type", "With pine needles"],
+        [
+          ["1", "<strong>Stainless micro-mesh</strong>", "Openings are smaller than a needle. Needles stay on top and dry, then blow or wash off."],
+          ["2", "Reverse-curve cover", "Keeps many needles out, but fine needles can work into the slot over time."],
+          ["3", "Perforated screen", "Needles slide through the holes and collect underneath."],
+          ["4", "Foam insert", "Needles stick into the foam and hold debris and water."],
+          ["5", "Brush insert", "Needles tangle in the bristles; the brush has to be pulled and cleaned."],
+        ]
+      ) + P("More detail on each type is in <a href=\"/types-of-gutter-guards\">types of gutter guards compared</a>."),
+      true
+    ) +
+    SEC(
+      "Where pine needles are the main problem",
+      UL([
+        "<strong>South Jersey Pinelands:</strong> pitch pine and scrub oak around <a href=\"/service-areas/medford-nj\">Medford</a>, <a href=\"/service-areas/marlton-nj\">Marlton</a>, <a href=\"/service-areas/hammonton-nj\">Hammonton</a>, <a href=\"/service-areas/jackson-nj\">Jackson</a> and <a href=\"/service-areas/toms-river-nj\">Toms River</a>.",
+        "<strong>Jersey Shore:</strong> yard pines and wind-blown needles in <a href=\"/service-areas/brick-nj\">Brick</a>, <a href=\"/service-areas/point-pleasant-beach-nj\">Point Pleasant Beach</a> and <a href=\"/service-areas/eatontown-nj\">Eatontown</a>.",
+        "<strong>North Jersey hills:</strong> white pines and hemlocks in <a href=\"/service-areas/randolph-nj\">Randolph</a>, <a href=\"/service-areas/mount-olive-nj\">Mount Olive</a>, <a href=\"/service-areas/sparta-nj\">Sparta</a> and <a href=\"/service-areas/mahwah-nj\">Mahwah</a>.",
+        "<strong>Delaware:</strong> loblolly pines in <a href=\"/service-areas/dover-de\">Dover</a> and <a href=\"/service-areas/middletown-de\">Middletown</a>.",
+      ])
+    ) +
+    SEC(
+      "How we install micro-mesh under pines",
+      UL([
+        "Clean out the existing needle mat and flush every downspout.",
+        "Check pitch, hangers and seams, since needle mats often hide sagging and rust.",
+        "Fasten stainless micro-mesh to the gutter and tuck it under the first shingle course so needles cannot slip in behind it.",
+        "Water-test every run before leaving.",
+      ]) +
+        P("Cost depends on footage, height and repairs. See the <a href=\"/gutter-guards-cost\">gutter guard cost guide</a>, or <a href=\"#quote\">book a free estimate</a>. For more on the needle problem itself, read <a href=\"/pine-needles-gutters-micro-mesh-solution\">why pine needles get through gutter screens</a>."),
+      true
+    );
+  return topicPage({
+    path: "best-gutter-guards-pine-needles-nj",
+    title: "Best Gutter Guards for Pine Needles | NJ, PA & DE",
+    description: "The best gutter guards for pine needles are stainless micro-mesh. See how screens, foam and brushes compare. Free estimate in NJ, PA and DE: 856-874-6640.",
+    h1: "Best Gutter Guards for Pine Needles",
+    eyebrow: "Gutter guards for pine trees",
+    lead: "Pine needles slip through screens, stick in foam and tangle in brushes. Stainless micro-mesh is the guard type that keeps them out. Here is how the options compare.",
+    body,
+    faqs,
+    crumb: "Gutter Guards for Pine Needles",
+    related: [
+      ["/types-of-gutter-guards", "Types of gutter guards", "Micro-mesh vs. screens, foam and brush guards."],
+      ["/gutter-guards-cost", "Gutter guard cost", "What drives the price of micro-mesh."],
+      ["/gutters", "Gutter guard installation", "How Alex installs micro-mesh."],
+    ],
+  });
+}
+
+function guardsVsCleaningPage() {
+  const faqs = [
+    { q: "Are gutter guards worth it?", a: "For most homes under trees, yes. Micro-mesh replaces repeated cleanings and ladder trips and keeps gutters draining in storms. For a house in the open with little debris, regular cleaning can be the cheaper choice." },
+    { q: "How often should gutters be cleaned without guards?", a: "At least twice a year for most homes with trees nearby, usually late spring and late fall. Homes under pines or heavy oak canopy may need more." },
+    { q: "Do gutter guards mean I never clean my gutters?", a: "Micro-mesh makes gutters close to maintenance-free. In heavy-tree areas, the top of the mesh may need an occasional rinse, which is much easier than cleaning an open gutter. Guards are not a reason to skip looking at your gutters after a big storm." },
+    { q: "How much does gutter cleaning cost compared with guards?", a: "Professional cleaning in our area usually runs about $150 to $300 per visit. Professionally installed micro-mesh for an average home usually runs about $2,000 to $4,000 once." },
+    { q: "Can you clean my gutters now and quote guards later?", a: "Yes. Gutter cleaning is a separate service, and we can quote guards at the same visit if you want to compare." },
+  ];
+  const body =
+    SEC(
+      "The honest comparison",
+      P("Gutters have to be clear to work. You can keep them clear by paying for cleanings, by cleaning them yourself, or by installing a guard that keeps debris out. Which is cheaper over time depends on your trees, your roof height and how often you are cleaning now.") +
+        TABLE(
+          ["", "Regular cleaning", "Micro-mesh gutter guards"],
+          [
+            ["Up-front cost", "None", "About $2,000 to $4,000 for an average home, installed"],
+            ["Ongoing cost", "About $150 to $300 per professional visit", "Occasional rinse in heavy-tree areas"],
+            ["Visits per year", "At least 2 for most homes with trees; more under pines", "None needed in normal use"],
+            ["Between visits", "Gutters fill again; storms can overflow", "Gutters stay open"],
+            ["Ladder trips", "Every cleaning", "Installation day"],
+          ]
+        )
+    ) +
+    SEC(
+      "Doing the math for your house",
+      P("Start with what you spend now. Two professional cleanings a year at $150 to $300 each is $300 to $600 a year. Three or four cleanings, common under pines or big oaks, is $450 to $1,200 a year.") +
+        P("Compare that with a one-time micro-mesh installation in the $2,000 to $4,000 range. The more often your gutters need cleaning, the sooner guards pay for themselves. If you only need one light cleaning a year, guards may never pay off on cost alone, and we will tell you that.") +
+        P("Cost is not the only factor. Overflowing gutters drop water at the foundation, soak fascia boards and, in winter, freeze at the eaves. And every cleaning is a ladder trip, which is the reason many homeowners call in the first place.") +
+        P("The full breakdown of what drives guard pricing is in the <a href=\"/gutter-guards-cost\">gutter guard cost guide</a>."),
+      true
+    ) +
+    SEC(
+      "When regular cleaning makes more sense",
+      UL([
+        "Your house has few or no trees nearby.",
+        "It is a one-story home you can safely clean yourself.",
+        "The gutters are near the end of their life and need replacing first. In that case, consider <a href=\"/seamless-gutters\">seamless gutters</a> and guards together.",
+      ]) +
+        P("If that is your house, book <a href=\"/gutter-cleaning\">gutter cleaning</a> instead. It includes a downspout flush and notes on any repairs.")
+    ) +
+    SEC(
+      "When gutter guards make more sense",
+      UL([
+        "Trees overhang the roof, especially pines, oaks or maples.",
+        "The gutters are on a two-story or steep roof.",
+        "You are cleaning more than twice a year, or the gutters overflow between cleanings.",
+        "You would rather not climb a ladder or schedule cleanings every season.",
+      ]) +
+        P("Micro-mesh is the guard type that actually makes gutters maintenance-free. Read <a href=\"/types-of-gutter-guards\">how micro-mesh compares with screens, foam and brushes</a>, then <a href=\"#quote\">book a free estimate</a>.") +
+        TOWN_LINKS,
+      true
+    );
+  return topicPage({
+    path: "gutter-cleaning-vs-guards-cost",
+    title: "Are Gutter Guards Worth It? Guards vs. Gutter Cleaning",
+    description: "Gutter guards vs. regular gutter cleaning: real costs, how often cleaning is needed, and when micro-mesh pays off. Free estimate in NJ, PA and DE: 856-874-6640.",
+    h1: "Are Gutter Guards Worth It? Gutter Guards vs. Regular Gutter Cleaning",
+    eyebrow: "Guards vs. cleaning",
+    lead: "Paying for cleanings every season or installing micro-mesh once: here is how the costs and the work compare, and when each one makes more sense.",
+    body,
+    faqs,
+    crumb: "Gutter Guards vs. Cleaning",
+    related: [
+      ["/gutter-guards-cost", "Gutter guard cost", "What drives the price of professionally installed micro-mesh."],
+      ["/gutter-cleaning", "Gutter cleaning service", "Hand cleaning, downspout flush and inspection."],
+      ["/types-of-gutter-guards", "Types of gutter guards", "Which guard types still need cleaning."],
+    ],
+  });
+}
+
+const TOPIC_PAGES = [
+  ["gutter-guards-cost", costGuidePage],
+  ["types-of-gutter-guards", typesPage],
+  ["best-gutter-guards-pine-needles-nj", pineNeedlesPage],
+  ["gutter-cleaning-vs-guards-cost", guardsVsCleaningPage],
 ];
 
 async function run() {
@@ -1721,13 +2214,12 @@ async function run() {
       count++;
     }
   }
-  for (const city of extraTowns) {
-    if (!guardCopy[city.slug]) throw new Error(`Missing town guard copy for ${city.slug}`);
-    let page = serviceAreaTownHub(city);
-    if (city.localFactsOnly) {
-      page = page.replace("Cherry Hill, NJ 08002 &middot; NJ HIC + PA HIC insured", "Cherry Hill, NJ 08002");
-    }
-    await write(`service-areas/${city.slug}.html`, page);
+  for (const city of [...extraTowns, ...newTowns]) {
+    await write(`service-areas/${city.slug}.html`, serviceAreaTownHub(city));
+    count++;
+  }
+  for (const [path, build] of TOPIC_PAGES) {
+    htmlRedirects.push(await writePage(path, build()));
     count++;
   }
   const redirectsFile = join(OUT, "_redirects");
@@ -1735,7 +2227,10 @@ async function run() {
   await writeFile(redirectsFile, redirects + htmlRedirects.join("\n") + "\n", "utf8");
   await write("robots.txt", robotsTxt());
   await postProcessHtmlTree(OUT);
-  for (const city of extraTowns) {
+  for (const rel of ["best-gutter-guards-pine-needles-nj.html", "gutter-cleaning-vs-guards-cost.html"]) {
+    await writeFile(join(ROOT, rel), await readFile(join(OUT, rel), "utf8"));
+  }
+  for (const city of [...extraTowns, ...newTowns]) {
     const rel = `service-areas/${city.slug}.html`;
     await writeFile(join(ROOT, rel), await readFile(join(OUT, rel), "utf8"));
   }
