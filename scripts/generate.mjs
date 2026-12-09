@@ -16,6 +16,7 @@ import { townFacts } from "../data/town-facts.mjs";
 import { ZONES, zoneFor } from "../data/zones.mjs";
 import { townRoofNotes } from "../data/town-roof-notes.mjs";
 import { priorityTownExtra } from "../data/priority-town-extra.mjs";
+import { CHERRY_HILL_SLUG, cherryHillNeighborhoods, cherryHillNeighborhoodCards, cherryHillSections, cherryHillFaqs, cherryHillAreaServed } from "../data/cherry-hill-extra.mjs";
 
 const guardCopy = { ...townGuardPages, ...extraTownGuardPages };
 
@@ -886,7 +887,7 @@ function townFactsLine(city) {
 
 function scheduleLine(city, miles) {
   const m = Math.round(miles / 5) * 5 || 5;
-  if (miles < 4) return city.slug === "cherry-hill-nj" ? `Our shop is in ${city.name}, so estimates here are the quickest to schedule.` : `It is only a few miles from our Cherry Hill base, so ${city.name} estimates are among the quickest to schedule.`;
+  if (miles < 4) return city.slug === "cherry-hill-nj" ? `${city.name} is where CleanGutters Lighting is based, so estimates here are the quickest to schedule.` : `It is only a few miles from our Cherry Hill base, so ${city.name} estimates are among the quickest to schedule.`;
   if (miles < 12) return `It is about ${m} miles from our Cherry Hill base, so ${city.name} estimates are usually easy to fit in.`;
   if (miles < 30) return `It is roughly ${m} miles from our Cherry Hill base, a regular part of the weekly schedule.`;
   if (miles < 55) return `It is roughly ${m} miles from Cherry Hill, so ${city.name} estimates are booked on set days with nearby towns.`;
@@ -1006,14 +1007,25 @@ const BRAND_NOTES = [
 ];
 
 function priorityExtraSection(city) {
-  const blocks = priorityTownExtra[city.slug];
+  const isCH = city.slug === CHERRY_HILL_SLUG;
+  const blocks = isCH ? [...(priorityTownExtra[city.slug] || []), ...cherryHillSections] : priorityTownExtra[city.slug];
   if (!blocks) return "";
+  const hoodCards = isCH
+    ? `<section class="section section-alt"><div class="container">
+<h2>Gutter guards in Cherry Hill, by neighborhood</h2>
+<p style="max-width:75ch;margin-bottom:0.9rem">Cherry Hill is a large township, and gutter problems change from street to street. These are the neighborhoods we serve and what Alex checks first in each one.</p>
+<div class="service-grid" style="margin-top:1.25rem">${cherryHillNeighborhoodCards.map(([n, t]) => `<article class="service-card"><h3>${esc(n)}</h3><p>${esc(t)}</p></article>`).join("")}</div>
+</div></section>`
+    : "";
   // Paragraph strings may contain a vetted internal <a> link; everything else is escaped.
   const safe = (t) => esc(t).replace(/&lt;a href=&quot;(\/[a-z0-9\-\/]+)&quot;&gt;([^&<]+)&lt;\/a&gt;/g, '<a href="$1">$2</a>');
-  return blocks.map((b) => `<section class="section"><div class="container">
+  const rendered = blocks.map((b) => `<section class="section"><div class="container">
 <h2>${esc(b.h2)}</h2>
 ${b.p.map((t) => `<p style="max-width:75ch;margin-bottom:0.9rem">${safe(t)}</p>`).join("\n")}
-</div></section>`).join("\n");
+</div></section>`);
+  // On the Cherry Hill page the neighborhood cards go right after the first two hand-written sections.
+  if (isCH) rendered.splice(2, 0, hoodCards);
+  return rendered.join("\n");
 }
 
 function zoneSection(city) {
@@ -1117,6 +1129,7 @@ function generatedFaqs(city, miles, copyFaqs) {
     if (out.length >= want) break;
     if (!ownQs.has(f.q.toLowerCase())) out.push(f);
   }
+  if (city.slug === CHERRY_HILL_SLUG) out.push(...cherryHillFaqs);
   return out;
 }
 
@@ -1160,7 +1173,7 @@ function nearbyLinksSection(city, county) {
   const featuredLine = featured.length
     ? `<p style="max-width:75ch;margin-bottom:1rem">${pick(FEATURED_LEADS, city.slug, "fl")(featured.map((t) => `<a href="/service-areas/${t.slug}">${esc(t.name)}, ${esc(t.state)}</a>`).join(" and "))}</p>\n`
     : "";
-  const hoods = city.neighborhoods || [];
+  const hoods = city.slug === CHERRY_HILL_SLUG ? cherryHillNeighborhoods : city.neighborhoods || [];
   const marks = (city.landmarks || []).filter((l) => !hoods.includes(l));
   return `<section class="section section-alt"><div class="container">
 <h2>Where we work in and around ${esc(city.name)}</h2>
@@ -1240,8 +1253,21 @@ function townGuardPage(city) {
     offers: { "@type": "Offer", name: "Free on-site gutter guard estimate", price: "0", priceCurrency: "USD" },
     url: canonical,
   };
+  const lbLd = localBusinessSchema(city, canonical);
+  if (city.slug === CHERRY_HILL_SLUG) {
+    // Home town: tie the business, the service and the page to Cherry Hill and its neighborhoods.
+    const area = cherryHillAreaServed({ county: city.county, stateFull: city.stateFull });
+    lbLd.areaServed = area;
+    lbLd.hasOfferCatalog = {
+      "@type": "OfferCatalog",
+      name: "Gutter guard installation in Cherry Hill, NJ",
+      itemListElement: [{ "@type": "Offer", itemOffered: { "@type": "Service", name: `Gutter Guard Installation in ${loc}`, url: canonical } }],
+    };
+    serviceLd.areaServed = area;
+    serviceLd.url = canonical;
+  }
   const jsonLdBlocks = [
-    jsonLd(localBusinessSchema(city, canonical)),
+    jsonLd(lbLd),
     jsonLd(serviceLd),
     jsonLd(breadcrumbSchema(crumbs.map((c) => ({ name: c.name, item: c.item })))),
     jsonLd(faqSchema(faqs, { cityName: city.name, state: city.state })),
@@ -1363,7 +1389,7 @@ ${county.intro.map((p) => `<p class="lead">${esc(p)}</p>`).join("\n")}
 <div class="cta-row"><a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a><a href="/locations" class="btn btn-outline">All service areas</a></div>
 </div></div></section>
 <main id="main"><section class="section"><div class="container">
-<h2>${esc(county.name)} towns we serve</h2>
+<h2>${esc(county.name)} towns we serve</h2>${county.slug === "camden-county-nj" && county.towns.includes(CHERRY_HILL_SLUG) ? `<p style="max-width:75ch;margin-bottom:1.25rem">CleanGutters Lighting is based in Cherry Hill. See <a href="/service-areas/${CHERRY_HILL_SLUG}">Gutter guards in Cherry Hill</a> for micro-mesh installation in Kingston Estates, Barclay Farm, Woodcrest, Erlton and the rest of the township.</p>` : ""}
 <div class="service-grid">
 ${towns
   .map(
