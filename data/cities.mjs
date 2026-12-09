@@ -32,7 +32,7 @@ export const cities = [
     lat: 39.8523,
     lng: -74.9540,
     hero: "hero-friendly-gutter-protection.webp",
-    heroAlt: "Voorhees NJ home protected with LeafBlaster Pro micro-mesh gutter guards",
+    heroAlt: "Voorhees NJ home protected with micro-mesh gutter guards",
     priority: 1.0,
   },
   {
@@ -122,7 +122,7 @@ export const cities = [
     lat: 39.9012,
     lng: -74.8237,
     hero: "hero-friendly-gutter-protection.webp",
-    heroAlt: "Medford NJ home in the Pine Barrens with LeafBlaster Pro micro-mesh guards",
+    heroAlt: "Medford NJ home in the Pine Barrens with micro-mesh gutter guards",
     priority: 0.95,
   },
   {
@@ -223,7 +223,7 @@ export const REGION_NOTES = {
   historic:
     "This is one of the older tree-canopy communities in the area — mature oaks, silver maples, and sycamores drop heavy leaves and seed pods each fall, and slate or fascia detailing on historic homes demands a low-profile guard system.",
   pinelands:
-    "The surrounding Pine Barrens ecology means pine needles, oak tassels, and small seed pods rain onto rooflines almost year-round — the exact debris profile that plugs standard screens but slides right off LeafBlaster Pro micro-mesh.",
+    "The surrounding Pine Barrens ecology means pine needles, oak tassels, and small seed pods rain onto rooflines almost year-round — the exact debris profile that plugs standard screens but slides right off stainless micro-mesh.",
   shore:
     "Salt air and Nor'easter wind loads punish exposed rooflines here — 316-grade stainless-steel mesh, sealed miters, and corrosion-resistant hangers are non-negotiable, and driving rain events call for oversized 6-inch profiles.",
   urban:
@@ -237,11 +237,11 @@ export const ECO_PROFILES = {
     label: "Pinelands & Heavily Wooded",
     treeCanopy: "Pitch pine needles, cedar sap, oak catkins, and fine pine debris drift onto rooflines here almost every month of the year.",
     challenge: "Acidic pitch pine needles slip straight through slotted screens and mat into the trough, holding moisture against the aluminum until the seams corrode and back-pitch to the fascia.",
-    solution: "LeafBlaster Pro surgical-grade 316 stainless steel micro-mesh blocks micro pine needles, sheds resin, and resists organic decay for the life of the roof.",
+    solution: "Surgical-grade 316 stainless steel micro-mesh blocks micro pine needles, sheds resin, and resists organic decay for the life of the roof.",
     paragraphs: [
       "{{cityName}} sits inside the pine-and-oak forest belt that defines this part of {{stateFull}}. Pitch pine needles, cedar sap, oak catkins, and fine pine grit drop steadily from spring through late winter, and standard slotted screens simply strain them into the trough instead of shedding them.",
       "Once those needles pack in, water back-pitches behind the fascia and the aluminum trough starts to corrode from the inside — a specific failure mode we see on almost every un-guarded roof in {{cityName}}, {{state}}. Summer thunderstorms and the freeze-thaw pattern common to {{countyName}} then wedge that mat of debris in place until it lifts the drip edge.",
-      "The fix is not a bigger screen — it is a 316 stainless steel micro-mesh installed on a rigid, powder-coated aluminum frame. LeafBlaster Pro gutter guards keep every pine needle, catkin, and oak tassel on the roof surface where wind can sweep it off, and the marine-grade mesh does not rot, rust, or sag under wet debris.",
+      "The fix is not a bigger screen — it is a 316 stainless steel micro-mesh installed on a rigid, powder-coated aluminum frame. Micro-mesh gutter guards keep every pine needle, catkin, and oak tassel on the roof surface where wind can sweep it off, and the marine-grade mesh does not rot, rust, or sag under wet debris.",
     ],
     features: [
       { title: "Pine-needle proof", body: "Surgical-grade 316 stainless micro-mesh (50-micron aperture) is finer than a pitch-pine needle, so nothing bypasses the guard into the {{cityName}} trough." },
@@ -253,16 +253,16 @@ export const ECO_PROFILES = {
     label: "Pinelands & Heavily Wooded",
     treeCanopy: "Mixed hardwood leaves, pine needles, acorns, twigs, and helicopter seeds from the woodland belts surrounding the neighborhood.",
     challenge: "Heavy fall drops of oak leaves and acorns combine with pine needles to plug slotted screens and rot fascia and rafter tails within a single season.",
-    solution: "LeafBlaster Pro 316 stainless steel micro-mesh on a rigid aluminum frame keeps every leaf, needle, and acorn on the roof surface where wind carries it off.",
+    solution: "316 stainless steel micro-mesh on a rigid aluminum frame keeps every leaf, needle, and acorn on the roof surface where wind carries it off.",
     paragraphs: [
       "{{cityName}} backs onto mature woodland — the mixed oak, maple, and pine belts common to {{countyName}} drop a constant load of leaves, acorns, twigs, and pine needles from March through December.",
       "On homes with slotted screens or open gutters, that debris packs in every fall, water back-pitches behind the fascia, and rafter tails start to rot within two or three seasons. The freeze-thaw pattern in {{stateFull}} then splits the miters and lifts the drip edge on the north-facing runs.",
-      "A 316 stainless micro-mesh on a rigid, powder-coated frame is the only guard we install on wooded {{cityName}} lots. LeafBlaster Pro's mesh is finer than a pine needle and its frame carries the mesh above the trough, so debris blows off instead of matting in.",
+      "A 316 stainless micro-mesh on a rigid, powder-coated frame is the only guard we install on wooded {{cityName}} lots. The mesh is finer than a pine needle and its frame carries the mesh above the trough, so debris blows off instead of matting in.",
     ],
     features: [
       { title: "Handles heavy leaf load", body: "Rigid mesh withstands the weight of wet oak leaves and acorns without dishing or sagging into the {{cityName}} trough." },
       { title: "Blocks pine needles", body: "50-micron 316 stainless aperture stops every pitch-pine and white-pine needle that reaches the roofline." },
-      { title: "Lifetime transferable warranty", body: "Every LeafBlaster Pro install in {{cityName}} is backed by CleanGutters' lifetime transferable warranty, in writing, plus Gutterglove's 40-year limited parts warranty on the LeafBlaster Pro micro-mesh." },
+      { title: "Lifetime transferable warranty", body: "Every micro-mesh install in {{cityName}} is backed by CleanGutters' lifetime transferable warranty, in writing, plus the manufacturer's limited parts warranty on the mesh." },
     ],
   },
   historic: {
@@ -273,7 +273,7 @@ export const ECO_PROFILES = {
     paragraphs: [
       "{{cityName}} is defined by its mature tree canopy — the century-old oaks, silver maples, and sycamores that line every street in {{countyName}}. That canopy is beautiful, but it drops an enormous volume of leaves, samaras (maple helicopters), and seed pods onto the roofline three seasons a year.",
       "Un-guarded gutters in {{cityName}}, {{state}} fill in a single storm. Once water overflows the trough, it runs behind the fascia and down the exterior wall — the exact failure mode that rots rafter tails, stains brick, and floods finished basements. Homes with slate or cedar detailing lose even more when a low-quality guard is bolted onto the shingle.",
-      "Our fix is a high-flow LeafBlaster Pro micro-mesh system, mounted low-profile so it disappears behind the drip edge on historic {{cityName}} homes. The mesh moves 100+ inches of hourly rainfall while the marine-grade stainless keeps every oak leaf, samara, and pine tassel out of the trough for the life of the roof.",
+      "Our fix is a high-flow stainless micro-mesh system, mounted low-profile so it disappears behind the drip edge on historic {{cityName}} homes. The mesh moves 100+ inches of hourly rainfall while the marine-grade stainless keeps every oak leaf, samara, and pine tassel out of the trough for the life of the roof.",
     ],
     features: [
       { title: "High-flow micro-mesh", body: "Engineered to move 100+ inches of hourly rainfall — the volume {{cityName}} thunderstorms actually drop on a mature roof." },
@@ -289,7 +289,7 @@ export const ECO_PROFILES = {
     paragraphs: [
       "{{cityName}} sits on the {{stateFull}} coast, where salt air, sea spray, and Nor'easter wind loads punish every exposed roofline in {{countyName}}. Sandy roof grit, wind-blown pine tassels from the scrub pine belt, and salt-laden humidity are the debris profile no inland guard is engineered for.",
       "Cheap aluminum screens and vinyl inserts corrode inside two or three seasons here. Wind uplift then peels them off the drip edge in the first serious Nor'easter and the trough fills with sand, salt, and debris — often overflowing directly onto vinyl siding and pressure-treated deck framing.",
-      "On the shore we only install LeafBlaster Pro's 316 marine-grade stainless mesh on an anodized aluminum frame with stainless fasteners. That is the same alloy family used on marina hardware — it resists saltwater corrosion, wind uplift, and sand abrasion for the life of the roof in {{cityName}}, {{state}}.",
+      "On the shore we only install 316 marine-grade stainless mesh on an anodized aluminum frame with stainless fasteners. That is the same alloy family used on marina hardware — it resists saltwater corrosion, wind uplift, and sand abrasion for the life of the roof in {{cityName}}, {{state}}.",
     ],
     features: [
       { title: "Marine-grade 316 mesh", body: "Same alloy used on marina hardware — resists saltwater and salt-air corrosion for the life of the {{cityName}} roof." },
@@ -305,7 +305,7 @@ export const ECO_PROFILES = {
     paragraphs: [
       "{{cityName}} is an urban corridor — dense street trees, aging asphalt-shingle roofs, and rowhome architecture that funnels every drop of water into a narrow shared drainage plane. Roof grit runoff, urban dust, and street-level maple leaves are the exact debris profile that plugs downspouts.",
       "On tightly spaced {{cityName}} rowhomes, the second a gutter overflows, water is spilling directly onto brick, mortar joints, and shared party-wall foundations. There is no yard buffer — every overflow event is immediate structural damage in {{countyName}}.",
-      "We install LeafBlaster Pro's rigid micro-mesh on top of a full downspout flush and re-hang the trough at correct pitch for the run. That combination stops grit-driven clogs at the guard, keeps the downspout clear, and protects the brick and foundations of {{cityName}}, {{state}} row-home blocks.",
+      "We install rigid stainless micro-mesh on top of a full downspout flush and re-hang the trough at correct pitch for the run. That combination stops grit-driven clogs at the guard, keeps the downspout clear, and protects the brick and foundations of {{cityName}}, {{state}} row-home blocks.",
     ],
     features: [
       { title: "Rigid micro-mesh", body: "Filters roof grit and urban dust that plug standard screens and dead-flat downspouts in {{cityName}}." },

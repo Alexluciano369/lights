@@ -1,39 +1,39 @@
 export const services = [
   {
     slug: "gutter-guards",
-    name: "LeafBlaster Pro Micro-Mesh Gutter Guards",
+    name: "Micro-Mesh Gutter Guard Installation",
     shortName: "Gutter Guards",
-    tagline: "Top-rated gutter guard installation with LeafBlaster Pro micro-mesh — end gutter cleaning for good.",
-    keywordFocus: "gutter guards, gutter guard installation, gutter guards near me, LeafBlaster Pro micro-mesh gutter guards, permanent gutter guard solutions",
+    tagline: "Professionally installed stainless micro-mesh gutter guards that keep gutters maintenance-free.",
+    keywordFocus: "gutter guards, gutter guard installation, micro mesh gutter guards, gutter guards near me, leaf guard gutters, gutter covers",
     serviceTypes: [
       "Gutter Guard Installation",
       "Micro-Mesh Gutter Guards",
       "Gutter Guards",
-      "LeafBlaster Pro Installation",
+      "Gutter Covers",
     ],
     heroPitch:
       "Stainless-steel micro-mesh keeps every leaf, pine needle, shingle grit, and seed pod out of your gutters — while letting every drop of rainwater in.",
     benefits: [
-      { title: "Lifetime performance warranty", body: "LeafBlaster Pro is a stainless-steel screen backed by CleanGutters' lifetime transferable warranty, in writing, plus Gutterglove's 40-year limited parts warranty on the LeafBlaster Pro micro-mesh." },
+      { title: "Lifetime performance warranty", body: "Stainless micro-mesh backed by CleanGutters' lifetime transferable workmanship warranty in writing, plus the manufacturer's limited parts warranty on the mesh." },
       { title: "Handles pine needles", body: "50-micron mesh blocks the smallest debris in South Jersey and Pine Barrens communities." },
       { title: "Installed in one day", body: "Most homes are fully protected before sundown — no messy multi-day install." },
-      { title: "Certified installer since 2009", body: "Factory-trained and certified — we install to spec so the warranty stays valid." },
+      { title: "Owner-installed since 2009", body: "Alex installs to the manufacturer's spec so the parts warranty stays valid." },
     ],
     process: [
       "Free on-site assessment and roof pitch measurement",
       "Debris cleanout and inspection of every foot of existing gutter",
       "Realignment, resealing, and downspout flush",
-      "LeafBlaster Pro micro-mesh installation with hidden hangers",
+      "Stainless micro-mesh installation fastened to the gutter",
       "Final water test and cleanup",
     ],
     faqs: [
       {
         q: "How much do gutter guards cost in {{cityName}}, {{state}}?",
-        a: "Most single-story homes in {{cityName}} run $8–$14 per linear foot installed. Two-story homes with high pitches and complex rooflines range from $14–$22 per foot. We give a firm written quote on site, in writing, before any work starts.",
+        a: "For an average home with about 200–250 feet of gutter, professionally installed micro-mesh usually lands around $2,000–$4,000. Height, roof pitch, access and any gutter repairs move the number. The exact price comes from a free on-site estimate in {{cityName}}. Our gutter guard cost guide walks through each cost driver.",
       },
       {
-        q: "Do LeafBlaster Pro guards really stop pine needles?",
-        a: "Yes. The 50-micron stainless-steel mesh is finer than a pine needle, so needles slide off the sloped surface instead of embedding. This is the #1 reason homeowners in the Pine Barrens choose LeafBlaster Pro over screen guards.",
+        q: "Do micro-mesh gutter guards really stop pine needles?",
+        a: "Yes. The 50-micron stainless-steel mesh is finer than a pine needle, so needles slide off the sloped surface instead of embedding. That is the main reason homeowners under pines choose micro-mesh over screen guards.",
       },
       {
         q: "Will gutter guards work with my existing gutters?",
@@ -41,15 +41,11 @@ export const services = [
       },
       {
         q: "Is there a warranty?",
-        a: "CleanGutters' lifetime transferable warranty, in writing, plus Gutterglove's 40-year limited parts warranty on the LeafBlaster Pro micro-mesh. If it ever clogs on us, we come back and fix it — free.",
+        a: "CleanGutters' lifetime transferable workmanship warranty, in writing, plus the manufacturer's limited parts warranty on the mesh. If it ever clogs on us, we come back and fix it at no charge.",
       },
       {
         q: "How long does installation take in {{cityName}}?",
         a: "Most {{cityName}} homes are completed in a single day. We arrive between 7:30 and 8:30 AM, take care of cleanout, install the guards, water-test everything, and clean the property before we leave.",
-      },
-      {
-        q: "Are you licensed and insured in {{state}}?",
-        a: "Yes. We carry full general liability insurance, workers' comp, and required {{state}} home-improvement contractor registration. We provide certificates on request before any deposit is taken.",
       },
     ],
     priority: 1.0,
@@ -111,7 +107,7 @@ export const services = [
       { title: "Hand cleaning, not blowing", body: "We bag debris on site — no leaves scattered across your lawn or gardens." },
       { title: "Full downspout flush", body: "Every downspout gets water-tested to confirm free flow to grade or drainage." },
       { title: "Written inspection report", body: "You get a written punch list of any hangers, seams, or fascia issues we spot." },
-      { title: "Fully insured crew", body: "Trained, insured technicians — no day labor on 30-foot ladders." },
+      { title: "Owner on every job", body: "The person who quotes the job is the person on the ladder. No day labor." },
     ],
     process: [
       "Ladder-based scoop and bag of all debris",

@@ -11,7 +11,7 @@ export const paGuardPages = {
       `The ladder goes on the pavement or in a township side yard, and then the questions are physical. Do the hanger nails still bite the fascia, or have they pulled out of soft wood behind the brick? Does the trough hold a slope toward the outlet, or has a section bellied so water sits? Is the elbow crushed flat where a trash can hits it every week? Soft fascia, or a gutter that pitches back toward the wall, gets repaired before any mesh is discussed. Covering a failing gutter only hides the leak until the next hard rain stains the brick again. Alex writes that repair on the sheet while he is still on the roof.`,
       `Maples and oaks are the trees that feed these gutters. The maples contribute a wet leaf mat that sticks in a narrow outlet. The oaks drop heavier debris that sits in the same channel and does not rinse through. There is a long stretch of the year when both are present, and a summer thunderstorm is enough to show which downspout was already half closed. On a row, the overflow hits the sidewalk and the basement entrance. On a township house it hits the brick course and the bed along the foundation. Same packing, different place the water shows up. He wants to see which stoop he is standing over before he talks about a cover.`,
       `The written estimate follows that visit. It is not a figure pulled from 19013. He counts the runs, marks the ones that need a new hanger or a new elbow, and separates the repair from the guard. Then he installs the work himself. On a tight row that matters, because the ladder set is the front walk and the downspout has to land where people step. A second crew reading someone else's notes would guess at the elbow. He already saw it.`,
-      `Straight aluminum with an open outlet can take a cover, and the one he fits is LeafBlaster Pro, stainless micro-mesh meant to hold the wet oak and maple mix on the shingles. It does not go over rotten fascia. It does not get promised from the Cherry Hill side of the river. If a section has to come off and be rehung so the water can reach the ground, that section is finished first and the mesh follows only on the metal that can carry it.`,
+      `Straight aluminum with an open outlet can take a cover, and the one he fits is stainless micro-mesh meant to hold the wet oak and maple mix on the shingles. It does not go over rotten fascia. It does not get promised from the Cherry Hill side of the river. If a section has to come off and be rehung so the water can reach the ground, that section is finished first and the mesh follows only on the metal that can carry it.`,
       `A packed outlet on these blocks does not stay a private drip. Water comes over the front lip, down the brick, and onto the same steps the household uses. That is why the downspout is part of the inspection rather than a line item added later. A guard on a trough that cannot empty is a lid. Chester Township houses with more yard still have the same physics at the corner. The difference is access and length, which is why each eave is walked, including the short return over a rear addition that never got tied into the front leader.`,
     ],
   },
@@ -24,7 +24,7 @@ export const paGuardPages = {
       `West Chester University sits on the streets south of downtown, and those blocks are their own housing: student rentals and older houses mixed, gutters that may have been patched by more than one owner. Zip codes 19380 and 19382 arrive in the same conversation and describe different ladders. He does not treat a university-side row as if it were a West Goshen colonial. The written estimate is filled in on the property, after he has been on that roof and counted the outlets he can actually see.`,
       `Exton is the commercial stretch farther out on the way toward West Whiteland, with valley gutters on newer houses, not borough spikes. Downingtown is the next borough along the Brandywine, rows again, on a creek rather than around a courthouse square. Malvern is a smaller borough if you continue toward the Main Line side, short downtown eaves and residential hills. Kennett Square sits south, a borough with its own main street and a different tree mix on the edges. None of those is a West Chester measurement with the name changed. They explain why a Chester County day has more than one note.`,
       `From the shop in Cherry Hill the way out is I-95 and then US-202, about 50 minutes to the borough. The drive is long enough that the inspection has to be finished in one visit: pitch, hangers, seams, and the fascia behind them. A long estate run that sags between hangers is a repair. Screws that spin in soft fascia mean the board is replaced before anyone talks about mesh. He writes the rebuild into the estimate and leaves the guard off that section until the water has a slope and the wood will hold a fastener. Mesh across a sag looks tidy from the lawn and still holds a pond.`,
-      `Where the borough aluminum is still square, the guard that goes across it is LeafBlaster Pro. The profile stays low, which matters on a Gay Street eave that is already close to the cornice. Stainless micro-mesh is there to keep oak leaves and maple seed on the roof instead of in a short channel. It is a decision he makes after the spikes and the outlets check out, not a product he leads with while he is still on the sidewalk.`,
+      `Where the borough aluminum is still square, the guard that goes across it is stainless micro-mesh. The profile stays low, which matters on a Gay Street eave that is already close to the cornice. Stainless micro-mesh is there to keep oak leaves and maple seed on the roof instead of in a short channel. It is a decision he makes after the spikes and the outlets check out, not a product he leads with while he is still on the sidewalk.`,
       `He installs what he writes. A West Goshen lot with a rear eave under a large oak needs the same person who saw the miter, because that corner is the piece a later crew would simplify. The borough rows need the downspout landed so it does not pour across the brick walk. Both get a written scope from the roof. The county seat's courthouse square is how people give directions. The gutter is on the house behind the direction.`,
       `Houses facing Marshall Square Park are the short-eave version up close: a Victorian twin, a maple at the curb, a leader that turns at the step. South of the university the same borough pattern shows up with more patched metal, gutters extended by a previous owner and never put back in plane. East Bradford is the long version of Chester County. An estate eave there can carry oak leaves the length of the house before it finds an outlet, and the stain shows on a wall set back from the road. Alex walks that length. Footage taken from the Gay Street side of town would miss the belly in the middle of the estate run and the soft board under it. The sheet names the roof he climbed. On the run that has lost its slope, the rebuild stays ahead of any cover.`,
     ],
@@ -36,14 +36,14 @@ export const paGuardPages = {
       `Media is a borough and the county seat of Delaware County. State Street and Veterans Square are the center people name. The Delaware County Courthouse is on Front Street. The Media Theatre and the Media Armory are on State Street. Glen Providence Park, Rose Tree Park, and Ridley Creek State Park are the parks in the borough and shared with the surrounding communities. Alex uses those pins to find the street. The estimate is written on the gutters of the house, not from the courthouse square.`,
       `Downtown Media and a house that only shares the Media mailing name are different roofs. ZIP code 19063 is the one the borough is known by, and the same ZIP also takes in South Media in Nether Providence Township, parts of Upper Providence Township, and places such as Elwyn, Garden City, Glen Riddle, and Rose Valley. ZIP codes 19065 and 19091 are listed for the borough as well. He does not average those addresses into one Media figure. South Media is written as South Media. A State Street block is written as State Street.`,
       `Wallingford sits in that same conversation, named with the area Catholic school that serves families from Media. It is not a Downtown Media eave. Upper Providence and Nether Providence explain the ZIP. They do not explain the hangers. He gets on the roof he was called about, checks whether each run still reaches an outlet, and writes that address.`,
-      `If the metal has to be repaired before it can carry water, the repair is the first line. LeafBlaster Pro micro-mesh follows on the runs that are sound. A cover over an open corner hides the leak. Gutter cleaning is its own line when the trough has to be opened before the metal can be seen. Gutter repair is its own line when the gutter itself is the problem. The Media Theatre, the Armory, and the courthouse stay landmarks. They are not footage.`,
+      `If the metal has to be repaired before it can carry water, the repair is the first line. Stainless micro-mesh follows on the runs that are sound. A cover over an open corner hides the leak. Gutter cleaning is its own line when the trough has to be opened before the metal can be seen. Gutter repair is its own line when the gutter itself is the problem. The Media Theatre, the Armory, and the courthouse stay landmarks. They are not footage.`,
       `He installs what he writes. On a borough street the downspout still has to reach daylight, and he traces it before any mesh is discussed. Glen Providence Park can place one side of town and Rose Tree Park another. Ridley Creek State Park is the larger park shared with the communities around the borough. None of those parks is the roof. The sheet names the elevation he climbed.`,
       `The estimate is free, on site, and written down before work is scheduled. Call 856-874-6640. Media is the Delaware County seat. Veterans Square and State Street are easy to point at. The leader at the back of the house gets the same look as the front.`,
     ],
     faqs: [
       {
         q: "Do you install gutter guards in Media, the Delaware County seat?",
-        a: "Yes. Media is the county seat of Delaware County. Alex inspects the house, whether it is on State Street, at Veterans Square, in Downtown Media, or in the 19063 area that includes South Media, and writes the estimate there before LeafBlaster Pro micro-mesh goes on. Call 856-874-6640.",
+        a: "Yes. Media is the county seat of Delaware County. Alex inspects the house, whether it is on State Street, at Veterans Square, in Downtown Media, or in the 19063 area that includes South Media, and writes the estimate there before stainless micro-mesh goes on. Call 856-874-6640.",
       },
       {
         q: "Is a South Media quote the same as a Downtown Media quote?",
@@ -63,7 +63,7 @@ export const paGuardPages = {
       `Buckingham is that rural end: bigger lots, the pine-and-oak edge, farm lanes as much as streets. Chalfont and New Britain are boroughs off to the west, each with a main street and houses built tight to it. Warrington sits south, more of a suburban township on the way toward the turnpike, colonials and later houses rather than a courthouse row. He can be in more than one of those places in a week. He does not reuse a Doylestown note when he gets there. The debris on a Warrington eave and the debris on a Buckingham eave are both real, and they are not interchangeable.`,
       `Getting to central Bucks from the Cherry Hill shop takes a little over an hour, I-295 north and then US-202. It is the long appointment on this side of the schedule, so the inspection is meant to finish in one climb: hangers, seams, fascia, outlets, and the corners that were added later. If the board behind an inside corner is rotten, or the gutter has pulled off where ice sat, the carpentry comes before any screen. A guard cannot hold metal that is no longer attached. He will say so on the roof and write the repair above the guard on the estimate. The mesh conversation starts only on the sections that still drain.`,
       `Acorns are the piece people forget until they hear them in the downspout. They roll to the outlet and sit there under the samaras. On a borough eave the outlet is close to the walk, and a blocked one overflows onto stone and steps. On a township lot the same blockage can wet a foundation bed for a season before anyone looks up. He checks both kinds of outlet with a hand, not with a guess from the driveway. Court Street is easy to point at. The leader at the back of the house is the one that usually needs the attention.`,
-      `Where the gutter is sound, including under the pines at the edge of the township, the micro-mesh he installs is LeafBlaster Pro. Needles are why a coarse cover is a poor fit on those lots, and the stainless mesh is what he uses when the trough can still carry water. It stays off any run that needs a new fascia board. He installs it himself on the return trip, working from the notes he wrote while he was up there, so the pine-edge valley and the borough spike run do not get the same treatment by accident.`,
+      `Where the gutter is sound, including under the pines at the edge of the township, he installs stainless micro-mesh. Needles are why a coarse cover is a poor fit on those lots, and the stainless mesh is what he uses when the trough can still carry water. It stays off any run that needs a new fascia board. He installs it himself on the return trip, working from the notes he wrote while he was up there, so the pine-edge valley and the borough spike run do not get the same treatment by accident.`,
       `The Mercer buildings are concrete landmarks, useful for saying which side of the borough you mean, and useless as a template for the house next door. That house might have a slate-look roof, a later aluminum gutter, and a downspout that disappears into a planting. Alex treats the planting as part of the drainage. If the leader has no daylight, opening it is part of making a guard worth installing. The estimate says that in plain language after the inspection, with the borough or township address attached to the footage he actually measured.`,
     ],
   },
@@ -77,7 +77,7 @@ export const paGuardPages = {
       `Via I-76 and the Schuylkill, the county seat is about 50 minutes out of Cherry Hill. He uses the river as the last landmark and then starts over at the house. When a downspout elbow is crushed flat, the water never reaches the sidewalk drain no matter what sits on top of the gutter. That elbow is opened or replaced first. If the fascia behind a row gutter has gone soft and the spikes pull out in his hand, the wood is replaced and the trough is rehung before any cover is considered. Fastening mesh over a blocked outlet or a loose spike moves the overflow to a seam and stains the brick anyway.`,
       `Overflow here is a public surface. The sidewalk, the front steps, and the alley are where it shows. A guard is useful only after the water has a path through the leader to somewhere that is not the basement entrance. He traces that path, including leaders that were extended with a loose piece of pipe and now sit uphill of the outlet. The repair note is specific: this elbow, this hanger, this board. It is written while he is on the roof, and it is the part of the estimate that has to happen first.`,
       `Row access changes the install as much as the debris does. The ladder shares the walk with people coming home. The downspout has to land where it does not cross the step. Alex installs the work himself so those constraints stay attached to the person who saw them. A later crew with a footage number and no alley notes will hang the rear run as if it were the front. He will not.`,
-      `LeafBlaster Pro goes on after a DeKalb run has been rehung or confirmed sound. It is stainless micro-mesh for maple leaves and oak debris, fitted to the short eave rather than stacked on top of it. The product is not the opening of the visit. On a hillside oak lot in the West End, the opening is whether the high-side gutter still slopes, because those runs take a leaf load the street-facing maple gutter does not. He writes them as separate lines.`,
+      `Micro-mesh goes on after a DeKalb run has been rehung or confirmed sound. It is stainless micro-mesh for maple leaves and oak debris, fitted to the short eave rather than stacked on top of it. The product is not the opening of the visit. On a hillside oak lot in the West End, the opening is whether the high-side gutter still slopes, because those runs take a leaf load the street-facing maple gutter does not. He writes them as separate lines.`,
       `The North End and the East End can share a zip and still need different spike counts. Some blocks have had the aluminum replaced. Some are still on the original hangers, pulled half out of the fascia and pitching back toward the mortar. He can see that from the roof and not from the car. Norristown's brick shows the miss quickly. The estimate is how that miss gets corrected in the right order: open the leader, fix the wood and the metal, and only then cover the trough that can carry water.`,
     ],
   },
@@ -90,7 +90,7 @@ export const paGuardPages = {
       `Millbourne is the tiny borough sitting against the transportation center, a few blocks of houses rather than another township section. Lansdowne has a real borough downtown and older houses with more porch and more cornice. Clifton Heights is the small borough to the south, tight lots of its own. Those three are neighbors with their own roofs. A twin on a Upper Darby street can look across at a Lansdowne porch and still need its own hanger count. He keeps the notes that way on purpose.`,
       `Toward the Philadelphia side, I-295 and I-95 put Upper Darby about 30 minutes from Cherry Hill. The proximity does not simplify the roof. Two twins can share a wall and not a slope. He measures each side. A packed outlet on the left-hand house says nothing definitive about the right-hand house, even when the maple is the same tree. He looks at the fascia on each, because a board that has split behind one gutter may still be solid next door, and the repair follows the board he can put a screw into.`,
       `If the hangers have pulled off and the trough has dropped at the party wall, the hangers and the outlet are the job. The cover waits. Mesh on a gutter that has left the fascia will shed water into the joint between the houses, which is a worse leak than an open trough. He says that in the estimate after he has been up there, in ordinary language: rehang this run, open this leader, then talk about a guard on the metal that is back in plane. He installs that sequence himself. On a shared walk, the ladder and the downspout landing have to be decided by the person who saw the step.`,
-      `The stainless micro-mesh for a Bywood twin whose hangers are intact is LeafBlaster Pro, set over the short trough so maple and oak debris stay on the shingles. It is a low cover on a low eave. It is not a way to skip the outlet. He will still clear and confirm the leader, because a twin's downspout is often the original path, bent at the bottom where it meets the walk. A clean mesh over a crushed shoe just moves the overflow to the seam above the front door.`,
+      `A Bywood twin whose hangers are intact gets stainless micro-mesh, set over the short trough so maple and oak debris stay on the shingles. It is a low cover on a low eave. It is not a way to skip the outlet. He will still clear and confirm the leader, because a twin's downspout is often the original path, bent at the bottom where it meets the walk. A clean mesh over a crushed shoe just moves the overflow to the seam above the front door.`,
       `Rear runs on these lots are short and awkward, facing an alley or a narrow yard, and they collect the oak drop the front maple gutter does not. Alex includes them in the same visit. The written estimate lists front and rear separately when the condition differs, which it often does. Upper Darby's housing is repetitive from the street and specific once the ladder is up. The repetition is the twins. The specification is the fascia, the pitch, and which of the two outlets has already failed.`,
       `Stonehurst and the blocks nearer Cobbs Creek keep the twin plan and change the backyard. The rear gutter faces a narrow yard that slopes toward the creek instead of a flat alley, and oak leaves pack the corner the front maple never reaches. Highland Park twins often have a heavier cornice, so the hanger line is harder to see from the shared walk until the ladder is under it. Closer to the 69th Street Transportation Center the houses press against a busy sidewalk, and an overflowing leader crosses the same pavement people use to reach the trains. Alex treats that crossing as part of the inspection. The outlet has to land where the walk stays passable, and the fascia on that short run has to hold the gutter. Mesh comes after the metal is back on the house. Zips 19082 and 19026 both produce that scene. The address changes. The loose board and the crushed shoe still get fixed first.`,
     ],
@@ -102,7 +102,7 @@ export const paGuardPages = {
       `Levittown is the sections, not a borough. Kenwood, Stonybrook, Crabtree, Greenbrook, and Lakeside are the original Levitt layout in lower Bucks County: Cape Cods, ranchers, and colonials from the 1950s, low eaves, gutters that were hung close to the soffit. Pin oaks and maples went in with the houses. They are mature now, and they drop a heavy fall mat onto those low runs. A Cape Cod in one section and a rancher in the next can share a tree plan and still differ at the corner, where an addition changed the outlet. Five Points and Levittown Parkway are how you find the sections. They are not a substitute for standing under the eave you were called about.`,
       `The four zips, 19054, 19055, 19056, and 19057, cover that patchwork across the townships the development straddles. A zip does not tell Alex whether he is on a Cape with the original fascia or a colonial whose gutter was replaced ten years ago. He writes the estimate after he is on that specific roof. Kenwood and Lakeside do not share a measurement. The low eave makes the defects obvious once he is up there: a cupped fascia board, spikes that have loosened, a rear run on a rancher that no longer meets the corner.`,
       `A cupped board is a repair, not a cover. He will say replace the fascia and rehang before anyone measures mesh. Fastening a guard to a board that has curled pulls the gutter into the curl and leaves a pond in the middle of a run that looks straight from the driveway. The estimate puts that carpentry first, in writing, from the roof. Mesh is discussed for the runs that are back in plane and still able to carry water to an open outlet. He installs both parts of that scope himself, so the rehang and the cover are not split across two interpretations of the same Cape Cod.`,
-      `Where the low aluminum is sound, the cover has to stay low with it. LeafBlaster Pro is the stainless micro-mesh he fits on those eaves. A tall cap would read as a second roof on a Cape that was built close to the gutter line. The mesh is there for the pin-oak mat and the maple leaves, and it goes on after the outlet is confirmed open. A low eave packs quietly. The overflow shows up at the foundation planting, not as a dramatic waterfall, which is why he looks at the beds as well as the trough.`,
+      `Where the low aluminum is sound, the cover has to stay low with it. Stainless micro-mesh is the guard he fits on those eaves. A tall cap would read as a second roof on a Cape that was built close to the gutter line. The mesh is there for the pin-oak mat and the maple leaves, and it goes on after the outlet is confirmed open. A low eave packs quietly. The overflow shows up at the foundation planting, not as a dramatic waterfall, which is why he looks at the beds as well as the trough.`,
       `Bristol is the river borough next door, older streets, Radcliffe and the wharf, a different century from a Levitt section. Fairless Hills is the other post-war community toward the mill side, similar age, a different plan, its own gutters. Tullytown is the small borough caught between the sections, tighter and older at its center. Morrisville is the bridge town toward the Delaware, borough rows and river streets rather than Cape Cods. A Lakeside colonial is none of those. When the schedule puts two of them on the same day, the notes stay separated by the housing, not merged because they share a Bucks County afternoon.`,
       `Lower Bucks is about 40 minutes up I-295 from the shop in Cherry Hill, and the sections start before the landscape feels rural. He can see the pin oaks from the parkway. The inspection is still house by house: which fascia has cupped, which rancher has a long rear gutter under a maple, which colonial has a leader that was extended toward the driveway and now sits flat. Those are the lines on the estimate. The section name tells him how to drive. The roof tells him what to write.`,
       `Additions are common, and they are where the original drainage breaks. A family room on the back of a Cape changes the valley and often leaves the new gutter tied into an old outlet that was sized for a smaller roof. He traces that tie-in. If the old outlet is the bottleneck, opening or replacing it comes before any mesh. Covering the new run while the old outlet stays packed just hides the leaf mat and leaves the overflow at the corner. The written scope says which corner.`,
@@ -118,7 +118,7 @@ export const paGuardPages = {
       `West Chester is the borough he comes through, rows and twins on Gay Street, then township estates, a different eave from these valleys. Downingtown is farther out along the creek, a borough of its own. Lionville is the village north, smaller-scaled streets on the way into Uwchlan. Malvern is the borough to the southeast, a short main street and houses on hills. They are Chester County neighbors with separate roofs. A Ship Road valley is an Exton problem. He does not describe it as a smaller version of a West Chester estate run.`,
       `Past West Chester toward West Whiteland, the drive from Cherry Hill is about 55 minutes. It is a far enough drive that he inspects thoroughly once he is up: the miter under each valley, the hanger spacing on the long front, the fascia those hangers depend on. A split miter is the repair. Mesh across it looks finished from the driveway and leaks at the corner onto the wall. If the fascia has let the hidden hangers pull, the board is dealt with and the gutter rehung before a cover is considered. He writes that order on the estimate while he is on the roof. The guard is for the runs that are whole.`,
       `Samaras are the spring half of the maple problem, and they arrive while needles from the white pines are already in the trough. Oaks add the fall mat and the heavier debris that sits in a valley and does not rinse. A long front gutter can look merely dusty from the lawn and be packed at the end farthest from the downspout. He checks the far end. That is the sort of miss a roadside glance produces, and it is why the estimate is not written from Exton Park or the mall parking lot.`,
-      `On a sound gutter, the micro-mesh is LeafBlaster Pro. Stainless, and tight enough that needles are the reason to choose it on these lots. He installs it himself after the miters and the outlets are right. A valley that dumps grit from the shingles needs the mesh seated so the grit stays out of the channel. He will not put it on a split corner and call the corner protected. The written scope names the corners that were repaired and the corners that were covered, separately.`,
+      `On a sound gutter, the guard is stainless micro-mesh. Stainless, and tight enough that needles are the reason to choose it on these lots. He installs it himself after the miters and the outlets are right. A valley that dumps grit from the shingles needs the mesh seated so the grit stays out of the channel. He will not put it on a split corner and call the corner protected. The written scope names the corners that were repaired and the corners that were covered, separately.`,
       `Newer houses off Exton Main Street often have more roof breaks than the earlier colonials on the same township roads. Each break is a miter and a chance for the slope to be wrong. Alex follows the water in his head from the high end to the leader and writes down where the metal disagrees. West Whiteland's wooded lots make that walk worth doing even when the front gutter looks recently cleaned. The needles do not wait for fall. A clean trough in June can be silted by August if the pines over that side of the house are close. On the Ship Road houses with two valleys, both corners get opened before the long front is covered, because the front can look clear while a valley outlet is already a mat of needles and samaras.`,
     ],
   },
@@ -132,7 +132,7 @@ export const paGuardPages = {
       `Up I-295 from the Cherry Hill shop, the borough is about 35 minutes. Closer than Doylestown, and wetter in the way river towns are wet. He taps the fascia on the older blocks. Soft wood and aluminum that has pitted through are a replacement, not a candidate for mesh. A screen fastened into rotten board fails at the screw, and a screen over pitted metal covers a leak that is already in the trough. The written estimate says replace that run, and it says so before a guard is listed. On a township length that is still sound, he checks pitch from the high end to the outlet and writes a repair only where a bay has lost its slope.`,
       `Pond Street and a township lot can share an afternoon and still produce two sheets. He fills each sheet in while the ladder is still on the property. The borough sheet is often about wood and about an outlet that stays damp. The township sheet is often about oak load on a longer eave and a downspout that has to cross more yard to reach daylight. He installs what those sheets say. There is no handoff to someone who did not see the pitted section.`,
       `River-damp debris is why a cover only helps after the outlet is actually open. Leaves that stay wet pack tighter than leaves that dry. He clears the leader as part of understanding the roof, and if the shoe at the bottom is buried in a bed, he says so. Water that leaves the gutter and dies at the foundation has not been handled. The guard does not change that. The estimate includes the discharge because the wharf end of town has very little room between the leader and the walk.`,
-      `The mesh for the runs he keeps is LeafBlaster Pro, stainless micro-mesh, used here because the mat is fine and wet rather than because the eave is long. On a short borough gutter it has to sit low. On a township run it has to survive an oak drop without becoming the thing that dams the outlet. He fits it only where the metal and the fascia passed. Bristol Wharf is the landmark at the river. The decision is made at the hanger, one run at a time.`,
+      `The mesh for the runs he keeps is stainless micro-mesh, used here because the mat is fine and wet rather than because the eave is long. On a short borough gutter it has to sit low. On a township run it has to survive an oak drop without becoming the thing that dams the outlet. He fits it only where the metal and the fascia passed. Bristol Wharf is the landmark at the river. The decision is made at the hanger, one run at a time.`,
       `Older borough leaders sometimes turn into the wall or into a boot that was added when the sidewalk was replaced. He follows them. If the turn holds water, the turn is rebuilt as a repair and the mesh stays off until that path is open. Township oaks over a longer front do a different kind of damage: weight in the middle of the run, a slow sag, a stain on the fascia that looks minor until the hanger is loose in his hand. Both show up in Bucks County. They are not the same line on the estimate.`,
     ],
   },
@@ -145,7 +145,7 @@ export const paGuardPages = {
       `Ardmore is the next town center east on Lancaster Avenue, denser, closer to a downtown, houses nearer the sidewalk. Villanova is west, the campus and the lots around it, still large trees and still Main Line scale. Haverford sits between, college grounds and residential streets under the same oaks. Narberth is the borough down the hill, smaller lots, eaves closer to the walk, a shorter gutter than a house set back toward Harriton. A Bryn Mawr inspection can share a day with one of those drives. It cannot share a footage. The stone house with four miters is its own scope.`,
       `The shop in Cherry Hill is about 40 minutes toward the Main Line. He spends the time on the roof once he arrives, not on a package that pretends these eaves match. Acorns and maple samaras roll to the outlets all through the warm months, and the fall leaf load lands on top of whatever the outlet did not pass. On a complex roof the outlet that fails is often the one in a corner, under a valley, where grit and seed meet. He opens that corner. If the seam there has been staining the stone, the seam is repaired or the section is replaced before a cover goes on. The stain is the evidence. Mesh over an open seam keeps the leaves out and lets the water into the wall.`,
       `Soft fascia gets the same order. If the board will not hold the hanger, the board is replaced and the gutter rehung. Then, and only on that sound metal, a guard is a real option. He writes it that way, repair items first, after he has seen the wall and the roof. The install is his. On a house where the ladder has to land in a planted bed or on a stone terrace, the person who chose the set should be the person who comes back. A Main Line eave is a poor place to reinterpret someone else's sketch.`,
-      `The low stainless cover he uses when the gutter earns it is LeafBlaster Pro. It has to stay quiet against the eave. A tall cap fights the cornice on these houses and still fails if the pitch behind it is wrong. The mesh is for leaves, acorns, and samaras on a trough that already drains. He will walk the downspouts with the owner before he leaves the install, including the leader that disappears behind a shrub on the side the street never shows.`,
+      `When the gutter earns it, he uses a low stainless micro-mesh cover. It has to stay quiet against the eave. A tall cap fights the cornice on these houses and still fails if the pitch behind it is wrong. The mesh is for leaves, acorns, and samaras on a trough that already drains. He will walk the downspouts with the owner before he leaves the install, including the leader that disappears behind a shrub on the side the street never shows.`,
       `Harriton-side lots and Montgomery Avenue houses can both be 19010 and still differ in access and in how many generations of gutter metal are on the same facade. One elevation may be a careful replacement. The next may be an older run with a patched miter over the library addition. Alex notes them separately. Overflow that stains stone is easy to miss from Lancaster Avenue and obvious once you are at the wall with the ladder. That wall is part of the inspection, and the estimate names it.`,
     ],
   },
@@ -157,7 +157,7 @@ export const paGuardPages = {
       `A row gutter fails when a hanger lets go and the pitch reverses. Water runs back toward the wall, the outlet starves, and the brick stains under a trough that still looks attached. A multi-gable house fails at the miter under the valley, where shingle grit and oak leaves pack a corner the owner cannot see from the driveway. Alex treats the hardware as different because it is. Borough spikes and hidden hangers on the later houses do not get one sentence in the notes. Zip code 19335 covers the borough and the close-in streets. East Caln and Lancaster Avenue each get a written estimate from the ladder on that house, rather than from the zip.`,
       `Downingtown is about 55 minutes out US-30, Lancaster Avenue, from the Exton side of a drive that starts in Cherry Hill. Exton and West Whiteland are what he drives through: township houses, malls, valleys of their own. West Chester is the county seat off to the southeast, Gay Street rows and longer township eaves. Thorndale is the next community west, a mix of roadside blocks and newer houses. Uwchlan is north, Lionville's township lots. They are the surrounding map. A Downingtown row is quoted as a Downingtown row. Coming in on Lancaster Avenue is the route, not a reason to blend the towns.`,
       `He re-pitches a reversed borough run, checks the outlet, and only then considers a guard. Water that runs backward never meets the mesh in a useful way. It leaves at the high end, behind the fascia, which is how a short eave rots a board that looked painted from the sidewalk. If the fascia will not hold a spike, the board is replaced first. On the newer houses, a valley that dumps behind the gutter is a metal repair. Covering that corner seals the leaves in and leaves the leak. The written order is repair, then mesh, and he writes it while he is up there.`,
-      `Where a run is worth keeping, the micro-mesh he puts on is LeafBlaster Pro. Multi-gable roofs outside downtown shed shingle grit along with the leaves, and a coarse cover lets that grit silt the corner. Borough rows get it only on aluminum that is back in slope. He installs it himself. The short eave over a Lancaster Avenue sidewalk and the valley over an East Caln family room are both his notes, and they should be his install, because the corner details are the job.`,
+      `Where a run is worth keeping, he puts on stainless micro-mesh. Multi-gable roofs outside downtown shed shingle grit along with the leaves, and a coarse cover lets that grit silt the corner. Borough rows get it only on aluminum that is back in slope. He installs it himself. The short eave over a Lancaster Avenue sidewalk and the valley over an East Caln family room are both his notes, and they should be his install, because the corner details are the job.`,
       `Kerr Park and the creek explain the damp. Debris that lands in an open gutter here stays wet longer than it would on a high, windy lot. Wet oak leaves mat. Maple debris mats with them. A gutter that was cleaned in spring can be heavy by the time the long leaf season peaks, especially on the north side of a row where the sun does not dry the trough. The outlet either passes water or it does not, and he checks with the leader open.`,
       `Streets along the Brandywine include houses that face the water and houses that only face the trees. Both can have a rear gutter nobody has been on in years. Alex includes the rear run. On a borough lot it may be a short piece over a kitchen. On an East Caln house it may be the eave that takes the woods. The estimate splits them if their condition splits. Downingtown looks like one town from US-30. The roofs divide into the old street and the newer gables, and the sheet should show which one he climbed.`,
       `Thorndale-side blocks add one more variation: houses that are neither a downtown row nor a full new development, with gutters that have been extended once already. An extension is a place the slope often breaks. He checks it. If the added piece pitches toward the joint instead of toward the outlet, that piece is corrected before any cover is discussed. Chester County has plenty of aluminum worth keeping. It also has joints that were made to stop a leak and became the leak. He would rather find those on the inspection than cover them.`,
@@ -172,7 +172,7 @@ export const paGuardPages = {
       `Zip code 19064 is the township's number. It includes split-levels with a gutter over the bedroom wing that you cannot see from the driveway, and colonials with a long front under a shade oak. He measures both when both are there. A mall-side house and a house toward Nether Providence can share the zip and not the tree load. Nether Providence's lots are the direction of older, larger trees and a bit more yard. The pike-front blocks are tighter. The estimate says which one he was on.`,
       `Media is the county seat a short way up the road, a borough of short eaves, brick walks, and window wells. Morton is the small borough at the edge, compact houses, little spare access. Drexel Hill lies toward the city, twins and narrower yards. Swarthmore is the college borough, a canopy over older houses on a hill. Springfield's split-levels are the township between those places. A quote here is about upper runs and side yards. It is not a Media borough quote and not a twin quote from closer to Cobbs Creek.`,
       `From the Cherry Hill shop the drive is about 30 minutes, I-95 to US-1, and US-1 is Baltimore Pike by the time it is the spine of this township. He is in the habit of using the pike and then getting off it. The inspection is the house: fascia, pitch, the downspout at the low end of the upper run. Soft fascia under a stain means the board is opened up and replaced if it will not hold. Mesh does not dry out rotten wood. The written estimate lists that board, then the guard, in that order, after he has stood on the roof.`,
-      `When the upper aluminum is sound and the outlet is open, that hard-to-reach run is a fair place for LeafBlaster Pro. Stainless micro-mesh, so the shade-tree drop stays on the shingles instead of becoming a twice-a-year ladder in a three-foot side yard. He installs it himself, which matters on these lots because the ladder set is half the work. A colonial front that is easy and an upper rear that is not get different care, and both are on the sheet if both need it.`,
+      `When the upper aluminum is sound and the outlet is open, that hard-to-reach run is a fair place for micro-mesh gutter guards. Stainless micro-mesh, so the shade-tree drop stays on the shingles instead of becoming a twice-a-year ladder in a three-foot side yard. He installs it himself, which matters on these lots because the ladder set is half the work. A colonial front that is easy and an upper rear that is not get different care, and both are on the sheet if both need it.`,
       `Maple debris packs the same outlets the oaks load, especially in the corners of split-level roofs where two heights meet. That joint is a place water sneaks behind a gutter that looks continuous from the lawn. He checks the joint by hand. Springfield Mall can be fully lit and the side elevation of a nearby house can still be quietly overflowing into a bedroom-wing gutter. Delaware County's version of this township is residential behind the commercial pike. The residential part is the job, one split-level or colonial at a time, with the access written down so the install fits the yard that is actually there.`,
       `A colonial near the mall can show a long front gutter full of oak leaves and a garage-wing gutter the driveway hides. Saxer Avenue is quieter, and the constraint there is the side yard: a fence, a condenser, a neighbor's shrub, and an upper run that has to be reached through that gap. Shade maples drop into both heights of a split-level on those streets. When the upper fascia is stained and the lower front is sound, Alex writes the upper wing as its own line and repairs that board before any cover is discussed. The mall is a way to give the cross street. The ladder goes up the side the mall never shows, on the township lots that sit between the pike and Nether Providence.`,
     ],
@@ -185,7 +185,7 @@ export const paGuardPages = {
       `An Abington Township roof and an Upper Moreland Township roof are both Willow Grove, and they are separate climbs. ZIP code 19090 covers the CDP. It does not make the two townships one gutter. He writes the address he is on, after he has checked the hangers, the pitch, and the outlets.`,
       `Naval Air Station Joint Reserve Base Willow Grove sat northwest of the CDP in Horsham Township. In September 2011 it became Horsham Air National Guard Station. Horsham is the neighboring township for that landmark. Hatboro is the borough named in the local history, the place British troops marched toward after passing through Willow Grove on the way to the Battle of Crooked Billet. A Horsham estimate is not a Willow Grove estimate, and a Hatboro estimate is not either.`,
       `Willow Grove station is the stop on SEPTA Regional Rail's Warminster Line. The mall is the transit hub for the SEPTA buses that serve the community. People use the station and the mall to give directions. The notes he leaves are from the eave. Jefferson Health-Willow Grove is another pin on the map, a health center in the CDP, not a roof.`,
-      `Gutter cleaning and gutter repair stay separate from the guard. If a trough has to be opened before the metal can be seen, or a section has to be rehung so the water can leave, that work is on the estimate before any mesh. LeafBlaster Pro micro-mesh is for the runs that can carry water. He installs what he writes. The mall and the old park place the community. They do not place the hanger.`,
+      `Gutter cleaning and gutter repair stay separate from the guard. If a trough has to be opened before the metal can be seen, or a section has to be rehung so the water can leave, that work is on the estimate before any mesh. Stainless micro-mesh is for the runs that can carry water. He installs what he writes. The mall and the old park place the community. They do not place the hanger.`,
       `The estimate is free, on site, and written down before work is scheduled. Call 856-874-6640. Abington Township and Upper Moreland Township each get their own sheet when the houses are in those parts of Willow Grove. Horsham and Hatboro stay neighbors.`,
     ],
     faqs: [
@@ -199,7 +199,7 @@ export const paGuardPages = {
       },
       {
         q: "Can you clean or repair gutters in Willow Grove before installing guards?",
-        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. LeafBlaster Pro micro-mesh goes on the runs that can carry water. Call 856-874-6640.",
+        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. Stainless micro-mesh goes on the runs that can carry water. Call 856-874-6640.",
       },
     ],
   },
@@ -212,7 +212,7 @@ export const paGuardPages = {
       `Morrisville is downstream, the borough at the bridges, older and tighter, a river-crossing town rather than a canal village. Newtown is inland, a borough center with township development around it, its own main street and its own trees. Washington Crossing is the north end, the park and the houses along the river road, lots set in woods. Levittown lies the other way, Cape Cods and ranchers in named sections, low eaves and pin oaks, a planned 1950s landscape. A Lower Makefield house set back in maples is not a Levitt cape, and a Main Street borough roof is not a Morrisville block. The neighbors explain the map. Each roof keeps its own measurement.`,
       `Yardley is about 45 minutes up I-295 from Cherry Hill, toward the Delaware. The canal is the landmark when he arrives in the borough. The trees are the landmark on the township lots. Neither one is the inspection. He looks at whether the older eave is still spiked into wood or has been refaced, and whether the larger house has a rear gutter under the canopy that the front gutter does not see. Samaras from the maples pack those outlets in late spring. Oak leaves pack them again in the fall. A gutter that was only cleaned for one of those seasons is half the story.`,
       `The written estimate follows that look. Lower Makefield setbacks and a Main Street roof are different climbs, and 19067 does not make them one measurement. He installs the job himself afterward. On a borough street the ladder shares a narrow margin with the sidewalk and the canal-side grade. On a township lot the ladder may stand in a bed under a large oak, and the downspout may run a long way to daylight. Those are reasons for the installer and the inspector to be the same person.`,
-      `Samaras are also why the mesh, when the fascia and the gutter have passed, is LeafBlaster Pro. A cover that only stops big oak leaves lets the maple seed through, and the seed is what silts a Lower Makefield outlet that looked clear in March. Stainless micro-mesh goes on the sound runs after the board is confirmed, on borough eaves and on the set-back houses alike, fitted to the metal that is actually there. He does not use it to avoid replacing a soft fascia along the canal. The Delaware Canal and Main Street can orient the visit. The screw either bites the wood or it does not, and that test happens before the guard is on the estimate.`,
+      `Samaras are also why the mesh, when the fascia and the gutter have passed, is stainless micro-mesh. A cover that only stops big oak leaves lets the maple seed through, and the seed is what silts a Lower Makefield outlet that looked clear in March. Stainless micro-mesh goes on the sound runs after the board is confirmed, on borough eaves and on the set-back houses alike, fitted to the metal that is actually there. He does not use it to avoid replacing a soft fascia along the canal. The Delaware Canal and Main Street can orient the visit. The screw either bites the wood or it does not, and that test happens before the guard is on the estimate.`,
     ],
   },
 
@@ -220,7 +220,7 @@ export const paGuardPages = {
     lead: "The Lehigh County seat: Center City on Hamilton Street and 7th Street, the West End, Old Allentown, and Cedar Crest.",
     paragraphs: [
       `Allentown is the county seat of Lehigh County. The Lehigh River and Little Lehigh Creek orient the city, and the houses sit in Center City, along Hamilton Street and 7th Street, in the West End, in Old Allentown, and out at Cedar Crest. Alex does not quote the city as one roof. He quotes the house after he has been on its gutters. A Center City eave and a West End eave are both Allentown, and they are not the same measurement.`,
-      `Allentown has a large stock of historic homes. Old Allentown and the blocks along Hamilton Street and 7th Street are part of that stock, and so are houses in the West End and at Cedar Crest. On a historic house the first question is the gutter already on it: whether the hangers still hold, whether each run reaches an outlet, and whether a corner has opened. If the metal needs repair, the repair is written first. LeafBlaster Pro micro-mesh is for the runs that can carry water. A cover is not a substitute for a gutter that has left the house.`,
+      `Allentown has a large stock of historic homes. Old Allentown and the blocks along Hamilton Street and 7th Street are part of that stock, and so are houses in the West End and at Cedar Crest. On a historic house the first question is the gutter already on it: whether the hangers still hold, whether each run reaches an outlet, and whether a corner has opened. If the metal needs repair, the repair is written first. Stainless micro-mesh is for the runs that can carry water. A cover is not a substitute for a gutter that has left the house.`,
       `Muhlenberg College, Trexler Park, and the Lehigh Parkway are how people say which side of the city they mean. The Lehigh River and Little Lehigh Creek are the other pins. Alex uses them to find the street. The notes he leaves are from the eave. A house near the college and a house in the West End get separate sheets, filled in on the property, with the corners that were repaired listed apart from the corners that were covered.`,
       `Gutter cleaning and gutter repair stay separate from the guard. If a trough has to be opened before the metal can be seen, or a section has to be rehung so the water can leave, that work is on the estimate before any mesh. He installs what he writes. The guard conversation starts only on the runs that are sound. The written scope names both, so a historic house in Old Allentown is not given a cover over a corner that still needs metal.`,
       `Cedar Crest and the West End can share an afternoon and still differ at the outlet. He opens the leaders, checks the hangers, and writes what he finds. Hamilton Street and 7th Street are Center City directions, not a footage he copies onto the next block. The county seat is how Allentown is known. The gutter is the one on the address he climbed, between the Lehigh River and Little Lehigh Creek.`,
@@ -229,7 +229,7 @@ export const paGuardPages = {
     faqs: [
       {
         q: "Do you install gutter guards on historic homes in Allentown?",
-        a: "Yes. Allentown has a large stock of historic homes, including houses in Old Allentown, Center City along Hamilton Street and 7th Street, the West End, and Cedar Crest. Alex inspects the gutters on that house and writes the estimate before LeafBlaster Pro micro-mesh goes on. Call 856-874-6640.",
+        a: "Yes. Allentown has a large stock of historic homes, including houses in Old Allentown, Center City along Hamilton Street and 7th Street, the West End, and Cedar Crest. Alex inspects the gutters on that house and writes the estimate before stainless micro-mesh goes on. Call 856-874-6640.",
       },
       {
         q: "Which parts of Allentown do you cover?",
@@ -247,7 +247,7 @@ export const paGuardPages = {
     paragraphs: [
       `Lancaster is the county seat of Lancaster County. Penn Square and Central Market are the center people name, and the houses around them are the work. Franklin & Marshall College, Buchanan Park, Wheatland, and the Conestoga River are the other pins. Alex uses them to arrive. The sheet he leaves is filled in on the roof, after he has walked the gutters on that house, not from the square.`,
       `A house off Penn Square and a house at Wheatland do not share a gutter. Central Market can orient a caller, and the eave near it is still its own run, with its own outlets and its own hangers. Buchanan Park and the Conestoga River place other parts of the city the same way. He writes the address he climbed. Franklin & Marshall College is a landmark for that side of Lancaster. It is not a measurement he copies onto the next street.`,
-      `The inspection is the metal that is there. Hangers, the pitch toward the outlet, and any corner that has opened. If a section has to be repaired or rehung before it can carry water, that repair is the first line. LeafBlaster Pro micro-mesh follows on the runs that are sound. He will not cover a corner that still leaks and call the corner protected. The written scope separates the repair from the guard.`,
+      `The inspection is the metal that is there. Hangers, the pitch toward the outlet, and any corner that has opened. If a section has to be repaired or rehung before it can carry water, that repair is the first line. Stainless micro-mesh follows on the runs that are sound. He will not cover a corner that still leaks and call the corner protected. The written scope separates the repair from the guard.`,
       `Gutter cleaning is its own line when the trough has to be opened before anyone can see the metal. Gutter repair is its own line when the gutter itself is the problem. Both are quoted in writing after the visit. The guard is quoted for the runs that can take it. Penn Square, Central Market, Wheatland, and Buchanan Park do not collapse into one Lancaster number.`,
       `He installs what he writes. On a house near the Conestoga River the downspout still has to reach daylight, and he traces it. On a house near Franklin & Marshall the same rule holds: the outlet is part of the inspection, not a detail added later. The county seat is the city. The gutter is the one on the property.`,
       `The estimate is free and written on site. Call 856-874-6640. Central Market and Penn Square are easy to point at. The leader at the back of the house gets the same look as the front, before any mesh is discussed. Wheatland and Buchanan Park are part of the same city and still their own roofs.`,
@@ -263,7 +263,7 @@ export const paGuardPages = {
       },
       {
         q: "Can you clean or repair gutters in Lancaster before a guard goes on?",
-        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. LeafBlaster Pro micro-mesh is installed on the runs that can carry water. Call 856-874-6640.",
+        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. Stainless micro-mesh is installed on the runs that can carry water. Call 856-874-6640.",
       },
     ],
   },
@@ -273,7 +273,7 @@ export const paGuardPages = {
     paragraphs: [
       `Harrisburg is the capital of Pennsylvania and the county seat of Dauphin County. The city sits on the east bank of the Susquehanna. The State Capitol, the PA Farm Show Complex, City Island, Reservoir Park, and Italian Lake are the landmarks. Midtown and Uptown are the residential parts of that map. Alex uses the landmarks to find the house. The estimate comes from the gutters on that house.`,
       `City Island sits in the river, across from the east-bank streets. It is a landmark, not a roof quoted from the opposite shore. A Midtown house and an Uptown house are both Harrisburg, and they are separate climbs. Reservoir Park and Italian Lake place the park side of the city. The State Capitol and the PA Farm Show Complex place the civic side. None of those buildings is the gutter. The gutter is on the house he was called about.`,
-      `He looks at hangers, pitch, and outlets before he talks about a cover. If a run has to be repaired so water can leave, the repair is written first. LeafBlaster Pro micro-mesh goes on the runs that are whole. A cover over a failed corner hides the leak. The written scope names the corners that were repaired and the corners that were covered, separately, for that east-bank address.`,
+      `He looks at hangers, pitch, and outlets before he talks about a cover. If a run has to be repaired so water can leave, the repair is written first. Stainless micro-mesh goes on the runs that are whole. A cover over a failed corner hides the leak. The written scope names the corners that were repaired and the corners that were covered, separately, for that east-bank address.`,
       `Gutter cleaning and gutter repair are quoted when the gutters need that work before a guard makes sense. Both are written down after he sees the house. Midtown and Uptown do not share a price because they share a city. The Susquehanna, City Island, and the capitol tell you where Harrisburg is. They do not tell you the condition of one downspout.`,
       `He installs the work himself, from the notes he wrote on the roof. Reservoir Park and Italian Lake can be the way a caller describes the neighborhood. The ladder still goes up at the house. The PA Farm Show Complex and the State Capitol stay landmarks. The sheet stays specific to the eave, in Midtown, in Uptown, or on the east-bank street the address names.`,
       `The estimate is free, on site, and written down before any work is scheduled. Call 856-874-6640. Harrisburg is the capital and the Dauphin County seat. The visit is one house on the east bank of the Susquehanna.`,
@@ -289,7 +289,7 @@ export const paGuardPages = {
       },
       {
         q: "Can you clean or repair gutters in Harrisburg before installing guards?",
-        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. LeafBlaster Pro micro-mesh goes on the runs that can carry water. Call 856-874-6640.",
+        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. Stainless micro-mesh goes on the runs that can carry water. Call 856-874-6640.",
       },
     ],
   },
@@ -299,7 +299,7 @@ export const paGuardPages = {
       `Collegeville is a borough in Montgomery County on Perkiomen Creek. Ursinus College is in the borough. It opened in 1869 on the land of the Freeland Seminary of Perkiomen Bridge. The Perkiomen Bridge and the Perkiomen Bridge Hotel are listed on the National Register of Historic Places. The older names for this place are Perkiomen Bridge, the first post office, and Freeland, the village around the seminary. Alex uses those names to understand which part of the borough a caller means. He quotes the house after he has been on its gutters.`,
       `The railroad station was named Collegeville to settle a dispute between the Perkiomen Bridge name and the Freeland name. The station sat closer to Pennsylvania Female College, near present-day Glenwood Avenue, than to either of those. Pennsylvania Female College closed in 1880. The name Collegeville was already in use before Ursinus opened. A house by the bridge, a house in the old Freeland village, and a house near Glenwood Avenue and the college are three roofs. ZIP codes 19426 and 19473 do not collapse them into one figure.`,
       `Royersford is the neighboring place named with Collegeville's schools: Holy Cross Regional Catholic School was formed from St. Eleanor in Collegeville and Sacred Heart in Royersford, and Pope John Paul II High School is in Royersford. A Collegeville gutter is quoted in Collegeville. It is not a Royersford note with the borough name changed.`,
-      `He looks at hangers, pitch, and outlets before he talks about a cover. If a run has to be repaired so water can leave, the repair is written first. LeafBlaster Pro micro-mesh goes on the runs that are whole. Gutter cleaning is quoted when the trough has to be opened first. Gutter repair is quoted when the metal itself is the problem. The Perkiomen Bridge can orient the visit. It is not the eave.`,
+      `He looks at hangers, pitch, and outlets before he talks about a cover. If a run has to be repaired so water can leave, the repair is written first. Stainless micro-mesh goes on the runs that are whole. Gutter cleaning is quoted when the trough has to be opened first. Gutter repair is quoted when the metal itself is the problem. The Perkiomen Bridge can orient the visit. It is not the eave.`,
       `He installs what the sheet says. Ursinus College places one side of the borough. The creek and the bridge place the other. The downspout still has to reach daylight on the address he climbed, and he traces it. Freeland and Perkiomen Bridge are the same modern borough and still not the same measurement when the houses differ.`,
       `The estimate is free and written on site. Call 856-874-6640. Collegeville stays a Montgomery County borough on Perkiomen Creek. Royersford stays the neighbor.`,
     ],
@@ -314,7 +314,7 @@ export const paGuardPages = {
       },
       {
         q: "Can you clean or repair gutters in Collegeville before a guard goes on?",
-        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. LeafBlaster Pro micro-mesh is installed on the runs that can carry water. Call 856-874-6640.",
+        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. Stainless micro-mesh is installed on the runs that can carry water. Call 856-874-6640.",
       },
     ],
   },
@@ -324,7 +324,7 @@ export const paGuardPages = {
       `Furlong is an unincorporated community in Bucks County. It sits at the intersection of Pennsylvania Route 263 and Edison-Furlong Road, also called Forest Grove Road, on the border of Buckingham Township and Doylestown Township. That intersection is the whole description the place has. Alex does not invent a downtown for it. He finds the corner, then he finds the house, and the estimate comes from the gutters on that house.`,
       `One side of the corner is Buckingham Township. The other side is Doylestown Township. ZIP code 18925 is the postal code for the community. A house on the Buckingham side and a house on the Doylestown Township side can share the Furlong name and still be different roofs. He writes the side he climbed. He does not average the intersection.`,
       `Doylestown the borough is a separate place with its own streets, even though Doylestown Township is on this border. A Furlong estimate is not a borough figure carried out to the township line. Buckingham is not given a Furlong measurement either. The neighbors explain the map. The gutter is the one on the address.`,
-      `He checks pitch, outlets, and whether the metal still holds to the house. If a section needs repair before it can drain, the repair is written first. LeafBlaster Pro micro-mesh is installed on the runs that are sound. Gutter cleaning and gutter repair are quoted when the existing gutters need that work first. A guard on a trough that cannot empty is a lid.`,
+      `He checks pitch, outlets, and whether the metal still holds to the house. If a section needs repair before it can drain, the repair is written first. Stainless micro-mesh is installed on the runs that are sound. Gutter cleaning and gutter repair are quoted when the existing gutters need that work first. A guard on a trough that cannot empty is a lid.`,
       `On a community this small, the ladder and the downspout landing are decided by the person who saw them. He installs what the sheet says. Route 263, Edison-Furlong Road, and Forest Grove Road are the directions. They are not a footage he copies onto the next property across the township line.`,
       `The estimate is free and written on site. Call 856-874-6640. Furlong stays the Bucks County corner between Buckingham Township and Doylestown Township, each with a roof of its own.`,
     ],
@@ -350,7 +350,7 @@ export const paGuardPages = {
       `Centre Square is the town square in the downtown neighborhood. The Soldiers' and Sailors' Monument stands there, and the Peace Candle is assembled on that monument for the Christmas season. The State Theatre Center for the Arts and the Sigal Museum are in the city. The Karl Stirner Arts Trail is the named trail. The Northampton Street Bridge and the Easton-Phillipsburg Toll Bridge connect Easton and Phillipsburg. He uses those landmarks to find the street. The notes are from the eave.`,
       `The South Side was a separate borough until 1898. It is Easton now, and it is still its own climb from College Hill. A Downtown house at the confluence and a West Ward house are both the city. They get separate sheets. ZIP codes 18040 and 18042 through 18045 cover the city. A ZIP does not tell him the condition of one downspout.`,
       `Wilson, West Easton, and Glendon are boroughs directly adjacent to the city. Forks Township, Palmer Township, and Williams Township are the townships in the greater Easton area, along with those boroughs. Phillipsburg is across the Delaware. A house in any of them is not given an Easton measurement because the bridge is close. He writes the address he climbed.`,
-      `If the gutters need repair before they can drain, the repair is written first. LeafBlaster Pro micro-mesh goes on the runs that are whole. Gutter cleaning and gutter repair are quoted when that work has to come first. The Downtown Historic District sits on the north bank of the Lehigh and the west bank of the Delaware. The district places Downtown. It does not replace a look at the hangers.`,
+      `If the gutters need repair before they can drain, the repair is written first. Stainless micro-mesh goes on the runs that are whole. Gutter cleaning and gutter repair are quoted when that work has to come first. The Downtown Historic District sits on the north bank of the Lehigh and the west bank of the Delaware. The district places Downtown. It does not replace a look at the hangers.`,
       `He installs what he writes. The estimate is free, on site, and written down before work is scheduled. Call 856-874-6640. Easton is the Northampton County seat. College Hill, Downtown, the South Side, and the West Ward each keep their own roof.`,
     ],
     faqs: [
@@ -364,7 +364,7 @@ export const paGuardPages = {
       },
       {
         q: "Can you clean or repair gutters in Easton before a guard goes on?",
-        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. LeafBlaster Pro micro-mesh goes on the runs that can carry water. Call 856-874-6640.",
+        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. Stainless micro-mesh goes on the runs that can carry water. Call 856-874-6640.",
       },
     ],
   },
@@ -374,7 +374,7 @@ export const paGuardPages = {
       `Coatesville is the only city in Chester County. It stands on the West Branch of the Brandywine River and spans U.S. Route 30. The Brandywine Iron Works and Nail Factory, later known as Lukens, is the steel mill here, owned and operated by Cleveland-Cliffs. The city's Historic District holds the National Iron & Steel Heritage Museum, which documents that iron and steel history. Alex uses the river, the mill, and the museum to understand which part of the city a caller means. The estimate is the house.`,
       `Ash Park is the recreational park in the heart of the city. Abdala Park is in the eastern part. A house by Ash Park and a house in the Historic District are both Coatesville, and they are not the same measurement. ZIP code 19320 is the city's postal code. It does not make those roofs match. He walks the gutters on the address and writes what he finds: hangers, pitch, and any corner that has opened.`,
       `The West Branch Brandywine orients the city the way U.S. Route 30 does. Neither one is a gutter. The steel mill is a landmark for the industrial side of town. He does not quote the mill. He quotes the residential eave he was asked to see, and he keeps the Historic District on its own sheet when that is the block.`,
-      `Repair comes before a cover. If a section has to be rehung so the water can leave, that repair is the first line. LeafBlaster Pro micro-mesh follows on the runs that are sound. Gutter cleaning is its own line when the trough has to be opened before anyone can see the metal. Gutter repair is its own line when the gutter itself is the problem. He will not cover a corner that still leaks and call the corner protected.`,
+      `Repair comes before a cover. If a section has to be rehung so the water can leave, that repair is the first line. Stainless micro-mesh follows on the runs that are sound. Gutter cleaning is its own line when the trough has to be opened before anyone can see the metal. Gutter repair is its own line when the gutter itself is the problem. He will not cover a corner that still leaks and call the corner protected.`,
       `He installs what he writes. Ash Park and Abdala Park can be the way someone describes the neighborhood. The ladder still goes up at the house. The outlet is part of the inspection, traced to daylight, on the Brandywine side of the conversation and on the east side alike.`,
       `The estimate is free, on site, and written down before work is scheduled. Call 856-874-6640. Coatesville stays Chester County's only city, on the West Branch of the Brandywine. The visit is one house in that city.`,
     ],
@@ -389,7 +389,7 @@ export const paGuardPages = {
       },
       {
         q: "Can you clean or repair gutters in Coatesville before installing guards?",
-        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. LeafBlaster Pro micro-mesh goes on the runs that can carry water. Call 856-874-6640.",
+        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. Stainless micro-mesh goes on the runs that can carry water. Call 856-874-6640.",
       },
     ],
   },
@@ -399,7 +399,7 @@ export const paGuardPages = {
       `Wyomissing is a borough in Berks County, adjacent to Reading. The northeastern line with Reading is Tulpehocken Creek and a small portion of the Schuylkill River. Wyomissing Creek flows through the southern part of the borough toward the Schuylkill. West Reading is directly east. Shillington and Cumru Township are to the south. Spring Township is to the west and northwest. Bern Township is to the north. Alex uses the creeks and those borders to place a street. The gutter work is on the house inside the borough.`,
       `Wyomissing Hills merged into the borough in 2002. Berkshire Heights is the area north of the railroad tracts. Penn Avenue is the street people use when they are describing the center. The Berkshire Mall is in the borough. The Evans Grist Mill building still stands at the corner of Old Mill Road and Old Wyomissing Road. Those are different parts of one borough. A Wyomissing Hills house and a Berkshire Heights house get separate sheets. ZIP code 19610 does not make them one eave.`,
       `Reading, West Reading, and Shillington are neighbors with their own roofs. So are the communities just outside the west side of the borough: Montrose Manor, Lincoln Park, West Wyomissing, West Lawn, Whitfield, and Colony Park, and Greenfields in Bern Township to the north. He does not copy a Wyomissing note onto those addresses. The borough line is the line.`,
-      `He looks at hangers, the pitch toward the outlet, and any corner that has opened. If a section has to be repaired or rehung before it can carry water, that repair is the first line. LeafBlaster Pro micro-mesh follows on the runs that are sound. Gutter cleaning and gutter repair are quoted when the gutters need that work first. Penn Avenue and the mall can orient a visit. They are not the inspection.`,
+      `He looks at hangers, the pitch toward the outlet, and any corner that has opened. If a section has to be repaired or rehung before it can carry water, that repair is the first line. Stainless micro-mesh follows on the runs that are sound. Gutter cleaning and gutter repair are quoted when the gutters need that work first. Penn Avenue and the mall can orient a visit. They are not the inspection.`,
       `He installs what he writes. On a house near Wyomissing Creek the downspout still has to reach daylight, and he traces it. On a house near the Tulpehocken line with Reading, the same rule holds. The Schuylkill is the river at the edge of that boundary. The sheet stays specific to the eave, in Wyomissing Hills, in Berkshire Heights, or on the Penn Avenue side the address names.`,
       `The estimate is free, on site, and written down before work is scheduled. Call 856-874-6640. Wyomissing stays the Berks County borough next to Reading. The visit is one house between the creeks.`,
     ],
@@ -414,7 +414,7 @@ export const paGuardPages = {
       },
       {
         q: "Can you clean or repair gutters in Wyomissing before a guard goes on?",
-        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. LeafBlaster Pro micro-mesh goes on the runs that can carry water. Call 856-874-6640.",
+        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. Stainless micro-mesh goes on the runs that can carry water. Call 856-874-6640.",
       },
     ],
   },
@@ -423,7 +423,7 @@ export const paGuardPages = {
     paragraphs: [
       `Haverford Township is a home-rule township in Delaware County, officially the Township of Haverford, named for Haverfordwest in Wales. Havertown lies wholly inside the township. Portions of Haverford, Ardmore, Wynnewood, Bryn Mawr, and Drexel Hill cross the line or sit inside it. Brookline Boulevard is the commercial spine people use for directions. A Havertown roof and a house on the Bryn Mawr side of the township are not the same measurement.`,
       `Cobbs Creek and Darby Creek are the waters. Merion Golf Club and Llanerch Country Club are the two clubs in the township. Bryn Mawr already has its own page for the village that straddles the county line. This page is the township, and the address decides which sheet gets written.`,
-      `He checks hangers and outlets before any cover. LeafBlaster Pro micro-mesh goes on the runs that can carry water. Gutter cleaning and gutter repair are quoted first when the metal needs that work. Call 856-874-6640.`,
+      `He checks hangers and outlets before any cover. Stainless micro-mesh goes on the runs that can carry water. Gutter cleaning and gutter repair are quoted first when the metal needs that work. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -445,7 +445,7 @@ export const paGuardPages = {
     paragraphs: [
       `Radnor Township is in Delaware County and is part of the Main Line. It was founded in the Welsh Tract. The original settlers were Welsh-speaking Quakers led by John Roberts, who had asked William Penn for land where they could conduct their affairs in Welsh. Wayne, Villanova, Garrett Hill, and Strafford are the communities. Strafford, Bryn Mawr, and Villanova are split across municipal lines, so a Radnor address is written as Radnor even when the neighbor uses the same village name.`,
       `Ithan Creek, Darby Creek, and Gulph Creek are the named waters, and the Schuylkill is the northern edge of this part of the Main Line. He does not copy a Tredyffrin note, where Valley Forge sits, onto a Garrett Hill house.`,
-      `The inspection is the roof. LeafBlaster Pro micro-mesh follows repairs that have to come first. Gutter cleaning and gutter repair are separate lines. Call 856-874-6640.`,
+      `The inspection is the roof. Stainless micro-mesh follows repairs that have to come first. Gutter cleaning and gutter repair are separate lines. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -467,7 +467,7 @@ export const paGuardPages = {
     paragraphs: [
       `Ridley Township is in Delaware County. The name comes from Ridley, Cheshire, where John Simcock, one of the original settlers, emigrated. The first court mention of Ridley is from 1684, when tax collectors were appointed. Folsom and Woodlyn are the census-designated places. Crum Lynne and Holmes are unincorporated communities, and portions of Morton and Secane sit inside the township as well.`,
       `During the Revolutionary War both the Continental Army and the British Army crossed the township. That is history, not a measurement. A Folsom house and a Holmes house still get separate sheets. Morton has neighbors in Springfield Township, which already has a page. He writes the Ridley address only.`,
-      `Hangers, pitch, and outlets come before any cover. LeafBlaster Pro micro-mesh is for the runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
+      `Hangers, pitch, and outlets come before any cover. Stainless micro-mesh is for the runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
     ],
     faqs: [
       {
@@ -489,7 +489,7 @@ export const paGuardPages = {
     paragraphs: [
       `Marple Township is in Delaware County and contains the census-designated place of Broomall. ZIP codes used here include 19008, and also 19064 and 19063. The township was settled in 1684. On Thomas Holme's 1687 map the spelling is Marple. An earlier spelling, Marpool, may have been an error. Settlers arrived on the ship Endeavor, which reached Pennsylvania by the Delaware River in September 1683. One of them was Thomas Massey.`,
       `Crum Creek and Darby Creek are the waters associated with this part of the county. Springfield Township, which already has a page, sits next door. A Broomall roof is not written as a Springfield roof, and a 19063 address in Marple is not the borough of Media.`,
-      `He looks at the house in Broomall or elsewhere in the township, then writes hangers and outlets. LeafBlaster Pro micro-mesh goes on sound runs. Gutter cleaning and gutter repair are separate quotes. Call 856-874-6640.`,
+      `He looks at the house in Broomall or elsewhere in the township, then writes hangers and outlets. Stainless micro-mesh goes on sound runs. Gutter cleaning and gutter repair are separate quotes. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -511,7 +511,7 @@ export const paGuardPages = {
     paragraphs: [
       `Tredyffrin Township is in eastern Chester County, established in 1707 after Welsh settlement in the Welsh Tract William Penn set aside in 1684. Chesterbrook, Strafford, Howellville, East Howellville, and portions of Paoli and Wayne are the communities. Part of Valley Forge National Historical Park is in the township, the ground where George Washington and the Continental Army encamped. Valley Creek is the named creek.`,
       `Wayne and Strafford also appear in Radnor Township next door. He writes the Tredyffrin side only when the address is in Tredyffrin. Paoli is not given a Chesterbrook measurement. The park places the northern end. It is not a roof.`,
-      `Repairs are written before mesh. LeafBlaster Pro micro-mesh is for runs that can carry water. Gutter cleaning and gutter repair are quoted when the gutters need that work first. Call 856-874-6640.`,
+      `Repairs are written before mesh. Stainless micro-mesh is for runs that can carry water. Gutter cleaning and gutter repair are quoted when the gutters need that work first. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -533,7 +533,7 @@ export const paGuardPages = {
     paragraphs: [
       `West Goshen Township is in Chester County. The Goshen lands were purchased from William Penn in 1681 as part of the Welsh tract of Westtown. Goshen and Westtown were separate townships by 1704. The borough of West Chester, formed in 1788, reduced Goshen. In 1817 the remainder was divided into East Goshen and West Goshen. ZIP code 19380 is the township's postal code. The headquarters of QVC is in West Goshen Township.`,
       `West Chester borough already has its own page, for Gay Street and the borough rows. This page is the township outside that borough line. East Goshen, with Goodwin Acres and the park on Paoli Pike, is the other half of the 1817 split and has its own page here. He does not reuse a borough estimate on a township roof.`,
-      `He inspects the address, then writes hangers and outlets. LeafBlaster Pro micro-mesh goes on the sound runs. Gutter cleaning and gutter repair stay separate. Call 856-874-6640.`,
+      `He inspects the address, then writes hangers and outlets. Stainless micro-mesh goes on the sound runs. Gutter cleaning and gutter repair stay separate. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -555,7 +555,7 @@ export const paGuardPages = {
     paragraphs: [
       `Uwchlan Township is in Chester County. The Welsh settlers called the hilly ground Uwchlan, meaning above the parish. David Lloyd, a friend of William Penn, sold lots from the land he owned. Lionville and Eagleview are the census-designated places. The Lionville Historic District and the Uwchlan Meetinghouse are on the National Register of Historic Places. Shamona Creek and Marsh Creek are the named waters. Marsh Creek Sixth Grade Center takes its name from the creek.`,
       `Exton, in West Whiteland Township, already has a page. Uwchlan is the next township, not a second Exton page. A Lionville house is not written as an Exton house. He uses the meetinghouse and Lionville as pins, then climbs the roof he was called about.`,
-      `LeafBlaster Pro micro-mesh is installed after any repair the gutter needs. Gutter cleaning and gutter repair are quoted on their own lines. Call 856-874-6640.`,
+      `Stainless micro-mesh is installed after any repair the gutter needs. Gutter cleaning and gutter repair are quoted on their own lines. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -577,7 +577,7 @@ export const paGuardPages = {
     paragraphs: [
       `East Goshen Township is in Chester County, the eastern half of the division made in 1817 when Goshen was split into East and West Goshen. Goodwin Acres, built in 1736, is the house the township article uses as its picture. The township owns a park on Paoli Pike. Facilities there include the Hicks Pavilion, sports fields, tennis courts, and a gazebo. Brandywine Creek is the named creek for this side of Chester County.`,
       `West Goshen, with the QVC headquarters, is the other half of that split and has its own page. West Chester borough is a third page. He does not carry a West Goshen note across the line onto a house by the Paoli Pike park.`,
-      `The park orients a caller. The gutter is on the house. He writes hangers and outlets, then LeafBlaster Pro micro-mesh only on runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are separate when they have to come first.`,
+      `The park orients a caller. The gutter is on the house. He writes hangers and outlets, then stainless micro-mesh only on runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are separate when they have to come first.`,
     ],
     faqs: [
       {
@@ -599,7 +599,7 @@ export const paGuardPages = {
     paragraphs: [
       `Lower Merion Township is in Montgomery County and is part of the Main Line. The name comes from Merioneth, the English form of the Welsh Meirionnydd. Welsh Quakers settled it in 1682 on the Welsh Tract William Penn granted. In 1713 the township took shape from that tract. Bala Cynwyd, Belmont Hills, Gladwyne, Merion Station, Wynnewood, Penn Valley, Penn Wynne, and Overbrook Hills are communities here. Ardmore, Bryn Mawr, Haverford, Rosemont, and Villanova cross into Delaware County as well.`,
       `Mill Creek and the Schuylkill River are the waters. Bryn Mawr already has its own page for the village. This page is the township, so a Gladwyne house is not written as a Bryn Mawr house, and a Bala Cynwyd house is not written as a Philadelphia house even where the city line is the next street.`,
-      `He climbs the address. LeafBlaster Pro micro-mesh follows any repair the gutter needs. Gutter cleaning and gutter repair are quoted separately. Call 856-874-6640.`,
+      `He climbs the address. Stainless micro-mesh follows any repair the gutter needs. Gutter cleaning and gutter repair are quoted separately. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -621,7 +621,7 @@ export const paGuardPages = {
     paragraphs: [
       `Abington Township is in Montgomery County, adjacent to Northeast Philadelphia. It was incorporated in 1704. Roslyn, Ardsley, McKinley, Rydal, Crestmont, and Noble are communities in the township. Glenside is shared with Cheltenham. The railroad reached the township in 1855, and Noble Station stands on the site of the 1873 station building. The township contains Willow Grove Park Mall. The Willow Grove census-designated place already has its own page because that place also sits in Upper Moreland. This page is the rest of Abington Township, written by the community name.`,
       `A Roslyn house and a Rydal house are not one footage because both are Abington. He does not paste a Willow Grove CDP note onto McKinley. Cheltenham, next door along Tookany Creek, has its own page.`,
-      `Hangers and outlets come first. LeafBlaster Pro micro-mesh goes on the runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are separate quotes when the metal needs that work.`,
+      `Hangers and outlets come first. Stainless micro-mesh goes on the runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are separate quotes when the metal needs that work.`,
     ],
     faqs: [
       {
@@ -643,7 +643,7 @@ export const paGuardPages = {
     paragraphs: [
       `Cheltenham Township is a home-rule township in the southeast corner of Montgomery County. It was founded in 1682. It borders Philadelphia to the south and east, Abington and Jenkintown to the north, and Springfield Township to the west. The communities include Cheltenham, Elkins Park, Melrose Park, La Mott, Laverock, Edge Hill, Cedarbrook, Glenside, and Wyncote. Arcadia University is a census-designated place in the township. Every one of those communities meets Philadelphia along Cheltenham Avenue.`,
       `Early mills used Tookany Creek. That creek is the water, not a claim about any one gutter. Glenside is also partly in Abington, which has its own page. A Wyncote house is not written as an Elkins Park house, and a La Mott house is not written as a Philadelphia house across Cheltenham Avenue.`,
-      `He inspects the address. LeafBlaster Pro micro-mesh follows repairs. Gutter cleaning and gutter repair are quoted when they have to come first. Call 856-874-6640.`,
+      `He inspects the address. Stainless micro-mesh follows repairs. Gutter cleaning and gutter repair are quoted when they have to come first. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -665,7 +665,7 @@ export const paGuardPages = {
     paragraphs: [
       `Horsham Township is a home-rule township in Montgomery County, incorporated in 1717 and governed by a home-rule charter since 1975. It is named for Horsham in West Sussex, England. The township is made up of the Horsham community, ZIP code 19044, and portions of the Hatboro, Ambler, Chalfont, and North Wales ZIP codes. Park Creek, Neshaminy Creek, Pennypack Creek, and the Wissahickon are the named waters in this part of the county.`,
       `Willow Grove's page already notes that Naval Air Station Joint Reserve Base Willow Grove stood in Horsham Township and became Horsham Air National Guard Station. That station places Horsham. It is not a Willow Grove census-designated-place measurement, and a house in the 19044 streets is not written as Hatboro borough.`,
-      `He writes the Horsham address after he has seen the hangers. LeafBlaster Pro micro-mesh goes on runs that can carry water. Call 856-874-6640. Gutter cleaning and gutter repair are separate when the gutters need that work.`,
+      `He writes the Horsham address after he has seen the hangers. Stainless micro-mesh goes on runs that can carry water. Call 856-874-6640. Gutter cleaning and gutter repair are separate when the gutters need that work.`,
     ],
     faqs: [
       {
@@ -687,7 +687,7 @@ export const paGuardPages = {
     paragraphs: [
       `This Middletown Township is the one in Bucks County, not Middletown, Delaware. It surrounds the boroughs of Langhorne, Langhorne Manor, Penndel, and Hulmeville. Much of the township beyond the southern end uses Langhorne as its mailing address. Core Creek Park is in the township. The Neshaminy Creek flows through the woods behind Neshaminy High School. Sesame Place is in the township. Styer's Orchards is the protected farm the township article names.`,
       `Many sections of Levittown are in the southern end. Levittown already has its own page for the named sections. This page is the township around Langhorne, Core Creek, and Sesame Place. He does not paste a Levittown section note onto a Langhorne-mailing house, and he does not treat Penndel borough as the township.`,
-      `The inspection is the address. LeafBlaster Pro micro-mesh follows repairs. Gutter cleaning and gutter repair are quoted first when needed. Call 856-874-6640.`,
+      `The inspection is the address. Stainless micro-mesh follows repairs. Gutter cleaning and gutter repair are quoted first when needed. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -709,7 +709,7 @@ export const paGuardPages = {
     paragraphs: [
       `Northampton Township is in Bucks County, incorporated in 1722 and named by English colonists for Northampton, the county town of Northamptonshire. It is not Easton and not Northampton County. The Neshaminy Creek forms the entire northeastern boundary and drains toward the Delaware. Richboro, Holland, Churchville, and Village Shires are the communities. Ivyland is listed with them. Little Neshaminy Creek, Iron Works Creek, and Pine Run are the smaller waters.`,
       `Warminster, next door, has Johnsville and its own page. He does not write a Richboro house as Warminster. The English namesake is a fact about the township. It is not a roof.`,
-      `He checks the gutters on the address. LeafBlaster Pro micro-mesh goes on runs that can carry water. Call 856-874-6640. Gutter cleaning and gutter repair are separate when they have to come first.`,
+      `He checks the gutters on the address. Stainless micro-mesh goes on runs that can carry water. Call 856-874-6640. Gutter cleaning and gutter repair are separate when they have to come first.`,
     ],
     faqs: [
       {
@@ -731,7 +731,7 @@ export const paGuardPages = {
     paragraphs: [
       `Falls Township is in Bucks County, chartered in 1692. Portions of Fairless Hills and Levittown are in the township. Morrisville and Tullytown were once part of it. Morrisville became a borough in 1804. Tullytown became a borough in 1891. Some Falls Township mail is called Morrisville or Yardley because of where the post offices sit. Fallsington is the settlement from the early colonial period that has been in continuous use. The Delaware River is the boundary water. Martins Creek and Scotts Creek are the smaller named creeks.`,
       `Levittown already has a page for the named sections. Bristol borough has a page for Radcliffe Street. This page is Falls Township: Fallsington, the Fairless Hills portion, and the township ground that is not those boroughs. He writes the address, not the post-office name.`,
-      `Repairs come before a cover. LeafBlaster Pro micro-mesh is for runs that drain. Gutter cleaning and gutter repair are quoted when needed. Call 856-874-6640.`,
+      `Repairs come before a cover. Stainless micro-mesh is for runs that drain. Gutter cleaning and gutter repair are quoted when needed. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -753,7 +753,7 @@ export const paGuardPages = {
     paragraphs: [
       `Warminster Township is in Bucks County. It was called Warminster as early as 1685, and its borders were formally established in 1711. It was originally part of Southampton. ZIP code 18974 is the postal code. The villages include Johnsville, Hartsville, Davisville, Warminster Heights, Casey Highlands, and Rosewood Park. Breadysville and Hartsville also reach into Warwick Township. The Neshaminy Creek and the Pennypack Creek drain the township toward the Delaware.`,
       `Northampton Township, with Richboro, is the neighbor to the east and has its own page. A Johnsville house is not a Richboro house. Hartsville's split with Warwick is why he writes the street that is actually in Warminster.`,
-      `He inspects hangers and outlets, then installs LeafBlaster Pro micro-mesh on the runs that can carry water. Gutter cleaning and gutter repair are separate. Call 856-874-6640.`,
+      `He inspects hangers and outlets, then installs stainless micro-mesh on the runs that can carry water. Gutter cleaning and gutter repair are separate. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -775,7 +775,7 @@ export const paGuardPages = {
     paragraphs: [
       `Reading is a city and the county seat of Berks County. The Schuylkill River largely bounds it on the west. Mount Penn bounds it on the east. Neversink Mountain bounds it on the south. The city gave its name to the Reading Company, the railroad that carried anthracite, and the Reading Railroad is one of the four railroads on the classic Monopoly board. The city is known as the Pretzel City because pretzel bakeries, including Bachman and Tom Sturgis, are based in the city and its suburbs.`,
       `Wyomissing, on the west side, already has its own page. Muhlenberg Township, with Temple, and Cumru Township, with Nolde Forest, have their own pages here. A house inside the city, between the river and Mount Penn, is not written as a Wyomissing house.`,
-      `He inspects that city address. LeafBlaster Pro micro-mesh goes on runs that can carry water, after repairs. Gutter cleaning and gutter repair are quoted when they have to come first. Call 856-874-6640.`,
+      `He inspects that city address. Stainless micro-mesh goes on runs that can carry water, after repairs. Gutter cleaning and gutter repair are quoted when they have to come first. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -797,7 +797,7 @@ export const paGuardPages = {
     paragraphs: [
       `This Spring Township is the one in Berks County, not a Spring Township in another county. Wertz's Covered Bridge is in the township. Unincorporated communities include West Wyomissing, Lincoln Park, Spring Ridge, Montello, Springmont, Colony Park, Fritztown, and Mohns Hill. The Cacoosing Creek and the Tulpehocken Creek are the named waters, and the Schuylkill is the river of this part of Berks. The township borders Reading and Wyomissing.`,
       `Wyomissing borough already has its own page. West Wyomissing is a community in Spring Township, not the borough. He writes them apart. A Lincoln Park house is not a Fritztown house.`,
-      `LeafBlaster Pro micro-mesh follows the inspection. Gutter cleaning and gutter repair are separate lines. Call 856-874-6640.`,
+      `Stainless micro-mesh follows the inspection. Gutter cleaning and gutter repair are separate lines. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -819,7 +819,7 @@ export const paGuardPages = {
     paragraphs: [
       `Exeter Township is in Berks County. It was founded on December 7, 1741, after residents petitioned to leave Oley Township. The petitioners included James Boone, Benjamin Boone, John Boone, and Squire Boone. Communities include Reiffton, Jacksonwald, Stonersville, Baumstown, Lorane, Stonetown, and Neversink. The John Bishop House is the building in the township article. The Schuylkill River and Stony Creek are the waters. Owatin Creek is the other named creek.`,
       `Amity Township, downriver, has Douglassville and its own page. He does not write a Reiffton house as Douglassville. Five Points and Pennside also sit partly in neighboring townships, so he uses the Exeter address.`,
-      `He inspects hangers and outlets. LeafBlaster Pro micro-mesh goes on the runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
+      `He inspects hangers and outlets. Stainless micro-mesh goes on the runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
     ],
     faqs: [
       {
@@ -841,7 +841,7 @@ export const paGuardPages = {
     paragraphs: [
       `Muhlenberg Township is in Berks County. Temple, Hyde Park, Hyde Villa, South Temple, Riverview Park, Tuckerton, Frush Valley, and Muhlenberg Park are the communities. The 5th Street Highway is the retail strip of Reading's northern suburbs, including the site of the former Fairgrounds Square Mall. The Schuylkill River is the water. BARTA routes 1, 2, 3, 20, and 22 connect the township to the transportation center in Reading.`,
       `Reading, the county seat, has its own page between Mount Penn and the river. A Temple house is not a Center City Reading house. Laureldale is a separate borough. He writes the Muhlenberg address.`,
-      `LeafBlaster Pro micro-mesh follows the inspection. Gutter cleaning and gutter repair are separate. Call 856-874-6640.`,
+      `Stainless micro-mesh follows the inspection. Gutter cleaning and gutter repair are separate. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -863,7 +863,7 @@ export const paGuardPages = {
     paragraphs: [
       `Cumru Township is in Berks County. The Schuylkill River forms its northeastern boundary. Nolde Forest Environmental Education Center is the park in the township article. Communities include Grill, Flying Hills, Gouglersville, Angelica, Pennwyn, Freemanville, Colonial Hills, and Ridgewood. Mohnton is a borough surrounded by the township. Reading, Wyomissing, Shillington, and Kenhorst are the boroughs and the city on the north.`,
       `Wyomissing and Reading have their own pages. A Grill house is not a Shillington house, and Flying Hills is not Mohnton borough. Ridgewood Farm was listed on the National Register of Historic Places in 1992.`,
-      `He inspects the Cumru address. LeafBlaster Pro micro-mesh goes on runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
+      `He inspects the Cumru address. Stainless micro-mesh goes on runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
     ],
     faqs: [
       {
@@ -885,7 +885,7 @@ export const paGuardPages = {
     paragraphs: [
       `Amity Township is in Berks County. Douglassville and Amity Gardens are the census-designated places, both along the Schuylkill River. The Mouns Jones House, the George Douglass House, Old St. Gabriel's Episcopal Church, the White Horse Tavern, and the Weidner Mill are among the places listed on the National Register of Historic Places. The township borders Exeter Township to the west and Union Township to the south.`,
       `Exeter, with Reiffton and Jacksonwald, has its own page. A Douglassville house is not a Reiffton house. The river places both townships. The house decides the sheet.`,
-      `He writes repairs before any cover. LeafBlaster Pro micro-mesh is for the runs that can carry water. Gutter cleaning and gutter repair are separate. Call 856-874-6640.`,
+      `He writes repairs before any cover. Stainless micro-mesh is for the runs that can carry water. Gutter cleaning and gutter repair are separate. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -907,7 +907,7 @@ export const paGuardPages = {
     paragraphs: [
       `Manheim Township is in Lancaster County, established in 1729. Its southern border meets the city of Lancaster. Neffsville, Dillerville, and Landis Valley are the communities, and the Landis Valley Museum is in the township. The township does not have a ZIP code of its own. Northern streets use a Lititz address, central and southern streets use a Lancaster address, and the eastern edge uses Leola. That shared mail is why he writes the township address instead of the post-office name.`,
       `Lancaster city already has its own page, for Penn Square and Central Market. Lancaster Township, which surrounds the city on other sides, has its own page here. A Neffsville house is neither of those.`,
-      `He inspects the roof, then installs LeafBlaster Pro micro-mesh on runs that drain. Gutter cleaning and gutter repair are quoted when needed. Call 856-874-6640.`,
+      `He inspects the roof, then installs stainless micro-mesh on runs that drain. Gutter cleaning and gutter repair are quoted when needed. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -929,7 +929,7 @@ export const paGuardPages = {
     paragraphs: [
       `East Hempfield Township is in Lancaster County. Landisville, Rohrerstown, Mechanicsville, Centerville, Chestnut Ridge, Donerville, and part of Salunga are the communities. The Landis Mill Covered Bridge, Shenk's Mill Covered Bridge, the Christian Habeck Farm, and the Samuel N. Mumma Tobacco Warehouse are on the National Register of Historic Places.`,
       `Manheim Township, with Neffsville, is the neighbor toward the city and has its own page. A Rohrerstown house is not a Landisville house, and neither is written as the city of Lancaster.`,
-      `The bridges place the township. The gutter is on the house. LeafBlaster Pro micro-mesh follows repairs. Call 856-874-6640. Gutter cleaning and gutter repair are separate when they have to come first.`,
+      `The bridges place the township. The gutter is on the house. Stainless micro-mesh follows repairs. Call 856-874-6640. Gutter cleaning and gutter repair are separate when they have to come first.`,
     ],
     faqs: [
       {
@@ -951,7 +951,7 @@ export const paGuardPages = {
     paragraphs: [
       `Manor Township is a second-class township in west-central Lancaster County. Communities include Washington Boro, Central Manor, Creswell, Highville, Letort, Indian Town, West Lancaster, Manor Ridge, Windom, and part of Donerville. A large share of the township's area is water, which is the Susquehanna side of this part of the county. He uses Washington Boro and Creswell as the pins, not a single township footage.`,
       `Lancaster city and Lancaster Township have their own pages on the other side of the county seat. A Washington Boro house is not a city house. Donerville also reaches East Hempfield, so he writes the Manor address when that is the township.`,
-      `LeafBlaster Pro micro-mesh goes on runs that can carry water. Gutter cleaning and gutter repair are quoted first when the gutters need that work. Call 856-874-6640.`,
+      `Stainless micro-mesh goes on runs that can carry water. Gutter cleaning and gutter repair are quoted first when the gutters need that work. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -973,7 +973,7 @@ export const paGuardPages = {
     paragraphs: [
       `Warwick Township is in north-central Lancaster County. Carter is credited with naming it Warwick. The township surrounds the borough of Lititz, which is a separate municipality. The Buck Hill Farm Covered Bridge and Zook's Mill Covered Bridge are listed on the National Register of Historic Places. The largest village is in the eastern part of the township, with smaller villages elsewhere.`,
       `Lititz borough is not this page. Manheim Township, with Neffsville, is the neighbor toward Lancaster city and has its own page. A house in the township outside the borough line is written as Warwick Township.`,
-      `The bridges place the township. The gutter is on the house. LeafBlaster Pro micro-mesh follows repairs. Call 856-874-6640. Gutter cleaning and gutter repair are separate when they have to come first.`,
+      `The bridges place the township. The gutter is on the house. Stainless micro-mesh follows repairs. Call 856-874-6640. Gutter cleaning and gutter repair are separate when they have to come first.`,
     ],
     faqs: [
       {
@@ -995,7 +995,7 @@ export const paGuardPages = {
     paragraphs: [
       `Lancaster Township is the civil township that immediately surrounds the city of Lancaster. It was established in 1729 as one of seventeen original townships. Its early bounds were the Conestoga River, Manor Township, the Little Conestoga Creek, Hempfield Township, and Manheim Township. A two-mile square was later cut out of the northern part to create the city. The city has its own page, for Penn Square and Central Market. This page is the township that remained around that square.`,
       `Manheim Township and Manor Township have their own pages. A house on the township side of the city line is not given a Penn Square measurement. The Conestoga and the Little Conestoga place the old bounds. They do not describe a downspout.`,
-      `He writes the township address after the inspection. LeafBlaster Pro micro-mesh goes on runs that drain. Gutter cleaning and gutter repair are quoted when needed. Call 856-874-6640.`,
+      `He writes the township address after the inspection. Stainless micro-mesh goes on runs that drain. Gutter cleaning and gutter repair are quoted when needed. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -1017,7 +1017,7 @@ export const paGuardPages = {
     paragraphs: [
       `Lower Macungie Township is in Lehigh County, southwest of Allentown. The name Macungie comes from a Native American word. Before European settlement the Lenape had seasonal camps and jasper workshops near the streams. Spring Creek and Indian Creek are the named waters. Ancient Oaks is the census-designated place. Wescosville has the park-and-ride. Emmaus High School serves the township's older students, and Wescosville Elementary is in the township.`,
       `Upper Macungie, with Breinigsville and Trexlertown, has its own page. Macungie borough is separate. A Wescosville house is not a Trexlertown house.`,
-      `He inspects the Lower Macungie address. LeafBlaster Pro micro-mesh follows repairs. Call 856-874-6640. Gutter cleaning and gutter repair are separate when the gutters need that work.`,
+      `He inspects the Lower Macungie address. Stainless micro-mesh follows repairs. Call 856-874-6640. Gutter cleaning and gutter repair are separate when the gutters need that work.`,
     ],
     faqs: [
       {
@@ -1039,7 +1039,7 @@ export const paGuardPages = {
     paragraphs: [
       `Whitehall Township is a home-rule township in Lehigh County, north of Allentown. The original township of 1753 was split in 1867 into Whitehall, North Whitehall, and South Whitehall. The name is said to come from Lynford Lardner's lodge, Grouse Hall, which people called White Hall. Villages include Egypt, Fullerton, Hokendauqua, Cementon, Mickleys, Stiles, and West Catasauqua. Coplay was part of Whitehall until it became a borough in 1869. Hokendauqua Creek is the water where the Lenape were living when settlers arrived. The Lehigh Valley Mall and MacArthur Road are the retail corridor. ZIP code 18052 is the old Fullerton code the combined post office kept.`,
       `North Whitehall, with Schnecksville and Laurys Station, and South Whitehall, with Dorney Park, have their own pages. A Fullerton house is not a Schnecksville house.`,
-      `He writes the village, then the gutters. LeafBlaster Pro micro-mesh goes on runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
+      `He writes the village, then the gutters. Stainless micro-mesh goes on runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
     ],
     faqs: [
       {
@@ -1061,7 +1061,7 @@ export const paGuardPages = {
     paragraphs: [
       `Upper Macungie Township is in Lehigh County. The villages are Breinigsville, Fogelsville, Trexlertown, Kuhnsville, Krocksville, Newtown, and Ruppsville. The township sign in the article stands in Breinigsville. ZIP codes include 18031, 18051, and 18087. It borders Lower Macungie, South Whitehall, and North Whitehall.`,
       `Lower Macungie, with Wescosville, has its own page. A Trexlertown house is not a Wescosville house. Fogelsville is not Breinigsville. He writes the village he climbed.`,
-      `LeafBlaster Pro micro-mesh follows the inspection. Gutter cleaning and gutter repair are separate. Call 856-874-6640.`,
+      `Stainless micro-mesh follows the inspection. Gutter cleaning and gutter repair are separate. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -1083,7 +1083,7 @@ export const paGuardPages = {
     paragraphs: [
       `South Whitehall Township is in Lehigh County and borders Allentown on the east. Dorney Park & Wildwater Kingdom is in the township, and so is the Lehigh Valley interchange of the Northeast Extension of the Pennsylvania Turnpike. The Dorneyville Crossroad Settlement is the picture in the township article. Much of the early history is the Walbert-Guthsville region and the two Jordan churches. Jordan Creek is the water. German settlers came up from the Perkiomen Creek settlements. ZIP codes include 18069 and 18104.`,
       `Whitehall, with the mall and Egypt, and North Whitehall, with Schnecksville, were split from the old Whitehall Township in 1867 and have their own pages. A Dorneyville house is not an Egypt house.`,
-      `The park places one call. Walbert places another. He writes the address. LeafBlaster Pro micro-mesh goes on runs that drain. Call 856-874-6640.`,
+      `The park places one call. Walbert places another. He writes the address. Stainless micro-mesh goes on runs that drain. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -1105,7 +1105,7 @@ export const paGuardPages = {
     paragraphs: [
       `North Whitehall Township is in Lehigh County. Its villages include Schnecksville, Laurys Station, Ironton, Kernsville, Orefield, Neffs, Ballietsville, Coffeetown, Ormrod, Ruchsville, and Scheidy. Mechanicsville, Meyersville, and Orefield also reach South Whitehall. Neffs also reaches Washington Township. He writes the North Whitehall side when that is the address.`,
       `Whitehall, with Egypt and the mall, is the township to the east and has its own page. South Whitehall, with Dorney Park, is to the south. A Laurys Station house is not a Fullerton house.`,
-      `LeafBlaster Pro micro-mesh follows the inspection. Gutter cleaning and gutter repair are separate. Call 856-874-6640.`,
+      `Stainless micro-mesh follows the inspection. Gutter cleaning and gutter repair are separate. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -1127,7 +1127,7 @@ export const paGuardPages = {
     paragraphs: [
       `Bethlehem is the city christened on Christmas Eve 1741 by the Moravian bishop Nicolaus Zinzendorf, at the confluence of the Monocacy Creek and the Lehigh River. William Allen had deeded the land along those banks to the Moravian Church earlier that year. Lehigh University and Moravian University are in the city. The city is divided into Center City, the West Side, the East Side, the South Side, and the North Side. The West Side is in Lehigh County. The other four areas are in Northampton County.`,
       `Bethlehem Township, with Butztown and Freedom High School, is a separate municipality and has its own page. A South Side house and a West Side house are both the city and still two climbs, because the county line runs through the city. He writes the side he climbed.`,
-      `The rivers place the founding spot. They do not describe a hanger. LeafBlaster Pro micro-mesh goes on runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
+      `The rivers place the founding spot. They do not describe a hanger. Stainless micro-mesh goes on runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
     ],
     faqs: [
       {
@@ -1149,7 +1149,7 @@ export const paGuardPages = {
     paragraphs: [
       `Bethlehem Township is in Northampton County. Butztown is the village in the township article. Students in grades nine through twelve attend Freedom High School in the township, part of the Bethlehem Area School District. Northampton Community College has a campus in the township. The Lehigh River and Monocacy Creek are the waters. ZIP codes include 18020 and 18045.`,
       `The city of Bethlehem, founded by the Moravians at the confluence, has its own page and sits partly in Lehigh County. A Butztown house is not a South Side city house. He writes the township.`,
-      `LeafBlaster Pro micro-mesh follows the inspection. Gutter cleaning and gutter repair are separate. Call 856-874-6640.`,
+      `Stainless micro-mesh follows the inspection. Gutter cleaning and gutter repair are separate. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -1171,7 +1171,7 @@ export const paGuardPages = {
     paragraphs: [
       `Palmer Township is in Northampton County, settled in 1740 along the Lehigh River, a tributary of the Delaware. It is one of the three townships in Greater Easton, with Forks and Williams, beside the boroughs of Glendon, West Easton, and Wilson. Easton Area High School is in the township. Bushkill Creek is the other named water.`,
       `Easton, the county seat where the Lehigh meets the Delaware, already has its own page. Forks Township, named for that fork, has its own page. A Palmer house is not an Easton College Hill house.`,
-      `He writes the Palmer address. LeafBlaster Pro micro-mesh goes on runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
+      `He writes the Palmer address. Stainless micro-mesh goes on runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
     ],
     faqs: [
       {
@@ -1193,7 +1193,7 @@ export const paGuardPages = {
     paragraphs: [
       `Forks Township is in Northampton County. It was named Forks because it lies at the fork of the Delaware River and the Lehigh River. The Delaware separates it from New Jersey. Its six villages are Chestnut Hill, Churchville, Keplers Mill, Sandts Eddy, Uhlers Station, and Zucksville. It borders Easton and Wilson to the south and Palmer Township to the west.`,
       `Easton's page is the city at that confluence, with College Hill and the South Side. Palmer's page is the township along the Lehigh with the high school. A Zucksville house is neither. He writes the village.`,
-      `LeafBlaster Pro micro-mesh follows repairs. Gutter cleaning and gutter repair are separate. Call 856-874-6640.`,
+      `Stainless micro-mesh follows repairs. Gutter cleaning and gutter repair are separate. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -1215,7 +1215,7 @@ export const paGuardPages = {
     paragraphs: [
       `This Hanover Township is the one in Northampton County, a suburb of Bethlehem, not a section of the city and not West Hanover in Dauphin County. Villages include Schoenersville, Hanoverville, Stoke Park, and Westgate Hills. Lehigh Valley International Airport is in the township. Monocacy Creek and Catasauqua Creek drain it toward the Lehigh River. The Schortz Old School House, built in 1871, is the building in the township article. ZIP codes include 18017 and 18109.`,
       `Bethlehem city has its own page. Bethlehem Township, with Butztown, has its own page. A Schoenersville house is not a South Side Bethlehem house.`,
-      `The airport places one end of the township. Hanoverville places another. He writes the address. LeafBlaster Pro micro-mesh goes on runs that drain. Call 856-874-6640.`,
+      `The airport places one end of the township. Hanoverville places another. He writes the address. Stainless micro-mesh goes on runs that drain. Call 856-874-6640.`,
     ],
     faqs: [
       {
@@ -1237,7 +1237,7 @@ export const paGuardPages = {
     paragraphs: [
       `Lower Paxton Township is in Dauphin County, incorporated in 1767 from Paxton Township. The older spelling Paxtang comes from Peshtank, a name for standing water. Linglestown is in the northeast, Paxtonia is in the center, and Colonial Park is in the west and southwest. A small part of Progress is in the far west, though Progress is mainly in Susquehanna Township. Beaver Creek is a named creek. Interstate 83 runs through the township.`,
       `Harrisburg, the capital on the Susquehanna, has its own page. Susquehanna Township, with the Rockville Bridge, and Swatara Township, with Bressler and Oberlin, have their own pages. A Colonial Park house is not a Harrisburg Midtown house.`,
-      `He writes the community. LeafBlaster Pro micro-mesh follows repairs. Call 856-874-6640. Gutter cleaning and gutter repair are separate when needed.`,
+      `He writes the community. Stainless micro-mesh follows repairs. Call 856-874-6640. Gutter cleaning and gutter repair are separate when needed.`,
     ],
     faqs: [
       {
@@ -1259,7 +1259,7 @@ export const paGuardPages = {
     paragraphs: [
       `Derry Township is in southeastern Dauphin County. The unincorporated community of Hershey occupies the center, the north, and much of the east. Palmdale is in the northeast. Both are census-designated places. Swatara and Hockersville are communities inside the Hershey place. Waltonville and Oakmont are in the southern and western parts. Swatara Creek forms the northwest border, except where the line is the borough of Hummelstown. Hersheypark is in the township.`,
       `Hummelstown is the borough on that creek and is not this page. A Palmdale house is not a Hersheypark measurement, and neither is written as Harrisburg.`,
-      `He inspects the address in Hershey or Palmdale. LeafBlaster Pro micro-mesh goes on runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
+      `He inspects the address in Hershey or Palmdale. Stainless micro-mesh goes on runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
     ],
     faqs: [
       {
@@ -1281,7 +1281,7 @@ export const paGuardPages = {
     paragraphs: [
       `Susquehanna Township is a first-class township in Dauphin County. The Rockville Bridge crosses the Susquehanna River at Rockville. Communities include Progress, Rockville, Edgemont, Lucknow, Estherton, Beaufort Farms, Montrose Park, and Paxtang Manor. The township borders Harrisburg on the southwest and west, Penbrook, Lower Paxton, and Swatara. ZIP codes include 17109 and 17110.`,
       `Harrisburg's page is the capital on the east bank, Midtown and Uptown. Progress is mostly in this township, with only a small piece in Lower Paxton. He writes Susquehanna Township when that is the address, not a Harrisburg ward.`,
-      `The bridge places Rockville. It is not a roof. LeafBlaster Pro micro-mesh follows the inspection. Call 856-874-6640. Gutter cleaning and gutter repair are separate when needed.`,
+      `The bridge places Rockville. It is not a roof. Stainless micro-mesh follows the inspection. Call 856-874-6640. Gutter cleaning and gutter repair are separate when needed.`,
     ],
     faqs: [
       {
@@ -1303,7 +1303,7 @@ export const paGuardPages = {
     paragraphs: [
       `Swatara Township is in Dauphin County. In 1799 a court order divided Lower Paxton into two parts, and Swatara was the name chosen for the southern part. Bressler, Enhaut, and Oberlin were one census place and are now three. Lawnton and Rutherford are the other communities. The Bressler Bible Church is the picture in the township article. Swatara Creek is the namesake water, and the township reaches the Susquehanna.`,
       `Lower Paxton, with Colonial Park, has its own page. Harrisburg has its own page. A Lawnton house is not a Linglestown house.`,
-      `He writes the community. LeafBlaster Pro micro-mesh goes on runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
+      `He writes the community. Stainless micro-mesh goes on runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
     ],
     faqs: [
       {
@@ -1325,7 +1325,7 @@ export const paGuardPages = {
     paragraphs: [
       `West Hanover Township is in Dauphin County. Hanover Township of Dauphin County was divided into East Hanover, West Hanover, and South Hanover. Skyline View is the census-designated place in the southern part. Ritzie Village is north of the intersection of Pennsylvania Route 443 and Mountain Road. Piketown and Manada Hill are the other villages.`,
       `This is not Hanover Township in Northampton County, which holds the airport and Schoenersville and has its own page. East Hanover and South Hanover are the other Dauphin pieces and are not this page. A Skyline View house is not a Manada Hill house.`,
-      `He inspects the village he was called to. LeafBlaster Pro micro-mesh follows repairs. Call 856-874-6640. Gutter cleaning and gutter repair are separate when the gutters need that work.`,
+      `He inspects the village he was called to. Stainless micro-mesh follows repairs. Call 856-874-6640. Gutter cleaning and gutter repair are separate when the gutters need that work.`,
     ],
     faqs: [
       {
