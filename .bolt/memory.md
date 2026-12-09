@@ -2,11 +2,11 @@
 
 ## Product intent & audience
 
-- cleangutterslighting.com: gutter services (gutter guards, gutter cleaning, seamless gutters, permanent outdoor lighting) plus a lighting service line, serving ~74 towns across NJ/PA/DE (South/Central Jersey, Philly suburbs, Main Line, Bucks/Montgomery/Delaware counties, New Castle, Harford; new coverage: Allentown PA, Lancaster PA, Harrisburg PA, Hampton NJ).
+- cleangutterslighting.com: gutter services (gutter guards, gutter cleaning, seamless gutters, permanent outdoor lighting) plus a lighting service line, serving ~74 towns across NJ/PA/DE (South/Central Jersey, Philly suburbs, Main Line, Bucks/Montgomery/Delaware counties, New Castle, Harford; plus Allentown PA, Lancaster PA, Harrisburg PA, Hampton NJ and 24 more guard-page towns listed below).
 - Core SEO goal: one strong page per town per service, interlinked so pages reinforce rather than compete. Hub-and-spoke model with `/locations` as master hub.
 - Monetization/tracking stack on every page: GA4 (G-E7NG44429T), Google Ads (AW-18146670851) with conversion label, shared `seo-tracking.js`, phone 856-874-6640. Ads-only sites are off-limits — never modify them (e.g., North Wales ads page).
 - Owner "Alex" personally installs every job; lifetime transferable warranty is the core differentiator. Owner photos of Alex on installs are preferred hero imagery.
-- GitHub repo (main branch) is the source of truth; user pulls from GitHub into Bolt and forbids pushing/overwriting GitHub or making unauthorized code/content changes. Publish is manual (user taps Publish in Bolt).
+- GitHub repo (Alexluciano369/lights, main branch) is the source of truth; user pulls from GitHub into Bolt and forbids pushing/overwriting GitHub or making unauthorized code/content changes. Publish is manual (user taps Publish in Bolt).
 
 ## Brand personality & voice
 
@@ -26,23 +26,22 @@
 
 ## Decisions, constraints & rationale
 
-- Reconciled against GitHub main at commit 7fd42c6 (pull completed; nothing pushed). 46 changed files came in (home page, several service pages, Cherry Hill, Collingswood, Moorestown, Mount Laurel town pages, sitemap) plus 4 new town pages: Allentown PA, Lancaster PA, Harrisburg PA, Hampton NJ. Site now matches GitHub exactly (1,116 files).
-- Known rebuild hazard: regenerating overwrites the "Gutter Guards vs. Cleaning" blog page with an older version, losing a fix that exists only in GitHub's copy. Restored from GitHub this cycle; must add the fix to the page's source or it will regress on every rebuild.
-- The 13-page footer link typo ("Gutter Guards/a>") is now fixed on GitHub — no longer outstanding.
+- Latest sync: Bolt already matched GitHub main at commit 655db08 (nothing pushed or edited, per user's no-edit instruction). Site now 1,374 files. That update brought in 24 new gutter guard town pages under `/service-areas/`: Audubon, Bellmawr, Berlin, Blackwood, Bordentown, Center Valley, Cinnaminson, Coopersburg, Delran, Haddon Heights, Haddon Township, Havertown, Langhorne, Lindenwold, Maple Shade, Marlboro, Morris Plains, Mount Holly, Newtown, Phoenixville, Quakertown, Southampton, Tabernacle, West Lawn — plus updated sitemap.xml, new county page titles, and new Lakewood / Newark DE / Cape May links. Ready for user to publish.
+- Known rebuild hazard: regenerating overwrites the "Gutter Guards vs. Cleaning" blog page with an older version, losing a fix that exists only in GitHub's copy. Must add the fix to the page's source or it will regress on every rebuild.
 - Home page is hand-written, not rewritten by `scripts/generate.mjs` — homepage edits are made directly; hand-written page fixes must be mirrored in the generator. Generator is the single source of truth for generated pages; stale static folders deleted/regenerated.
-- Review-stats normalization complete: 47 / 4.98 unified across home, reviews, seamless gutters, service-areas hub, legacy town/locations files, service pages, blog posts, guard template, and `scripts/generate.mjs`. Star glyphs removed from rating boxes/badges. Individual reviews, URLs, links, sitemap untouched.
+- Review-stats normalization complete: 47 / 4.98 unified across home, reviews, seamless gutters, service-areas hub, legacy town/locations files, service pages, blog posts, guard template, and `scripts/generate.mjs`. Star glyphs removed from rating boxes/badges.
 - Earlier publish cycle (6 fixes): Service Areas nav/footer links; /locations town cards grouped by county linking to `/locations/<town>/gutter-guards`; /gutters got "Gutter Guard Installation Near You" section + footer "Gutter Guards by Town" list; `/service-areas/<town>` retitled "Gutter Services in <Town>, <State> | CleanGutters Lighting"; guard town pages titled "Gutter Guards in <Town>, <State> | CleanGutters" (≤48 chars; 4 long town names exceed 60 due to requested format); county hubs `/service-areas/county/{camden,burlington,gloucester}-county-nj` with unique intro, one H1, self-canonical, in sitemap; new `data/counties.mjs`.
 - Warranty wording sitewide = "CleanGutters' lifetime transferable warranty, in writing, plus Gutterglove's 40-year limited parts warranty on the LeafBlaster Pro micro-mesh" (exception: 3 LeafFilter mentions on /gutterglove-vs-leaffilter).
-- Town guard pages: ≥900 words unique copy each; Service schema areaServed = town; FAQPage schema on every guard page. Preserve every existing URL; `/service-areas` 301s to `/locations`. Each town page links to county hub, `/locations`, `/gutters`, and 3–5 neighbors (coordinate-based backfill). Sitemap grew with the 4 new towns (previously 174 URLs at 12 towns).
-- A security audit was previously requested by the user and is still outstanding.
+- Town guard pages: ≥900 words unique copy each; Service schema areaServed = town; FAQPage schema on every guard page. Preserve every existing URL; `/service-areas` 301s to `/locations`. Each town page links to county hub, `/locations`, `/gutters`, and 3–5 neighbors (coordinate-based backfill).
+- The 13-page footer link typo ("Gutter Guards/a>") is fixed on GitHub. A security audit previously requested by the user is still outstanding.
 
 ## Open questions & assumptions
 
 - Unresolved source bug: "Gutter Guards vs. Cleaning" blog fix lives only on GitHub's copy; needs to be added to the generator/source or future rebuilds will regress it.
-- Awaiting confirmation the user published after this pull, and re-submitted sitemap.xml in Search Console (needed so Google indexes the 4 new town pages).
+- Awaiting user publish of the 655db08 sync and re-submission of sitemap.xml in Search Console (needed so Google indexes the new town pages).
 - New hero: unconfirmed whether user approves the dark navy left panel and left-aligned desktop text; mobile view unverified.
 - Broken-link fix pending user approval: repoint 16 old `/service-areas/<town>/<service>` links to `/locations/<town>/<service>`.
-- Assumed all 74 towns eventually get full 4-service detail pages (now 16-town build).
+- Assumed all 74 towns eventually get full 4-service detail pages (guard pages now at ~40 towns).
 - Pending: Alex to supply real job photos/details and pricing ranges for TODO placeholders.
 - Open: whether to add lifetime transferable warranty language to `/gutters` and `/gutterglove-vs-leaffilter` for consistency.
 - Open: when to run the outstanding security audit.
