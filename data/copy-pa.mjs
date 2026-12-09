@@ -31,19 +31,30 @@ export const paGuardPages = {
   },
 
   "media-pa": {
-    lead: "A clogged outlet on a short Media eave dumps oak leaves onto brick and window wells.",
+    lead: "Delaware County's seat: State Street, Veterans Square, the courthouse, the Media Theatre, and Glen Providence Park.",
     paragraphs: [
-      `Delaware County's seat keeps its gutters close to the sidewalk. State Street is the commercial spine, and the houses that need the work sit on the borough streets around it: Victorian and early houses, brick fronts, short eaves, downspouts that empty within a step of the walk. Street oaks and maples drop straight into those short runs. When an outlet packs, the water does not wander off into a deep yard. It comes over the lip onto brick and into basement window wells. That is the failure people call about, and it is usually an outlet problem before it is a product problem.`,
-      `South Media and the blocks off Providence Road loosen the lots only a little. The streets toward Baltimore Avenue pick up more traffic grit along with the leaves. Glen Providence Park and the Media Theatre are how a caller says which end of town they mean. Alex still has to stand on the eave. A park edge and a theatre block do not share a downspout. Zip code 19063 is compact enough that people expect one answer. The roofs are not compact in the way that matters: a rear ell often has a gutter that was never tied to the front leader.`,
-      `Swarthmore is the college borough just east, shaded streets and houses on a rise, its own canopy. Morton is the small borough tucked toward the pike, tighter lots, shorter walks between houses. Wallingford is the Nether Providence stretch between Media and Swarthmore, older houses under large trees and longer private drives. Springfield, the Delaware County township south of the pike, is split-levels and colonials with upper runs, a different ladder problem from a Media row. Those places sit against this borough. A quote for one of them is not a Media quote.`,
-      `The trip from the Cherry Hill shop is about 35 minutes via I-95 and Baltimore Pike, and the pike is also the southern edge of the borough conversation. He uses the drive to get there. The inspection starts over again at the house. On a short eave he can see the whole run from one ladder set, which makes it easy to trust a glance and easy to be wrong. A short gutter hides a bad pitch better than a long one. He opens the outlet, checks the spike line, and looks at whether the fascia still holds the hanger. If a spike has let go, he pulls that section back to solid wood or replaces it. Mesh over the gap sends water behind the brick, which is the damage the well was already hinting at.`,
-      `The written estimate waits until that roof has been walked, including the leader over the kitchen addition nobody mentioned on the phone. He installs the job himself afterward. Borough access is the front walk and a tight side passage. Guessing the passage from the curb is how a downspout ends up blocked by a meter or a step.`,
-      `On the runs that are still straight and open, the cover is LeafBlaster Pro, a stainless micro-mesh that stays low enough for a short borough eave. Oak leaves and maple debris belong on the shingles, not in a trough that is only a few inches from the cornice. The mesh is the second decision. The first is whether the metal and the fascia are worth keeping. Alex will say replace a rotten board and rehang, and he will say it before the guard is in the estimate at all.`,
-      `Window wells along these streets are shallow, and a single overflowing corner will fill one during a storm. That is why he walks the ground as well as the roof: where the leader discharges, whether it is buried, whether the brick at the foundation is already stained. State Street can be dry and the side elevation wet. The estimate names the elevation. Media's downtown is a landmark for parking and directions. The work is on the residential blocks that drain toward those wells.`,
-      `Providence Road houses and South Media houses get separate notes even when they are the same afternoon. One may have a simple front run and a clear outlet. The next may have a patched miter and a fascia board that has gone soft under the paint. He writes what he finds. Delaware County borough work rewards that kind of attention because the overflow has such a short trip to the masonry.`,
+      `Media is a borough and the county seat of Delaware County. State Street and Veterans Square are the center people name. The Delaware County Courthouse is on Front Street. The Media Theatre and the Media Armory are on State Street. Glen Providence Park, Rose Tree Park, and Ridley Creek State Park are the parks in the borough and shared with the surrounding communities. Alex uses those pins to find the street. The estimate is written on the gutters of the house, not from the courthouse square.`,
+      `Downtown Media and a house that only shares the Media mailing name are different roofs. ZIP code 19063 is the one the borough is known by, and the same ZIP also takes in South Media in Nether Providence Township, parts of Upper Providence Township, and places such as Elwyn, Garden City, Glen Riddle, and Rose Valley. ZIP codes 19065 and 19091 are listed for the borough as well. He does not average those addresses into one Media figure. South Media is written as South Media. A State Street block is written as State Street.`,
+      `Wallingford sits in that same conversation, named with the area Catholic school that serves families from Media. It is not a Downtown Media eave. Upper Providence and Nether Providence explain the ZIP. They do not explain the hangers. He gets on the roof he was called about, checks whether each run still reaches an outlet, and writes that address.`,
+      `If the metal has to be repaired before it can carry water, the repair is the first line. LeafBlaster Pro micro-mesh follows on the runs that are sound. A cover over an open corner hides the leak. Gutter cleaning is its own line when the trough has to be opened before the metal can be seen. Gutter repair is its own line when the gutter itself is the problem. The Media Theatre, the Armory, and the courthouse stay landmarks. They are not footage.`,
+      `He installs what he writes. On a borough street the downspout still has to reach daylight, and he traces it before any mesh is discussed. Glen Providence Park can place one side of town and Rose Tree Park another. Ridley Creek State Park is the larger park shared with the communities around the borough. None of those parks is the roof. The sheet names the elevation he climbed.`,
+      `The estimate is free, on site, and written down before work is scheduled. Call 856-874-6640. Media is the Delaware County seat. Veterans Square and State Street are easy to point at. The leader at the back of the house gets the same look as the front.`,
+    ],
+    faqs: [
+      {
+        q: "Do you install gutter guards in Media, the Delaware County seat?",
+        a: "Yes. Media is the county seat of Delaware County. Alex inspects the house, whether it is on State Street, at Veterans Square, in Downtown Media, or in the 19063 area that includes South Media, and writes the estimate there before LeafBlaster Pro micro-mesh goes on. Call 856-874-6640.",
+      },
+      {
+        q: "Is a South Media quote the same as a Downtown Media quote?",
+        a: "No. Downtown Media is the borough center, with the courthouse, the Media Theatre, and the Media Armory. South Media is in Nether Providence Township inside the Media ZIP. Upper Providence, Wallingford, and Rose Valley are separate addresses too. The estimate names the house he climbed.",
+      },
+      {
+        q: "Can you clean or repair gutters in Media before a guard goes on?",
+        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. The guard goes on the runs that can carry water. Call 856-874-6640.",
+      },
     ],
   },
-
   "doylestown-pa": {
     lead: "White pines on the farmland edge add needles to the oak and maple load in Doylestown.",
     paragraphs: [
@@ -168,19 +179,30 @@ export const paGuardPages = {
   },
 
   "willow-grove-pa": {
-    lead: "Maples and oaks fill the original front and rear gutters on Upper Moreland split-levels.",
+    lead: "A Montgomery County place in Abington Township and Upper Moreland Township, at the site of Willow Grove Park.",
     paragraphs: [
-      `Willow Grove is Upper Moreland Township, Montgomery County, a suburban build-out rather than a borough. The houses off Easton Road and on the lots toward Moreland Road are split-levels and colonials. Their front and rear gutters were hung when the lots were first built, and a lot of that aluminum is still the run on the house. Established maples and oaks now stand larger than the saplings the gutters were planned around. The troughs fill. The rear one fills where nobody looks, because the front can be cleaned from a shorter ladder and the rear faces a fence.`,
-      `Willow Grove Park Mall and Easton Road are the commercial picture. The former Naval Air Station is the other landmark, and the blocks near it are residential in the way the rest of the township is residential: mid-century roofs, longish runs, downspouts that have settled out of square as the fascia aged. Alex treats the mall as a direction. He treats the rear gutter as part of the house. Zip code 19090 covers Upper Moreland's Willow Grove streets. It does not tell him whether the original hangers still hold a slope.`,
-      `Many of those runs sit high at the outlet and low in the middle, or the reverse, because they were hung once and never reset. Leaves are not the first fact. Slope is. If the gutter holds water at the high end, he corrects the slope. Mesh on a backward pitch collects debris and still dumps water where the pitch tells it to, which is the fascia and the bed below. The written estimate says rehang or re-pitch first. He writes it after he has had a level sense of the run from the roof, not from the driveway, where a sag can hide under the shadow of a maple.`,
-      `Original fascia that crumbles under a screw is the same decision in different words. The board is replaced. The gutter goes back on wood that can hold it. A cover is a later step, only on metal that drains. He will not screw stainless mesh into fiber that has already given up. Split-levels make this easy to postpone, because the failing board is often on the upper elevation over a tight side. Postponing it is how the stain gets into the soffit. The inspection includes that elevation even when the caller mentioned the front.`,
-      `Horsham is the township north of the old air station, larger lots, a mix of houses and a more open landscape. Abington is south, older suburban streets in a township of its own. Hatboro is a borough with a main street, houses closer to the road, shorter eaves. Jenkintown is the older borough down the line, more brick, gutters nearer the sidewalk. Upper Moreland's split-levels sit among those neighbors and do not match them. A Willow Grove rear run hung in the first build-out is a specific object. Alex does not measure it as a Hatboro borough eave because the turnpike exit is nearby.`,
-      `I-295 and then the turnpike, toward Upper Moreland, is about 45 minutes from Cherry Hill to these streets. He can make the trip and still owe the house a full look at both eaves. Front and rear are written separately when one has been replaced and the other has not, which is common. The replaced front can be sound. The original rear can be tired, full of oak leaves, and pitched the wrong way. One guard proposal for the whole house would hide that. The estimate will not.`,
-      `He installs the work he specified. On a colonial with a long rear under maples, the outlet at the far corner is the piece that decides whether the run is worth covering. He already checked it on the inspection, and he checks it again when the gutter is back in slope. There is no second crew to discover that the corner was packed. Montgomery County's older suburbs have a lot of aluminum worth keeping. Keeping it means resetting the slope so the water leaves.`,
-      `For the original runs that pass the pitch check, and for replacements that are straight, the micro-mesh is LeafBlaster Pro. It goes on stainless and low, over troughs that were sized for a lighter tree and now sit under mature maples and oaks. The point is to stop the twice-a-year clean on a rear eave that faces the fence. The point is not to skip a rotten board on the upper split-level. Moreland Road lots and Easton Road blocks get that distinction one house at a time, written on site, after the roof.`,
+      `Willow Grove is a census-designated place in Montgomery County, located in Abington Township and Upper Moreland Township. Willow Grove Park was an amusement park here from 1896 to 1976. Willow Grove Park Mall stands on that site. Pennsylvania Route 611 is Old York Road and Easton Road. Pennsylvania Route 63 is Moreland Road. Pennsylvania Route 263 is York Road. Those roads are how a caller describes the house. They are not a measurement Alex copies from one side of the CDP to the other.`,
+      `An Abington Township roof and an Upper Moreland Township roof are both Willow Grove, and they are separate climbs. ZIP code 19090 covers the CDP. It does not make the two townships one gutter. He writes the address he is on, after he has checked the hangers, the pitch, and the outlets.`,
+      `Naval Air Station Joint Reserve Base Willow Grove sat northwest of the CDP in Horsham Township. In September 2011 it became Horsham Air National Guard Station. Horsham is the neighboring township for that landmark. Hatboro is the borough named in the local history, the place British troops marched toward after passing through Willow Grove on the way to the Battle of Crooked Billet. A Horsham estimate is not a Willow Grove estimate, and a Hatboro estimate is not either.`,
+      `Willow Grove station is the stop on SEPTA Regional Rail's Warminster Line. The mall is the transit hub for the SEPTA buses that serve the community. People use the station and the mall to give directions. The notes he leaves are from the eave. Jefferson Health-Willow Grove is another pin on the map, a health center in the CDP, not a roof.`,
+      `Gutter cleaning and gutter repair stay separate from the guard. If a trough has to be opened before the metal can be seen, or a section has to be rehung so the water can leave, that work is on the estimate before any mesh. LeafBlaster Pro micro-mesh is for the runs that can carry water. He installs what he writes. The mall and the old park place the community. They do not place the hanger.`,
+      `The estimate is free, on site, and written down before work is scheduled. Call 856-874-6640. Abington Township and Upper Moreland Township each get their own sheet when the houses are in those parts of Willow Grove. Horsham and Hatboro stay neighbors.`,
+    ],
+    faqs: [
+      {
+        q: "Do you install gutter guards in both Abington and Upper Moreland parts of Willow Grove?",
+        a: "Yes. Willow Grove is a Montgomery County census-designated place in Abington Township and Upper Moreland Township. Alex inspects the house in the part of the CDP where it sits and writes the estimate there. Call 856-874-6640.",
+      },
+      {
+        q: "Do you treat Horsham and Hatboro as the same job as Willow Grove?",
+        a: "No. Horsham Township is where Naval Air Station Joint Reserve Base Willow Grove stood, now Horsham Air National Guard Station. Hatboro is the neighboring borough. A Willow Grove estimate, including houses near Willow Grove Park Mall and Willow Grove station, is written at the Willow Grove address.",
+      },
+      {
+        q: "Can you clean or repair gutters in Willow Grove before installing guards?",
+        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. LeafBlaster Pro micro-mesh goes on the runs that can carry water. Call 856-874-6640.",
+      },
     ],
   },
-
   "yardley-pa": {
     lead: "Canal-side oaks and the trees behind Lower Makefield houses drop samaras into older eaves.",
     paragraphs: [
@@ -268,6 +290,1055 @@ export const paGuardPages = {
       {
         q: "Can you clean or repair gutters in Harrisburg before installing guards?",
         a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. LeafBlaster Pro micro-mesh goes on the runs that can carry water. Call 856-874-6640.",
+      },
+    ],
+  },
+  "collegeville-pa": {
+    lead: "A Montgomery County borough on Perkiomen Creek, with Ursinus College and the Perkiomen Bridge.",
+    paragraphs: [
+      `Collegeville is a borough in Montgomery County on Perkiomen Creek. Ursinus College is in the borough. It opened in 1869 on the land of the Freeland Seminary of Perkiomen Bridge. The Perkiomen Bridge and the Perkiomen Bridge Hotel are listed on the National Register of Historic Places. The older names for this place are Perkiomen Bridge, the first post office, and Freeland, the village around the seminary. Alex uses those names to understand which part of the borough a caller means. He quotes the house after he has been on its gutters.`,
+      `The railroad station was named Collegeville to settle a dispute between the Perkiomen Bridge name and the Freeland name. The station sat closer to Pennsylvania Female College, near present-day Glenwood Avenue, than to either of those. Pennsylvania Female College closed in 1880. The name Collegeville was already in use before Ursinus opened. A house by the bridge, a house in the old Freeland village, and a house near Glenwood Avenue and the college are three roofs. ZIP codes 19426 and 19473 do not collapse them into one figure.`,
+      `Royersford is the neighboring place named with Collegeville's schools: Holy Cross Regional Catholic School was formed from St. Eleanor in Collegeville and Sacred Heart in Royersford, and Pope John Paul II High School is in Royersford. A Collegeville gutter is quoted in Collegeville. It is not a Royersford note with the borough name changed.`,
+      `He looks at hangers, pitch, and outlets before he talks about a cover. If a run has to be repaired so water can leave, the repair is written first. LeafBlaster Pro micro-mesh goes on the runs that are whole. Gutter cleaning is quoted when the trough has to be opened first. Gutter repair is quoted when the metal itself is the problem. The Perkiomen Bridge can orient the visit. It is not the eave.`,
+      `He installs what the sheet says. Ursinus College places one side of the borough. The creek and the bridge place the other. The downspout still has to reach daylight on the address he climbed, and he traces it. Freeland and Perkiomen Bridge are the same modern borough and still not the same measurement when the houses differ.`,
+      `The estimate is free and written on site. Call 856-874-6640. Collegeville stays a Montgomery County borough on Perkiomen Creek. Royersford stays the neighbor.`,
+    ],
+    faqs: [
+      {
+        q: "Do you install gutter guards near Ursinus College and the Perkiomen Bridge?",
+        a: "Yes. Collegeville is a Montgomery County borough on Perkiomen Creek. The visit covers the house, whether it is by Ursinus College, the Perkiomen Bridge, the old Freeland village, or Glenwood Avenue. The estimate is written on site. Call 856-874-6640.",
+      },
+      {
+        q: "Is a Collegeville quote the same as a Royersford quote?",
+        a: "No. Royersford is the neighboring place. Collegeville has its own roofs, including houses at the college and at the Perkiomen Bridge Hotel side of town. Alex measures the gutters he is on.",
+      },
+      {
+        q: "Can you clean or repair gutters in Collegeville before a guard goes on?",
+        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. LeafBlaster Pro micro-mesh is installed on the runs that can carry water. Call 856-874-6640.",
+      },
+    ],
+  },
+  "furlong-pa": {
+    lead: "An unincorporated Bucks County community at Route 263 and Edison-Furlong Road, on the Buckingham and Doylestown line.",
+    paragraphs: [
+      `Furlong is an unincorporated community in Bucks County. It sits at the intersection of Pennsylvania Route 263 and Edison-Furlong Road, also called Forest Grove Road, on the border of Buckingham Township and Doylestown Township. That intersection is the whole description the place has. Alex does not invent a downtown for it. He finds the corner, then he finds the house, and the estimate comes from the gutters on that house.`,
+      `One side of the corner is Buckingham Township. The other side is Doylestown Township. ZIP code 18925 is the postal code for the community. A house on the Buckingham side and a house on the Doylestown Township side can share the Furlong name and still be different roofs. He writes the side he climbed. He does not average the intersection.`,
+      `Doylestown the borough is a separate place with its own streets, even though Doylestown Township is on this border. A Furlong estimate is not a borough figure carried out to the township line. Buckingham is not given a Furlong measurement either. The neighbors explain the map. The gutter is the one on the address.`,
+      `He checks pitch, outlets, and whether the metal still holds to the house. If a section needs repair before it can drain, the repair is written first. LeafBlaster Pro micro-mesh is installed on the runs that are sound. Gutter cleaning and gutter repair are quoted when the existing gutters need that work first. A guard on a trough that cannot empty is a lid.`,
+      `On a community this small, the ladder and the downspout landing are decided by the person who saw them. He installs what the sheet says. Route 263, Edison-Furlong Road, and Forest Grove Road are the directions. They are not a footage he copies onto the next property across the township line.`,
+      `The estimate is free and written on site. Call 856-874-6640. Furlong stays the Bucks County corner between Buckingham Township and Doylestown Township, each with a roof of its own.`,
+    ],
+    faqs: [
+      {
+        q: "Do you install gutter guards in Furlong, PA?",
+        a: "Yes. Furlong is an unincorporated community in Bucks County, at Pennsylvania Route 263 and Edison-Furlong Road on the border of Buckingham and Doylestown townships. Alex inspects the house and writes the estimate there. Call 856-874-6640.",
+      },
+      {
+        q: "Do you treat Buckingham and Doylestown as the same job as Furlong?",
+        a: "No. Furlong is the community on that township line, ZIP code 18925. Buckingham Township and Doylestown Township are the two sides of the corner, and Doylestown borough is its own place. A Furlong estimate is written at the Furlong address.",
+      },
+      {
+        q: "Can you clean or repair gutters in Furlong before installing guards?",
+        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. The guard goes on the runs that can carry water. Call 856-874-6640.",
+      },
+    ],
+  },
+  "easton-pa": {
+    lead: "The Northampton County seat, where the Lehigh meets the Delaware, with Downtown, College Hill, the South Side, and the West Ward.",
+    paragraphs: [
+      `Easton is a city and the county seat of Northampton County. The city straddles the Lehigh River as the Lehigh flows into the Delaware River, and the Delaware is the eastern boundary with Phillipsburg, New Jersey. Bushkill Creek is in the city, and so is Getter's Island. Downtown lies at the confluence. College Hill is north of downtown and is home to Lafayette College, established in 1826. The South Side lies south of the Lehigh. The West Ward lies west of downtown. Alex does not quote those four districts as one roof.`,
+      `Centre Square is the town square in the downtown neighborhood. The Soldiers' and Sailors' Monument stands there, and the Peace Candle is assembled on that monument for the Christmas season. The State Theatre Center for the Arts and the Sigal Museum are in the city. The Karl Stirner Arts Trail is the named trail. The Northampton Street Bridge and the Easton-Phillipsburg Toll Bridge connect Easton and Phillipsburg. He uses those landmarks to find the street. The notes are from the eave.`,
+      `The South Side was a separate borough until 1898. It is Easton now, and it is still its own climb from College Hill. A Downtown house at the confluence and a West Ward house are both the city. They get separate sheets. ZIP codes 18040 and 18042 through 18045 cover the city. A ZIP does not tell him the condition of one downspout.`,
+      `Wilson, West Easton, and Glendon are boroughs directly adjacent to the city. Forks Township, Palmer Township, and Williams Township are the townships in the greater Easton area, along with those boroughs. Phillipsburg is across the Delaware. A house in any of them is not given an Easton measurement because the bridge is close. He writes the address he climbed.`,
+      `If the gutters need repair before they can drain, the repair is written first. LeafBlaster Pro micro-mesh goes on the runs that are whole. Gutter cleaning and gutter repair are quoted when that work has to come first. The Downtown Historic District sits on the north bank of the Lehigh and the west bank of the Delaware. The district places Downtown. It does not replace a look at the hangers.`,
+      `He installs what he writes. The estimate is free, on site, and written down before work is scheduled. Call 856-874-6640. Easton is the Northampton County seat. College Hill, Downtown, the South Side, and the West Ward each keep their own roof.`,
+    ],
+    faqs: [
+      {
+        q: "Do you install gutter guards in Downtown Easton and on College Hill?",
+        a: "Yes. Easton is the Northampton County seat, where the Lehigh River meets the Delaware. Alex inspects the house in Downtown, on College Hill near Lafayette College, on the South Side, or in the West Ward, and writes the estimate there. Call 856-874-6640.",
+      },
+      {
+        q: "Do you treat Phillipsburg, Wilson, and Forks Township as the same job as Easton?",
+        a: "No. Phillipsburg, New Jersey, is across the Delaware. Wilson, West Easton, Glendon, Forks Township, Palmer Township, and Williams Township are the adjacent places. An Easton estimate is written at the Easton address, not averaged with those neighbors.",
+      },
+      {
+        q: "Can you clean or repair gutters in Easton before a guard goes on?",
+        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. LeafBlaster Pro micro-mesh goes on the runs that can carry water. Call 856-874-6640.",
+      },
+    ],
+  },
+  "coatesville-pa": {
+    lead: "Chester County's only city, on the West Branch of the Brandywine, along U.S. Route 30.",
+    paragraphs: [
+      `Coatesville is the only city in Chester County. It stands on the West Branch of the Brandywine River and spans U.S. Route 30. The Brandywine Iron Works and Nail Factory, later known as Lukens, is the steel mill here, owned and operated by Cleveland-Cliffs. The city's Historic District holds the National Iron & Steel Heritage Museum, which documents that iron and steel history. Alex uses the river, the mill, and the museum to understand which part of the city a caller means. The estimate is the house.`,
+      `Ash Park is the recreational park in the heart of the city. Abdala Park is in the eastern part. A house by Ash Park and a house in the Historic District are both Coatesville, and they are not the same measurement. ZIP code 19320 is the city's postal code. It does not make those roofs match. He walks the gutters on the address and writes what he finds: hangers, pitch, and any corner that has opened.`,
+      `The West Branch Brandywine orients the city the way U.S. Route 30 does. Neither one is a gutter. The steel mill is a landmark for the industrial side of town. He does not quote the mill. He quotes the residential eave he was asked to see, and he keeps the Historic District on its own sheet when that is the block.`,
+      `Repair comes before a cover. If a section has to be rehung so the water can leave, that repair is the first line. LeafBlaster Pro micro-mesh follows on the runs that are sound. Gutter cleaning is its own line when the trough has to be opened before anyone can see the metal. Gutter repair is its own line when the gutter itself is the problem. He will not cover a corner that still leaks and call the corner protected.`,
+      `He installs what he writes. Ash Park and Abdala Park can be the way someone describes the neighborhood. The ladder still goes up at the house. The outlet is part of the inspection, traced to daylight, on the Brandywine side of the conversation and on the east side alike.`,
+      `The estimate is free, on site, and written down before work is scheduled. Call 856-874-6640. Coatesville stays Chester County's only city, on the West Branch of the Brandywine. The visit is one house in that city.`,
+    ],
+    faqs: [
+      {
+        q: "Do you install gutter guards in Coatesville's Historic District and near Ash Park?",
+        a: "Yes. Coatesville is the only city in Chester County, on the West Branch of the Brandywine River along U.S. Route 30. Alex inspects the house, including homes in the Historic District near the National Iron and Steel Heritage Museum and homes by Ash Park or Abdala Park, and writes the estimate there. Call 856-874-6640.",
+      },
+      {
+        q: "Is every Coatesville house the same quote?",
+        a: "No. The Historic District, Ash Park, and Abdala Park are different parts of the city. ZIP code 19320 does not make them one roof. The estimate names the address he climbed, not the steel mill and not the river.",
+      },
+      {
+        q: "Can you clean or repair gutters in Coatesville before installing guards?",
+        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. LeafBlaster Pro micro-mesh goes on the runs that can carry water. Call 856-874-6640.",
+      },
+    ],
+  },
+  "wyomissing-pa": {
+    lead: "A Berks County borough adjacent to Reading, between Wyomissing Creek, the Tulpehocken, and the Schuylkill.",
+    paragraphs: [
+      `Wyomissing is a borough in Berks County, adjacent to Reading. The northeastern line with Reading is Tulpehocken Creek and a small portion of the Schuylkill River. Wyomissing Creek flows through the southern part of the borough toward the Schuylkill. West Reading is directly east. Shillington and Cumru Township are to the south. Spring Township is to the west and northwest. Bern Township is to the north. Alex uses the creeks and those borders to place a street. The gutter work is on the house inside the borough.`,
+      `Wyomissing Hills merged into the borough in 2002. Berkshire Heights is the area north of the railroad tracts. Penn Avenue is the street people use when they are describing the center. The Berkshire Mall is in the borough. The Evans Grist Mill building still stands at the corner of Old Mill Road and Old Wyomissing Road. Those are different parts of one borough. A Wyomissing Hills house and a Berkshire Heights house get separate sheets. ZIP code 19610 does not make them one eave.`,
+      `Reading, West Reading, and Shillington are neighbors with their own roofs. So are the communities just outside the west side of the borough: Montrose Manor, Lincoln Park, West Wyomissing, West Lawn, Whitfield, and Colony Park, and Greenfields in Bern Township to the north. He does not copy a Wyomissing note onto those addresses. The borough line is the line.`,
+      `He looks at hangers, the pitch toward the outlet, and any corner that has opened. If a section has to be repaired or rehung before it can carry water, that repair is the first line. LeafBlaster Pro micro-mesh follows on the runs that are sound. Gutter cleaning and gutter repair are quoted when the gutters need that work first. Penn Avenue and the mall can orient a visit. They are not the inspection.`,
+      `He installs what he writes. On a house near Wyomissing Creek the downspout still has to reach daylight, and he traces it. On a house near the Tulpehocken line with Reading, the same rule holds. The Schuylkill is the river at the edge of that boundary. The sheet stays specific to the eave, in Wyomissing Hills, in Berkshire Heights, or on the Penn Avenue side the address names.`,
+      `The estimate is free, on site, and written down before work is scheduled. Call 856-874-6640. Wyomissing stays the Berks County borough next to Reading. The visit is one house between the creeks.`,
+    ],
+    faqs: [
+      {
+        q: "Do you install gutter guards in Wyomissing Hills and Berkshire Heights?",
+        a: "Yes. Wyomissing is a Berks County borough adjacent to Reading, including Wyomissing Hills and Berkshire Heights. Alex inspects the house and writes the estimate there, whether it is near Wyomissing Creek, the Tulpehocken, Penn Avenue, or the Berkshire Mall. Call 856-874-6640.",
+      },
+      {
+        q: "Do you treat Reading and West Reading as the same job as Wyomissing?",
+        a: "No. Reading, West Reading, Shillington, Spring Township, and Bern Township are the neighbors. Places just outside the borough, including West Lawn and Greenfields, are their own addresses. A Wyomissing estimate is written in the borough.",
+      },
+      {
+        q: "Can you clean or repair gutters in Wyomissing before a guard goes on?",
+        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. LeafBlaster Pro micro-mesh goes on the runs that can carry water. Call 856-874-6640.",
+      },
+    ],
+  },
+  "haverford-pa": {
+    lead: `Haverford Township took its name from Haverfordwest in Wales, and Havertown sits wholly inside it.`,
+    paragraphs: [
+      `Haverford Township is a home-rule township in Delaware County, officially the Township of Haverford, named for Haverfordwest in Wales. Havertown lies wholly inside the township. Portions of Haverford, Ardmore, Wynnewood, Bryn Mawr, and Drexel Hill cross the line or sit inside it. Brookline Boulevard is the commercial spine people use for directions. A Havertown roof and a house on the Bryn Mawr side of the township are not the same measurement.`,
+      `Cobbs Creek and Darby Creek are the waters. Merion Golf Club and Llanerch Country Club are the two clubs in the township. Bryn Mawr already has its own page for the village that straddles the county line. This page is the township, and the address decides which sheet gets written.`,
+      `He checks hangers and outlets before any cover. LeafBlaster Pro micro-mesh goes on the runs that can carry water. Gutter cleaning and gutter repair are quoted first when the metal needs that work. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Havertown and Brookline?`,
+        a: `Yes. Havertown lies wholly in Haverford Township, Delaware County, and Brookline is in the township as well. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Haverford Township the same page as Bryn Mawr?`,
+        a: `No. Bryn Mawr is a village that crosses into the township and has its own page. This page is the Township of Haverford, named for Haverfordwest in Wales.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Haverford before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "radnor-pa": {
+    lead: `Radnor Township is the Main Line township the Welsh Quakers settled under John Roberts, with Wayne, Villanova, and Garrett Hill inside it.`,
+    paragraphs: [
+      `Radnor Township is in Delaware County and is part of the Main Line. It was founded in the Welsh Tract. The original settlers were Welsh-speaking Quakers led by John Roberts, who had asked William Penn for land where they could conduct their affairs in Welsh. Wayne, Villanova, Garrett Hill, and Strafford are the communities. Strafford, Bryn Mawr, and Villanova are split across municipal lines, so a Radnor address is written as Radnor even when the neighbor uses the same village name.`,
+      `Ithan Creek, Darby Creek, and Gulph Creek are the named waters, and the Schuylkill is the northern edge of this part of the Main Line. He does not copy a Tredyffrin note, where Valley Forge sits, onto a Garrett Hill house.`,
+      `The inspection is the roof. LeafBlaster Pro micro-mesh follows repairs that have to come first. Gutter cleaning and gutter repair are separate lines. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Wayne and Villanova in Radnor Township?`,
+        a: `Yes. Wayne, Villanova, Garrett Hill, and Strafford are in Radnor Township, Delaware County. Where a village crosses a line, the estimate uses the Radnor address. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Radnor the same job as Tredyffrin or Lower Merion?`,
+        a: `No. Those are the neighboring Main Line townships. Radnor is the Welsh Tract township led in settlement by John Roberts.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Radnor before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "ridley-pa": {
+    lead: `Ridley Township is named for Ridley in Cheshire, and it holds Folsom, Woodlyn, Crum Lynne, and Holmes.`,
+    paragraphs: [
+      `Ridley Township is in Delaware County. The name comes from Ridley, Cheshire, where John Simcock, one of the original settlers, emigrated. The first court mention of Ridley is from 1684, when tax collectors were appointed. Folsom and Woodlyn are the census-designated places. Crum Lynne and Holmes are unincorporated communities, and portions of Morton and Secane sit inside the township as well.`,
+      `During the Revolutionary War both the Continental Army and the British Army crossed the township. That is history, not a measurement. A Folsom house and a Holmes house still get separate sheets. Morton has neighbors in Springfield Township, which already has a page. He writes the Ridley address only.`,
+      `Hangers, pitch, and outlets come before any cover. LeafBlaster Pro micro-mesh is for the runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Folsom, Woodlyn, and Holmes?`,
+        a: `Yes. Those communities are in Ridley Township, Delaware County, along with Crum Lynne. Call 856-874-6640.`,
+      },
+      {
+        q: `Where does the Ridley name come from?`,
+        a: `From Ridley, Cheshire, the place John Simcock left. The township is not Springfield and not the city of Chester.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Ridley before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "marple-pa": {
+    lead: `Marple Township contains Broomall. Thomas Holme's 1687 map is where the spelling changed from Marpool.`,
+    paragraphs: [
+      `Marple Township is in Delaware County and contains the census-designated place of Broomall. ZIP codes used here include 19008, and also 19064 and 19063. The township was settled in 1684. On Thomas Holme's 1687 map the spelling is Marple. An earlier spelling, Marpool, may have been an error. Settlers arrived on the ship Endeavor, which reached Pennsylvania by the Delaware River in September 1683. One of them was Thomas Massey.`,
+      `Crum Creek and Darby Creek are the waters associated with this part of the county. Springfield Township, which already has a page, sits next door. A Broomall roof is not written as a Springfield roof, and a 19063 address in Marple is not the borough of Media.`,
+      `He looks at the house in Broomall or elsewhere in the township, then writes hangers and outlets. LeafBlaster Pro micro-mesh goes on sound runs. Gutter cleaning and gutter repair are separate quotes. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Broomall?`,
+        a: `Yes. Broomall is the census-designated place inside Marple Township, Delaware County. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Marple the same as Media because some mail uses 19063?`,
+        a: `No. Media is the county seat and has its own page. Marple is the township that contains Broomall. The estimate uses the address.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Marple before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "tredyffrin-pa": {
+    lead: `Tredyffrin is the Chester County Main Line township that includes part of Valley Forge and the village of Chesterbrook.`,
+    paragraphs: [
+      `Tredyffrin Township is in eastern Chester County, established in 1707 after Welsh settlement in the Welsh Tract William Penn set aside in 1684. Chesterbrook, Strafford, Howellville, East Howellville, and portions of Paoli and Wayne are the communities. Part of Valley Forge National Historical Park is in the township, the ground where George Washington and the Continental Army encamped. Valley Creek is the named creek.`,
+      `Wayne and Strafford also appear in Radnor Township next door. He writes the Tredyffrin side only when the address is in Tredyffrin. Paoli is not given a Chesterbrook measurement. The park places the northern end. It is not a roof.`,
+      `Repairs are written before mesh. LeafBlaster Pro micro-mesh is for runs that can carry water. Gutter cleaning and gutter repair are quoted when the gutters need that work first. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Chesterbrook and the Tredyffrin part of Paoli?`,
+        a: `Yes. Chesterbrook, Howellville, and portions of Paoli and Wayne are in Tredyffrin Township, Chester County. Call 856-874-6640.`,
+      },
+      {
+        q: `Does the Valley Forge page of the work include the park itself?`,
+        a: `The park is the landmark. The gutter work is on the house in the township, not on the encampment ground.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Tredyffrin before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "west-goshen-pa": {
+    lead: `West Goshen Township wraps the borough of West Chester. The two Goshen townships were divided in 1817.`,
+    paragraphs: [
+      `West Goshen Township is in Chester County. The Goshen lands were purchased from William Penn in 1681 as part of the Welsh tract of Westtown. Goshen and Westtown were separate townships by 1704. The borough of West Chester, formed in 1788, reduced Goshen. In 1817 the remainder was divided into East Goshen and West Goshen. ZIP code 19380 is the township's postal code. The headquarters of QVC is in West Goshen Township.`,
+      `West Chester borough already has its own page, for Gay Street and the borough rows. This page is the township outside that borough line. East Goshen, with Goodwin Acres and the park on Paoli Pike, is the other half of the 1817 split and has its own page here. He does not reuse a borough estimate on a township roof.`,
+      `He inspects the address, then writes hangers and outlets. LeafBlaster Pro micro-mesh goes on the sound runs. Gutter cleaning and gutter repair stay separate. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in West Goshen Township, outside the borough?`,
+        a: `Yes. West Goshen is the Chester County township around West Chester borough, divided from East Goshen in 1817. Call 856-874-6640.`,
+      },
+      {
+        q: `Is a West Goshen quote the same as a West Chester borough quote?`,
+        a: `No. The borough was cut out of Goshen in 1788 and has its own page. QVC's headquarters is in the township, which is a landmark, not a footage.`,
+      },
+      {
+        q: `Can you clean or repair gutters in West Goshen before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "uwchlan-pa": {
+    lead: `Uwchlan is the Welsh name for land above the parish. Lionville and Eagleview are the places inside the township.`,
+    paragraphs: [
+      `Uwchlan Township is in Chester County. The Welsh settlers called the hilly ground Uwchlan, meaning above the parish. David Lloyd, a friend of William Penn, sold lots from the land he owned. Lionville and Eagleview are the census-designated places. The Lionville Historic District and the Uwchlan Meetinghouse are on the National Register of Historic Places. Shamona Creek and Marsh Creek are the named waters. Marsh Creek Sixth Grade Center takes its name from the creek.`,
+      `Exton, in West Whiteland Township, already has a page. Uwchlan is the next township, not a second Exton page. A Lionville house is not written as an Exton house. He uses the meetinghouse and Lionville as pins, then climbs the roof he was called about.`,
+      `LeafBlaster Pro micro-mesh is installed after any repair the gutter needs. Gutter cleaning and gutter repair are quoted on their own lines. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Lionville and Eagleview?`,
+        a: `Yes. Both are in Uwchlan Township, Chester County, along with the Uwchlan Meetinghouse and the Lionville Historic District. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Uwchlan the same job as Exton?`,
+        a: `No. Exton is in West Whiteland and has its own page. Uwchlan is the Welsh-named township of Lionville and Eagleview.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Uwchlan before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "east-goshen-pa": {
+    lead: `East Goshen Township keeps Goodwin Acres, built in 1736, and a township park on Paoli Pike.`,
+    paragraphs: [
+      `East Goshen Township is in Chester County, the eastern half of the division made in 1817 when Goshen was split into East and West Goshen. Goodwin Acres, built in 1736, is the house the township article uses as its picture. The township owns a park on Paoli Pike. Facilities there include the Hicks Pavilion, sports fields, tennis courts, and a gazebo. Brandywine Creek is the named creek for this side of Chester County.`,
+      `West Goshen, with the QVC headquarters, is the other half of that split and has its own page. West Chester borough is a third page. He does not carry a West Goshen note across the line onto a house by the Paoli Pike park.`,
+      `The park orients a caller. The gutter is on the house. He writes hangers and outlets, then LeafBlaster Pro micro-mesh only on runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are separate when they have to come first.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in East Goshen Township?`,
+        a: `Yes. East Goshen is the Chester County township with Goodwin Acres and the park on Paoli Pike. Call 856-874-6640.`,
+      },
+      {
+        q: `Is East Goshen the same as West Goshen?`,
+        a: `No. The two were divided in 1817. West Goshen is the township around West Chester borough. East Goshen is the Paoli Pike side.`,
+      },
+      {
+        q: `Can you clean or repair gutters in East Goshen before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "lower-merion-pa": {
+    lead: `Lower Merion is the Main Line township named for Merioneth in north Wales, with Bala Cynwyd, Gladwyne, and Merion Station inside it.`,
+    paragraphs: [
+      `Lower Merion Township is in Montgomery County and is part of the Main Line. The name comes from Merioneth, the English form of the Welsh Meirionnydd. Welsh Quakers settled it in 1682 on the Welsh Tract William Penn granted. In 1713 the township took shape from that tract. Bala Cynwyd, Belmont Hills, Gladwyne, Merion Station, Wynnewood, Penn Valley, Penn Wynne, and Overbrook Hills are communities here. Ardmore, Bryn Mawr, Haverford, Rosemont, and Villanova cross into Delaware County as well.`,
+      `Mill Creek and the Schuylkill River are the waters. Bryn Mawr already has its own page for the village. This page is the township, so a Gladwyne house is not written as a Bryn Mawr house, and a Bala Cynwyd house is not written as a Philadelphia house even where the city line is the next street.`,
+      `He climbs the address. LeafBlaster Pro micro-mesh follows any repair the gutter needs. Gutter cleaning and gutter repair are quoted separately. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Bala Cynwyd, Gladwyne, and Merion Station?`,
+        a: `Yes. Those communities are in Lower Merion Township, Montgomery County, along with Wynnewood and Penn Valley. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Lower Merion the same page as Bryn Mawr?`,
+        a: `No. Bryn Mawr is one village, partly in the township, and it has its own page. Lower Merion is the Welsh Tract township that also holds Gladwyne, Bala Cynwyd, and Merion Station.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Lower Merion before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "abington-pa": {
+    lead: `Abington Township, incorporated in 1704, holds Roslyn, Ardsley, McKinley, and Rydal, and part of the ground under Willow Grove Park Mall.`,
+    paragraphs: [
+      `Abington Township is in Montgomery County, adjacent to Northeast Philadelphia. It was incorporated in 1704. Roslyn, Ardsley, McKinley, Rydal, Crestmont, and Noble are communities in the township. Glenside is shared with Cheltenham. The railroad reached the township in 1855, and Noble Station stands on the site of the 1873 station building. The township contains Willow Grove Park Mall. The Willow Grove census-designated place already has its own page because that place also sits in Upper Moreland. This page is the rest of Abington Township, written by the community name.`,
+      `A Roslyn house and a Rydal house are not one footage because both are Abington. He does not paste a Willow Grove CDP note onto McKinley. Cheltenham, next door along Tookany Creek, has its own page.`,
+      `Hangers and outlets come first. LeafBlaster Pro micro-mesh goes on the runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are separate quotes when the metal needs that work.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Roslyn, Ardsley, and Rydal?`,
+        a: `Yes. Those communities are in Abington Township, Montgomery County, along with McKinley, Crestmont, and Noble. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Abington the same page as Willow Grove?`,
+        a: `No. Willow Grove is a census-designated place in Abington and Upper Moreland and has its own page. Abington Township is the 1704 municipality that also includes Roslyn, Ardsley, and Rydal.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Abington before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "cheltenham-pa": {
+    lead: `Cheltenham Township lines Philadelphia along Cheltenham Avenue, with Elkins Park, Wyncote, and La Mott on the Tookany Creek side.`,
+    paragraphs: [
+      `Cheltenham Township is a home-rule township in the southeast corner of Montgomery County. It was founded in 1682. It borders Philadelphia to the south and east, Abington and Jenkintown to the north, and Springfield Township to the west. The communities include Cheltenham, Elkins Park, Melrose Park, La Mott, Laverock, Edge Hill, Cedarbrook, Glenside, and Wyncote. Arcadia University is a census-designated place in the township. Every one of those communities meets Philadelphia along Cheltenham Avenue.`,
+      `Early mills used Tookany Creek. That creek is the water, not a claim about any one gutter. Glenside is also partly in Abington, which has its own page. A Wyncote house is not written as an Elkins Park house, and a La Mott house is not written as a Philadelphia house across Cheltenham Avenue.`,
+      `He inspects the address. LeafBlaster Pro micro-mesh follows repairs. Gutter cleaning and gutter repair are quoted when they have to come first. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Elkins Park, Wyncote, and La Mott?`,
+        a: `Yes. Those communities are in Cheltenham Township, Montgomery County, along with Melrose Park and Glenside. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Cheltenham the same job as Abington?`,
+        a: `No. Cheltenham Avenue is the Philadelphia line. Abington is the township to the north and has its own page. Tookany Creek is the water in Cheltenham.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Cheltenham before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "horsham-pa": {
+    lead: `Horsham Township is named for the market town of Horsham in West Sussex and has been a municipality since 1717.`,
+    paragraphs: [
+      `Horsham Township is a home-rule township in Montgomery County, incorporated in 1717 and governed by a home-rule charter since 1975. It is named for Horsham in West Sussex, England. The township is made up of the Horsham community, ZIP code 19044, and portions of the Hatboro, Ambler, Chalfont, and North Wales ZIP codes. Park Creek, Neshaminy Creek, Pennypack Creek, and the Wissahickon are the named waters in this part of the county.`,
+      `Willow Grove's page already notes that Naval Air Station Joint Reserve Base Willow Grove stood in Horsham Township and became Horsham Air National Guard Station. That station places Horsham. It is not a Willow Grove census-designated-place measurement, and a house in the 19044 streets is not written as Hatboro borough.`,
+      `He writes the Horsham address after he has seen the hangers. LeafBlaster Pro micro-mesh goes on runs that can carry water. Call 856-874-6640. Gutter cleaning and gutter repair are separate when the gutters need that work.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Horsham Township?`,
+        a: `Yes. Horsham is the Montgomery County township named for Horsham, West Sussex, ZIP code 19044, incorporated in 1717. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Horsham the same page as Willow Grove?`,
+        a: `No. The Willow Grove page is the census-designated place in Abington and Upper Moreland. The former naval air station site is in Horsham Township, which is this page.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Horsham before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "middletown-bucks-pa": {
+    lead: `Middletown Township in Bucks County surrounds Langhorne and holds Core Creek Park and Sesame Place.`,
+    paragraphs: [
+      `This Middletown Township is the one in Bucks County, not Middletown, Delaware. It surrounds the boroughs of Langhorne, Langhorne Manor, Penndel, and Hulmeville. Much of the township beyond the southern end uses Langhorne as its mailing address. Core Creek Park is in the township. The Neshaminy Creek flows through the woods behind Neshaminy High School. Sesame Place is in the township. Styer's Orchards is the protected farm the township article names.`,
+      `Many sections of Levittown are in the southern end. Levittown already has its own page for the named sections. This page is the township around Langhorne, Core Creek, and Sesame Place. He does not paste a Levittown section note onto a Langhorne-mailing house, and he does not treat Penndel borough as the township.`,
+      `The inspection is the address. LeafBlaster Pro micro-mesh follows repairs. Gutter cleaning and gutter repair are quoted first when needed. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Middletown Township near Langhorne and Core Creek Park?`,
+        a: `Yes. Middletown Township, Bucks County, surrounds Langhorne and contains Core Creek Park and Sesame Place. Call 856-874-6640.`,
+      },
+      {
+        q: `Is this the same Middletown as Delaware?`,
+        a: `No. This is the Bucks County township. Middletown, Delaware, has its own page. Levittown sections in the southern end also have their own page.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Middletown Township before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "northampton-township-pa": {
+    lead: `Northampton Township in Bucks County is Richboro, Holland, and Churchville, named for Northampton in England.`,
+    paragraphs: [
+      `Northampton Township is in Bucks County, incorporated in 1722 and named by English colonists for Northampton, the county town of Northamptonshire. It is not Easton and not Northampton County. The Neshaminy Creek forms the entire northeastern boundary and drains toward the Delaware. Richboro, Holland, Churchville, and Village Shires are the communities. Ivyland is listed with them. Little Neshaminy Creek, Iron Works Creek, and Pine Run are the smaller waters.`,
+      `Warminster, next door, has Johnsville and its own page. He does not write a Richboro house as Warminster. The English namesake is a fact about the township. It is not a roof.`,
+      `He checks the gutters on the address. LeafBlaster Pro micro-mesh goes on runs that can carry water. Call 856-874-6640. Gutter cleaning and gutter repair are separate when they have to come first.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Richboro and Holland?`,
+        a: `Yes. Richboro, Holland, Churchville, and Village Shires are in Northampton Township, Bucks County. Call 856-874-6640.`,
+      },
+      {
+        q: `Is this Northampton Township the same as Easton?`,
+        a: `No. Easton is the seat of Northampton County and has its own page. This township is in Bucks County and was named for Northampton, England.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Northampton Township before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "falls-township-pa": {
+    lead: `Falls Township keeps Fallsington, the settlement that has stayed in continuous use, on the Delaware River.`,
+    paragraphs: [
+      `Falls Township is in Bucks County, chartered in 1692. Portions of Fairless Hills and Levittown are in the township. Morrisville and Tullytown were once part of it. Morrisville became a borough in 1804. Tullytown became a borough in 1891. Some Falls Township mail is called Morrisville or Yardley because of where the post offices sit. Fallsington is the settlement from the early colonial period that has been in continuous use. The Delaware River is the boundary water. Martins Creek and Scotts Creek are the smaller named creeks.`,
+      `Levittown already has a page for the named sections. Bristol borough has a page for Radcliffe Street. This page is Falls Township: Fallsington, the Fairless Hills portion, and the township ground that is not those boroughs. He writes the address, not the post-office name.`,
+      `Repairs come before a cover. LeafBlaster Pro micro-mesh is for runs that drain. Gutter cleaning and gutter repair are quoted when needed. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Fallsington and Fairless Hills?`,
+        a: `Yes. Fallsington and the Fairless Hills portion are in Falls Township, Bucks County, on the Delaware River. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Falls Township the same as Morrisville or Levittown?`,
+        a: `No. Morrisville and Tullytown became boroughs. Levittown has its own page. Fallsington is the continuously used settlement in the township.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Falls Township before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "warminster-pa": {
+    lead: `Warminster Township was named by 1685 and formally established in 1711. Johnsville, Hartsville, and Davisville are its villages.`,
+    paragraphs: [
+      `Warminster Township is in Bucks County. It was called Warminster as early as 1685, and its borders were formally established in 1711. It was originally part of Southampton. ZIP code 18974 is the postal code. The villages include Johnsville, Hartsville, Davisville, Warminster Heights, Casey Highlands, and Rosewood Park. Breadysville and Hartsville also reach into Warwick Township. The Neshaminy Creek and the Pennypack Creek drain the township toward the Delaware.`,
+      `Northampton Township, with Richboro, is the neighbor to the east and has its own page. A Johnsville house is not a Richboro house. Hartsville's split with Warwick is why he writes the street that is actually in Warminster.`,
+      `He inspects hangers and outlets, then installs LeafBlaster Pro micro-mesh on the runs that can carry water. Gutter cleaning and gutter repair are separate. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Johnsville and Warminster Heights?`,
+        a: `Yes. Johnsville, Hartsville, Davisville, and Warminster Heights are villages in Warminster Township, Bucks County. Call 856-874-6640.`,
+      },
+      {
+        q: `When was Warminster Township established?`,
+        a: `The name was in use by 1685, and the borders were formally set in 1711. It is not Northampton Township and not Hatboro borough.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Warminster before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "reading-pa": {
+    lead: `Reading is the Berks County seat, largely bounded by the Schuylkill River, Mount Penn, and Neversink Mountain.`,
+    paragraphs: [
+      `Reading is a city and the county seat of Berks County. The Schuylkill River largely bounds it on the west. Mount Penn bounds it on the east. Neversink Mountain bounds it on the south. The city gave its name to the Reading Company, the railroad that carried anthracite, and the Reading Railroad is one of the four railroads on the classic Monopoly board. The city is known as the Pretzel City because pretzel bakeries, including Bachman and Tom Sturgis, are based in the city and its suburbs.`,
+      `Wyomissing, on the west side, already has its own page. Muhlenberg Township, with Temple, and Cumru Township, with Nolde Forest, have their own pages here. A house inside the city, between the river and Mount Penn, is not written as a Wyomissing house.`,
+      `He inspects that city address. LeafBlaster Pro micro-mesh goes on runs that can carry water, after repairs. Gutter cleaning and gutter repair are quoted when they have to come first. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Reading, the county seat?`,
+        a: `Yes. Reading is the Berks County seat between the Schuylkill River, Mount Penn, and Neversink Mountain. Call 856-874-6640.`,
+      },
+      {
+        q: `Is a Reading quote the same as a Wyomissing quote?`,
+        a: `No. Wyomissing is the borough next to the city and has its own page. The estimate names the Reading address.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Reading before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "spring-berks-pa": {
+    lead: `Spring Township in Berks County is the ground of Wertz's Covered Bridge, West Wyomissing, and Lincoln Park.`,
+    paragraphs: [
+      `This Spring Township is the one in Berks County, not a Spring Township in another county. Wertz's Covered Bridge is in the township. Unincorporated communities include West Wyomissing, Lincoln Park, Spring Ridge, Montello, Springmont, Colony Park, Fritztown, and Mohns Hill. The Cacoosing Creek and the Tulpehocken Creek are the named waters, and the Schuylkill is the river of this part of Berks. The township borders Reading and Wyomissing.`,
+      `Wyomissing borough already has its own page. West Wyomissing is a community in Spring Township, not the borough. He writes them apart. A Lincoln Park house is not a Fritztown house.`,
+      `LeafBlaster Pro micro-mesh follows the inspection. Gutter cleaning and gutter repair are separate lines. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in West Wyomissing and Lincoln Park?`,
+        a: `Yes. Those communities are in Spring Township, Berks County, along with Spring Ridge and Montello. Wertz's Covered Bridge is in the township. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Spring Township the same as Wyomissing borough?`,
+        a: `No. Wyomissing is the borough and has its own page. West Wyomissing is a community in Spring Township.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Spring Township before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "exeter-pa": {
+    lead: `Exeter Township was set off from Oley on December 7, 1741. Reiffton, Jacksonwald, and Stonersville are the communities.`,
+    paragraphs: [
+      `Exeter Township is in Berks County. It was founded on December 7, 1741, after residents petitioned to leave Oley Township. The petitioners included James Boone, Benjamin Boone, John Boone, and Squire Boone. Communities include Reiffton, Jacksonwald, Stonersville, Baumstown, Lorane, Stonetown, and Neversink. The John Bishop House is the building in the township article. The Schuylkill River and Stony Creek are the waters. Owatin Creek is the other named creek.`,
+      `Amity Township, downriver, has Douglassville and its own page. He does not write a Reiffton house as Douglassville. Five Points and Pennside also sit partly in neighboring townships, so he uses the Exeter address.`,
+      `He inspects hangers and outlets. LeafBlaster Pro micro-mesh goes on the runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Reiffton and Jacksonwald?`,
+        a: `Yes. Reiffton, Jacksonwald, Stonersville, and Baumstown are in Exeter Township, Berks County. Call 856-874-6640.`,
+      },
+      {
+        q: `When did Exeter Township become its own township?`,
+        a: `December 7, 1741, when it was set off from Oley. The Boone names are on that petition. Amity Township is the neighbor, not the same roof.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Exeter before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "muhlenberg-pa": {
+    lead: `Muhlenberg Township is Reading's northern suburb, with Temple, Hyde Park, and the 5th Street Highway.`,
+    paragraphs: [
+      `Muhlenberg Township is in Berks County. Temple, Hyde Park, Hyde Villa, South Temple, Riverview Park, Tuckerton, Frush Valley, and Muhlenberg Park are the communities. The 5th Street Highway is the retail strip of Reading's northern suburbs, including the site of the former Fairgrounds Square Mall. The Schuylkill River is the water. BARTA routes 1, 2, 3, 20, and 22 connect the township to the transportation center in Reading.`,
+      `Reading, the county seat, has its own page between Mount Penn and the river. A Temple house is not a Center City Reading house. Laureldale is a separate borough. He writes the Muhlenberg address.`,
+      `LeafBlaster Pro micro-mesh follows the inspection. Gutter cleaning and gutter repair are separate. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Temple and Hyde Park?`,
+        a: `Yes. Temple, Hyde Park, South Temple, and Riverview Park are in Muhlenberg Township, Berks County. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Muhlenberg Township the same as Reading?`,
+        a: `No. Reading is the city to the south and has its own page. Muhlenberg is the township along the 5th Street Highway.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Muhlenberg before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "cumru-pa": {
+    lead: `Cumru Township holds Nolde Forest and the communities of Grill, Flying Hills, and Gouglersville, along the Schuylkill.`,
+    paragraphs: [
+      `Cumru Township is in Berks County. The Schuylkill River forms its northeastern boundary. Nolde Forest Environmental Education Center is the park in the township article. Communities include Grill, Flying Hills, Gouglersville, Angelica, Pennwyn, Freemanville, Colonial Hills, and Ridgewood. Mohnton is a borough surrounded by the township. Reading, Wyomissing, Shillington, and Kenhorst are the boroughs and the city on the north.`,
+      `Wyomissing and Reading have their own pages. A Grill house is not a Shillington house, and Flying Hills is not Mohnton borough. Ridgewood Farm was listed on the National Register of Historic Places in 1992.`,
+      `He inspects the Cumru address. LeafBlaster Pro micro-mesh goes on runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Grill and Flying Hills?`,
+        a: `Yes. Grill, Flying Hills, Gouglersville, and Angelica are in Cumru Township, Berks County. Nolde Forest is in the township. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Cumru the same as Mohnton or Shillington?`,
+        a: `No. Mohnton is a borough surrounded by the township. Shillington and Reading are neighbors with their own pages. The estimate uses the Cumru address.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Cumru before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "amity-pa": {
+    lead: `Amity Township is Douglassville and Amity Gardens on the Schuylkill, with the Mouns Jones House in the village.`,
+    paragraphs: [
+      `Amity Township is in Berks County. Douglassville and Amity Gardens are the census-designated places, both along the Schuylkill River. The Mouns Jones House, the George Douglass House, Old St. Gabriel's Episcopal Church, the White Horse Tavern, and the Weidner Mill are among the places listed on the National Register of Historic Places. The township borders Exeter Township to the west and Union Township to the south.`,
+      `Exeter, with Reiffton and Jacksonwald, has its own page. A Douglassville house is not a Reiffton house. The river places both townships. The house decides the sheet.`,
+      `He writes repairs before any cover. LeafBlaster Pro micro-mesh is for the runs that can carry water. Gutter cleaning and gutter repair are separate. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Douglassville?`,
+        a: `Yes. Douglassville and Amity Gardens are in Amity Township, Berks County, on the Schuylkill River. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Amity Township the same as Exeter Township?`,
+        a: `No. Exeter is the neighbor to the west and has its own page. The Mouns Jones House is in Amity Township.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Amity before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "manheim-township-pa": {
+    lead: `Manheim Township in Lancaster County meets the city at Neffsville, Dillerville, and Landis Valley.`,
+    paragraphs: [
+      `Manheim Township is in Lancaster County, established in 1729. Its southern border meets the city of Lancaster. Neffsville, Dillerville, and Landis Valley are the communities, and the Landis Valley Museum is in the township. The township does not have a ZIP code of its own. Northern streets use a Lititz address, central and southern streets use a Lancaster address, and the eastern edge uses Leola. That shared mail is why he writes the township address instead of the post-office name.`,
+      `Lancaster city already has its own page, for Penn Square and Central Market. Lancaster Township, which surrounds the city on other sides, has its own page here. A Neffsville house is neither of those.`,
+      `He inspects the roof, then installs LeafBlaster Pro micro-mesh on runs that drain. Gutter cleaning and gutter repair are quoted when needed. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Neffsville and at Landis Valley?`,
+        a: `Yes. Neffsville, Dillerville, and Landis Valley are in Manheim Township, Lancaster County. The Landis Valley Museum is in the township. Call 856-874-6640.`,
+      },
+      {
+        q: `Why do Manheim Township houses use Lancaster or Lititz mail?`,
+        a: `The township has no ZIP code of its own. The estimate still names the Manheim Township address, not the city of Lancaster.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Manheim Township before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "east-hempfield-pa": {
+    lead: `East Hempfield Township holds Landisville, Rohrerstown, and the Landis Mill and Shenk's Mill covered bridges.`,
+    paragraphs: [
+      `East Hempfield Township is in Lancaster County. Landisville, Rohrerstown, Mechanicsville, Centerville, Chestnut Ridge, Donerville, and part of Salunga are the communities. The Landis Mill Covered Bridge, Shenk's Mill Covered Bridge, the Christian Habeck Farm, and the Samuel N. Mumma Tobacco Warehouse are on the National Register of Historic Places.`,
+      `Manheim Township, with Neffsville, is the neighbor toward the city and has its own page. A Rohrerstown house is not a Landisville house, and neither is written as the city of Lancaster.`,
+      `The bridges place the township. The gutter is on the house. LeafBlaster Pro micro-mesh follows repairs. Call 856-874-6640. Gutter cleaning and gutter repair are separate when they have to come first.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Landisville and Rohrerstown?`,
+        a: `Yes. Both are in East Hempfield Township, Lancaster County, along with part of Salunga. Call 856-874-6640.`,
+      },
+      {
+        q: `What landmarks are in East Hempfield?`,
+        a: `The Landis Mill Covered Bridge and Shenk's Mill Covered Bridge are listed on the National Register. They place the township. The estimate is for the house.`,
+      },
+      {
+        q: `Can you clean or repair gutters in East Hempfield before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "manor-township-pa": {
+    lead: `Manor Township is the west-central Lancaster County township of Washington Boro, Creswell, and Central Manor.`,
+    paragraphs: [
+      `Manor Township is a second-class township in west-central Lancaster County. Communities include Washington Boro, Central Manor, Creswell, Highville, Letort, Indian Town, West Lancaster, Manor Ridge, Windom, and part of Donerville. A large share of the township's area is water, which is the Susquehanna side of this part of the county. He uses Washington Boro and Creswell as the pins, not a single township footage.`,
+      `Lancaster city and Lancaster Township have their own pages on the other side of the county seat. A Washington Boro house is not a city house. Donerville also reaches East Hempfield, so he writes the Manor address when that is the township.`,
+      `LeafBlaster Pro micro-mesh goes on runs that can carry water. Gutter cleaning and gutter repair are quoted first when the gutters need that work. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Washington Boro and Creswell?`,
+        a: `Yes. Washington Boro, Creswell, Central Manor, and Highville are in Manor Township, Lancaster County. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Manor Township the same as the city of Lancaster?`,
+        a: `No. Manor Township is west of the city. Lancaster city and Lancaster Township have their own pages.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Manor Township before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "warwick-lancaster-pa": {
+    lead: `Warwick Township in Lancaster County surrounds the borough of Lititz and holds two covered bridges on the National Register.`,
+    paragraphs: [
+      `Warwick Township is in north-central Lancaster County. Carter is credited with naming it Warwick. The township surrounds the borough of Lititz, which is a separate municipality. The Buck Hill Farm Covered Bridge and Zook's Mill Covered Bridge are listed on the National Register of Historic Places. The largest village is in the eastern part of the township, with smaller villages elsewhere.`,
+      `Lititz borough is not this page. Manheim Township, with Neffsville, is the neighbor toward Lancaster city and has its own page. A house in the township outside the borough line is written as Warwick Township.`,
+      `The bridges place the township. The gutter is on the house. LeafBlaster Pro micro-mesh follows repairs. Call 856-874-6640. Gutter cleaning and gutter repair are separate when they have to come first.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Warwick Township outside Lititz?`,
+        a: `Yes. Warwick Township, Lancaster County, surrounds Lititz borough. The Buck Hill Farm and Zook's Mill covered bridges are in the township. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Warwick Township the same as Lititz?`,
+        a: `No. Lititz is a separate borough surrounded by the township. The estimate names the township address.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Warwick Township before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "lancaster-township-pa": {
+    lead: `Lancaster Township, one of the county's original townships from 1729, is the ring around the city, cut by the Conestoga.`,
+    paragraphs: [
+      `Lancaster Township is the civil township that immediately surrounds the city of Lancaster. It was established in 1729 as one of seventeen original townships. Its early bounds were the Conestoga River, Manor Township, the Little Conestoga Creek, Hempfield Township, and Manheim Township. A two-mile square was later cut out of the northern part to create the city. The city has its own page, for Penn Square and Central Market. This page is the township that remained around that square.`,
+      `Manheim Township and Manor Township have their own pages. A house on the township side of the city line is not given a Penn Square measurement. The Conestoga and the Little Conestoga place the old bounds. They do not describe a downspout.`,
+      `He writes the township address after the inspection. LeafBlaster Pro micro-mesh goes on runs that drain. Gutter cleaning and gutter repair are quoted when needed. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Lancaster Township, outside the city?`,
+        a: `Yes. Lancaster Township surrounds the city of Lancaster and was set off as a township in 1729. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Lancaster Township the same quote as the city?`,
+        a: `No. A two-mile square was cut out of the township to create the city, which has its own page. The Conestoga River and Little Conestoga Creek are the old township bounds.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Lancaster Township before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "lower-macungie-pa": {
+    lead: `Lower Macungie Township is southwest of Allentown, with Wescosville, Ancient Oaks, and the creeks the Lenape used.`,
+    paragraphs: [
+      `Lower Macungie Township is in Lehigh County, southwest of Allentown. The name Macungie comes from a Native American word. Before European settlement the Lenape had seasonal camps and jasper workshops near the streams. Spring Creek and Indian Creek are the named waters. Ancient Oaks is the census-designated place. Wescosville has the park-and-ride. Emmaus High School serves the township's older students, and Wescosville Elementary is in the township.`,
+      `Upper Macungie, with Breinigsville and Trexlertown, has its own page. Macungie borough is separate. A Wescosville house is not a Trexlertown house.`,
+      `He inspects the Lower Macungie address. LeafBlaster Pro micro-mesh follows repairs. Call 856-874-6640. Gutter cleaning and gutter repair are separate when the gutters need that work.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Wescosville and Ancient Oaks?`,
+        a: `Yes. Both are in Lower Macungie Township, Lehigh County, southwest of Allentown. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Lower Macungie the same as Upper Macungie?`,
+        a: `No. Upper Macungie is the township of Breinigsville, Fogelsville, and Trexlertown and has its own page.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Lower Macungie before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "whitehall-pa": {
+    lead: `Whitehall Township in Lehigh County is the Cement Belt suburb north of Allentown, with Egypt, Fullerton, and the Lehigh Valley Mall.`,
+    paragraphs: [
+      `Whitehall Township is a home-rule township in Lehigh County, north of Allentown. The original township of 1753 was split in 1867 into Whitehall, North Whitehall, and South Whitehall. The name is said to come from Lynford Lardner's lodge, Grouse Hall, which people called White Hall. Villages include Egypt, Fullerton, Hokendauqua, Cementon, Mickleys, Stiles, and West Catasauqua. Coplay was part of Whitehall until it became a borough in 1869. Hokendauqua Creek is the water where the Lenape were living when settlers arrived. The Lehigh Valley Mall and MacArthur Road are the retail corridor. ZIP code 18052 is the old Fullerton code the combined post office kept.`,
+      `North Whitehall, with Schnecksville and Laurys Station, and South Whitehall, with Dorney Park, have their own pages. A Fullerton house is not a Schnecksville house.`,
+      `He writes the village, then the gutters. LeafBlaster Pro micro-mesh goes on runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Egypt, Fullerton, and Hokendauqua?`,
+        a: `Yes. Those villages are in Whitehall Township, Lehigh County, along with Cementon and the Lehigh Valley Mall. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Whitehall the same as North Whitehall or South Whitehall?`,
+        a: `No. The 1753 township was split into three in 1867. North Whitehall and South Whitehall have their own pages.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Whitehall before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "upper-macungie-pa": {
+    lead: `Upper Macungie Township is Breinigsville, Fogelsville, and Trexlertown, west of Lower Macungie.`,
+    paragraphs: [
+      `Upper Macungie Township is in Lehigh County. The villages are Breinigsville, Fogelsville, Trexlertown, Kuhnsville, Krocksville, Newtown, and Ruppsville. The township sign in the article stands in Breinigsville. ZIP codes include 18031, 18051, and 18087. It borders Lower Macungie, South Whitehall, and North Whitehall.`,
+      `Lower Macungie, with Wescosville, has its own page. A Trexlertown house is not a Wescosville house. Fogelsville is not Breinigsville. He writes the village he climbed.`,
+      `LeafBlaster Pro micro-mesh follows the inspection. Gutter cleaning and gutter repair are separate. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Breinigsville, Fogelsville, and Trexlertown?`,
+        a: `Yes. Those villages are in Upper Macungie Township, Lehigh County. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Upper Macungie the same as Lower Macungie?`,
+        a: `No. Lower Macungie is the Wescosville side and has its own page. Upper Macungie is Breinigsville, Fogelsville, and Trexlertown.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Upper Macungie before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "south-whitehall-pa": {
+    lead: `South Whitehall Township holds Dorney Park and the Dorneyville crossroads, along Jordan Creek west of Allentown.`,
+    paragraphs: [
+      `South Whitehall Township is in Lehigh County and borders Allentown on the east. Dorney Park & Wildwater Kingdom is in the township, and so is the Lehigh Valley interchange of the Northeast Extension of the Pennsylvania Turnpike. The Dorneyville Crossroad Settlement is the picture in the township article. Much of the early history is the Walbert-Guthsville region and the two Jordan churches. Jordan Creek is the water. German settlers came up from the Perkiomen Creek settlements. ZIP codes include 18069 and 18104.`,
+      `Whitehall, with the mall and Egypt, and North Whitehall, with Schnecksville, were split from the old Whitehall Township in 1867 and have their own pages. A Dorneyville house is not an Egypt house.`,
+      `The park places one call. Walbert places another. He writes the address. LeafBlaster Pro micro-mesh goes on runs that drain. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in South Whitehall, near Dorney Park?`,
+        a: `Yes. Dorney Park & Wildwater Kingdom and the Dorneyville crossroads are in South Whitehall Township, Lehigh County. Call 856-874-6640.`,
+      },
+      {
+        q: `Is South Whitehall the same as Whitehall Township?`,
+        a: `No. They were split in 1867. Whitehall is the mall and Egypt side. South Whitehall is the Dorneyville and Jordan Creek side.`,
+      },
+      {
+        q: `Can you clean or repair gutters in South Whitehall before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "north-whitehall-pa": {
+    lead: `North Whitehall Township is the Lehigh County township of Schnecksville, Laurys Station, Ironton, and Orefield.`,
+    paragraphs: [
+      `North Whitehall Township is in Lehigh County. Its villages include Schnecksville, Laurys Station, Ironton, Kernsville, Orefield, Neffs, Ballietsville, Coffeetown, Ormrod, Ruchsville, and Scheidy. Mechanicsville, Meyersville, and Orefield also reach South Whitehall. Neffs also reaches Washington Township. He writes the North Whitehall side when that is the address.`,
+      `Whitehall, with Egypt and the mall, is the township to the east and has its own page. South Whitehall, with Dorney Park, is to the south. A Laurys Station house is not a Fullerton house.`,
+      `LeafBlaster Pro micro-mesh follows the inspection. Gutter cleaning and gutter repair are separate. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Schnecksville and Laurys Station?`,
+        a: `Yes. Schnecksville, Laurys Station, Ironton, and Orefield are villages in North Whitehall Township, Lehigh County. Call 856-874-6640.`,
+      },
+      {
+        q: `Is North Whitehall the same as Whitehall?`,
+        a: `No. Whitehall Township is the Egypt and mall side. North Whitehall is Schnecksville and Laurys Station.`,
+      },
+      {
+        q: `Can you clean or repair gutters in North Whitehall before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "bethlehem-pa": {
+    lead: `Bethlehem was named on Christmas Eve 1741 where the Monocacy meets the Lehigh, and the city still sits in two counties.`,
+    paragraphs: [
+      `Bethlehem is the city christened on Christmas Eve 1741 by the Moravian bishop Nicolaus Zinzendorf, at the confluence of the Monocacy Creek and the Lehigh River. William Allen had deeded the land along those banks to the Moravian Church earlier that year. Lehigh University and Moravian University are in the city. The city is divided into Center City, the West Side, the East Side, the South Side, and the North Side. The West Side is in Lehigh County. The other four areas are in Northampton County.`,
+      `Bethlehem Township, with Butztown and Freedom High School, is a separate municipality and has its own page. A South Side house and a West Side house are both the city and still two climbs, because the county line runs through the city. He writes the side he climbed.`,
+      `The rivers place the founding spot. They do not describe a hanger. LeafBlaster Pro micro-mesh goes on runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards on Bethlehem's South Side and West Side?`,
+        a: `Yes. The South Side is in Northampton County and the West Side is in Lehigh County. Both are the city of Bethlehem. Call 856-874-6640.`,
+      },
+      {
+        q: `Is the city the same job as Bethlehem Township?`,
+        a: `No. Bethlehem Township, with Butztown, is a separate municipality and has its own page. The city is the Moravian settlement at the Monocacy and the Lehigh.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Bethlehem before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "bethlehem-township-pa": {
+    lead: `Bethlehem Township is the municipality of Butztown, Freedom High School, and the Northampton Community College campus, not the city next door.`,
+    paragraphs: [
+      `Bethlehem Township is in Northampton County. Butztown is the village in the township article. Students in grades nine through twelve attend Freedom High School in the township, part of the Bethlehem Area School District. Northampton Community College has a campus in the township. The Lehigh River and Monocacy Creek are the waters. ZIP codes include 18020 and 18045.`,
+      `The city of Bethlehem, founded by the Moravians at the confluence, has its own page and sits partly in Lehigh County. A Butztown house is not a South Side city house. He writes the township.`,
+      `LeafBlaster Pro micro-mesh follows the inspection. Gutter cleaning and gutter repair are separate. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Butztown?`,
+        a: `Yes. Butztown is the village in Bethlehem Township, Northampton County, where Freedom High School and a Northampton Community College campus also sit. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Bethlehem Township the same as the city of Bethlehem?`,
+        a: `No. The city has its own page. The township is the municipality of Butztown, outside that city line.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Bethlehem Township before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "palmer-township-pa": {
+    lead: `Palmer Township is the Greater Easton township along the Lehigh River, and Easton Area High School is here.`,
+    paragraphs: [
+      `Palmer Township is in Northampton County, settled in 1740 along the Lehigh River, a tributary of the Delaware. It is one of the three townships in Greater Easton, with Forks and Williams, beside the boroughs of Glendon, West Easton, and Wilson. Easton Area High School is in the township. Bushkill Creek is the other named water.`,
+      `Easton, the county seat where the Lehigh meets the Delaware, already has its own page. Forks Township, named for that fork, has its own page. A Palmer house is not an Easton College Hill house.`,
+      `He writes the Palmer address. LeafBlaster Pro micro-mesh goes on runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Palmer Township?`,
+        a: `Yes. Palmer Township is the Northampton County township along the Lehigh River, in Greater Easton, where Easton Area High School sits. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Palmer the same job as Easton or Forks?`,
+        a: `No. Easton is the city and has its own page. Forks Township is the neighbor at the fork of the Delaware and the Lehigh and has its own page.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Palmer before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "forks-township-pa": {
+    lead: `Forks Township is named for the fork of the Delaware and the Lehigh, with Chestnut Hill, Churchville, and Zucksville as its villages.`,
+    paragraphs: [
+      `Forks Township is in Northampton County. It was named Forks because it lies at the fork of the Delaware River and the Lehigh River. The Delaware separates it from New Jersey. Its six villages are Chestnut Hill, Churchville, Keplers Mill, Sandts Eddy, Uhlers Station, and Zucksville. It borders Easton and Wilson to the south and Palmer Township to the west.`,
+      `Easton's page is the city at that confluence, with College Hill and the South Side. Palmer's page is the township along the Lehigh with the high school. A Zucksville house is neither. He writes the village.`,
+      `LeafBlaster Pro micro-mesh follows repairs. Gutter cleaning and gutter repair are separate. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Forks Township's villages?`,
+        a: `Yes. Chestnut Hill, Churchville, Zucksville, Sandts Eddy, Keplers Mill, and Uhlers Station are the villages in Forks Township, Northampton County. Call 856-874-6640.`,
+      },
+      {
+        q: `Why is it called Forks?`,
+        a: `The township sits at the fork of the Delaware River and the Lehigh River. Easton is the city to the south and has its own page.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Forks Township before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "hanover-northampton-pa": {
+    lead: `Hanover Township in Northampton County holds Lehigh Valley International Airport, Schoenersville, and Hanoverville.`,
+    paragraphs: [
+      `This Hanover Township is the one in Northampton County, a suburb of Bethlehem, not a section of the city and not West Hanover in Dauphin County. Villages include Schoenersville, Hanoverville, Stoke Park, and Westgate Hills. Lehigh Valley International Airport is in the township. Monocacy Creek and Catasauqua Creek drain it toward the Lehigh River. The Schortz Old School House, built in 1871, is the building in the township article. ZIP codes include 18017 and 18109.`,
+      `Bethlehem city has its own page. Bethlehem Township, with Butztown, has its own page. A Schoenersville house is not a South Side Bethlehem house.`,
+      `The airport places one end of the township. Hanoverville places another. He writes the address. LeafBlaster Pro micro-mesh goes on runs that drain. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Schoenersville and Hanoverville?`,
+        a: `Yes. Those villages are in Hanover Township, Northampton County, where Lehigh Valley International Airport also sits. Call 856-874-6640.`,
+      },
+      {
+        q: `Which Hanover Township is this?`,
+        a: `The Northampton County township beside Bethlehem, not West Hanover Township in Dauphin County.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Hanover Township before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "lower-paxton-pa": {
+    lead: `Lower Paxton Township is Colonial Park, Linglestown, and Paxtonia, the 1767 piece of old Paxton east of Harrisburg.`,
+    paragraphs: [
+      `Lower Paxton Township is in Dauphin County, incorporated in 1767 from Paxton Township. The older spelling Paxtang comes from Peshtank, a name for standing water. Linglestown is in the northeast, Paxtonia is in the center, and Colonial Park is in the west and southwest. A small part of Progress is in the far west, though Progress is mainly in Susquehanna Township. Beaver Creek is a named creek. Interstate 83 runs through the township.`,
+      `Harrisburg, the capital on the Susquehanna, has its own page. Susquehanna Township, with the Rockville Bridge, and Swatara Township, with Bressler and Oberlin, have their own pages. A Colonial Park house is not a Harrisburg Midtown house.`,
+      `He writes the community. LeafBlaster Pro micro-mesh follows repairs. Call 856-874-6640. Gutter cleaning and gutter repair are separate when needed.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Colonial Park, Linglestown, and Paxtonia?`,
+        a: `Yes. Those communities are in Lower Paxton Township, Dauphin County. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Lower Paxton the same as Harrisburg?`,
+        a: `No. Harrisburg is the city to the southwest and has its own page. Lower Paxton is the township set off from Paxton in 1767.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Lower Paxton before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "derry-township-pa": {
+    lead: `Derry Township in Dauphin County is the township of Hershey, with Palmdale beside it and Swatara Creek on the northwest line.`,
+    paragraphs: [
+      `Derry Township is in southeastern Dauphin County. The unincorporated community of Hershey occupies the center, the north, and much of the east. Palmdale is in the northeast. Both are census-designated places. Swatara and Hockersville are communities inside the Hershey place. Waltonville and Oakmont are in the southern and western parts. Swatara Creek forms the northwest border, except where the line is the borough of Hummelstown. Hersheypark is in the township.`,
+      `Hummelstown is the borough on that creek and is not this page. A Palmdale house is not a Hersheypark measurement, and neither is written as Harrisburg.`,
+      `He inspects the address in Hershey or Palmdale. LeafBlaster Pro micro-mesh goes on runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Hershey and Palmdale?`,
+        a: `Yes. Hershey and Palmdale are communities in Derry Township, Dauphin County. Hersheypark is in the township. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Derry Township the same as Hummelstown?`,
+        a: `No. Hummelstown is the borough on the Swatara Creek border. Derry Township is the municipality that contains Hershey.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Derry Township before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "susquehanna-township-pa": {
+    lead: `Susquehanna Township is the Dauphin County township of the Rockville Bridge, Progress, and Rockville.`,
+    paragraphs: [
+      `Susquehanna Township is a first-class township in Dauphin County. The Rockville Bridge crosses the Susquehanna River at Rockville. Communities include Progress, Rockville, Edgemont, Lucknow, Estherton, Beaufort Farms, Montrose Park, and Paxtang Manor. The township borders Harrisburg on the southwest and west, Penbrook, Lower Paxton, and Swatara. ZIP codes include 17109 and 17110.`,
+      `Harrisburg's page is the capital on the east bank, Midtown and Uptown. Progress is mostly in this township, with only a small piece in Lower Paxton. He writes Susquehanna Township when that is the address, not a Harrisburg ward.`,
+      `The bridge places Rockville. It is not a roof. LeafBlaster Pro micro-mesh follows the inspection. Call 856-874-6640. Gutter cleaning and gutter repair are separate when needed.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Progress and Rockville?`,
+        a: `Yes. Progress, Rockville, Edgemont, and Lucknow are in Susquehanna Township, Dauphin County. The Rockville Bridge crosses the Susquehanna here. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Susquehanna Township the same as Harrisburg?`,
+        a: `No. Harrisburg borders the township and has its own page. This page is the township of Progress and Rockville.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Susquehanna Township before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "swatara-township-pa": {
+    lead: `Swatara Township is the southern piece split from Lower Paxton in 1799, with Bressler, Enhaut, Oberlin, and Lawnton.`,
+    paragraphs: [
+      `Swatara Township is in Dauphin County. In 1799 a court order divided Lower Paxton into two parts, and Swatara was the name chosen for the southern part. Bressler, Enhaut, and Oberlin were one census place and are now three. Lawnton and Rutherford are the other communities. The Bressler Bible Church is the picture in the township article. Swatara Creek is the namesake water, and the township reaches the Susquehanna.`,
+      `Lower Paxton, with Colonial Park, has its own page. Harrisburg has its own page. A Lawnton house is not a Linglestown house.`,
+      `He writes the community. LeafBlaster Pro micro-mesh goes on runs that drain. Call 856-874-6640. Gutter cleaning and gutter repair are quoted when they have to come first.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Bressler, Oberlin, and Lawnton?`,
+        a: `Yes. Bressler, Enhaut, Oberlin, Lawnton, and Rutherford are in Swatara Township, Dauphin County. Call 856-874-6640.`,
+      },
+      {
+        q: `How is Swatara Township related to Lower Paxton?`,
+        a: `Swatara was the southern half when Lower Paxton was divided in 1799. Lower Paxton, with Colonial Park and Linglestown, has its own page.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Swatara Township before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "west-hanover-pa": {
+    lead: `West Hanover Township is the Dauphin County piece of old Hanover, with Skyline View, Piketown, and Manada Hill.`,
+    paragraphs: [
+      `West Hanover Township is in Dauphin County. Hanover Township of Dauphin County was divided into East Hanover, West Hanover, and South Hanover. Skyline View is the census-designated place in the southern part. Ritzie Village is north of the intersection of Pennsylvania Route 443 and Mountain Road. Piketown and Manada Hill are the other villages.`,
+      `This is not Hanover Township in Northampton County, which holds the airport and Schoenersville and has its own page. East Hanover and South Hanover are the other Dauphin pieces and are not this page. A Skyline View house is not a Manada Hill house.`,
+      `He inspects the village he was called to. LeafBlaster Pro micro-mesh follows repairs. Call 856-874-6640. Gutter cleaning and gutter repair are separate when the gutters need that work.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Skyline View and Manada Hill?`,
+        a: `Yes. Skyline View, Ritzie Village, Piketown, and Manada Hill are in West Hanover Township, Dauphin County. Call 856-874-6640.`,
+      },
+      {
+        q: `Which Hanover is this page?`,
+        a: `West Hanover Township in Dauphin County, one of the three townships split from old Hanover. Hanover Township in Northampton County, at the airport, is a different page.`,
+      },
+      {
+        q: `Can you clean or repair gutters in West Hanover before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
       },
     ],
   },
