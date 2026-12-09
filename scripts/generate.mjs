@@ -11,6 +11,7 @@ import { coreTownDetail } from "../data/core-town-detail.mjs";
 import { extraTowns } from "../data/extra-towns.mjs";
 import { extraTownGuardPages } from "../data/extra-town-copy.mjs";
 import { newTowns } from "../data/new-towns.mjs";
+import { moreTowns } from "../data/more-towns.mjs";
 import { townFacts } from "../data/town-facts.mjs";
 import { ZONES, zoneFor } from "../data/zones.mjs";
 import { townRoofNotes } from "../data/town-roof-notes.mjs";
@@ -158,8 +159,8 @@ async function postProcessHtmlTree(dir) {
         html = html.replace(/<\/head>/i, '<meta property="og:image" content="https://cleangutterslighting.com/hero-friendly-gutter-protection.webp"><meta property="og:image:alt" content="Owner-installed micro-mesh gutter protection on a local home"><meta name="twitter:card" content="summary_large_image"></head>');
       }
     } else if (rel === "service-areas.html") {
-      const title = "Gutter Guard Service Areas | 170+ NJ, PA & DE Towns";
-      const description = "Micro-mesh gutter guards installed by the owner in 170+ towns across NJ, PA and DE, from Cherry Hill to Morristown and Lancaster. Free estimate: 856-874-6640.";
+      const title = "Gutter Guard Service Areas | 190+ NJ, PA & DE Towns";
+      const description = "Micro-mesh gutter guards installed by the owner in 190+ towns across NJ, PA and DE, from Cherry Hill to Morristown and Lancaster. Free estimate: 856-874-6640.";
       html = html.replace(/<title>[^<]*<\/title>/i, `<title>${title}</title>`);
       html = html.replace(/<meta name="description" content="[^"]*">/i, `<meta name="description" content="${description}">`);
     }
@@ -783,7 +784,7 @@ function jobImg(photo) {
 const ALL_TOWNS = (() => {
   const seen = new Set();
   const out = [];
-  for (const t of [...cities, ...extraTowns, ...newTowns]) {
+  for (const t of [...cities, ...extraTowns, ...newTowns, ...moreTowns]) {
     if (seen.has(t.slug)) continue;
     seen.add(t.slug);
     out.push(t);
@@ -885,7 +886,7 @@ function townFactsLine(city) {
 
 function scheduleLine(city, miles) {
   const m = Math.round(miles / 5) * 5 || 5;
-  if (miles < 4) return `Our shop is in ${city.name}, so estimates here are the quickest to schedule.`;
+  if (miles < 4) return city.slug === "cherry-hill-nj" ? `Our shop is in ${city.name}, so estimates here are the quickest to schedule.` : `It is only a few miles from our Cherry Hill base, so ${city.name} estimates are among the quickest to schedule.`;
   if (miles < 12) return `It is about ${m} miles from our Cherry Hill base, so ${city.name} estimates are usually easy to fit in.`;
   if (miles < 30) return `It is roughly ${m} miles from our Cherry Hill base, a regular part of the weekly schedule.`;
   if (miles < 55) return `It is roughly ${m} miles from Cherry Hill, so ${city.name} estimates are booked on set days with nearby towns.`;
@@ -1039,7 +1040,7 @@ function glanceSection(city, miles) {
   const cards = [
     ["County", city.county ? `${city.county}, ${city.state}` : city.stateFull],
     f.pop2020 ? ["Population (2020 Census)", f.pop2020.toLocaleString("en-US")] : null,
-    ["From our Cherry Hill base", miles < 4 ? "Home base" : `About ${Math.max(5, Math.round(miles / 5) * 5)} miles`],
+    ["From our Cherry Hill base", miles < 4 ? (city.slug === "cherry-hill-nj" ? "Home base" : "A few miles") : `About ${Math.max(5, Math.round(miles / 5) * 5)} miles`],
     (city.zips || []).length ? ["ZIP codes", city.zips.join(", ")] : null,
     ["Common trees over roofs", z.trees.slice(0, 3).join(", ")],
     ["Estimate", "Free, on site, written by the owner"],
@@ -1119,12 +1120,46 @@ function generatedFaqs(city, miles, copyFaqs) {
   return out;
 }
 
+// Inbound links for the second batch of town pages (data/more-towns.mjs) and for three pages Google has not
+// indexed yet (Lakewood NJ, Newark DE, Cape May NJ). Each target is linked from its nearest existing town
+// pages, even when it falls outside their six nearest-town chips, so crawlers always find it.
+const FEATURED_SLUGS = ["lakewood-nj", "newark-de", "cape-may-nj"];
+const NEW_BATCH_SLUGS = new Set(moreTowns.map((t) => t.slug));
+const INBOUND = (() => {
+  const map = new Map();
+  const targets = [...moreTowns.map((t) => [t, 3]), ...FEATURED_SLUGS.map((slug) => [TOWN_BY_SLUG.get(slug), 6])];
+  for (const [target, count] of targets) {
+    if (!target) continue;
+    const sources = ALL_TOWNS.filter((t) => t.slug !== target.slug && !NEW_BATCH_SLUGS.has(t.slug) && t.lat && t.lng)
+      .map((t) => ({ t, d: driveMiles(target, t) }))
+      .sort((a, b) => a.d - b.d)
+      .slice(0, count);
+    for (const { t } of sources) {
+      if (!map.has(t.slug)) map.set(t.slug, []);
+      map.get(t.slug).push(target.slug);
+    }
+  }
+  return map;
+})();
+
+const FEATURED_LEADS = [
+  (a) => `Working near here? Alex also installs micro-mesh gutter guards in ${a}.`,
+  (a) => `Next town over? See gutter guards in ${a}.`,
+  (a) => `The same crew also covers ${a}.`,
+];
+
 function nearbyLinksSection(city, county) {
   const near = nearestTowns(city, 6);
   const named = (city.nearbyTowns || [])
     .map((n) => TOWN_BY_NAME.get(n.toLowerCase()))
     .filter((t) => t && t.slug !== city.slug && !near.includes(t));
-  const links = [...near, ...named].slice(0, 8);
+  const base = [...near, ...named].slice(0, 8);
+  const inbound = (INBOUND.get(city.slug) || []).map((slug) => TOWN_BY_SLUG.get(slug)).filter((t) => t && !base.includes(t));
+  const links = [...base, ...inbound];
+  const featured = links.filter((t) => FEATURED_SLUGS.includes(t.slug));
+  const featuredLine = featured.length
+    ? `<p style="max-width:75ch;margin-bottom:1rem">${pick(FEATURED_LEADS, city.slug, "fl")(featured.map((t) => `<a href="/service-areas/${t.slug}">${esc(t.name)}, ${esc(t.state)}</a>`).join(" and "))}</p>\n`
+    : "";
   const hoods = city.neighborhoods || [];
   const marks = (city.landmarks || []).filter((l) => !hoods.includes(l));
   return `<section class="section section-alt"><div class="container">
@@ -1137,7 +1172,7 @@ ${(city.zips || []).length ? `<p style="font-weight:700;color:var(--brand-navy);
 <div class="zip-list" style="margin-bottom:1.5rem">${city.zips.map((z) => `<span>${esc(z)}</span>`).join("")}</div>` : ""}
 <p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Gutter guards in nearby towns:</p>
 <div class="chip-list" style="margin-bottom:1rem">${links.map((t) => `<a class="chip" href="/service-areas/${t.slug}">${esc(t.name)}, ${esc(t.state)}</a>`).join("")}</div>
-<p style="max-width:75ch">${county ? `${esc(city.name)} is part of our <a href="/service-areas/county/${county.slug}">${esc(county.name)}, ${esc(county.state)} service area</a>. ` : ""}<a href="/locations">See every town we serve</a>.</p>
+${featuredLine}<p style="max-width:75ch">${county ? `${esc(city.name)} is part of our <a href="/service-areas/county/${county.slug}">${esc(county.name)}, ${esc(county.state)} service area</a>. ` : ""}<a href="/locations">See every town we serve</a>.</p>
 </div></section>`;
 }
 
@@ -1301,7 +1336,7 @@ function serviceAreaTownHub(city) {
 function countyHub(county) {
   const canonical = `${SITE}/service-areas/county/${county.slug}`;
   const label = `${county.name}, ${county.state}`;
-  const title = `Gutter Guards in ${label} | Owner-Installed`;
+  const title = [`Gutter Guards in ${label} | Micro-Mesh Installation`, `Gutter Guards in ${label} | Micro-Mesh Installed`, `Gutter Guards in ${label} | Micro-Mesh`, `Gutter Guards in ${label}`].find((t) => t.length <= 60);
   const crumbs = [
     { name: "Home", href: "/", item: `${SITE}/` },
     { name: "Service Areas", href: "/locations", item: `${SITE}/locations` },
@@ -1346,7 +1381,7 @@ function locationGroups() {
   const stateName = { NJ: "New Jersey", PA: "Pennsylvania", DE: "Delaware", MD: "Maryland" };
   const listed = [];
   const seen = new Set();
-  for (const city of [...cities, ...extraTowns.filter((c) => c.localFactsOnly)]) {
+  for (const city of [...cities, ...extraTowns.filter((c) => c.localFactsOnly), ...moreTowns]) {
     if (seen.has(city.slug)) continue;
     seen.add(city.slug);
     listed.push(city);
@@ -1742,6 +1777,7 @@ const NEW_SITEMAP_LOCS = new Set(
 for (const t of newTowns) {
   if (!["collingswood-nj", "king-of-prussia-pa"].includes(t.slug)) NEW_SITEMAP_LOCS.add(`${SITE}/service-areas/${t.slug}`);
 }
+for (const t of moreTowns) NEW_SITEMAP_LOCS.add(`${SITE}/service-areas/${t.slug}`);
 for (const path of ["/gutter-guards-cost", "/types-of-gutter-guards"]) NEW_SITEMAP_LOCS.add(SITE + path);
 const REWRITE_DEC9 = new Set(
   ["/", "/gutters", "/service-areas", "/locations", "/gutter-cleaning", "/gutter-cleaning-vs-guards-cost", "/best-gutter-guards-pine-needles-nj", "/gutter-guards-cost", "/types-of-gutter-guards"].map((p) => (p === "/" ? SITE + "/" : SITE + p))
@@ -2214,7 +2250,7 @@ async function run() {
       count++;
     }
   }
-  for (const city of [...extraTowns, ...newTowns]) {
+  for (const city of [...extraTowns, ...newTowns, ...moreTowns]) {
     await write(`service-areas/${city.slug}.html`, serviceAreaTownHub(city));
     count++;
   }
@@ -2230,7 +2266,7 @@ async function run() {
   for (const rel of ["best-gutter-guards-pine-needles-nj.html", "gutter-cleaning-vs-guards-cost.html"]) {
     await writeFile(join(ROOT, rel), await readFile(join(OUT, rel), "utf8"));
   }
-  for (const city of [...extraTowns, ...newTowns]) {
+  for (const city of [...extraTowns, ...newTowns, ...moreTowns]) {
     const rel = `service-areas/${city.slug}.html`;
     await writeFile(join(ROOT, rel), await readFile(join(OUT, rel), "utf8"));
   }
@@ -2245,6 +2281,8 @@ async function run() {
     }
   }
   await write("sitemap.xml", sitemap);
+  // Keep the root copy in sync so the repo never carries a stale sitemap next to dist/.
+  await writeFile(join(ROOT, "sitemap.xml"), sitemap, "utf8");
   await injectBlogPostRedirect(OUT);
   console.log(`Built dist/ with ${count} generated pages plus sitemap.xml, redirects, tracking, and robots.txt.`);
 }

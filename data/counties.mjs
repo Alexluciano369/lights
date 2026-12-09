@@ -12,7 +12,7 @@ export const counties = [
       "Camden County is home base. Our shop is in Cherry Hill, so towns like Haddonfield, Voorhees, Collingswood and Pennsauken are a short drive for Alex, and estimates here are usually the quickest to schedule.",
       "Much of the county was built out before and just after the Second World War, which means mature oaks, maples and sycamores hanging over older rooflines. Boroughs such as Haddonfield and Collingswood tend to have narrow lots, steep roofs and original downspout runs, while Cherry Hill and Voorhees split-levels carry long, low gutter runs that fill fast every fall.",
     ],
-    towns: ["cherry-hill-nj", "haddonfield-nj", "voorhees-nj", "collingswood-nj", "pennsauken-nj", "camden-nj", "mount-ephraim-nj"],
+    towns: ["cherry-hill-nj", "haddonfield-nj", "voorhees-nj", "collingswood-nj", "pennsauken-nj", "camden-nj", "mount-ephraim-nj", "haddon-heights-nj", "haddon-township-nj", "audubon-nj", "bellmawr-nj", "lindenwold-nj", "blackwood-nj", "berlin-nj"],
   },
   {
     slug: "burlington-county-nj",
@@ -27,7 +27,7 @@ export const counties = [
       "Burlington County is the largest county in New Jersey by land area, and the gutter problems change as you cross it. River towns like Burlington City, Florence and Willingboro sit along the Delaware, while Mount Laurel, Moorestown and Marlton fill the suburban middle of the county.",
       "Heading east toward Medford and Pemberton, the edge of the Pinelands brings pine needles and oak tassels that slip through ordinary screens. That is where fine stainless micro-mesh earns its keep, and it is why we look closely at roof pitch and tree cover on every Burlington County estimate.",
     ],
-    towns: ["mount-laurel-nj", "marlton-nj", "moorestown-nj", "medford-nj", "burlington-nj", "florence-nj", "willingboro-nj", "pemberton-nj"],
+    towns: ["mount-laurel-nj", "marlton-nj", "moorestown-nj", "medford-nj", "burlington-nj", "florence-nj", "willingboro-nj", "pemberton-nj", "maple-shade-nj", "cinnaminson-nj", "delran-nj", "mount-holly-nj", "bordentown-nj", "tabernacle-nj"],
   },
   {
     slug: "gloucester-county-nj",
