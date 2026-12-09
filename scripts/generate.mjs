@@ -102,6 +102,19 @@ function addServiceAreasNavLink(html) {
   return html.slice(0, target.index) + block + html.slice(target.index + target[0].length);
 }
 
+function addNjHicToFooter(html) {
+  const found = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i);
+  if (!found || found[0].includes(NJ_HIC_REG)) return html;
+  let foot = found[0];
+  const legalSpan = '<span>Cherry Hill, NJ 08002</span>';
+  if (/<div class="legal">/.test(foot) && foot.includes(legalSpan)) {
+    foot = foot.replace(legalSpan, () => `${legalSpan}\n<span>${NJ_HIC_FOOTER_TEXT}</span>`);
+  } else {
+    foot = foot.replace(/<\/footer>\s*$/i, () => `<p class="footer-hic" style="margin-top:.6rem;text-align:center;font-size:.85rem">${NJ_HIC_FOOTER_TEXT}</p></footer>`);
+  }
+  return html.replace(found[0], () => foot);
+}
+
 function addFooterLinks(html) {
   const found = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i);
   if (!found || found[0].includes("footer-towns")) return html;
@@ -139,6 +152,15 @@ async function postProcessHtmlTree(dir) {
     if (rel !== "north-wales-pa-gutter-guards.html") {
       html = addServiceAreasNavLink(html);
       html = addFooterLinks(html);
+    }
+    html = addNjHicToFooter(html);
+
+    const njTownMatch = rel.match(/^service-areas\/(?:county\/)?([^/]+)\.html$/);
+    if (njTownMatch && /-nj$/.test(njTownMatch[1]) && !html.includes(NJ_HIC_TRUST_TEXT)) {
+      html = html.replace(
+        /(<p class="hero-rating">Free on-site estimate &middot; owner-installed since \d{4})(<\/p>)/,
+        (m, a, b) => `${a} &middot; ${NJ_HIC_TRUST_TEXT}${b}`
+      );
     }
 
     if (cityMatch && countyForTown.has(cityMatch[1]) && !html.includes("/service-areas/county/")) {
@@ -179,6 +201,10 @@ const PHONE_INTL = "+1-856-874-6640";
 const EMAIL = "cleangutters2008@gmail.com";
 const FOUNDING_DATE = "2009";
 const BIZ_NAME = "CleanGutters Lighting";
+// NJ Home Improvement Contractor registration (approved Dec 9, 2026; expires Mar 31, 2028). NJ only.
+const NJ_HIC_REG = "13VH14394100";
+const NJ_HIC_FOOTER_TEXT = `NJ HIC #${NJ_HIC_REG}`;
+const NJ_HIC_TRUST_TEXT = `NJ Registered Home Improvement Contractor #${NJ_HIC_REG}`;
 const BIZ_ADDR = { city: "Cherry Hill", region: "NJ", postal: "08002", country: "US" };
 const BIZ_GEO = { lat: 39.9346, lng: -75.0307 };
 const SOCIAL_PROFILES = [
@@ -557,6 +583,7 @@ ${footerTownList({ onDark: true })}
 <div class="legal">
 <span>&copy; 2009&ndash;${new Date().getFullYear()} ${esc(BIZ_NAME)}. All rights reserved.</span>
 <span>Cherry Hill, NJ 08002</span>
+<span>${NJ_HIC_FOOTER_TEXT}</span>
 </div>
 </div>
 </footer>
