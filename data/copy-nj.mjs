@@ -305,4 +305,560 @@ export const njGuardPages = {
       },
     ],
   },
+  "williamstown-nj": {
+    lead: "A Gloucester County community in Monroe Township, at Scotland Run Golf Club and Cross Keys Airport.",
+    paragraphs: [
+      `Williamstown is an unincorporated community and census-designated place in Monroe Township, Gloucester County. Before the post office, the place was called Squankum. It was renamed Williamstown when that post office was established in 1842. The community is the center people mean inside the township. Alex quotes the house in Williamstown. He does not quote Monroe Township as a single roof, and he does not reuse a Glassboro note here.`,
+      `Scotland Run Golf Club is in Williamstown, near U.S. Route 322. Cross Keys Airport is here, and Skydive Cross Keys operates from it. Hospitality Creek is a campground in the community. The first school stood where the Washington Hotel now stands. Those are the pins. ZIP code 08094 is the postal code. None of them is a hanger count.`,
+      `Glassboro is the neighboring town named in the local history, from the years when glass works drew people to this part of Gloucester County. A Williamstown gutter is measured in Williamstown. It is not folded into a Glassboro estimate because the towns share a past. Monroe Township is the municipality the community sits in. The address still decides the sheet.`,
+      `He checks pitch, outlets, and whether the metal still holds to the house. If a section needs repair before it can drain, the repair is written first. LeafBlaster Pro micro-mesh goes on the runs that are sound. Gutter cleaning and gutter repair are quoted when the existing gutters need that work first. The golf club, the airport, and Hospitality Creek place the call. The outlet is what he opens.`,
+      `He installs what the sheet says. On a community inside a township, two streets can share 08094 and not share a slope. He writes the street he climbed. U.S. Route 322 is the road by the golf club. It is a direction, not a footage he copies down the highway.`,
+      `The estimate is free and written on site. Call 856-874-6640. Williamstown stays the Gloucester County community in Monroe Township, with Glassboro as the neighbor and its own roofs.`,
+    ],
+    faqs: [
+      {
+        q: "Do you install gutter guards in Williamstown, NJ?",
+        a: "Yes. Williamstown is a census-designated place in Monroe Township, Gloucester County. Alex inspects the house, including homes near Scotland Run Golf Club, Cross Keys Airport, and Hospitality Creek, and writes the estimate there. Call 856-874-6640.",
+      },
+      {
+        q: "Is a Williamstown quote the same as a Glassboro or Monroe Township quote?",
+        a: "No. Williamstown is the community inside Monroe Township, ZIP code 08094. Glassboro is the neighboring town. The estimate is written at the Williamstown address and is not reused for Glassboro.",
+      },
+      {
+        q: "Can you clean or repair gutters in Williamstown before installing guards?",
+        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. The guard goes on the runs that can carry water. Call 856-874-6640.",
+      },
+    ],
+  },
+  "vineland-nj": {
+    lead: "A Cumberland County city laid out along Landis Avenue, with North Vineland, South Vineland, Clayville, and Menantico.",
+    paragraphs: [
+      `Vineland is a city in Cumberland County, founded by Charles K. Landis. Landis Avenue runs east-west through the center of the community. North Vineland, South Vineland, Clayville, and Menantico are localities inside the city. There is also a locality named Willow Grove in Vineland. That is a Vineland place, not Willow Grove in Montgomery County, Pennsylvania. Alex writes the locality on the sheet so those two Willow Groves are never mixed, and so North Vineland is never given a South Vineland measurement.`,
+      `The Delsea Drive-In is on Route 47, Delsea Drive. The Palace of Depression is in the city. The Landis MarketPlace is the indoor public market. The Vineland Historical and Antiquarian Society has operated as a museum and research library since 1910. Rowan College of South Jersey's Cumberland Campus sits partly inside the Vineland city limits and partly in Millville. Those landmarks tell him which side of a large city the house is on. They are not the gutter.`,
+      `Vineland borders Millville and Maurice River Township in Cumberland County, Deerfield Township in the same county, Buena and Buena Vista Township in Atlantic County, Franklin Township and Newfield in Gloucester County, and Pittsgrove Township in Salem County. Millville is the neighbor he is most often asked about in the same breath. A Millville roof is not a Vineland roof. Maurice River Township is a border municipality. He does not treat the township line as if it were Landis Avenue.`,
+      `ZIP codes 08360, 08361, and 08362 cover the city. He does not average them. Clayville, Menantico, North Vineland, and South Vineland are different climbs when the houses are in those localities. He checks hangers, pitch, and outlets on the address, and he traces the downspout to daylight before he talks about a cover.`,
+      `If the metal needs repair, the repair is written first. LeafBlaster Pro micro-mesh is for the runs that can carry water. Gutter cleaning and gutter repair are quoted when the gutters need that work before a guard makes sense. The Delsea Drive-In and the Palace of Depression can place a call. The written scope names the corners that were repaired and the corners that were covered, separately.`,
+      `He installs what he writes. The estimate is free, on site, and written down before work is scheduled. Call 856-874-6640. Vineland stays the Cumberland County city on Landis Avenue. The visit is one house in that city, in the locality the address names.`,
+    ],
+    faqs: [
+      {
+        q: "Do you install gutter guards in North Vineland and South Vineland?",
+        a: "Yes. Vineland is a city in Cumberland County. Alex inspects the house in North Vineland, South Vineland, Clayville, Menantico, or elsewhere along Landis Avenue, and writes the estimate there. The Willow Grove locality inside Vineland is part of this city, not Willow Grove, Pennsylvania. Call 856-874-6640.",
+      },
+      {
+        q: "Do you treat Millville as the same job as Vineland?",
+        a: "No. Millville is the neighboring city. Rowan College of South Jersey's Cumberland Campus sits partly in Vineland and partly in Millville, and that line is a reason to keep the addresses apart. A Vineland estimate is written at the Vineland house.",
+      },
+      {
+        q: "Can you clean or repair gutters in Vineland before a guard goes on?",
+        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. LeafBlaster Pro micro-mesh goes on the runs that can carry water. Call 856-874-6640.",
+      },
+    ],
+  },
+  "gloucester-township-nj": {
+    lead: `Blackwood, Glendora, and Erial sit in one Camden County township, with Big Timber Creek running east to west.`,
+    paragraphs: [
+      `Gloucester Township is a Camden County township, not Gloucester City and not the old Gloucester County that once stretched from the Delaware to the ocean. The postal names people use are Blackwood, Glendora, Erial, and a Clementon ZIP that reaches into the township. Blenheim, Chews Landing, Davisville, Hilltop, Lakeland, and Little Gloucester are the other localities inside the same municipal line. Alex writes the locality on the estimate. A Blackwood eave and a Glendora eave are not one footage.`,
+      `Big Timber Creek flows through the township toward the Delaware River. The Gabreil Daveis Tavern House at 4th Avenue in Glendora is the pre-Revolutionary inn that later served boatmen on that creek, and it is now the township's historic centerpiece on the National Register of Historic Places. The creek and the tavern place Glendora. They do not describe the hangers in Erial or Chews Landing.`,
+      `Winslow Township was taken out of Gloucester Township in 1845, and the two still share a border, along with Lindenwold, Pine Hill, and Deptford Township over the county line. A Winslow address is not written up as Gloucester Township. He checks pitch, outlets, and whether the metal still holds, and he names the section he climbed.`,
+      `If a run has to be repaired before water can leave, that repair is the first line. LeafBlaster Pro micro-mesh follows on the runs that are sound. Gutter cleaning and gutter repair are quoted when the gutters need that work first. The estimate is free and written on site. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Blackwood, Glendora, and Erial?`,
+        a: `Yes. Those are localities inside Gloucester Township in Camden County, along with Grenloch, Chews Landing, and Blenheim. Alex inspects the house and writes the estimate there. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Gloucester Township the same job as Gloucester City or Winslow?`,
+        a: `No. Gloucester Township is the Camden County municipality around Blackwood and Big Timber Creek. Winslow Township was set off from it and has its own roofs. The estimate names the address he climbed.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Gloucester Township before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. The guard goes on the runs that can carry water.`,
+      },
+    ],
+  },
+  "winslow-township-nj": {
+    lead: `Sicklerville, Cedar Brook, Blue Anchor, and Tansboro are separate localities inside Camden County's Winslow Township.`,
+    paragraphs: [
+      `Winslow Township was incorporated in 1845 from Gloucester Township and named for Edward Winslow Coffin. The first township meeting was held at Josiah Albertson's Blue Anchor Inn, on what is now Route 73 near St. Lucy's Church. Sicklerville, Cedar Brook, Blue Anchor, Tansboro, Waterford Works, Ancora, Elm, and Winslow Junction are localities inside the township. ZIP code 08095 is the postal code. Alex does not treat Sicklerville and Waterford Works as the same roof.`,
+      `The Blue Hole is a body of water in the woods of Winslow, on the Camden and Gloucester county border. Hobb Lake, one of Camden County's reservoirs, is in the Waterford Works section. Ancora is the hospital locality. Those pins tell him which end of a large township the house is on. Chesilhurst was taken out of Winslow in 1867 and stays its own borough.`,
+      `The township borders Gloucester Township, Berlin Borough, Pine Hill, and Waterford Township in Camden County, Folsom and Hammonton in Atlantic County, and Monroe and Washington townships in Gloucester County. A Hammonton estimate is not a Winslow estimate. He walks the gutters on the address, checks the outlets, and writes that locality.`,
+      `LeafBlaster Pro micro-mesh is installed on the runs that can carry water, after any repair that has to come first. Gutter cleaning and gutter repair are their own lines when the metal needs that work. The estimate is free, on site, and written down before work is scheduled. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Sicklerville and Waterford Works?`,
+        a: `Yes. Both are localities in Winslow Township, Camden County, along with Cedar Brook, Blue Anchor, Tansboro, and Ancora. The estimate is written at the house. Call 856-874-6640.`,
+      },
+      {
+        q: `Do you treat Winslow Township as the same job as Gloucester Township?`,
+        a: `No. Winslow was set off from Gloucester Township in 1845. Each address gets its own inspection. The Blue Hole and Hobb Lake place Winslow. They are not a Gloucester Township measurement.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Winslow before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "deptford-nj": {
+    lead: `Deptford Township took its name from Deptford on the Thames, and the mall and Tall Pines mark two different ends of it.`,
+    paragraphs: [
+      `Deptford Township is in Gloucester County. It was formed in 1695 and was first known as Bethlehem. Washington Township, Woodbury, West Deptford, Wenonah, Westville, and Woodbury Heights were later taken out of it, so those are neighbors with their own roofs, not sections Alex folds back into a Deptford quote. Almonesson, Oak Valley, Good Intent, Jericho, New Sharon, Clements Bridge, and Lake Tract are localities that stayed inside the township. ZIP code 08096 is the postal code.`,
+      `Deptford Mall is the shopping center in the township. Tall Pines State Preserve, Gloucester County's first state park, opened on the border with Mantua Township. The mall places one call. The preserve places another. A house in Oak Valley is not measured from the mall parking lot, and a house toward Mantua is not given an Almonesson footage.`,
+      `West Deptford already has its own page because it has been a separate township since 1871. Woodbury, the county seat next door, is separate too. He inspects the Deptford address, checks hangers and outlets, and writes what is on that roof.`,
+      `Repair is written first when the gutter cannot drain. LeafBlaster Pro micro-mesh goes on the runs that are sound. Gutter cleaning and gutter repair are quoted on their own when that work has to come first. Call 856-874-6640 for a free on-site estimate.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Almonesson and Oak Valley?`,
+        a: `Yes. Those are localities in Deptford Township, Gloucester County, along with Good Intent, Jericho, and New Sharon. Alex writes the estimate at the house. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Deptford the same visit as West Deptford or Woodbury?`,
+        a: `No. West Deptford and Woodbury were set off from Deptford Township and have their own pages. Deptford Mall and Tall Pines State Preserve are the landmarks on this page. The gutter is the one he climbed.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Deptford before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "franklin-township-nj": {
+    lead: `Franklinville and Malaga are the two postal names inside Gloucester County's Franklin Township, the one named for Benjamin Franklin.`,
+    paragraphs: [
+      `This Franklin Township is the Gloucester County one, formed in 1820 from Greenwich Township and Woolwich Township and named for Benjamin Franklin. It is not a Franklin in Somerset or Hunterdon. Clayton and Newfield were later taken out of it. Franklinville uses ZIP code 08322. Malaga uses 08328. Iona, Star Cross, Forest Grove, Porchtown, Janvier, and Downstown are the other localities. A Franklinville roof and a Malaga roof are written separately.`,
+      `U.S. Route 40 crosses the southern part of the township. Route 47 and Route 55 pass through the western part. Those roads are how a caller gives the cross street. They are not a measurement he copies from one volunteer fire company district to the next. Forest Grove, Franklinville, Janvier, Malaga, and Star Cross each have their own fire company, which is a useful way to say which corner of the township the house is in.`,
+      `The township borders Clayton, Elk, Monroe, and Newfield in Gloucester County, Buena and Buena Vista in Atlantic County, Vineland in Cumberland County, and Pittsgrove in Salem County. Vineland and Pittsgrove have their own pages. He does not reuse those notes here.`,
+      `He checks the outlets and the hangers before any cover is discussed. LeafBlaster Pro micro-mesh is for the runs that can carry water. Gutter cleaning and gutter repair are quoted first when the metal needs that work. Call 856-874-6640. The estimate is written on site.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Franklinville and Malaga?`,
+        a: `Yes. Both are localities in Franklin Township, Gloucester County, along with Iona, Star Cross, Forest Grove, and Porchtown. The estimate is written at that address. Call 856-874-6640.`,
+      },
+      {
+        q: `Which Franklin Township is this page about?`,
+        a: `The Gloucester County township named for Benjamin Franklin, between Newfield, Clayton, and the Vineland line. It is not a Franklin Township in another New Jersey county.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Franklin Township before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "pennsville-nj": {
+    lead: `Pennsville is Salem County's westernmost township, named for William Penn, with Fort Mott on one side and the Salem River on the other.`,
+    paragraphs: [
+      `Pennsville Township is in Salem County and is the westernmost town in New Jersey. It is named for William Penn. Deepwater, Fort Mott, Penn Beach, Central Park, Churchtown, Harrisonville, and Valley Park are localities inside it. ZIP code 08070 is the postal code. Fort Mott is a landmark at the river edge. It is not the gutter on a house in Central Park or Churchtown.`,
+      `The Salem River flows along the township's eastern and southern boundaries. The Delaware River is the western edge. The township borders Carneys Point, Elsinboro, Mannington, and Salem. Carneys Point and Salem already have their own pages. A Deepwater downspout is not written up as a Salem city downspout, and a Fort Mott-area roof is not a Carneys Point roof.`,
+      `He finds the locality first, then the house. Hangers, pitch, and the path of the leader to daylight are the inspection. Two streets in 08070 can differ at the outlet. He writes the one he climbed.`,
+      `LeafBlaster Pro micro-mesh goes on after any repair the metal needs. Gutter cleaning and gutter repair stay separate lines. The estimate is free and on site. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Deepwater and at Fort Mott?`,
+        a: `Yes. Deepwater, Fort Mott, Penn Beach, and Churchtown are localities in Pennsville Township, Salem County. Alex inspects the house and writes the estimate there. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Pennsville the same job as Salem or Carneys Point?`,
+        a: `No. Pennsville borders those municipalities. The Salem River is the township's eastern and southern line. A Pennsville estimate is written in Pennsville, ZIP code 08070.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Pennsville before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "pittsgrove-nj": {
+    lead: `Pittsgrove Township, named for William Pitt, holds Norma, Centerton, and Daretown around Parvin Lake.`,
+    paragraphs: [
+      `Pittsgrove Township is in Salem County. It was formed in 1769 and named for William Pitt. Upper Pittsgrove Township and Elmer borough were later taken out of it. Norma, Centerton, Daretown, Brotmanville, Alliance, Greenville, Palatine, and a locality called Willow Grove are inside the township. That Willow Grove is a Pittsgrove place. It is not Willow Grove in Montgomery County, Pennsylvania. ZIP code 08318 is the postal code.`,
+      `Parvin Lake and Rainbow Lake are the named lakes in the township. They place a call the way Centerton and Daretown do. A house at Parvin Lake and a house in Norma are separate climbs. He does not average the township because the lakes and the villages share a mayor.`,
+      `Pittsgrove borders Elmer and Upper Pittsgrove in Salem County, and Deerfield, Upper Deerfield, and Vineland in Cumberland County. Vineland has its own page. Upper Deerfield has its own page. He writes the Pittsgrove address only.`,
+      `The inspection is hangers, pitch, and outlets. LeafBlaster Pro micro-mesh follows on sound runs. Gutter cleaning and gutter repair are quoted when they have to come first. Call 856-874-6640 for the free written estimate.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Norma, Centerton, and Daretown?`,
+        a: `Yes. Those villages are in Pittsgrove Township, Salem County, along with Brotmanville and Alliance. The Willow Grove locality here is inside Pittsgrove, not the Pennsylvania place of the same name. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Pittsgrove the same township as Upper Pittsgrove?`,
+        a: `No. Upper Pittsgrove was set off from Pittsgrove. Elmer was set off as well. Parvin Lake and Rainbow Lake are in Pittsgrove Township. The estimate names which one he visited.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Pittsgrove before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "penns-grove-nj": {
+    lead: `Penns Grove is the Salem County borough cut from Carneys Point, facing the Delaware across from Wilmington.`,
+    paragraphs: [
+      `Penns Grove is a borough in Salem County, incorporated in 1894 from Upper Penns Neck Township, which is now Carneys Point Township. The name comes from William Penn. The borough borders Carneys Point and the Delaware River, across from Wilmington. ZIP code 08069 is the postal code the borough shares in conversation with Carneys Point, and that shared mail is exactly why Alex refuses to treat the two as one roof.`,
+      `Pitman Street is the block the Italian families from Valle San Giovanni settled when they came to work at the DuPont plant in Carneys Point. In 1925 that community placed a copy of the Madonna and Child from the Chiesa della Madonna delle Grazie in Teramo inside Saint James Roman Catholic Church. The church and Pitman Street place the borough. The plant across the line is Carneys Point, and it is not the house he was called to see.`,
+      `Students from the borough and from Carneys Point share the Penns Grove-Carneys Point Regional School District, including Penns Grove High School. A shared school district is not a shared gutter. He inspects the borough address, traces the leader, and writes that sheet only.`,
+      `Gutter cleaning and gutter repair are quoted when the existing gutters need that work before a guard makes sense. LeafBlaster Pro micro-mesh goes on the runs that can carry water. Call 856-874-6640. The estimate is free and written on site.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in the borough of Penns Grove?`,
+        a: `Yes. Penns Grove is the Salem County borough on the Delaware River, formed from what is now Carneys Point Township. Alex inspects the house in the borough. Call 856-874-6640.`,
+      },
+      {
+        q: `Is a Penns Grove quote the same as a Carneys Point quote?`,
+        a: `No. The borough was set off from Upper Penns Neck, now Carneys Point, in 1894. They can share a ZIP code and a school district and still have different roofs. The estimate names the borough address.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Penns Grove before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "pilesgrove-nj": {
+    lead: `Pilesgrove is the Salem County township named for Thomas Pyle, with Sharptown and Auburn outside the borough of Woodstown.`,
+    paragraphs: [
+      `Pilesgrove Township is in Salem County, named for Thomas Pyle. Woodstown was taken out of the township in 1882 and is its own borough, surrounded by the township that remained. Sharptown, Auburn, Friendship, Yorktown, Richmanville, Milltown, Fenwick, and Point Airy are the localities still in the township. Auburn reaches into Oldmans Township. ZIP code 08098 is the postal code. A Sharptown house is not written as a Woodstown borough house.`,
+      `In 1979 Pilesgrove enacted New Jersey's first right-to-farm ordinance, which is a fact about the township's farmland, not a claim about any particular roof. The farms and the villages are different ladders. He goes to the address. Friendship and Yorktown do not share a footage because they share a township committee.`,
+      `He looks at hangers, pitch, and outlets before talking about a cover. If the metal has to be repaired so water can leave, the repair is first. LeafBlaster Pro micro-mesh is for the runs that are whole.`,
+      `Gutter cleaning and gutter repair are quoted on their own lines when they have to come first. The estimate is free, on site, and written down before work is scheduled. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Sharptown and Auburn?`,
+        a: `Yes. Sharptown and Auburn are localities in Pilesgrove Township, Salem County, along with Friendship and Yorktown. Woodstown borough was set off from the township and is not this page. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Pilesgrove the same place as Woodstown?`,
+        a: `No. Woodstown has been a separate borough since 1882, inside the area that was Pilesgrove. A Pilesgrove estimate is written at the township address, ZIP code 08098.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Pilesgrove before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "millville-nj": {
+    lead: `Millville took its name from a plan to build a mill town, and the Maurice River still runs through the city.`,
+    paragraphs: [
+      `Millville is a city in Cumberland County. The name comes from a proposal to create a mill town. It was incorporated as a township in 1801 from portions of Fairfield Township, and it became a city in 1866. Landis Township, later part of Vineland, was taken from Millville in 1864. ZIP code 08332 is the city's postal code. Laurel Lake is the named lake. The Maurice River is the water through the city.`,
+      `Vineland borders Millville and has its own page, including the Rowan College campus that sits partly in each city. A house on the Millville side of that line is not given a Vineland measurement. Commercial Township, Maurice River Township, and Deerfield Township are the other neighbors. He writes the city address he climbed.`,
+      `The river orients the city the way Laurel Lake orients one residential edge. Neither one is a hanger count. He checks pitch and outlets, and he traces the downspout to daylight, before any mesh is discussed.`,
+      `LeafBlaster Pro micro-mesh goes on the runs that can carry water. Gutter cleaning and gutter repair are quoted first when the gutters need that work. Call 856-874-6640. The estimate is free and written on site.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Millville, on the Maurice River?`,
+        a: `Yes. Millville is the Cumberland County city on the Maurice River, ZIP code 08332. Alex inspects the house in the city, including the Laurel Lake side. Call 856-874-6640.`,
+      },
+      {
+        q: `Is a Millville quote the same as a Vineland quote?`,
+        a: `No. Landis Township was taken from Millville and later became part of Vineland. The two cities share a border. Each estimate is written at its own address.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Millville before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "bridgeton-nj": {
+    lead: `Bridgeton is the Cumberland County seat, named for the bridge on the Cohansey River.`,
+    paragraphs: [
+      `Bridgeton is a city and the county seat of Cumberland County, on the Cohansey River near Delaware Bay. The name is a corruption of Bridge Town, for that bridge. Sunset Lake, East Lake, and Mary Elmer Lake are the named lakes in the city. ZIP code 08302 is the postal code. The courthouse square can orient a caller. The gutter is on the house, not on the courthouse.`,
+      `Upper Deerfield Township borders the city and uses Bridgeton mailing in places, including the Seabrook ZIP. A Seabrook address is Upper Deerfield. A house inside the city limits is Bridgeton. Alex keeps those sheets apart even when the mail says 08302 for both.`,
+      `Fairfield, Hopewell Township, and Deerfield Township are the other Cumberland neighbors. He does not borrow a Fairfield note, where Sea Breeze and Fairton are the centers, and apply it to a Bridgeton block beside Sunset Lake.`,
+      `He inspects hangers, pitch, and outlets, and he writes repairs before any cover. LeafBlaster Pro micro-mesh is for the runs that drain. Gutter cleaning and gutter repair are separate quotes when they have to come first. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Bridgeton, the county seat?`,
+        a: `Yes. Bridgeton is the Cumberland County seat on the Cohansey River, with Sunset Lake, East Lake, and Mary Elmer Lake in the city. The estimate is written on site. Call 856-874-6640.`,
+      },
+      {
+        q: `Is a Bridgeton quote the same as an Upper Deerfield or Seabrook quote?`,
+        a: `No. Upper Deerfield is the township on the city's border, and Seabrook is a locality there. A Bridgeton estimate is for a house inside the city.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Bridgeton before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "upper-deerfield-nj": {
+    lead: `Upper Deerfield is the Cumberland County township set off from Deerfield, with Seabrook and Seeley as its own villages.`,
+    paragraphs: [
+      `Upper Deerfield Township was incorporated in 1922 from portions of Deerfield Township. The name comes from Deerfield Township, which was named for Deerfield, Massachusetts. Seabrook, Seeley, Finley, Woodruff, Beals Mills, Friendship, and Pleasant Grove are localities inside Upper Deerfield. The Seabrook postal code is 08302, the same number Bridgeton uses, which is why the township and the city have to be written as different places.`,
+      `The township borders Bridgeton, Deerfield Township, Fairfield, and Hopewell Township in Cumberland County, and Alloway, Pittsgrove, and Upper Pittsgrove in Salem County. Alloway and Pittsgrove have their own pages. A Seeley roof is not an Alloway roof, and a Finley roof is not a Bridgeton city roof.`,
+      `He asks which village, then he looks at the gutters. Hangers and outlets decide whether a repair comes before a cover. LeafBlaster Pro micro-mesh is installed on the runs that can carry water.`,
+      `Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. The estimate is free and written on site. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Seabrook and Seeley?`,
+        a: `Yes. Seabrook, Seeley, Finley, and Woodruff are localities in Upper Deerfield Township, Cumberland County. Alex inspects the house there. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Upper Deerfield the same as Deerfield Township or Bridgeton?`,
+        a: `No. Upper Deerfield was set off from Deerfield Township in 1922 and borders the city of Bridgeton. The shared 08302 mail does not make them one roof.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Upper Deerfield before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "maurice-river-nj": {
+    lead: `Maurice River Township is Cumberland County's easternmost township, named for Maurice, Prince of Orange, with Leesburg and Dorchester on the river.`,
+    paragraphs: [
+      `Maurice River Township is the easternmost township in Cumberland County. The township takes its name from Maurice, Prince of Orange. The Maurice River is the water the township is named with. Dorchester was laid out on the surveyed land along that river. Leesburg is the postal community, ZIP code 08327. A Leesburg house and a Dorchester house are both in the township and still two different climbs.`,
+      `Millville was taken from the township in 1866 and is now the city upriver. Dennis Township and Upper Township in Cape May County are the neighbors on the other side. He does not write a Millville quote for a house that is still in Maurice River Township, and he does not write a Dennis Township quote for Leesburg.`,
+      `The river places the township. It does not tell him whether a leader reaches daylight. He checks hangers, pitch, and outlets on the address, then writes the sheet.`,
+      `LeafBlaster Pro micro-mesh goes on the sound runs. Gutter cleaning and gutter repair are quoted when they have to come first. Call 856-874-6640. The estimate is free and on site.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Leesburg and Dorchester?`,
+        a: `Yes. Both are in Maurice River Township, the easternmost township in Cumberland County, on the Maurice River. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Maurice River Township the same job as Millville?`,
+        a: `No. Millville was set off from the township and is its own city. A Leesburg or Dorchester estimate stays in Maurice River Township, ZIP code 08327.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Maurice River Township before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "fairfield-nj": {
+    lead: `This Fairfield is the Cumberland County township on Delaware Bay, with Fairton and Sea Breeze as its centers.`,
+    paragraphs: [
+      `Fairfield Township in Cumberland County is the one on Delaware Bay, not a Fairfield in Essex County or anywhere else. Fairton, originally the main village, and Sea Breeze are the population centers. Back Neck, Ben Davis Point, Fordville, Lanings Wharf, New England Crossroads, and Tindells Landing are the other localities. ZIP code 08320 is Fairton's postal code. Stow Creek is the named creek. The bay is the southern edge.`,
+      `Millville was formed in 1801 from portions of this township, so the city up the road is not a Fairfield address. Upper Deerfield and Bridgeton are the inland neighbors. A Sea Breeze house faces the bay. A Fairton house sits inland. He writes them as different roofs.`,
+      `He does not guess the outlet from the bay road. The inspection is the hangers and the leader on that house. LeafBlaster Pro micro-mesh is discussed only for runs that can carry water.`,
+      `Gutter cleaning and gutter repair are quoted first when the gutters need that work. The estimate is free, on site, and written down before anything is scheduled. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Fairton and Sea Breeze?`,
+        a: `Yes. Both are in Fairfield Township, Cumberland County, on the Delaware Bay side of the county. Call 856-874-6640.`,
+      },
+      {
+        q: `Which Fairfield is this?`,
+        a: `The Cumberland County township, ZIP code 08320 at Fairton, with Sea Breeze on Delaware Bay. It is not Fairfield in another New Jersey county.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Fairfield before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "galloway-nj": {
+    lead: `Galloway Township stretches from Pomona and Stockton University to Smithville and Leeds Point.`,
+    paragraphs: [
+      `Galloway Township is in Atlantic County. It was set off from Egg Harbor Township by royal charter in 1774, while the area was still Gloucester County, and it became part of Atlantic County in 1837. Pomona, Smithville, Oceanville, Leeds Point, Cologne, and Germania are communities inside the township today. Stockton University sits in the Pomona section. The historic Oliphant Grist Mill is at Smithville. ZIP codes 08201 and 08205 cover the township. A campus-edge house in Pomona and a house at Leeds Point are not the same roof.`,
+      `Mullica Township, Egg Harbor City, Absecon, Brigantine, and Port Republic were later taken out of the older Galloway territory. Those are separate municipalities now. Egg Harbor Township, Atlantic City, and Hamilton Township are the other Atlantic County borders. He does not write an Egg Harbor Township estimate for a Smithville address.`,
+      `The township is one of the South Jersey municipalities inside the Pinelands National Reserve. The reserve places the landscape. It does not place a downspout. He inspects the house in the community the caller named, whether that is Cologne, Oceanville, or the township center.`,
+      `Repair comes before mesh when the gutter cannot drain. LeafBlaster Pro micro-mesh is for the runs that can carry water. Gutter cleaning and gutter repair are quoted separately when they have to come first. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Pomona and Smithville?`,
+        a: `Yes. Pomona, home of Stockton University, and Smithville, home of the Oliphant Grist Mill, are both in Galloway Township, along with Oceanville and Leeds Point. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Galloway the same job as Egg Harbor Township?`,
+        a: `No. Galloway was set off from Egg Harbor Township in 1774. Absecon, Port Republic, and Egg Harbor City were later set off from Galloway. Each address is inspected on its own.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Galloway before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "pleasantville-nj": {
+    lead: `Pleasantville is the Atlantic County city carved from Egg Harbor Township and named by David Ingersoll.`,
+    paragraphs: [
+      `Pleasantville is a city in Atlantic County. It was incorporated as a borough in 1889 from portions of Egg Harbor Township, after a referendum in December 1888, and it became a city in 1914. David Ingersoll named it for its surroundings. ZIP code 08232 is the postal code. The city is its own municipality between Atlantic City and the mainland townships, not a neighborhood of either one.`,
+      `A stretch of the old Atlantic City and Shore Railroad right-of-way, between Pleasantville and Somers Point, has been turned into the Somers Point Bike Path. The path is the landmark that points toward Somers Point. It is not a roof, and Somers Point is not this page. Egg Harbor Township, which the borough was taken from, is not this page either.`,
+      `He inspects the house inside the city limits. Hangers, pitch, and outlets are the notes. Two blocks in 08232 can differ at the leader. He writes the block he climbed.`,
+      `LeafBlaster Pro micro-mesh follows only on runs that can carry water. Gutter cleaning and gutter repair are quoted first when the gutters need that work. The estimate is free and on site. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Pleasantville?`,
+        a: `Yes. Pleasantville is the Atlantic County city, ZIP code 08232, set off from Egg Harbor Township. Alex inspects the house in the city. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Pleasantville the same job as Egg Harbor Township or Atlantic City?`,
+        a: `No. Pleasantville has been its own municipality since the 1888 referendum. The Somers Point Bike Path leaves the city toward Somers Point. Those are different addresses.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Pleasantville before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "lower-township-nj": {
+    lead: `Lower Township is the Cape May County mainland around Villas, North Cape May, and Erma, with the ferry terminal on the bay.`,
+    paragraphs: [
+      `Lower Township is in Cape May County. Villas, North Cape May, Erma, Cold Spring, Town Bank, Fishing Creek, Sunset Beach, and Schellengers Landing are localities inside it. The municipal building is in Villas. Lower Cape May Regional High School is in the Erma area. ZIP code 08251 is the Villas postal code. A house in Villas and a house in North Cape May share the township and not a gutter measurement.`,
+      `The Cape May-Lewes Ferry terminal is in North Cape May and is operated by the Delaware River and Bay Authority, crossing to Lewes, Delaware. Schellengers Landing is where boats dock and where the bridge reaches Cape Island. Sunset Beach is the bay shore in the township. Cape May city, on the island, has its own page. He does not quote the island when the house is in Erma or Town Bank.`,
+      `Fishing Creek is both a locality and a creek name in the township. He uses it to find the street, then he looks at the hangers. The ferry terminal is a landmark, not a roof.`,
+      `Gutter cleaning and gutter repair are quoted when the existing gutters need that work before a guard. LeafBlaster Pro micro-mesh goes on the runs that can carry water. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Villas, North Cape May, and Erma?`,
+        a: `Yes. Those communities are in Lower Township, Cape May County, along with Cold Spring, Town Bank, and Sunset Beach. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Lower Township the same job as Cape May city?`,
+        a: `No. Cape May city is on the island. Lower Township is the mainland township, with the ferry terminal in North Cape May and the high school in Erma. The estimate names which one he visited.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Lower Township before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "upper-township-nj": {
+    lead: `Upper Township runs from Great Egg Harbor to Strathmere on the ocean, with Seaville, Tuckahoe, and Marmora in between.`,
+    paragraphs: [
+      `Upper Township is in Cape May County. It was formed as a precinct in 1723. Dennis Township and Ocean City were later taken out of it. Seaville, Tuckahoe, Marmora, Palermo, Strathmere, Beesley's Point, and Marshallville are communities in the township now. Seaville is the largest of those communities. Strathmere is the island beach section. The township reaches from Great Egg Harbor to the Atlantic Ocean. ZIP codes include 08230 for Ocean View, 08223 for Marmora, and 08248 for Strathmere.`,
+      `Strathmere's oceanfront beach is guarded and open to the public without a beach fee, which is a fact about that island section, not about a house in Tuckahoe. Tuckahoe station is the rail stop for that end of the township. A Marmora roof and a Beesley's Point roof are written separately. Ocean City, set off in 1884, has its own page.`,
+      `He uses the community name the caller gives, then he climbs that roof. Palermo is not given a Strathmere measurement. The hangers and the outlets decide the sheet.`,
+      `LeafBlaster Pro micro-mesh is installed on runs that can carry water, after any repair that has to come first. Call 856-874-6640 for a free on-site estimate. Gutter cleaning and gutter repair are separate lines when the gutters need that work.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Strathmere, Seaville, and Tuckahoe?`,
+        a: `Yes. All three are in Upper Township, Cape May County, along with Marmora, Palermo, and Beesley's Point. The estimate is written at the house. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Upper Township the same job as Ocean City?`,
+        a: `No. Ocean City was set off from Upper Township. Strathmere is the township's island section. Tuckahoe and Seaville are mainland communities in the same township, and each gets its own inspection.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Upper Township before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "dennis-township-nj": {
+    lead: `Dennis Township is the Cape May County township set off from Upper Township, with Dennisville as its main village.`,
+    paragraphs: [
+      `Dennis Township is in Cape May County. It was formed from Upper Township. Dennisville is the main unincorporated community. Ocean View is the other mailing place, ZIP code 08230, while Dennisville uses 08214. The township borders Upper Township and Woodbine in Cape May County, Maurice River Township in Cumberland County, and Delaware Bay. East Creek is the named creek on the bay side.`,
+      `Upper Township has its own page, with Strathmere and Tuckahoe. Maurice River Township has its own page, with Leesburg and Dorchester. A Dennisville house is neither of those. Clermont, Eldora, and South Dennis are the other localities inside Dennis Township, and East Creek is the creek on the bay side. None of them is written up as Upper Township.`,
+      `He finds Dennisville or Ocean View first, then the gutters. The bay and East Creek place the township. They do not describe a leader.`,
+      `Gutter cleaning and gutter repair are quoted when the metal needs that work before a guard. LeafBlaster Pro micro-mesh goes on the runs that can carry water. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Dennisville and Ocean View?`,
+        a: `Yes. Both are in Dennis Township, Cape May County. Dennisville is the main village. Ocean View is the other mailing community. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Dennis Township the same job as Upper Township?`,
+        a: `No. Dennis Township was set off from Upper Township. Strathmere and Tuckahoe are Upper Township. Dennisville and Ocean View are Dennis Township.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Dennis Township before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "ewing-nj": {
+    lead: `Ewing Township faces the Delaware at West Trenton, with The College of New Jersey and the Shabakunk Creek inland.`,
+    paragraphs: [
+      `Ewing Township is in Mercer County, on the Delaware River across from Lower Makefield Township in Bucks County. The older hamlets were Birmingham, now West Trenton, Greensburg, now Wilburtha, and Ewingville. Braeburn Heights is one of the later neighborhood names. The College of New Jersey occupies a campus in the township. Lake Sylva, on that campus, was made by damming the Shabakunk Creek. The West Branch Shabakunk Creek is the other named branch. ZIP codes include 08628 and 08618.`,
+      `West Trenton station is the end of SEPTA's West Trenton Line. The West Trenton Railroad Bridge crosses the Delaware here. Trenton borders the township on the city side, and Trenton has its own page. A house in Wilburtha is not a downtown Trenton house. A house in Ewingville is not a West Trenton house. He writes the neighborhood he climbed.`,
+      `Trenton-Mercer Airport sits at the high ground of the township, which is a landmark for directions, not a roof. He still has to see the hangers. The river border does not tell him whether a leader reaches daylight.`,
+      `LeafBlaster Pro micro-mesh is for the runs that can carry water, after repairs are written first. Gutter cleaning and gutter repair are separate quotes. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in West Trenton and Ewingville?`,
+        a: `Yes. Both are neighborhoods in Ewing Township, Mercer County, along with Wilburtha. The College of New Jersey and West Trenton station are in the township. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Ewing the same job as Trenton?`,
+        a: `No. Ewing borders Trenton along the Delaware. Lake Sylva and the Shabakunk Creek are in Ewing. A Trenton address is a different page and a different estimate.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Ewing before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "east-windsor-nj": {
+    lead: `East Windsor is the Mercer County township split from West Windsor in 1797, with Twin Rivers and Etra inside it and Hightstown at the center.`,
+    paragraphs: [
+      `East Windsor Township and West Windsor Township were created when Windsor Township was split in 1797, while the land was still in Middlesex County. The name goes back to Windsor, England. Hightstown borough was formed inside East Windsor and later became independent. Robbinsville was Washington Township until 2007 and was also taken from this area. Twin Rivers is the planned community inside East Windsor. Etra, Hickory Corner, and Locust Corner are the other localities. Etra Lake Park is in the eastern part of the township. ZIP codes 08512 and 08520 cover the mail.`,
+      `Meadow Lakes, the continuing-care community, straddles the East Windsor and Hightstown line. A house on the township side of that line is not written as a Hightstown borough house. West Windsor has its own streets on the other side of the old Windsor split. He does not reuse a West Windsor note here, and he does not reuse a Robbinsville note.`,
+      `U.S. Route 130 is the commercial road through the township. It is a direction. The gutter is on the Twin Rivers house or the Etra house he was asked to see. He checks outlets before any cover.`,
+      `Gutter cleaning and gutter repair are quoted when they have to come first. LeafBlaster Pro micro-mesh goes on the runs that drain. Call 856-874-6640. The estimate is free and written on site.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Twin Rivers and Etra?`,
+        a: `Yes. Twin Rivers and Etra are in East Windsor Township, Mercer County, along with Hickory Corner. Etra Lake Park is in the eastern part of the township. Call 856-874-6640.`,
+      },
+      {
+        q: `Is East Windsor the same job as Hightstown or West Windsor?`,
+        a: `No. Hightstown is the borough formed inside East Windsor. West Windsor is the other half of the 1797 split. An East Windsor estimate is written at the township address.`,
+      },
+      {
+        q: `Can you clean or repair gutters in East Windsor before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "lakewood-nj": {
+    lead: `Lakewood Township is the Ocean County township around Lake Carasaljo, with Beth Medrash Govoha in the community.`,
+    paragraphs: [
+      `Lakewood Township is in Ocean County. Lake Carasaljo is the lake the community is known by. South Lakewood, Greenville, and Seven Stars are localities inside the township. Beth Medrash Govoha, the yeshiva, is in Lakewood. The South Branch of the Metedeconk River and Kettle Creek are the named waters. ZIP code 08701 is the postal code. A house on the lake and a house in South Lakewood are separate climbs.`,
+      `The township borders Brick, Jackson, and Toms River in Ocean County, and Howell in Monmouth County. Brick, Jackson, and Toms River already have pages. He does not copy a Brick note onto a Lakewood street, and he does not copy a Jackson note onto Greenville.`,
+      `The yeshiva and the lake orient a caller. They do not describe hangers. He inspects the address, traces the leader, and writes that sheet only.`,
+      `LeafBlaster Pro micro-mesh is installed on the runs that can carry water. Gutter cleaning and gutter repair are quoted first when the gutters need that work. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Lakewood, around Lake Carasaljo?`,
+        a: `Yes. Lakewood Township is in Ocean County. Alex inspects houses in the township, including South Lakewood, Greenville, and the streets around the lake and Beth Medrash Govoha. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Lakewood the same job as Brick or Jackson?`,
+        a: `No. Brick, Jackson, and Toms River border the township and have their own pages. A Lakewood estimate, ZIP code 08701, is written in Lakewood.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Lakewood before installing guards?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
+  "berkeley-township-nj": {
+    lead: `Berkeley Township runs from Bayville and Pinewald on the mainland to South Seaside Park on the barrier beach.`,
+    paragraphs: [
+      `Berkeley Township is in Ocean County, named for John Berkeley, one of the founders of the Province of New Jersey. It was incorporated in 1875 from portions of Dover Township, now Toms River. Seaside Park, Seaside Heights, Beachwood, Ocean Gate, Pine Beach, and South Toms River were later taken out of it. Island Beach was reabsorbed in 1965. What remains runs from the Pine Barrens side to the shore. Bayville, Pinewald, Holiday City-Silver Ridge Park, South Seaside Park, and Pelican Island are localities in the township now. ZIP code 08721 is the postal code.`,
+      `Beachwood, Ocean Gate, and South Toms River have their own identities, and Beachwood already has a page. A Bayville house is not a Beachwood house. A Pinewald house is not a Toms River house. South Seaside Park is the barrier-beach section that stayed in Berkeley. He writes that section on its own line when that is the address.`,
+      `Holiday City and Silver Ridge Park are the adult communities inside the township, each with its own section. He does not treat those sections as one continuous gutter. The inspection is the roof he was called about.`,
+      `Gutter cleaning and gutter repair are quoted when the existing gutters need that work first. LeafBlaster Pro micro-mesh goes on the runs that can carry water. Call 856-874-6640. The estimate is free and written on site.`,
+    ],
+    faqs: [
+      {
+        q: `Do you install gutter guards in Bayville, Pinewald, and South Seaside Park?`,
+        a: `Yes. Those are localities in Berkeley Township, Ocean County, along with Holiday City. Beachwood and Ocean Gate were set off from the township and are not this page. Call 856-874-6640.`,
+      },
+      {
+        q: `Is Berkeley Township the same job as Toms River?`,
+        a: `No. Berkeley was formed from Dover Township, now Toms River, and the two are separate municipalities. A Berkeley estimate is written at the Berkeley address, ZIP code 08721.`,
+      },
+      {
+        q: `Can you clean or repair gutters in Berkeley Township before a guard goes on?`,
+        a: `Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first.`,
+      },
+    ],
+  },
 };
