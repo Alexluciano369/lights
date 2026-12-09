@@ -1197,7 +1197,7 @@ ${hub ? `<p style="margin-bottom:1rem"><a href="/service-areas/county/${hub.slug
 <div class="service-grid">
 ${group
   .map(
-    (c) => `<article class="service-card"><h4 style="color:var(--brand-navy);font-size:1.15rem">${esc(c.name)}, ${esc(c.state)}</h4><p>${esc((c.zips || []).join(", "))}</p><a class="link" href="/service-areas/${c.slug}">Gutter guards in ${esc(c.name)} &rarr;</a></article>`
+    (c) => `<article class="service-card"><h4 style="color:var(--brand-navy);font-size:1.15rem">${esc(c.name)}, ${esc(c.state)}</h4>${(c.zips || []).length ? `<p>${esc(c.zips.join(", "))}</p>` : ""}<a class="link" href="/service-areas/${c.slug}">Gutter guards in ${esc(c.name)} &rarr;</a></article>`
   )
   .join("")}
 </div>`;
@@ -1640,6 +1640,8 @@ const NEW_SITEMAP_LOCS = new Set(
     "susquehanna-township-pa",
     "swatara-township-pa",
     "west-hanover-pa",
+    "hockessin-de",
+    "pike-creek-de",
   ].map((slug) => `${SITE}/service-areas/${slug}`)
 );
 
