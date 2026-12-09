@@ -14,6 +14,7 @@ import { newTowns } from "../data/new-towns.mjs";
 import { townFacts } from "../data/town-facts.mjs";
 import { ZONES, zoneFor } from "../data/zones.mjs";
 import { townRoofNotes } from "../data/town-roof-notes.mjs";
+import { priorityTownExtra } from "../data/priority-town-extra.mjs";
 
 const guardCopy = { ...townGuardPages, ...extraTownGuardPages };
 
@@ -157,8 +158,8 @@ async function postProcessHtmlTree(dir) {
         html = html.replace(/<\/head>/i, '<meta property="og:image" content="https://cleangutterslighting.com/hero-friendly-gutter-protection.webp"><meta property="og:image:alt" content="Owner-installed micro-mesh gutter protection on a local home"><meta name="twitter:card" content="summary_large_image"></head>');
       }
     } else if (rel === "service-areas.html") {
-      const title = "Gutter Service Areas | NJ, PA, DE & MD";
-      const description = "Owner-installed gutter guards, cleaning, repair and permanent roofline lighting across South Jersey, Eastern PA, Delaware and Northeast Maryland.";
+      const title = "Gutter Guard Service Areas | 170+ NJ, PA & DE Towns";
+      const description = "Micro-mesh gutter guards installed by the owner in 170+ towns across NJ, PA and DE, from Cherry Hill to Morristown and Lancaster. Free estimate: 856-874-6640.";
       html = html.replace(/<title>[^<]*<\/title>/i, `<title>${title}</title>`);
       html = html.replace(/<meta name="description" content="[^"]*">/i, `<meta name="description" content="${description}">`);
     }
@@ -808,16 +809,43 @@ function milesBetween(a, b) {
   return 2 * R * Math.asin(Math.sqrt(x));
 }
 
+// Delaware and South Jersey are only connected by the Delaware Memorial Bridge,
+// so straight-line distance across the bay would list towns that are a long drive apart.
+const DE_MEMORIAL_BRIDGE = { lat: 39.689, lng: -75.519 };
+function driveMiles(a, b) {
+  const pair = [a.state, b.state].sort().join("-");
+  if (pair === "DE-NJ") return milesBetween(a, DE_MEMORIAL_BRIDGE) + milesBetween(DE_MEMORIAL_BRIDGE, b);
+  return milesBetween(a, b);
+}
+// Core-town detail fields often restate the intro paragraphs. Drop sentences that mostly repeat one already on the page.
+function dedupeAgainst(extra, base) {
+  const words = (t) => new Set(String(t).toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 3));
+  const split = (t) => String(t).split(/(?<=[.!?])\s+(?=[A-Z0-9"'])/);
+  const seen = base.flatMap(split).map(words);
+  const out = [];
+  for (const para of extra) {
+    const kept = split(para).filter((sent) => {
+      const w = words(sent);
+      if (w.size === 0) return false;
+      const dup = seen.some((b) => { let i = 0; for (const x of w) if (b.has(x)) i++; return i / w.size >= 0.4; });
+      if (!dup) seen.push(w);
+      return !dup;
+    });
+    if (kept.length) out.push(kept.join(" "));
+  }
+  return out;
+}
+
 function nearestTowns(city, n = 6) {
   return ALL_TOWNS.filter((t) => t.slug !== city.slug && t.lat && t.lng)
-    .map((t) => ({ t, d: milesBetween(city, t) }))
+    .map((t) => ({ t, d: driveMiles(city, t) }))
     .sort((a, b) => a.d - b.d)
     .slice(0, n)
     .map((x) => x.t);
 }
 
 // Sentences in older copy that talked about the website itself rather than the town.
-const META_SENTENCE = /\bpage\b|is not written as|is written as|written from|\bpins?\b(?! oak)|shows up in searches|is not an? [A-Z][\w'-]*( [A-Z][\w'-]*)* (house|roof|address)|not a roof|landmark, not|describe a downspout|\bsheet\b(?!s over)|measurement|copy an? [A-Z][\w-]* note|separate notes|follows the ladder|follows (the inspection|repairs)\.|community name the caller|\bplaces (both|the old|Rockville)|is the address|the address he|writes (the|that) address|writes the [A-Z][\w ]* side|estimate names the address|is in the habit|not a citywide figure|Alex measures the one he is on|He measures each side\.|He will not\.|He traces that tie-in\.|He checks miters\.|He installs (it|that guard) himself\.|Call 856-874-6640\.?$|wants to see which stoop|another person reading a note/;
+const META_SENTENCE = /County is the county\.|are the landmarks\.|is the center people name\.|\bpage\b|is not written as|is written as|written from|\bpins?\b(?! oak)|shows up in searches|is not an? [A-Z][\w'-]*( [A-Z][\w'-]*)* (house|roof|address)|not a roof|landmark, not|describe a downspout|\bsheet\b(?!s over)|measurement|copy an? [A-Z][\w-]* note|separate notes|follows the ladder|follows (the inspection|repairs)\.|community name the caller|\bplaces (both|the old|Rockville)|is the address|the address he|writes (the|that) address|writes the [A-Z][\w ]* side|estimate names the address|is in the habit|not a citywide figure|Alex measures the one he is on|He measures each side\.|He will not\.|He traces that tie-in\.|He checks miters\.|He installs (it|that guard) himself\.|Call 856-874-6640\.?$|wants to see which stoop|another person reading a note/;
 const SHORT_HE = /^(He|Alex) \w+( \w+){0,3}\.$/;
 function cleanCopy(text) {
   const parts = String(text || "").split(/(?<=[.!?])\s+(?=[A-Z0-9"'])/);
@@ -975,6 +1003,17 @@ const BRAND_NOTES = [
   "Two warranties come with the job. The mesh itself, Gutterglove's LeafBlaster Pro, has a 40-year limited parts warranty from the manufacturer. The installation has CleanGutters' lifetime transferable workmanship warranty, and if the guard clogs, Alex comes back at no charge. You get both in writing.",
   "Every installation is covered in writing twice: by CleanGutters' lifetime transferable workmanship warranty, which includes a free return visit if the guard clogs, and by the 40-year limited parts warranty on the Gutterglove LeafBlaster Pro mesh. Alex goes over both before the job is booked.",
 ];
+
+function priorityExtraSection(city) {
+  const blocks = priorityTownExtra[city.slug];
+  if (!blocks) return "";
+  // Paragraph strings may contain a vetted internal <a> link; everything else is escaped.
+  const safe = (t) => esc(t).replace(/&lt;a href=&quot;(\/[a-z0-9\-\/]+)&quot;&gt;([^&<]+)&lt;\/a&gt;/g, '<a href="$1">$2</a>');
+  return blocks.map((b) => `<section class="section"><div class="container">
+<h2>${esc(b.h2)}</h2>
+${b.p.map((t) => `<p style="max-width:75ch;margin-bottom:0.9rem">${safe(t)}</p>`).join("\n")}
+</div></section>`).join("\n");
+}
 
 function zoneSection(city) {
   const key = zoneFor(city);
@@ -1150,7 +1189,7 @@ function townGuardPage(city) {
   const grid = detail ? copy.photos.more : [JOB_GRID[idx % JOB_GRID.length], JOB_GRID[(idx + 2) % JOB_GRID.length]];
   const lead = cleanCopy(copy.lead);
   const paragraphs = (copy.paragraphs || []).map(cleanCopy).filter(Boolean);
-  const coreExtra = detail ? [copy.housing, copy.trees, copy.places].map(cleanCopy).filter(Boolean) : townRoofNotes[city.slug] ? [townRoofNotes[city.slug]] : [];
+  const coreExtra = dedupeAgainst(detail ? [copy.housing, copy.trees, copy.places].map(cleanCopy).filter(Boolean) : townRoofNotes[city.slug] ? [townRoofNotes[city.slug]] : [], paragraphs);
   const serviceLd = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -1197,6 +1236,7 @@ ${[...paragraphs, ...coreExtra].map((p) => `<p style="max-width:75ch;margin-bott
 ${glanceSection(city, miles)}
 </div></section>
 ${zoneSection(city)}
+${priorityExtraSection(city)}
 <section class="section"><div class="container">
 <h2>${detail ? esc(copy.workTitle) : "Micro-mesh gutter guard work"}</h2>
 <div class="ba-grid">
@@ -1727,7 +1767,396 @@ const SITEMAP_TOUCHED_PATHS = [
   "/oelo-vs-gemstone-vs-trimlight",
 ];
 
-const TOPIC_PAGES = [];
+// ---------------------------------------------------------------------------
+// Topic pages (Dec 9, 2026). Search demand, NJ+PA+DE monthly (Google Ads Keyword Planner):
+// cost cluster ~850 (gutter guards cost 260, installation cost 260, price 260, how much 70);
+// types ~1,000 (screens 260, brush 170, foam 110, types 110, micro mesh 720 shared with towns);
+// pine needles 90; are gutter guards worth it 110; gutter cleaning service 3,600.
+// Prices used here are the ranges already published on this site; nothing new is promised.
+// ---------------------------------------------------------------------------
+
+function topicPage({ path, title, description, h1, eyebrow, lead, body, faqs, crumb, related = [] }) {
+  if (title.length > 60) throw new Error(`Title over 60 for ${path}: ${title.length}`);
+  if (description.length > 160) throw new Error(`Description over 160 for ${path}: ${description.length}`);
+  const canonical = `${SITE}/${path}`;
+  const crumbs = [
+    { name: "Home", href: "/", item: `${SITE}/` },
+    { name: "Gutter Guards", href: "/gutters", item: `${SITE}/gutters` },
+    { name: crumb, href: canonical, item: canonical },
+  ];
+  const guards = serviceMap["gutter-guards"];
+  const article = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: h1,
+    description,
+    mainEntityOfPage: canonical,
+    url: canonical,
+    author: { "@type": "Organization", name: BIZ_NAME },
+    publisher: { "@id": SITE + "/#business", "@type": "HomeAndConstructionBusiness", name: BIZ_NAME },
+    datePublished: "2026-12-09",
+    dateModified: "2026-12-09",
+  };
+  const jsonLdBlocks = [
+    jsonLd(localBusinessSchema(null, canonical)),
+    jsonLd(article),
+    jsonLd(breadcrumbSchema(crumbs.map((c) => ({ name: c.name, item: c.item })))),
+    jsonLd(faqSchema(faqs, {})),
+  ];
+  const relatedHtml = related.length
+    ? `<section class="section section-alt"><div class="container"><h2>Keep reading</h2><div class="service-grid">${related
+        .map(([href, name, blurb]) => `<article class="service-card"><h3>${esc(name)}</h3><p>${esc(blurb)}</p><a class="link" href="${href}">${esc(name)} &rarr;</a></article>`)
+        .join("")}</div></div></section>`
+    : "";
+  return (
+    head({ title, description, canonical, ogImage: `${SITE}/hero-friendly-gutter-protection.jpg`, jsonLdBlocks }) +
+    header() +
+    breadcrumbs(crumbs.map((c) => ({ name: c.name, href: c.href }))) +
+    `<section class="hero hero-guard"><div class="container"><div>
+<p class="eyebrow">${esc(eyebrow)}</p>
+<h1>${esc(h1)}</h1>
+<p class="lead">${esc(lead)}</p>
+<div class="cta-row">
+<a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a>
+<a href="#quote" class="btn btn-outline">Get Free Estimate</a>
+</div>
+<p class="hero-rating">Free on-site estimate &middot; owner-installed since ${FOUNDING_DATE}</p>
+</div></div></section>
+<main id="main">
+${body}
+<section class="section"><div class="container">
+<h2>Common questions</h2>
+${faqBlock(faqs, {})}
+</div></section>
+${relatedHtml}
+<section class="section section-alt" id="quote"><div class="container split">
+<div>
+<h2>Get a free gutter guard estimate</h2>
+<p>Alex inspects and measures your gutters, explains the options and writes the price before anything is scheduled. Serving New Jersey, Eastern Pennsylvania and Delaware. Call ${PHONE}.</p>
+<div class="cta-row" style="margin-top:1rem">
+<a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a>
+<a href="/service-areas" class="btn btn-outline" style="color:var(--brand-navy);border-color:var(--brand-navy)">Find your town</a>
+</div>
+</div>
+<div>${quoteForm({ city: null, service: guards, heading: "Free gutter guard estimate" })}</div>
+</div></section>
+</main>` +
+    footer()
+  );
+}
+
+const P = (t) => `<p style="max-width:75ch;margin-bottom:0.9rem">${t}</p>`;
+const SEC = (h, inner, alt = false) => `<section class="section${alt ? " section-alt" : ""}"><div class="container">\n<h2>${h}</h2>\n${inner}\n</div></section>`;
+const UL = (items) => `<ul style="max-width:75ch;padding-left:1.25rem;display:grid;gap:0.45rem;margin-bottom:0.9rem">${items.map((i) => `<li>${i}</li>`).join("")}</ul>`;
+const TABLE = (head, rows) =>
+  `<div style="overflow-x:auto;margin:1rem 0"><table style="width:100%;border-collapse:collapse;min-width:640px"><thead><tr>${head
+    .map((h) => `<th style="text-align:left;padding:0.6rem;border-bottom:2px solid var(--brand-navy)">${h}</th>`)
+    .join("")}</tr></thead><tbody>${rows
+    .map((r) => `<tr>${r.map((c) => `<td style="padding:0.6rem;border-bottom:1px solid #e5e7eb;vertical-align:top">${c}</td>`).join("")}</tr>`)
+    .join("")}</tbody></table></div>`;
+
+const TOWN_LINKS = `<p style="max-width:75ch">Local pages: <a href="/service-areas/cherry-hill-nj">Cherry Hill</a>, <a href="/service-areas/mount-laurel-nj">Mount Laurel</a>, <a href="/service-areas/princeton-nj">Princeton</a>, <a href="/service-areas/morristown-nj">Morristown</a>, <a href="/service-areas/philadelphia-pa">Philadelphia</a>, <a href="/service-areas/doylestown-pa">Doylestown</a>, <a href="/service-areas/wilmington-de">Wilmington</a> and <a href="/service-areas">every other town we serve</a>.</p>`;
+
+function costGuidePage() {
+  const faqs = [
+    { q: "How much do gutter guards cost?", a: "For an average home with about 200 to 250 feet of gutter, professionally installed micro-mesh usually costs around $2,000 to $4,000 in New Jersey, Pennsylvania and Delaware. Taller homes, steep roofs, complicated rooflines and gutters that need repair cost more. The exact price comes from an on-site measurement." },
+    { q: "Why do gutter guard quotes vary so much?", a: "Quotes differ in footage measured, guard type, whether repairs and downspout work are included, and how the price is presented. Ask every company for the measured footage, the guard material, what repairs are included and what the warranty covers, in writing." },
+    { q: "Are cheaper gutter guards worth it?", a: "Screens, foam and brush inserts cost much less up front, but they let fine debris through or hold it, so the gutters still need cleaning. Micro-mesh costs more because it is meant to make the gutters close to maintenance-free." },
+    { q: "Is the gutter guard estimate free?", a: "Yes. CleanGutters Lighting estimates are free and done on site. Alex inspects the gutters, measures every run and writes the price before anything is scheduled." },
+    { q: "Do I need new gutters before getting guards?", a: "Usually not. If the gutters pitch correctly and are firmly attached, guards go on the existing gutters. Sections that are failing are repaired or replaced first and listed separately on the estimate." },
+    { q: "How long until gutter guards pay for themselves?", a: "It depends on how often your gutters need cleaning. At $150 to $300 per professional cleaning, two cleanings a year cost $300 to $600. A $2,000 to $4,000 guard installation would take several years to break even on cost alone. Homes under heavy trees that need more frequent cleaning break even sooner, and the ladder trips you no longer make are part of the value." },
+  ];
+  const body =
+    SEC(
+      "The short answer",
+      P("For a typical house with about 200 to 250 feet of gutter, professionally installed stainless micro-mesh gutter guards usually cost around <strong>$2,000 to $4,000</strong>. That range covers most homes we see across South Jersey, central and north Jersey, the Philadelphia suburbs, the Lehigh Valley, Lancaster and Berks, and northern Delaware.") +
+        P("No honest installer can give you an exact number over the phone, because gutter guard pricing depends on the house. What follows are the things that move the price, so you can read any estimate, ours or anyone else's, and know what you are paying for.") +
+        P("Want the number for your house? The <a href=\"#quote\">estimate is free</a> and done on site.")
+    ) +
+    SEC(
+      "What drives gutter guard cost",
+      UL([
+        "<strong>Linear feet of gutter.</strong> This is the biggest factor. A ranch might have 150 feet; a large colonial with porches and a garage can have 300 or more.",
+        "<strong>Height and roof pitch.</strong> Two- and three-story eaves and steep roofs take more setup and more time on the ladder.",
+        "<strong>Roofline complexity.</strong> Valleys, dormers, porch roofs and inside corners each need cutting and fitting.",
+        "<strong>Gutter condition.</strong> Loose hangers, leaking seams, backward pitch or soft fascia should be fixed before a guard goes on. A good estimate lists those repairs on separate lines.",
+        "<strong>Downspouts.</strong> Clogged or undersized downspouts are flushed or upsized so the gutter can drain as fast as the mesh lets water in.",
+        "<strong>Guard type.</strong> Screens and foam are the cheapest up front. Stainless micro-mesh costs more and lasts longer. See <a href=\"/types-of-gutter-guards\">types of gutter guards compared</a>.",
+        "<strong>Roof type.</strong> Slate, tile, cedar or metal roofs may need a different mounting method than asphalt shingles.",
+      ]),
+      true
+    ) +
+    SEC(
+      "Gutter guard cost by type",
+      P("These are relative costs for the guard types you will see quoted. Exact prices vary by house and installer.") +
+        TABLE(
+          ["Guard type", "Up-front cost", "Fine debris and pine needles", "Ongoing maintenance"],
+          [
+            ["Stainless micro-mesh, professionally installed", "Highest of the common types", "Blocks them", "Occasional rinse in heavy-tree areas"],
+            ["Reverse-curve / solid cover", "High", "Can let fine debris in at the lip", "Debris can build inside over time"],
+            ["Perforated aluminum or vinyl screen", "Low to moderate", "Needles and seeds pass through", "Regular cleaning still needed"],
+            ["Foam insert", "Low", "Debris sits on and in the foam", "Needs removal and cleaning"],
+            ["Brush insert", "Low", "Needles and leaves tangle in the bristles", "Needs pulling and cleaning"],
+          ]
+        )
+    ) +
+    SEC(
+      "Gutter guards vs. paying for cleanings",
+      P("Professional gutter cleaning in our area usually runs about $150 to $300 per visit, depending on the house. Most homes under trees need at least two cleanings a year, and homes under pines or heavy oak canopy often need more.") +
+        P("Guards cost more up front, but they replace that recurring bill and the ladder trips that come with it. Whether they pay off for your house depends on how many trees are overhead and how often you are cleaning now. The full comparison is in <a href=\"/gutter-cleaning-vs-guards-cost\">gutter guards vs. regular gutter cleaning</a>.") +
+        P("If your house sits in the open with little debris, regular <a href=\"/gutter-cleaning\">gutter cleaning</a> may be the better deal, and we will tell you that at the estimate."),
+      true
+    ) +
+    SEC(
+      "How to compare gutter guard quotes",
+      UL([
+        "Ask for the measured footage, so you are comparing the same house.",
+        "Ask what the guard is made of: stainless micro-mesh, aluminum screen, plastic or foam.",
+        "Ask whether cleaning, repairs and downspout work are included or extra.",
+        "Ask who will do the installation: the person who measured, or a crew you have not met.",
+        "Get the warranty terms in writing, both for the product and for the workmanship.",
+      ]) +
+        P("Every CleanGutters Lighting estimate is free, on site and written by the owner, Alex, who also does the installation. Micro-mesh jobs carry a lifetime transferable workmanship warranty in writing and the manufacturer's limited parts warranty on the mesh.") +
+        P("Looking for Cherry Hill specifically? See <a href=\"/gutter-guard-cost-cherry-hill-nj\">gutter guard cost in Cherry Hill, NJ</a>.") +
+        TOWN_LINKS
+    );
+  return topicPage({
+    path: "gutter-guards-cost",
+    title: "Gutter Guards Cost in NJ, PA & DE | 2026 Price Guide",
+    description: "How much do gutter guards cost? Micro-mesh usually runs $2,000-$4,000 for an average home in NJ, PA and DE. See what drives price. Free estimate: 856-874-6640.",
+    h1: "How Much Do Gutter Guards Cost in New Jersey, Pennsylvania and Delaware?",
+    eyebrow: "Gutter guard cost guide · 2026",
+    lead: "Most homes with 200 to 250 feet of gutter pay about $2,000 to $4,000 for professionally installed micro-mesh. Here is what moves that number, and how to compare quotes.",
+    body,
+    faqs,
+    crumb: "Gutter Guard Cost",
+    related: [
+      ["/types-of-gutter-guards", "Types of gutter guards", "Micro-mesh vs. screens, foam and brush guards."],
+      ["/gutter-cleaning-vs-guards-cost", "Guards vs. cleaning", "Are gutter guards worth it compared with regular cleanings?"],
+      ["/best-gutter-guards-pine-needles-nj", "Best guards for pine needles", "What works under pines, and what does not."],
+    ],
+  });
+}
+
+function typesPage() {
+  const faqs = [
+    { q: "What is the best type of gutter guard?", a: "For most homes under trees, stainless steel micro-mesh. It blocks leaves, pine needles, seeds and roof grit while letting rain through, so the gutter stays close to maintenance-free. Cheaper types cost less up front but usually still need cleaning." },
+    { q: "What is a micro-mesh gutter guard?", a: "A panel of fine stainless steel mesh on a rigid frame that is fastened to the gutter and tucked under the edge of the roof. The openings are small enough to keep out pine needles and shingle grit, and water passes through by surface tension." },
+    { q: "Do foam gutter guards work?", a: "Foam inserts keep large leaves out at first, but small debris settles on and into the foam, and seeds can sprout in it. Most foam inserts need to be pulled out and cleaned or replaced." },
+    { q: "Are brush gutter guards any good?", a: "Brush inserts are cheap and easy to install, but leaves and needles tangle in the bristles. They have to be pulled and cleaned, which is close to the work of cleaning the gutter." },
+    { q: "What about gutter screens?", a: "Perforated aluminum or vinyl screens stop large leaves, but pine needles, seeds and grit go through the holes. Some plastic screens warp in heat or crack in cold." },
+    { q: "Do reverse-curve gutter covers work?", a: "Reverse-curve or solid covers guide water around a curved lip into the gutter. They can work well on some roofs, but in very heavy rain water can overshoot the lip, and fine debris can still get in over time." },
+  ];
+  const body =
+    SEC(
+      "Gutter guard types at a glance",
+      TABLE(
+        ["Type", "How it works", "Pine needles and seeds", "Winter", "Typical maintenance"],
+        [
+          ["<strong>Stainless micro-mesh</strong>", "Fine stainless mesh on a rigid frame, fastened to the gutter", "Blocked", "Rigid; snow slides off", "Occasional rinse"],
+          ["Reverse-curve / solid cover", "Water follows a curved lip into a slot", "Fine debris can enter at the slot", "Can ice at the lip", "Periodic cleaning inside"],
+          ["Screen (aluminum or vinyl)", "Perforated sheet over the gutter", "Pass through", "Plastic can crack", "Regular cleaning"],
+          ["Foam insert", "Foam block sits in the gutter", "Collect on and in foam", "Holds water and ice", "Remove and clean"],
+          ["Brush insert", "Bristle brush sits in the gutter", "Tangle in bristles", "Holds debris", "Pull and clean"],
+        ]
+      )
+    ) +
+    SEC(
+      "Micro-mesh gutter guards",
+      P("Micro-mesh is the type we install, and it is the type most homeowners in tree-heavy parts of New Jersey, Pennsylvania and Delaware end up with after trying something cheaper. A stainless steel mesh with very small openings sits on a rigid aluminum frame. The frame screws to the front of the gutter and tucks under the first course of shingles, so the guard follows the roof line and does not lift in wind.") +
+        P("Because the openings are so small, pine needles, maple seeds, oak flowers and shingle grit stay on top, where they dry and blow off. Water passes through the mesh and into the gutter. That is what makes micro-mesh close to maintenance-free rather than just lower-maintenance.") +
+        P("The trade-off is cost: professionally installed micro-mesh costs more than screens or inserts. See the <a href=\"/gutter-guards-cost\">gutter guard cost guide</a> for typical ranges.")
+    ) +
+    SEC(
+      "Screens",
+      P("Gutter screens are perforated sheets of aluminum, steel or vinyl laid over the gutter. They keep out large leaves and are inexpensive. The holes are big enough that pine needles, seeds and grit go through, and that debris builds up in the gutter where you cannot see it. Plastic screens can warp in summer heat and crack in winter. Screens can be a reasonable choice for a home with only a few large-leaf trees and no pines."),
+      true
+    ) +
+    SEC(
+      "Foam inserts",
+      P("Foam guards are triangular blocks that sit inside the gutter. They are among the cheapest options and easy to put in. Over time, small debris settles on top of and into the foam, water slows, and seeds can sprout. In winter, wet foam can hold ice. Most foam inserts need to be pulled out and cleaned or replaced every few years.")
+    ) +
+    SEC(
+      "Brush inserts",
+      P("Brush guards look like large bottle brushes laid in the gutter. They are simple and cheap, and they stop some leaves. Needles and leaves tangle in the bristles, though, so the brushes have to be pulled out and cleaned, which is close to the work of cleaning the gutter itself."),
+      true
+    ) +
+    SEC(
+      "Reverse-curve and solid covers",
+      P("Reverse-curve covers are solid panels with a rounded front edge. Water follows the curve into a narrow slot while leaves slide off. They can work well on some roofs. In very heavy rain, water can run past the curve instead of into the gutter, and fine debris can get into the slot over time. They are also more visible from the street than a flat micro-mesh guard.")
+    ) +
+    SEC(
+      "Which type is right for your house?",
+      UL([
+        "<strong>Pine trees nearby:</strong> micro-mesh. Needles go through screens and tangle in brushes. See <a href=\"/best-gutter-guards-pine-needles-nj\">best gutter guards for pine needles</a>.",
+        "<strong>Heavy oak and maple canopy:</strong> micro-mesh, because the spring seeds and flowers are what clog screens.",
+        "<strong>Two-story or hard-to-reach gutters:</strong> micro-mesh, since the point is to stop climbing ladders.",
+        "<strong>Few trees, one-story house:</strong> a screen or regular <a href=\"/gutter-cleaning\">gutter cleaning</a> may be enough.",
+      ]) +
+        P("Not sure? Alex will look at your trees and gutters during a free estimate and tell you honestly which option makes sense.") +
+        TOWN_LINKS,
+      true
+    );
+  return topicPage({
+    path: "types-of-gutter-guards",
+    title: "Types of Gutter Guards: Micro-Mesh vs Screens, Foam",
+    description: "Micro-mesh vs. screens, foam, brush and reverse-curve gutter guards: debris, pine needles, winter and upkeep. Free estimate in NJ, PA, DE: 856-874-6640.",
+    h1: "Types of Gutter Guards Compared: Micro-Mesh vs. Screens, Foam and Brushes",
+    eyebrow: "Gutter guard buyer's guide",
+    lead: "Five kinds of gutter guards are sold for homes in our area. Here is how each one works, what it does with leaves and pine needles, and how much upkeep it still needs.",
+    body,
+    faqs,
+    crumb: "Types of Gutter Guards",
+    related: [
+      ["/gutter-guards-cost", "Gutter guard cost", "What professionally installed micro-mesh usually costs, and why."],
+      ["/best-gutter-guards-pine-needles-nj", "Best guards for pine needles", "Why needles beat most guard types."],
+      ["/gutters", "Gutter guard installation", "How Alex installs micro-mesh on your gutters."],
+    ],
+  });
+}
+
+function pineNeedlesPage() {
+  const faqs = [
+    { q: "What is the best gutter guard for pine needles?", a: "Stainless steel micro-mesh. Its openings are smaller than a pine needle, so needles stay on top and blow or wash off instead of falling into the gutter or tangling in the guard." },
+    { q: "Do gutter guards work with pine trees?", a: "The right type does. Screens let needles through, foam holds them, and brushes tangle them. Micro-mesh is the type that keeps needles out." },
+    { q: "Will needles pile up on top of micro-mesh?", a: "On low-pitch roofs under heavy pines, some needles can rest on the mesh until wind or rain moves them. A rinse with a hose from the ground or a soft brush clears them. That is far less work than cleaning an open gutter." },
+    { q: "When do pine trees drop needles?", a: "Pines shed some needles all year, with heavier drops in late summer and fall. That is why homes under pines often need gutter cleaning more than twice a year." },
+    { q: "Do you install pine-needle gutter guards outside the Pinelands?", a: "Yes. We install micro-mesh across New Jersey, Eastern Pennsylvania and Delaware, including north Jersey towns with white pines and hemlocks and Delaware towns with loblolly pines." },
+  ];
+  const body =
+    SEC(
+      "Why pine needles beat most gutter guards",
+      P("A pine needle is long, thin and stiff. It is narrow enough to slide through the holes in a screen, stiff enough to stand up in foam, and the right shape to tangle in a brush insert. Once a few needles get into the gutter, they knit into a mat that traps water and everything else that falls on it.") +
+        P("That is why so many homeowners under pines say their gutter guards \"didn't work.\" Usually the guard was the wrong type for needles.")
+    ) +
+    SEC(
+      "Gutter guards ranked for pine needles",
+      TABLE(
+        ["Rank", "Guard type", "With pine needles"],
+        [
+          ["1", "<strong>Stainless micro-mesh</strong>", "Openings are smaller than a needle. Needles stay on top and dry, then blow or wash off."],
+          ["2", "Reverse-curve cover", "Keeps many needles out, but fine needles can work into the slot over time."],
+          ["3", "Perforated screen", "Needles slide through the holes and collect underneath."],
+          ["4", "Foam insert", "Needles stick into the foam and hold debris and water."],
+          ["5", "Brush insert", "Needles tangle in the bristles; the brush has to be pulled and cleaned."],
+        ]
+      ) + P("More detail on each type is in <a href=\"/types-of-gutter-guards\">types of gutter guards compared</a>."),
+      true
+    ) +
+    SEC(
+      "Where pine needles are the main problem",
+      UL([
+        "<strong>South Jersey Pinelands:</strong> pitch pine and scrub oak around <a href=\"/service-areas/medford-nj\">Medford</a>, <a href=\"/service-areas/marlton-nj\">Marlton</a>, <a href=\"/service-areas/hammonton-nj\">Hammonton</a>, <a href=\"/service-areas/jackson-nj\">Jackson</a> and <a href=\"/service-areas/toms-river-nj\">Toms River</a>.",
+        "<strong>Jersey Shore:</strong> yard pines and wind-blown needles in <a href=\"/service-areas/brick-nj\">Brick</a>, <a href=\"/service-areas/point-pleasant-beach-nj\">Point Pleasant Beach</a> and <a href=\"/service-areas/eatontown-nj\">Eatontown</a>.",
+        "<strong>North Jersey hills:</strong> white pines and hemlocks in <a href=\"/service-areas/randolph-nj\">Randolph</a>, <a href=\"/service-areas/mount-olive-nj\">Mount Olive</a>, <a href=\"/service-areas/sparta-nj\">Sparta</a> and <a href=\"/service-areas/mahwah-nj\">Mahwah</a>.",
+        "<strong>Delaware:</strong> loblolly pines in <a href=\"/service-areas/dover-de\">Dover</a> and <a href=\"/service-areas/middletown-de\">Middletown</a>.",
+      ])
+    ) +
+    SEC(
+      "How we install micro-mesh under pines",
+      UL([
+        "Clean out the existing needle mat and flush every downspout.",
+        "Check pitch, hangers and seams, since needle mats often hide sagging and rust.",
+        "Fasten stainless micro-mesh to the gutter and tuck it under the first shingle course so needles cannot slip in behind it.",
+        "Water-test every run before leaving.",
+      ]) +
+        P("Cost depends on footage, height and repairs. See the <a href=\"/gutter-guards-cost\">gutter guard cost guide</a>, or <a href=\"#quote\">book a free estimate</a>. For more on the needle problem itself, read <a href=\"/pine-needles-gutters-micro-mesh-solution\">why pine needles get through gutter screens</a>."),
+      true
+    );
+  return topicPage({
+    path: "best-gutter-guards-pine-needles-nj",
+    title: "Best Gutter Guards for Pine Needles | NJ, PA & DE",
+    description: "The best gutter guards for pine needles are stainless micro-mesh. See how screens, foam and brushes compare. Free estimate in NJ, PA and DE: 856-874-6640.",
+    h1: "Best Gutter Guards for Pine Needles",
+    eyebrow: "Gutter guards for pine trees",
+    lead: "Pine needles slip through screens, stick in foam and tangle in brushes. Stainless micro-mesh is the guard type that keeps them out. Here is how the options compare.",
+    body,
+    faqs,
+    crumb: "Gutter Guards for Pine Needles",
+    related: [
+      ["/types-of-gutter-guards", "Types of gutter guards", "Micro-mesh vs. screens, foam and brush guards."],
+      ["/gutter-guards-cost", "Gutter guard cost", "What drives the price of micro-mesh."],
+      ["/gutters", "Gutter guard installation", "How Alex installs micro-mesh."],
+    ],
+  });
+}
+
+function guardsVsCleaningPage() {
+  const faqs = [
+    { q: "Are gutter guards worth it?", a: "For most homes under trees, yes. Micro-mesh replaces repeated cleanings and ladder trips and keeps gutters draining in storms. For a house in the open with little debris, regular cleaning can be the cheaper choice." },
+    { q: "How often should gutters be cleaned without guards?", a: "At least twice a year for most homes with trees nearby, usually late spring and late fall. Homes under pines or heavy oak canopy may need more." },
+    { q: "Do gutter guards mean I never clean my gutters?", a: "Micro-mesh makes gutters close to maintenance-free. In heavy-tree areas, the top of the mesh may need an occasional rinse, which is much easier than cleaning an open gutter. Guards are not a reason to skip looking at your gutters after a big storm." },
+    { q: "How much does gutter cleaning cost compared with guards?", a: "Professional cleaning in our area usually runs about $150 to $300 per visit. Professionally installed micro-mesh for an average home usually runs about $2,000 to $4,000 once." },
+    { q: "Can you clean my gutters now and quote guards later?", a: "Yes. Gutter cleaning is a separate service, and we can quote guards at the same visit if you want to compare." },
+  ];
+  const body =
+    SEC(
+      "The honest comparison",
+      P("Gutters have to be clear to work. You can keep them clear by paying for cleanings, by cleaning them yourself, or by installing a guard that keeps debris out. Which is cheaper over time depends on your trees, your roof height and how often you are cleaning now.") +
+        TABLE(
+          ["", "Regular cleaning", "Micro-mesh gutter guards"],
+          [
+            ["Up-front cost", "None", "About $2,000 to $4,000 for an average home, installed"],
+            ["Ongoing cost", "About $150 to $300 per professional visit", "Occasional rinse in heavy-tree areas"],
+            ["Visits per year", "At least 2 for most homes with trees; more under pines", "None needed in normal use"],
+            ["Between visits", "Gutters fill again; storms can overflow", "Gutters stay open"],
+            ["Ladder trips", "Every cleaning", "Installation day"],
+          ]
+        )
+    ) +
+    SEC(
+      "Doing the math for your house",
+      P("Start with what you spend now. Two professional cleanings a year at $150 to $300 each is $300 to $600 a year. Three or four cleanings, common under pines or big oaks, is $450 to $1,200 a year.") +
+        P("Compare that with a one-time micro-mesh installation in the $2,000 to $4,000 range. The more often your gutters need cleaning, the sooner guards pay for themselves. If you only need one light cleaning a year, guards may never pay off on cost alone, and we will tell you that.") +
+        P("Cost is not the only factor. Overflowing gutters drop water at the foundation, soak fascia boards and, in winter, freeze at the eaves. And every cleaning is a ladder trip, which is the reason many homeowners call in the first place.") +
+        P("The full breakdown of what drives guard pricing is in the <a href=\"/gutter-guards-cost\">gutter guard cost guide</a>."),
+      true
+    ) +
+    SEC(
+      "When regular cleaning makes more sense",
+      UL([
+        "Your house has few or no trees nearby.",
+        "It is a one-story home you can safely clean yourself.",
+        "The gutters are near the end of their life and need replacing first. In that case, consider <a href=\"/seamless-gutters\">seamless gutters</a> and guards together.",
+      ]) +
+        P("If that is your house, book <a href=\"/gutter-cleaning\">gutter cleaning</a> instead. It includes a downspout flush and notes on any repairs.")
+    ) +
+    SEC(
+      "When gutter guards make more sense",
+      UL([
+        "Trees overhang the roof, especially pines, oaks or maples.",
+        "The gutters are on a two-story or steep roof.",
+        "You are cleaning more than twice a year, or the gutters overflow between cleanings.",
+        "You would rather not climb a ladder or schedule cleanings every season.",
+      ]) +
+        P("Micro-mesh is the guard type that actually makes gutters maintenance-free. Read <a href=\"/types-of-gutter-guards\">how micro-mesh compares with screens, foam and brushes</a>, then <a href=\"#quote\">book a free estimate</a>.") +
+        TOWN_LINKS,
+      true
+    );
+  return topicPage({
+    path: "gutter-cleaning-vs-guards-cost",
+    title: "Are Gutter Guards Worth It? Guards vs. Gutter Cleaning",
+    description: "Gutter guards vs. regular gutter cleaning: real costs, how often cleaning is needed, and when micro-mesh pays off. Free estimate in NJ, PA and DE: 856-874-6640.",
+    h1: "Are Gutter Guards Worth It? Gutter Guards vs. Regular Gutter Cleaning",
+    eyebrow: "Guards vs. cleaning",
+    lead: "Paying for cleanings every season or installing micro-mesh once: here is how the costs and the work compare, and when each one makes more sense.",
+    body,
+    faqs,
+    crumb: "Gutter Guards vs. Cleaning",
+    related: [
+      ["/gutter-guards-cost", "Gutter guard cost", "What drives the price of professionally installed micro-mesh."],
+      ["/gutter-cleaning", "Gutter cleaning service", "Hand cleaning, downspout flush and inspection."],
+      ["/types-of-gutter-guards", "Types of gutter guards", "Which guard types still need cleaning."],
+    ],
+  });
+}
+
+const TOPIC_PAGES = [
+  ["gutter-guards-cost", costGuidePage],
+  ["types-of-gutter-guards", typesPage],
+  ["best-gutter-guards-pine-needles-nj", pineNeedlesPage],
+  ["gutter-cleaning-vs-guards-cost", guardsVsCleaningPage],
+];
 
 async function run() {
   let previousLastmod = new Map();
@@ -1798,6 +2227,9 @@ async function run() {
   await writeFile(redirectsFile, redirects + htmlRedirects.join("\n") + "\n", "utf8");
   await write("robots.txt", robotsTxt());
   await postProcessHtmlTree(OUT);
+  for (const rel of ["best-gutter-guards-pine-needles-nj.html", "gutter-cleaning-vs-guards-cost.html"]) {
+    await writeFile(join(ROOT, rel), await readFile(join(OUT, rel), "utf8"));
+  }
   for (const city of [...extraTowns, ...newTowns]) {
     const rel = `service-areas/${city.slug}.html`;
     await writeFile(join(ROOT, rel), await readFile(join(OUT, rel), "utf8"));
