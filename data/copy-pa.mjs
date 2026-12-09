@@ -193,4 +193,82 @@ export const paGuardPages = {
       `Samaras are also why the mesh, when the fascia and the gutter have passed, is LeafBlaster Pro. A cover that only stops big oak leaves lets the maple seed through, and the seed is what silts a Lower Makefield outlet that looked clear in March. Stainless micro-mesh goes on the sound runs after the board is confirmed, on borough eaves and on the set-back houses alike, fitted to the metal that is actually there. He does not use it to avoid replacing a soft fascia along the canal. The Delaware Canal and Main Street can orient the visit. The screw either bites the wood or it does not, and that test happens before the guard is on the estimate.`,
     ],
   },
+
+  "allentown-pa": {
+    lead: "The Lehigh County seat: Center City on Hamilton Street and 7th Street, the West End, Old Allentown, and Cedar Crest.",
+    paragraphs: [
+      `Allentown is the county seat of Lehigh County. The Lehigh River and Little Lehigh Creek orient the city, and the houses sit in Center City, along Hamilton Street and 7th Street, in the West End, in Old Allentown, and out at Cedar Crest. Alex does not quote the city as one roof. He quotes the house after he has been on its gutters. A Center City eave and a West End eave are both Allentown, and they are not the same measurement.`,
+      `Allentown has a large stock of historic homes. Old Allentown and the blocks along Hamilton Street and 7th Street are part of that stock, and so are houses in the West End and at Cedar Crest. On a historic house the first question is the gutter already on it: whether the hangers still hold, whether each run reaches an outlet, and whether a corner has opened. If the metal needs repair, the repair is written first. LeafBlaster Pro micro-mesh is for the runs that can carry water. A cover is not a substitute for a gutter that has left the house.`,
+      `Muhlenberg College, Trexler Park, and the Lehigh Parkway are how people say which side of the city they mean. The Lehigh River and Little Lehigh Creek are the other pins. Alex uses them to find the street. The notes he leaves are from the eave. A house near the college and a house in the West End get separate sheets, filled in on the property, with the corners that were repaired listed apart from the corners that were covered.`,
+      `Gutter cleaning and gutter repair stay separate from the guard. If a trough has to be opened before the metal can be seen, or a section has to be rehung so the water can leave, that work is on the estimate before any mesh. He installs what he writes. The guard conversation starts only on the runs that are sound. The written scope names both, so a historic house in Old Allentown is not given a cover over a corner that still needs metal.`,
+      `Cedar Crest and the West End can share an afternoon and still differ at the outlet. He opens the leaders, checks the hangers, and writes what he finds. Hamilton Street and 7th Street are Center City directions, not a footage he copies onto the next block. The county seat is how Allentown is known. The gutter is the one on the address he climbed, between the Lehigh River and Little Lehigh Creek.`,
+      `The estimate is free, on site, and written down before work is scheduled. Trexler Park and the Lehigh Parkway can place the neighborhood. They do not place the hanger. Old Allentown, Center City, the West End, and Cedar Crest each get the same order of work: look at the gutters, repair what cannot drain, and install micro-mesh on what can. Call 856-874-6640.`,
+    ],
+    faqs: [
+      {
+        q: "Do you install gutter guards on historic homes in Allentown?",
+        a: "Yes. Allentown has a large stock of historic homes, including houses in Old Allentown, Center City along Hamilton Street and 7th Street, the West End, and Cedar Crest. Alex inspects the gutters on that house and writes the estimate before LeafBlaster Pro micro-mesh goes on. Call 856-874-6640.",
+      },
+      {
+        q: "Which parts of Allentown do you cover?",
+        a: "Allentown, the county seat of Lehigh County. That includes Center City, the West End, Old Allentown, and Cedar Crest, and houses near Muhlenberg College, Trexler Park, the Lehigh Parkway, the Lehigh River, and Little Lehigh Creek. The estimate is written at the house.",
+      },
+      {
+        q: "Can you clean or repair gutters in Allentown before installing guards?",
+        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. Free written estimates in Allentown, PA are made on site. Call 856-874-6640.",
+      },
+    ],
+  },
+
+  "lancaster-pa": {
+    lead: "Lancaster County's seat: Penn Square, Central Market, and the houses by Wheatland, Buchanan Park, and Franklin & Marshall.",
+    paragraphs: [
+      `Lancaster is the county seat of Lancaster County. Penn Square and Central Market are the center people name, and the houses around them are the work. Franklin & Marshall College, Buchanan Park, Wheatland, and the Conestoga River are the other pins. Alex uses them to arrive. The sheet he leaves is filled in on the roof, after he has walked the gutters on that house, not from the square.`,
+      `A house off Penn Square and a house at Wheatland do not share a gutter. Central Market can orient a caller, and the eave near it is still its own run, with its own outlets and its own hangers. Buchanan Park and the Conestoga River place other parts of the city the same way. He writes the address he climbed. Franklin & Marshall College is a landmark for that side of Lancaster. It is not a measurement he copies onto the next street.`,
+      `The inspection is the metal that is there. Hangers, the pitch toward the outlet, and any corner that has opened. If a section has to be repaired or rehung before it can carry water, that repair is the first line. LeafBlaster Pro micro-mesh follows on the runs that are sound. He will not cover a corner that still leaks and call the corner protected. The written scope separates the repair from the guard.`,
+      `Gutter cleaning is its own line when the trough has to be opened before anyone can see the metal. Gutter repair is its own line when the gutter itself is the problem. Both are quoted in writing after the visit. The guard is quoted for the runs that can take it. Penn Square, Central Market, Wheatland, and Buchanan Park do not collapse into one Lancaster number.`,
+      `He installs what he writes. On a house near the Conestoga River the downspout still has to reach daylight, and he traces it. On a house near Franklin & Marshall the same rule holds: the outlet is part of the inspection, not a detail added later. The county seat is the city. The gutter is the one on the property.`,
+      `The estimate is free and written on site. Call 856-874-6640. Central Market and Penn Square are easy to point at. The leader at the back of the house gets the same look as the front, before any mesh is discussed. Wheatland and Buchanan Park are part of the same city and still their own roofs.`,
+    ],
+    faqs: [
+      {
+        q: "Do you install gutter guards around Penn Square and Central Market?",
+        a: "Yes. Lancaster is the county seat of Lancaster County, and the visit covers the house, whether it is off Penn Square, near Central Market, at Wheatland, by Buchanan Park, or near Franklin & Marshall College and the Conestoga River. The estimate is written on site. Call 856-874-6640.",
+      },
+      {
+        q: "Is a Lancaster quote the same for every house in the city?",
+        a: "No. Penn Square, Central Market, Wheatland, Buchanan Park, and the streets near Franklin & Marshall College are different roofs. Alex measures the gutters he is on and writes that address, not a citywide figure.",
+      },
+      {
+        q: "Can you clean or repair gutters in Lancaster before a guard goes on?",
+        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. LeafBlaster Pro micro-mesh is installed on the runs that can carry water. Call 856-874-6640.",
+      },
+    ],
+  },
+
+  "harrisburg-pa": {
+    lead: "Pennsylvania's capital and the Dauphin County seat, on the east bank of the Susquehanna.",
+    paragraphs: [
+      `Harrisburg is the capital of Pennsylvania and the county seat of Dauphin County. The city sits on the east bank of the Susquehanna. The State Capitol, the PA Farm Show Complex, City Island, Reservoir Park, and Italian Lake are the landmarks. Midtown and Uptown are the residential parts of that map. Alex uses the landmarks to find the house. The estimate comes from the gutters on that house.`,
+      `City Island sits in the river, across from the east-bank streets. It is a landmark, not a roof quoted from the opposite shore. A Midtown house and an Uptown house are both Harrisburg, and they are separate climbs. Reservoir Park and Italian Lake place the park side of the city. The State Capitol and the PA Farm Show Complex place the civic side. None of those buildings is the gutter. The gutter is on the house he was called about.`,
+      `He looks at hangers, pitch, and outlets before he talks about a cover. If a run has to be repaired so water can leave, the repair is written first. LeafBlaster Pro micro-mesh goes on the runs that are whole. A cover over a failed corner hides the leak. The written scope names the corners that were repaired and the corners that were covered, separately, for that east-bank address.`,
+      `Gutter cleaning and gutter repair are quoted when the gutters need that work before a guard makes sense. Both are written down after he sees the house. Midtown and Uptown do not share a price because they share a city. The Susquehanna, City Island, and the capitol tell you where Harrisburg is. They do not tell you the condition of one downspout.`,
+      `He installs the work himself, from the notes he wrote on the roof. Reservoir Park and Italian Lake can be the way a caller describes the neighborhood. The ladder still goes up at the house. The PA Farm Show Complex and the State Capitol stay landmarks. The sheet stays specific to the eave, in Midtown, in Uptown, or on the east-bank street the address names.`,
+      `The estimate is free, on site, and written down before any work is scheduled. Call 856-874-6640. Harrisburg is the capital and the Dauphin County seat. The visit is one house on the east bank of the Susquehanna.`,
+    ],
+    faqs: [
+      {
+        q: "Do you install gutter guards in Midtown and Uptown Harrisburg?",
+        a: "Yes. Harrisburg is Pennsylvania's capital and the Dauphin County seat, on the east bank of the Susquehanna. Alex inspects the house in Midtown, Uptown, or elsewhere in the city and writes the estimate there. Call 856-874-6640.",
+      },
+      {
+        q: "Which Harrisburg landmarks help you find the house?",
+        a: "The State Capitol, the PA Farm Show Complex, City Island, Reservoir Park, and Italian Lake place the city. The gutter work is on the house, not on those landmarks. The estimate names the address he climbed.",
+      },
+      {
+        q: "Can you clean or repair gutters in Harrisburg before installing guards?",
+        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. LeafBlaster Pro micro-mesh goes on the runs that can carry water. Call 856-874-6640.",
+      },
+    ],
+  },
 };
