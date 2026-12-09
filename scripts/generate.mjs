@@ -994,7 +994,9 @@ function serviceAreaTownHub(city) {
   const copy = detail ? { ...base, ...detail } : base;
   const canonical = `${SITE}/service-areas/${city.slug}`;
   const title = `Gutter Guards in ${city.name}, ${city.state} | Owner-Installed`;
-  const description = city.slug === "princeton-nj"
+  const description = city.metaDescription
+    ? city.metaDescription
+    : city.slug === "princeton-nj"
     ? "Owner-installed micro-mesh gutter guards in Princeton, NJ. Free estimate, gutter repair and permanent roofline lighting. Call 856-874-6640."
     : `Owner-installed micro-mesh gutter guards in ${city.name}, ${city.state}. Lifetime transferable warranty. 4.98 from 47 Google reviews. Free estimate: ${PHONE}.`;
   if (description.length > 160) throw new Error(`Description over 160 for ${city.slug}: ${description.length}`);
@@ -1058,9 +1060,7 @@ function serviceAreaTownHub(city) {
 <main id="main">
 <section class="section"><div class="container">
 ${copy.paragraphs.map((para) => `<p style="max-width:75ch;margin-bottom:0.9rem">${esc(para)}</p>`).join("")}
-<p style="max-width:75ch;margin-bottom:0.9rem">${esc(regionNote)}</p>
-<p style="max-width:75ch;margin-bottom:0.9rem">${esc(city.climate)}</p>
-<p style="max-width:75ch">The full <a href="/gutters">gutter guard installation</a> page covers the inspection, the mesh, and the written warranties. This page is the ${esc(city.name)} detail.</p>
+${city.localFactsOnly ? "" : `<p style="max-width:75ch;margin-bottom:0.9rem">${esc(regionNote)}</p>\n`}${city.climate ? `<p style="max-width:75ch;margin-bottom:0.9rem">${esc(city.climate)}</p>\n` : ""}<p style="max-width:75ch">The full <a href="/gutters">gutter guard installation</a> page covers the inspection, the mesh, and the written warranties. This page is the ${esc(city.name)} detail.</p>${city.localFactsOnly ? `\n<p style="max-width:75ch;margin-top:0.9rem">If the gutters need work before a guard makes sense, start with <a href="/gutter-cleaning">gutter cleaning</a> or <a href="/gutter-repair">gutter repair</a>. Both are quoted in writing after Alex sees the house.</p>` : ""}
 ${city.slug === "princeton-nj" ? `<p style="max-width:75ch;margin-top:0.9rem">If the gutters need work before a guard makes sense, start with <a href="/locations/princeton-nj/gutter-cleaning">gutter cleaning in Princeton</a> or <a href="/gutter-repair">gutter repair</a>. Both are quoted in writing after Alex sees the house.</p>` : ""}
 </div></section>
 <section class="section section-alt"><div class="container">
@@ -1102,8 +1102,7 @@ ${reviews.length ? reviewGrid(reviews) : `<p>${AGG_RATING.value} from ${AGG_RATI
 <h2>Where we work in ${esc(city.name)}</h2>
 <p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Neighborhoods:</p>
 <div class="chip-list" style="margin-bottom:1rem">${city.neighborhoods.map((n) => `<span class="chip">${esc(n)}</span>`).join("")}</div>
-<p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Zip codes:</p>
-<div class="zip-list" style="margin-bottom:1.5rem">${city.zips.map((z) => `<span>${esc(z)}</span>`).join("")}</div>
+${city.zips.length ? `<p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Zip codes:</p>\n<div class="zip-list" style="margin-bottom:1.5rem">${city.zips.map((z) => `<span>${esc(z)}</span>`).join("")}</div>` : ""}${city.localFactsOnly && nearby.length ? `\n<p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Nearby towns:</p>\n<div class="chip-list" style="margin-bottom:1rem">${nearby.map((n) => `<span class="chip">${esc(n)}</span>`).join("")}</div>` : ""}
 <p style="max-width:75ch">${county ? `${esc(city.name)} is part of our <a href="/service-areas/county/${county.slug}">${esc(county.name)}, ${esc(county.state)} service area</a>.` : `${esc(city.name)} is one of the towns we serve in ${esc(city.county)}.`} ${nearby.length ? `Nearby towns on the same route: ${esc(nearby.join(", "))}.` : ""} ${sameCounty.length ? `More ${esc(city.county)} pages: ${sameCounty.map((c) => `<a href="/service-areas/${c.slug}">${esc(c.name)}</a>`).join(", ")}.` : ""} <a href="/locations">All service areas</a>.</p>
 </div></section>
 <section class="section"><div class="container">
@@ -1199,6 +1198,19 @@ ${[...new Set(cities.map((c) => `${c.county}, ${c.state}`))]
     const hub = countyForTown.get(group[0].slug);
     return `<h3 style="margin:2rem 0 1rem">${esc(label)}</h3>
 ${hub ? `<p style="margin-bottom:1rem"><a href="/service-areas/county/${hub.slug}" style="color:var(--brand-navy);font-weight:600;text-decoration:underline">All ${esc(hub.name)} towns we serve &rarr;</a></p>` : ""}
+<div class="service-grid">
+${group
+  .map(
+    (c) => `<article class="service-card"><h4 style="color:var(--brand-navy);font-size:1.15rem">${esc(c.name)}, ${esc(c.state)}</h4><p>${esc(c.zips.join(", "))}</p><a class="link" href="/service-areas/${c.slug}">Gutter guards in ${esc(c.name)} &rarr;</a></article>`
+  )
+  .join("")}
+</div>`;
+  })
+  .join("\n")}
+${[...new Set(extraTowns.filter((c) => c.localFactsOnly).map((c) => `${c.county}, ${c.state}`))]
+  .map((label) => {
+    const group = extraTowns.filter((c) => c.localFactsOnly && `${c.county}, ${c.state}` === label);
+    return `<h3 style="margin:2rem 0 1rem">${esc(label)}</h3>
 <div class="service-grid">
 ${group
   .map(
@@ -1497,6 +1509,7 @@ async function sitemapXml(previousLastmod, touchedLocs) {
     const modified = html.match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})/) || html.match(/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})/);
     let lastmod = previousLastmod.has(loc) ? previousLastmod.get(loc) : modified ? modified[1] : null;
     if (CORE_TOWN_REFRESH.has(loc)) lastmod = "2026-12-07";
+    else if (NEW_SITEMAP_LOCS.has(loc)) lastmod = "2026-12-09";
     else if (touchedLocs.has(loc)) lastmod = "2026-12-05";
     urls.push({ loc, lastmod });
   }
@@ -1535,6 +1548,10 @@ const CORE_TOWN_REFRESH = new Set(
     "princeton-nj",
     "toms-river-nj",
   ].map((slug) => `${SITE}/service-areas/${slug}`)
+);
+
+const NEW_SITEMAP_LOCS = new Set(
+  ["allentown-pa", "lancaster-pa", "harrisburg-pa", "hampton-nj"].map((slug) => `${SITE}/service-areas/${slug}`)
 );
 
 const SITEMAP_TOUCHED_PATHS = [
@@ -1615,7 +1632,11 @@ async function run() {
   }
   for (const city of extraTowns) {
     if (!guardCopy[city.slug]) throw new Error(`Missing town guard copy for ${city.slug}`);
-    await write(`service-areas/${city.slug}.html`, serviceAreaTownHub(city));
+    let page = serviceAreaTownHub(city);
+    if (city.localFactsOnly) {
+      page = page.replace("Cherry Hill, NJ 08002 &middot; NJ HIC + PA HIC insured", "Cherry Hill, NJ 08002");
+    }
+    await write(`service-areas/${city.slug}.html`, page);
     count++;
   }
   const redirectsFile = join(OUT, "_redirects");
@@ -1634,7 +1655,7 @@ async function run() {
       if (!builtLocs.has(loc)) throw new Error(`Sitemap dropped ${loc}`);
     }
     for (const loc of builtLocs) {
-      if (!previousLastmod.has(loc)) throw new Error(`Sitemap added ${loc}`);
+      if (!previousLastmod.has(loc) && !NEW_SITEMAP_LOCS.has(loc)) throw new Error(`Sitemap added ${loc}`);
     }
   }
   await write("sitemap.xml", sitemap);

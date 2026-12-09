@@ -279,4 +279,30 @@ export const njGuardPages = {
       "Established oaks and maples are the trees on the old blocks and on the later houses. Leaves and samaras are the debris, concentrated at downtown corners and spread along the longer Deptford-side runs. The visit decides between two Broad Street houses that may need entirely different work. Joints, boards, pitch, and outlets come first. A guard is recommended for the runs that are sound once those are handled. The courthouse and the Friends Meeting stay easy to find and absent from the footage. West Deptford's long post-war gutters, National Park, and Woodbury Heights explain the map around the seat. The page you get is the one roof we were on, written after the ladder, not after the town name.",
     ],
   },
+
+  "hampton-nj": {
+    lead: "A Hunterdon County borough on the Musconetcong River, between Lebanon Township, Glen Gardner, High Bridge, and Clinton.",
+    paragraphs: [
+      `Hampton is a borough in Hunterdon County, on the Musconetcong River. Lebanon Township, Glen Gardner, High Bridge, and Clinton are the neighbors. They are close enough to name and separate enough to measure alone. A Hampton gutter is quoted in Hampton. It is not folded into a Clinton note or a High Bridge note because the towns share the river.`,
+      `Alex inspects the house in the borough. The Musconetcong River places Hampton. It does not describe the hangers. He checks pitch, outlets, and whether the metal still holds to the house. If a section needs repair before it can drain, the repair is written first. LeafBlaster Pro micro-mesh is installed on the runs that are sound, by him, after that order is on the sheet.`,
+      `Glen Gardner, High Bridge, and Clinton each have their own streets and their own roofs. Lebanon Township is the rural ground around the borough. A caller can be in any of them and mean a different ladder. He does not reuse a Hampton measurement when the address is across the line. The borough on the river is this page. The neighbors explain the map.`,
+      `Gutter cleaning and gutter repair are quoted when the existing gutters need that work first. A guard on a trough that cannot empty is a lid. He opens the outlet, looks at the discharge, and writes what he finds at the house. The estimate names the borough address. It does not average Hampton with Glen Gardner or Clinton.`,
+      `He installs what the sheet says. On a small borough the ladder and the downspout landing are decided by the person who saw them. The Musconetcong is the landmark at the edge of town. The fastener either holds or it does not, and that is settled before any mesh is promised.`,
+      `The estimate is free and written on site. Call 856-874-6640. Hampton stays a Hunterdon County borough on the river, with Lebanon Township, Glen Gardner, High Bridge, and Clinton as neighbors, each with a roof of its own.`,
+    ],
+    faqs: [
+      {
+        q: "Do you install gutter guards in Hampton, NJ?",
+        a: "Yes. Hampton is a Hunterdon County borough on the Musconetcong River. Alex inspects the house in the borough and writes the estimate there before LeafBlaster Pro micro-mesh is installed. Call 856-874-6640.",
+      },
+      {
+        q: "Do you treat Lebanon Township, Glen Gardner, High Bridge, and Clinton as the same job as Hampton?",
+        a: "No. Those are the neighboring places around Hampton. Each has its own roofs. A Hampton estimate is written at the Hampton address and is not reused for Clinton, High Bridge, Glen Gardner, or Lebanon Township.",
+      },
+      {
+        q: "Can you clean or repair gutters in Hampton before a guard goes on?",
+        a: "Yes. Gutter cleaning and gutter repair are quoted separately when the existing gutters need that work first. The guard goes on the runs that can carry water. Call 856-874-6640.",
+      },
+    ],
+  },
 };
