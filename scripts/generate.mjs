@@ -1168,6 +1168,46 @@ ${towns
   );
 }
 
+function locationGroups() {
+  const stateOrder = ["NJ", "PA", "DE", "MD"];
+  const stateName = { NJ: "New Jersey", PA: "Pennsylvania", DE: "Delaware", MD: "Maryland" };
+  const listed = [];
+  const seen = new Set();
+  for (const city of [...cities, ...extraTowns.filter((c) => c.localFactsOnly)]) {
+    if (seen.has(city.slug)) continue;
+    seen.add(city.slug);
+    listed.push(city);
+  }
+  const states = [...new Set(listed.map((c) => c.state))].sort((a, b) => {
+    const ia = stateOrder.indexOf(a);
+    const ib = stateOrder.indexOf(b);
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+  return states
+    .map((state) => {
+      const inState = listed.filter((c) => c.state === state);
+      const counties = [...new Set(inState.map((c) => c.county))].sort((a, b) => a.localeCompare(b));
+      const blocks = counties
+        .map((county) => {
+          const group = inState.filter((c) => c.county === county).sort((a, b) => a.name.localeCompare(b.name));
+          const hubTown = group.find((c) => countyForTown.has(c.slug));
+          const hub = hubTown ? countyForTown.get(hubTown.slug) : null;
+          return `<h3 style="margin:1.5rem 0 1rem">${esc(county)}</h3>
+${hub ? `<p style="margin-bottom:1rem"><a href="/service-areas/county/${hub.slug}" style="color:var(--brand-navy);font-weight:600;text-decoration:underline">All ${esc(hub.name)} towns we serve &rarr;</a></p>` : ""}
+<div class="service-grid">
+${group
+  .map(
+    (c) => `<article class="service-card"><h4 style="color:var(--brand-navy);font-size:1.15rem">${esc(c.name)}, ${esc(c.state)}</h4><p>${esc((c.zips || []).join(", "))}</p><a class="link" href="/service-areas/${c.slug}">Gutter guards in ${esc(c.name)} &rarr;</a></article>`
+  )
+  .join("")}
+</div>`;
+        })
+        .join("\n");
+      return `<h2 style="margin:2.5rem 0 0.5rem">${esc(stateName[state] || state)}</h2>\n${blocks}`;
+    })
+    .join("\n");
+}
+
 function locationsIndex() {
   const canonical = `${SITE}/locations`;
   const title = `Service Areas | ${BIZ_NAME}`;
@@ -1192,34 +1232,7 @@ function locationsIndex() {
 </div><div>${quoteForm({ city: null, service: null, heading: "Not sure which city?", sub: "Tell us your address and we'll route the closest crew." })}</div></div></section>
 <main id="main"><section class="section"><div class="container">
 <h2>Choose your city</h2>
-${[...new Set(cities.map((c) => `${c.county}, ${c.state}`))]
-  .map((label) => {
-    const group = cities.filter((c) => `${c.county}, ${c.state}` === label);
-    const hub = countyForTown.get(group[0].slug);
-    return `<h3 style="margin:2rem 0 1rem">${esc(label)}</h3>
-${hub ? `<p style="margin-bottom:1rem"><a href="/service-areas/county/${hub.slug}" style="color:var(--brand-navy);font-weight:600;text-decoration:underline">All ${esc(hub.name)} towns we serve &rarr;</a></p>` : ""}
-<div class="service-grid">
-${group
-  .map(
-    (c) => `<article class="service-card"><h4 style="color:var(--brand-navy);font-size:1.15rem">${esc(c.name)}, ${esc(c.state)}</h4><p>${esc(c.zips.join(", "))}</p><a class="link" href="/service-areas/${c.slug}">Gutter guards in ${esc(c.name)} &rarr;</a></article>`
-  )
-  .join("")}
-</div>`;
-  })
-  .join("\n")}
-${[...new Set(extraTowns.filter((c) => c.localFactsOnly).map((c) => `${c.county}, ${c.state}`))]
-  .map((label) => {
-    const group = extraTowns.filter((c) => c.localFactsOnly && `${c.county}, ${c.state}` === label);
-    return `<h3 style="margin:2rem 0 1rem">${esc(label)}</h3>
-<div class="service-grid">
-${group
-  .map(
-    (c) => `<article class="service-card"><h4 style="color:var(--brand-navy);font-size:1.15rem">${esc(c.name)}, ${esc(c.state)}</h4><p>${esc(c.zips.join(", "))}</p><a class="link" href="/service-areas/${c.slug}">Gutter guards in ${esc(c.name)} &rarr;</a></article>`
-  )
-  .join("")}
-</div>`;
-  })
-  .join("\n")}
+${locationGroups()}
 </div></section></main>` +
     footer();
   return html;
@@ -1551,7 +1564,36 @@ const CORE_TOWN_REFRESH = new Set(
 );
 
 const NEW_SITEMAP_LOCS = new Set(
-  ["allentown-pa", "lancaster-pa", "harrisburg-pa", "hampton-nj"].map((slug) => `${SITE}/service-areas/${slug}`)
+  [
+    "allentown-pa",
+    "lancaster-pa",
+    "harrisburg-pa",
+    "hampton-nj",
+    "williamstown-nj",
+    "vineland-nj",
+    "gloucester-township-nj",
+    "winslow-township-nj",
+    "deptford-nj",
+    "franklin-township-nj",
+    "pennsville-nj",
+    "pittsgrove-nj",
+    "penns-grove-nj",
+    "pilesgrove-nj",
+    "millville-nj",
+    "bridgeton-nj",
+    "upper-deerfield-nj",
+    "maurice-river-nj",
+    "fairfield-nj",
+    "galloway-nj",
+    "pleasantville-nj",
+    "lower-township-nj",
+    "upper-township-nj",
+    "dennis-township-nj",
+    "ewing-nj",
+    "east-windsor-nj",
+    "lakewood-nj",
+    "berkeley-township-nj",
+  ].map((slug) => `${SITE}/service-areas/${slug}`)
 );
 
 const SITEMAP_TOUCHED_PATHS = [
