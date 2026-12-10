@@ -904,32 +904,32 @@ function scheduleLine(city, miles) {
 // SERP title and meta description only. JSON-LD keeps townDescription().
 const CORE_CTR_META = {
   "cherry-hill-nj": {
-    title: "Gutter Guard Installation Cherry Hill, NJ | LeafBlaster Pro",
-    description: "Gutter guard installation in Cherry Hill, NJ. LeafBlaster Pro stainless micro-mesh, clog-free. Local owner since 2009. Free estimate: (856) 874-6640.",
+    title: "Gutter Guard Installation Cherry Hill, NJ | CleanGutters",
+    description: "Gutter guard installation in Cherry Hill, NJ with stainless steel micro-mesh. Clog-free gutters. Local owner since 2009. Free estimate: (856) 874-6640.",
   },
   "mount-laurel-nj": {
-    title: "Gutter Guard Installation Mount Laurel, NJ | LeafBlaster Pro",
-    description: "Gutter guard installation in Mount Laurel, NJ. LeafBlaster Pro stainless micro-mesh, clog-free. Local owner since 2009. Free estimate: (856) 874-6640.",
+    title: "Gutter Guard Installation Mount Laurel, NJ | CleanGutters",
+    description: "Gutter guard installation in Mount Laurel, NJ with stainless steel micro-mesh. Clog-free gutters. Local owner since 2009. Free estimate: (856) 874-6640.",
   },
   "haddonfield-nj": {
-    title: "Gutter Guard Installation Haddonfield, NJ | LeafBlaster Pro",
-    description: "Gutter guard installation in Haddonfield, NJ. LeafBlaster Pro stainless micro-mesh, clog-free. Local owner since 2009. Free estimate: (856) 874-6640.",
+    title: "Gutter Guard Installation Haddonfield, NJ | CleanGutters",
+    description: "Gutter guard installation in Haddonfield, NJ with stainless steel micro-mesh. Clog-free gutters. Local owner since 2009. Free estimate: (856) 874-6640.",
   },
   "moorestown-nj": {
-    title: "Gutter Guard Installation Moorestown, NJ | LeafBlaster Pro",
-    description: "Gutter guard installation in Moorestown, NJ. LeafBlaster Pro stainless micro-mesh, clog-free. Local owner since 2009. Free estimate: (856) 874-6640.",
+    title: "Gutter Guard Installation Moorestown, NJ | CleanGutters",
+    description: "Gutter guard installation in Moorestown, NJ with stainless steel micro-mesh. Clog-free gutters. Local owner since 2009. Free estimate: (856) 874-6640.",
   },
   "marlton-nj": {
-    title: "Gutter Guard Installation Marlton, NJ | LeafBlaster Pro",
-    description: "Gutter guard installation in Marlton, NJ. LeafBlaster Pro stainless micro-mesh, clog-free. Local owner since 2009. Free estimate: (856) 874-6640.",
+    title: "Gutter Guard Installation Marlton, NJ | CleanGutters",
+    description: "Gutter guard installation in Marlton, NJ with stainless steel micro-mesh. Clog-free gutters. Local owner since 2009. Free estimate: (856) 874-6640.",
   },
   "medford-nj": {
-    title: "Gutter Guard Installation Medford, NJ | LeafBlaster Pro",
-    description: "Gutter guard installation in Medford, NJ. LeafBlaster Pro stainless micro-mesh, clog-free. Local owner since 2009. Free estimate: (856) 874-6640.",
+    title: "Gutter Guard Installation Medford, NJ | CleanGutters",
+    description: "Gutter guard installation in Medford, NJ with stainless steel micro-mesh. Clog-free gutters. Local owner since 2009. Free estimate: (856) 874-6640.",
   },
   "voorhees-nj": {
-    title: "Gutter Guard Installation Voorhees, NJ | LeafBlaster Pro",
-    description: "Gutter guard installation in Voorhees, NJ. LeafBlaster Pro stainless micro-mesh, clog-free. Local owner since 2009. Free estimate: (856) 874-6640.",
+    title: "Gutter Guard Installation Voorhees, NJ | CleanGutters",
+    description: "Gutter guard installation in Voorhees, NJ with stainless steel micro-mesh. Clog-free gutters. Local owner since 2009. Free estimate: (856) 874-6640.",
   },
 };
 
@@ -1424,7 +1424,7 @@ function townGuardPage(city) {
   if (CORE_CTR_META[city.slug]) {
     if (title.length < 50 || title.length > 60) throw new Error(`CTR title length ${title.length} for ${city.slug}: ${title}`);
     if (metaDescription.length < 140 || metaDescription.length > 155) throw new Error(`CTR description length ${metaDescription.length} for ${city.slug}: ${metaDescription}`);
-    if (/insured/i.test(`${title} ${metaDescription}`) || /13VH14394100/.test(`${title} ${metaDescription}`)) {
+    if (/insured|leafblaster|\$99/i.test(`${title} ${metaDescription}`) || /13VH14394100/.test(`${title} ${metaDescription}`)) {
       throw new Error(`Forbidden wording in CTR meta for ${city.slug}`);
     }
   }
