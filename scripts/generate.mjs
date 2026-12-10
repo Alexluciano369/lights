@@ -17,6 +17,7 @@ import { ZONES, zoneFor } from "../data/zones.mjs";
 import { townRoofNotes } from "../data/town-roof-notes.mjs";
 import { priorityTownExtra } from "../data/priority-town-extra.mjs";
 import { CHERRY_HILL_SLUG, cherryHillNeighborhoods, cherryHillNeighborhoodCards, cherryHillSections, cherryHillFaqs, cherryHillAreaServed } from "../data/cherry-hill-extra.mjs";
+import { MOUNT_LAUREL_SLUG, mountLaurelNeighborhoods, mountLaurelNeighborhoodCards, mountLaurelSections, mountLaurelFaqs, mountLaurelAreaServed } from "../data/mount-laurel-extra.mjs";
 
 const guardCopy = { ...townGuardPages, ...extraTownGuardPages };
 
@@ -1006,25 +1007,41 @@ const BRAND_NOTES = [
   "Every installation is covered in writing twice: by CleanGutters' lifetime transferable workmanship warranty, which includes a free return visit if the guard clogs, and by the 40-year limited parts warranty on the Gutterglove LeafBlaster Pro mesh. Alex goes over both before the job is booked.",
 ];
 
+function neighborhoodCardSection(heading, intro, cards) {
+  return `<section class="section section-alt"><div class="container">
+<h2>${esc(heading)}</h2>
+<p style="max-width:75ch;margin-bottom:0.9rem">${esc(intro)}</p>
+<div class="service-grid" style="margin-top:1.25rem">${cards.map(([n, t]) => `<article class="service-card"><h3>${esc(n)}</h3><p>${esc(t)}</p></article>`).join("")}</div>
+</div></section>`;
+}
+
 function priorityExtraSection(city) {
   const isCH = city.slug === CHERRY_HILL_SLUG;
-  const blocks = isCH ? [...(priorityTownExtra[city.slug] || []), ...cherryHillSections] : priorityTownExtra[city.slug];
+  const isML = city.slug === MOUNT_LAUREL_SLUG;
+  const extra = isCH ? cherryHillSections : isML ? mountLaurelSections : null;
+  const blocks = extra ? [...(priorityTownExtra[city.slug] || []), ...extra] : priorityTownExtra[city.slug];
   if (!blocks) return "";
   const hoodCards = isCH
-    ? `<section class="section section-alt"><div class="container">
-<h2>Gutter guards in Cherry Hill, by neighborhood</h2>
-<p style="max-width:75ch;margin-bottom:0.9rem">Cherry Hill is a large township, and gutter problems change from street to street. These are the neighborhoods we serve and what Alex checks first in each one.</p>
-<div class="service-grid" style="margin-top:1.25rem">${cherryHillNeighborhoodCards.map(([n, t]) => `<article class="service-card"><h3>${esc(n)}</h3><p>${esc(t)}</p></article>`).join("")}</div>
-</div></section>`
-    : "";
+    ? neighborhoodCardSection(
+        "Gutter guards in Cherry Hill, by neighborhood",
+        "Cherry Hill is a large township, and gutter problems change from street to street. These are the neighborhoods we serve and what Alex checks first in each one.",
+        cherryHillNeighborhoodCards,
+      )
+    : isML
+      ? neighborhoodCardSection(
+          "Gutter guards in Mount Laurel, by neighborhood",
+          "Mount Laurel covers townhomes, 55-and-over villages and wooded single-family lots. These are the neighborhoods we serve and what Alex checks first in each one.",
+          mountLaurelNeighborhoodCards,
+        )
+      : "";
   // Paragraph strings may contain a vetted internal <a> link; everything else is escaped.
   const safe = (t) => esc(t).replace(/&lt;a href=&quot;(\/[a-z0-9\-\/]+)&quot;&gt;([^&<]+)&lt;\/a&gt;/g, '<a href="$1">$2</a>');
   const rendered = blocks.map((b) => `<section class="section"><div class="container">
 <h2>${esc(b.h2)}</h2>
 ${b.p.map((t) => `<p style="max-width:75ch;margin-bottom:0.9rem">${safe(t)}</p>`).join("\n")}
 </div></section>`);
-  // On the Cherry Hill page the neighborhood cards go right after the first two hand-written sections.
-  if (isCH) rendered.splice(2, 0, hoodCards);
+  // Neighborhood cards go right after the first two hand-written sections.
+  if (isCH || isML) rendered.splice(2, 0, hoodCards);
   return rendered.join("\n");
 }
 
@@ -1130,6 +1147,7 @@ function generatedFaqs(city, miles, copyFaqs) {
     if (!ownQs.has(f.q.toLowerCase())) out.push(f);
   }
   if (city.slug === CHERRY_HILL_SLUG) out.push(...cherryHillFaqs);
+  if (city.slug === MOUNT_LAUREL_SLUG) out.push(...mountLaurelFaqs);
   return out;
 }
 
@@ -1161,6 +1179,41 @@ const FEATURED_LEADS = [
   (a) => `The same crew also covers ${a}.`,
 ];
 
+// Descriptive anchors on the town pages that sit next to Mount Laurel or Cherry Hill.
+// Chip text stays a place name except for these pairs, where the keyword anchor is the link.
+const NEARBY_KEYWORD_ANCHORS = {
+  "moorestown-nj": { "mount-laurel-nj": "Gutter guards in Mount Laurel, NJ" },
+  "marlton-nj": {
+    "mount-laurel-nj": "Gutter guards in Mount Laurel, NJ",
+    "cherry-hill-nj": "Gutter guards in Cherry Hill, NJ",
+  },
+  "medford-nj": { "mount-laurel-nj": "Gutter guards in Mount Laurel, NJ" },
+  "maple-shade-nj": { "mount-laurel-nj": "Gutter guards in Mount Laurel, NJ" },
+  "voorhees-nj": { "cherry-hill-nj": "Gutter guards in Cherry Hill, NJ" },
+  "haddonfield-nj": { "cherry-hill-nj": "Gutter guards in Cherry Hill, NJ" },
+};
+
+const NEARBY_KEYWORD_LINES = {
+  "moorestown-nj": `Moorestown shares a line with Mount Laurel. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> for micro-mesh on Bridlewood, Larchmont, Ramblewood and Rancocas Woods roofs.`,
+  "marlton-nj": `Marlton borders both townships next door. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> and <a href="/service-areas/cherry-hill-nj">Gutter guards in Cherry Hill, NJ</a>.`,
+  "medford-nj": `Mount Laurel is the neighboring township on the way toward Cherry Hill. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> for Ramblewood, Rancocas Woods and the rest of that township.`,
+  "maple-shade-nj": `Mount Laurel is the next township east. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> for micro-mesh installation from Larchmont to Rancocas Woods.`,
+  "voorhees-nj": `Cherry Hill is the next township over and our home base. See <a href="/service-areas/cherry-hill-nj">Gutter guards in Cherry Hill, NJ</a> for Kingston Estates, Barclay Farm, Woodcrest and Erlton.`,
+  "haddonfield-nj": `Cherry Hill wraps around this borough. See <a href="/service-areas/cherry-hill-nj">Gutter guards in Cherry Hill, NJ</a> for micro-mesh installation in Kingston Estates, Barclay Farm, Woodcrest and Erlton.`,
+};
+
+function nearbyChipLabel(fromSlug, town) {
+  return NEARBY_KEYWORD_ANCHORS[fromSlug]?.[town.slug] || `${town.name}, ${town.state}`;
+}
+
+function nearbyKeywordLine(fromSlug, links) {
+  const html = NEARBY_KEYWORD_LINES[fromSlug];
+  if (!html) return "";
+  const needed = Object.keys(NEARBY_KEYWORD_ANCHORS[fromSlug] || {});
+  if (!needed.every((slug) => links.some((t) => t.slug === slug))) return "";
+  return `<p style="max-width:75ch;margin-bottom:0.75rem">${html}</p>\n`;
+}
+
 function nearbyLinksSection(city, county) {
   const near = nearestTowns(city, 6);
   const named = (city.nearbyTowns || [])
@@ -1173,7 +1226,7 @@ function nearbyLinksSection(city, county) {
   const featuredLine = featured.length
     ? `<p style="max-width:75ch;margin-bottom:1rem">${pick(FEATURED_LEADS, city.slug, "fl")(featured.map((t) => `<a href="/service-areas/${t.slug}">${esc(t.name)}, ${esc(t.state)}</a>`).join(" and "))}</p>\n`
     : "";
-  const hoods = city.slug === CHERRY_HILL_SLUG ? cherryHillNeighborhoods : city.neighborhoods || [];
+  const hoods = city.slug === CHERRY_HILL_SLUG ? cherryHillNeighborhoods : city.slug === MOUNT_LAUREL_SLUG ? mountLaurelNeighborhoods : city.neighborhoods || [];
   const marks = (city.landmarks || []).filter((l) => !hoods.includes(l));
   return `<section class="section section-alt"><div class="container">
 <h2>Where we work in and around ${esc(city.name)}</h2>
@@ -1184,7 +1237,7 @@ ${marks.length ? `<p style="font-weight:700;color:var(--brand-navy);margin-botto
 ${(city.zips || []).length ? `<p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">ZIP codes:</p>
 <div class="zip-list" style="margin-bottom:1.5rem">${city.zips.map((z) => `<span>${esc(z)}</span>`).join("")}</div>` : ""}
 <p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Gutter guards in nearby towns:</p>
-<div class="chip-list" style="margin-bottom:1rem">${links.map((t) => `<a class="chip" href="/service-areas/${t.slug}">${esc(t.name)}, ${esc(t.state)}</a>`).join("")}</div>
+${nearbyKeywordLine(city.slug, links)}<div class="chip-list" style="margin-bottom:1rem">${links.map((t) => `<a class="chip" href="/service-areas/${t.slug}">${esc(nearbyChipLabel(city.slug, t))}</a>`).join("")}</div>
 ${featuredLine}<p style="max-width:75ch">${county ? `${esc(city.name)} is part of our <a href="/service-areas/county/${county.slug}">${esc(county.name)}, ${esc(county.state)} service area</a>. ` : ""}<a href="/locations">See every town we serve</a>.</p>
 </div></section>`;
 }
@@ -1254,13 +1307,15 @@ function townGuardPage(city) {
     url: canonical,
   };
   const lbLd = localBusinessSchema(city, canonical);
-  if (city.slug === CHERRY_HILL_SLUG) {
-    // Home town: tie the business, the service and the page to Cherry Hill and its neighborhoods.
-    const area = cherryHillAreaServed({ county: city.county, stateFull: city.stateFull });
+  if (city.slug === CHERRY_HILL_SLUG || city.slug === MOUNT_LAUREL_SLUG) {
+    const area = city.slug === CHERRY_HILL_SLUG
+      ? cherryHillAreaServed({ county: city.county, stateFull: city.stateFull })
+      : mountLaurelAreaServed({ county: city.county, stateFull: city.stateFull });
+    const placeName = city.slug === CHERRY_HILL_SLUG ? "Cherry Hill, NJ" : "Mount Laurel, NJ";
     lbLd.areaServed = area;
     lbLd.hasOfferCatalog = {
       "@type": "OfferCatalog",
-      name: "Gutter guard installation in Cherry Hill, NJ",
+      name: `Gutter guard installation in ${placeName}`,
       itemListElement: [{ "@type": "Offer", itemOffered: { "@type": "Service", name: `Gutter Guard Installation in ${loc}`, url: canonical } }],
     };
     serviceLd.areaServed = area;
@@ -1293,7 +1348,7 @@ function townGuardPage(city) {
 <section class="section"><div class="container">
 <h2>Gutter guard installation for ${esc(city.name)} homes</h2>
 ${[...paragraphs, ...coreExtra].map((p) => `<p style="max-width:75ch;margin-bottom:0.9rem">${esc(p)}</p>`).join("\n")}
-<p style="max-width:75ch;margin-bottom:0.9rem">${esc(townFactsLine(city))}${city.lead && city.paragraphs ? "" : ` ${esc(scheduleLine(city, miles))}`}</p>
+<p style="max-width:75ch;margin-bottom:0.9rem">${esc(townFactsLine(city))}${city.lead && city.paragraphs || city.slug === MOUNT_LAUREL_SLUG ? "" : ` ${esc(scheduleLine(city, miles))}`}</p>
 ${glanceSection(city, miles)}
 </div></section>
 ${zoneSection(city)}
@@ -1389,12 +1444,13 @@ ${county.intro.map((p) => `<p class="lead">${esc(p)}</p>`).join("\n")}
 <div class="cta-row"><a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a><a href="/locations" class="btn btn-outline">All service areas</a></div>
 </div></div></section>
 <main id="main"><section class="section"><div class="container">
-<h2>${esc(county.name)} towns we serve</h2>${county.slug === "camden-county-nj" && county.towns.includes(CHERRY_HILL_SLUG) ? `<p style="max-width:75ch;margin-bottom:1.25rem">CleanGutters Lighting is based in Cherry Hill. See <a href="/service-areas/${CHERRY_HILL_SLUG}">Gutter guards in Cherry Hill</a> for micro-mesh installation in Kingston Estates, Barclay Farm, Woodcrest, Erlton and the rest of the township.</p>` : ""}
+<h2>${esc(county.name)} towns we serve</h2>${county.slug === "camden-county-nj" && county.towns.includes(CHERRY_HILL_SLUG) ? `<p style="max-width:75ch;margin-bottom:1.25rem">CleanGutters Lighting is based in Cherry Hill. See <a href="/service-areas/${CHERRY_HILL_SLUG}">Gutter guards in Cherry Hill</a> for micro-mesh installation in Kingston Estates, Barclay Farm, Woodcrest, Erlton and the rest of the township.</p>` : ""}${county.slug === "burlington-county-nj" && county.towns.includes(MOUNT_LAUREL_SLUG) ? `<p style="max-width:75ch;margin-bottom:1.25rem">Mount Laurel is the large township in the middle of this route. See <a href="/service-areas/${MOUNT_LAUREL_SLUG}">Gutter guards in Mount Laurel, NJ</a> for micro-mesh installation in Bridlewood, Larchmont, Ramblewood, Rancocas Woods, Holiday Village and Laurel Acres.</p>` : ""}
 <div class="service-grid">
 ${towns
-  .map(
-    (t) => `<article class="service-card"><h3>${esc(t.name)}, ${esc(county.state)}</h3><a class="link" href="/service-areas/${t.slug}">Gutter guards in ${esc(t.name)} &rarr;</a></article>`
-  )
+  .map((t) => {
+    const label = county.slug === "burlington-county-nj" && t.slug === MOUNT_LAUREL_SLUG ? "Gutter guards in Mount Laurel, NJ" : `Gutter guards in ${t.name}`;
+    return `<article class="service-card"><h3>${esc(t.name)}, ${esc(county.state)}</h3><a class="link" href="/service-areas/${t.slug}">${esc(label)} &rarr;</a></article>`;
+  })
   .join("")}
 </div>
 </div></section></main>` +

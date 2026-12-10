@@ -157,12 +157,13 @@ export const coreTownDetail = {
     places: "Laurel Acres Park, the Mount Laurel Library, and the Rancocas Creek Greenway are the landmarks on the 08054 route. The township is in Burlington County, between Moorestown and the Lumberton side, with Hainesport the other direction. People still say Rancocas for the older streets. The mailing name and the section name both go on the note so the right eave gets measured.",
     installBefore: "The Burlington County version of this work is still one roof at a time. Mesh choice, the water test, and the warranty documents are covered on the ",
     installAfter: " page, not repeated as a Mount Laurel script.",
-    workTitle: "Photos of the guard on real roofs",
+    workTitle: "Job photos from guard installations",
+    workCaption: "Same roofline: open and leaf-filled, then covered with micro-mesh.",
     photos: {
-      ...pair3,
+      ...pair1,
       more: [
-        img("/micro-mesh-gutter-guard-close-up-stainless-steel.jpg", 900, 1200, "Stainless micro-mesh gutter guard, close up"),
-        img("/install-3.jpg", 800, 624, "Micro-mesh guard along a shingled eave, ladder at the corner"),
+        img("/gutter-guard-installed-tree-lined-home.jpg", 900, 1200, "Gutter guard on a house set among mature shade trees"),
+        img("/install-2.jpg", 800, 600, "Close view of micro-mesh seated under asphalt shingles"),
       ],
     },
     stepsTitle: "The Mount Laurel visit, in order",
