@@ -901,7 +901,40 @@ function scheduleLine(city, miles) {
   return `At roughly ${m} miles from Cherry Hill, ${city.name} is toward the outer edge of our area. Estimates are grouped on scheduled days so the drive makes sense, and they are still free.`;
 }
 
+// SERP title and meta description only. JSON-LD keeps townDescription().
+const CORE_CTR_META = {
+  "cherry-hill-nj": {
+    title: "Gutter Guard Installation Cherry Hill, NJ | LeafBlaster Pro",
+    description: "Gutter guard installation in Cherry Hill, NJ. LeafBlaster Pro stainless micro-mesh, clog-free. Local owner since 2009. Free estimate: (856) 874-6640.",
+  },
+  "mount-laurel-nj": {
+    title: "Gutter Guard Installation Mount Laurel, NJ | LeafBlaster Pro",
+    description: "Gutter guard installation in Mount Laurel, NJ. LeafBlaster Pro stainless micro-mesh, clog-free. Local owner since 2009. Free estimate: (856) 874-6640.",
+  },
+  "haddonfield-nj": {
+    title: "Gutter Guard Installation Haddonfield, NJ | LeafBlaster Pro",
+    description: "Gutter guard installation in Haddonfield, NJ. LeafBlaster Pro stainless micro-mesh, clog-free. Local owner since 2009. Free estimate: (856) 874-6640.",
+  },
+  "moorestown-nj": {
+    title: "Gutter Guard Installation Moorestown, NJ | LeafBlaster Pro",
+    description: "Gutter guard installation in Moorestown, NJ. LeafBlaster Pro stainless micro-mesh, clog-free. Local owner since 2009. Free estimate: (856) 874-6640.",
+  },
+  "marlton-nj": {
+    title: "Gutter Guard Installation Marlton, NJ | LeafBlaster Pro",
+    description: "Gutter guard installation in Marlton, NJ. LeafBlaster Pro stainless micro-mesh, clog-free. Local owner since 2009. Free estimate: (856) 874-6640.",
+  },
+  "medford-nj": {
+    title: "Gutter Guard Installation Medford, NJ | LeafBlaster Pro",
+    description: "Gutter guard installation in Medford, NJ. LeafBlaster Pro stainless micro-mesh, clog-free. Local owner since 2009. Free estimate: (856) 874-6640.",
+  },
+  "voorhees-nj": {
+    title: "Gutter Guard Installation Voorhees, NJ | LeafBlaster Pro",
+    description: "Gutter guard installation in Voorhees, NJ. LeafBlaster Pro stainless micro-mesh, clog-free. Local owner since 2009. Free estimate: (856) 874-6640.",
+  },
+};
+
 function townTitle(city) {
+  if (CORE_CTR_META[city.slug]) return CORE_CTR_META[city.slug].title;
   const loc = `${city.name}, ${city.state}`;
   const opts = [
     `Gutter Guards in ${loc} | Micro-Mesh Installation`,
@@ -1387,6 +1420,14 @@ function townGuardPage(city) {
   const loc = `${city.name}, ${city.state}`;
   const title = townTitle(city);
   const description = townDescription(city);
+  const metaDescription = CORE_CTR_META[city.slug]?.description || description;
+  if (CORE_CTR_META[city.slug]) {
+    if (title.length < 50 || title.length > 60) throw new Error(`CTR title length ${title.length} for ${city.slug}: ${title}`);
+    if (metaDescription.length < 140 || metaDescription.length > 155) throw new Error(`CTR description length ${metaDescription.length} for ${city.slug}: ${metaDescription}`);
+    if (/insured/i.test(`${title} ${metaDescription}`) || /13VH14394100/.test(`${title} ${metaDescription}`)) {
+      throw new Error(`Forbidden wording in CTR meta for ${city.slug}`);
+    }
+  }
   if (description.length > 160) throw new Error(`Description over 160 for ${city.slug}: ${description.length}`);
   const county = countyForTown.get(city.slug);
   const miles = milesBetween(BIZ_GEO, city);
@@ -1443,7 +1484,7 @@ function townGuardPage(city) {
   const eyebrow = detail ? copy.eyebrow : `${city.county || city.stateFull} · professionally installed micro-mesh`;
 
   return (
-    head({ title, description, canonical, ogImage: `${SITE}/${city.hero}`, jsonLdBlocks, geo: city }) +
+    head({ title, description: metaDescription, canonical, ogImage: `${SITE}/${city.hero}`, jsonLdBlocks, geo: city }) +
     header() +
     breadcrumbs(crumbs.map((c) => ({ name: c.name, href: c.href }))) +
     `<section class="hero hero-guard"><div class="container"><div>
