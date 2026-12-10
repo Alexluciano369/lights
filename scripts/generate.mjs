@@ -20,6 +20,9 @@ import { CHERRY_HILL_SLUG, cherryHillNeighborhoods, cherryHillNeighborhoodCards,
 import { MOUNT_LAUREL_SLUG, mountLaurelNeighborhoods, mountLaurelNeighborhoodCards, mountLaurelSections, mountLaurelFaqs, mountLaurelAreaServed } from "../data/mount-laurel-extra.mjs";
 import { HADDONFIELD_SLUG, haddonfieldNeighborhoods, haddonfieldNeighborhoodCards, haddonfieldSections, haddonfieldFaqs, haddonfieldAreaServed } from "../data/haddonfield-extra.mjs";
 import { MOORESTOWN_SLUG, moorestownNeighborhoods, moorestownNeighborhoodCards, moorestownSections, moorestownFaqs, moorestownAreaServed } from "../data/moorestown-extra.mjs";
+import { MARLTON_SLUG, marltonNeighborhoods, marltonNeighborhoodCards, marltonSections, marltonFaqs, marltonAreaServed } from "../data/marlton-extra.mjs";
+import { MEDFORD_SLUG, medfordNeighborhoods, medfordNeighborhoodCards, medfordSections, medfordFaqs, medfordAreaServed } from "../data/medford-extra.mjs";
+import { VOORHEES_SLUG, voorheesNeighborhoods, voorheesNeighborhoodCards, voorheesSections, voorheesFaqs, voorheesAreaServed } from "../data/voorhees-extra.mjs";
 
 const guardCopy = { ...townGuardPages, ...extraTownGuardPages };
 
@@ -1059,6 +1062,36 @@ const DEEP_TOWN = {
     areaServed: moorestownAreaServed,
     placeName: "Moorestown, NJ",
   },
+  [MARLTON_SLUG]: {
+    sections: marltonSections,
+    neighborhoods: marltonNeighborhoods,
+    cards: marltonNeighborhoodCards,
+    cardHeading: "Gutter guards in Marlton, by neighborhood",
+    cardIntro: "Marlton is the name on the mailbox. Evesham Township is the municipality, and the gutter at Kings Grant is not the gutter off Route 70. These are the neighborhoods we serve and what Alex checks first in each one.",
+    faqs: marltonFaqs,
+    areaServed: marltonAreaServed,
+    placeName: "Marlton, NJ",
+  },
+  [MEDFORD_SLUG]: {
+    sections: medfordSections,
+    neighborhoods: medfordNeighborhoods,
+    cards: medfordNeighborhoodCards,
+    cardHeading: "Gutter guards in Medford, by neighborhood",
+    cardIntro: "Medford runs from the historic village to lake lots in the pines. These are the neighborhoods we serve and what Alex checks first in each one.",
+    faqs: medfordFaqs,
+    areaServed: medfordAreaServed,
+    placeName: "Medford, NJ",
+  },
+  [VOORHEES_SLUG]: {
+    sections: voorheesSections,
+    neighborhoods: voorheesNeighborhoods,
+    cards: voorheesNeighborhoodCards,
+    cardHeading: "Gutter guards in Voorhees, by neighborhood",
+    cardIntro: "Voorhees is lake lots, older cottages, and the streets around the Town Center. These are the neighborhoods we serve and what Alex checks first in each one.",
+    faqs: voorheesFaqs,
+    areaServed: voorheesAreaServed,
+    placeName: "Voorhees, NJ",
+  },
 };
 
 function priorityExtraSection(city) {
@@ -1222,8 +1255,14 @@ const NEARBY_KEYWORD_ANCHORS = {
     "cherry-hill-nj": "Gutter guards in Cherry Hill, NJ",
     "moorestown-nj": "Gutter guards in Moorestown, NJ",
     "haddonfield-nj": "Gutter guards in Haddonfield, NJ",
+    "medford-nj": "Gutter guards in Medford, NJ",
+    "voorhees-nj": "Gutter guards in Voorhees, NJ",
   },
-  "medford-nj": { "mount-laurel-nj": "Gutter guards in Mount Laurel, NJ" },
+  "medford-nj": {
+    "mount-laurel-nj": "Gutter guards in Mount Laurel, NJ",
+    "marlton-nj": "Gutter guards in Marlton, NJ",
+    "voorhees-nj": "Gutter guards in Voorhees, NJ",
+  },
   "maple-shade-nj": {
     "mount-laurel-nj": "Gutter guards in Mount Laurel, NJ",
     "moorestown-nj": "Gutter guards in Moorestown, NJ",
@@ -1232,23 +1271,48 @@ const NEARBY_KEYWORD_ANCHORS = {
   "voorhees-nj": {
     "cherry-hill-nj": "Gutter guards in Cherry Hill, NJ",
     "haddonfield-nj": "Gutter guards in Haddonfield, NJ",
+    "marlton-nj": "Gutter guards in Marlton, NJ",
   },
   "haddonfield-nj": { "cherry-hill-nj": "Gutter guards in Cherry Hill, NJ" },
-  "cherry-hill-nj": { "haddonfield-nj": "Gutter guards in Haddonfield, NJ" },
-  "mount-laurel-nj": { "moorestown-nj": "Gutter guards in Moorestown, NJ" },
+  "cherry-hill-nj": {
+    "haddonfield-nj": "Gutter guards in Haddonfield, NJ",
+    "voorhees-nj": "Gutter guards in Voorhees, NJ",
+    "marlton-nj": "Gutter guards in Marlton, NJ",
+  },
+  "mount-laurel-nj": {
+    "moorestown-nj": "Gutter guards in Moorestown, NJ",
+    "marlton-nj": "Gutter guards in Marlton, NJ",
+    "medford-nj": "Gutter guards in Medford, NJ",
+  },
   "collingswood-nj": { "haddonfield-nj": "Gutter guards in Haddonfield, NJ" },
+  "berlin-nj": {
+    "voorhees-nj": "Gutter guards in Voorhees, NJ",
+    "marlton-nj": "Gutter guards in Marlton, NJ",
+    "medford-nj": "Gutter guards in Medford, NJ",
+  },
+  "lindenwold-nj": {
+    "voorhees-nj": "Gutter guards in Voorhees, NJ",
+    "marlton-nj": "Gutter guards in Marlton, NJ",
+  },
+  "tabernacle-nj": {
+    "medford-nj": "Gutter guards in Medford, NJ",
+    "marlton-nj": "Gutter guards in Marlton, NJ",
+  },
 };
 
 const NEARBY_KEYWORD_LINES = {
-  "moorestown-nj": `Moorestown shares a line with Mount Laurel. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> for micro-mesh on Bridlewood, Larchmont, Ramblewood and Rancocas Woods roofs. The borough to the southwest is a different roof. See <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for Kings Highway, the Estate Section and Birdwood.`,
-  "marlton-nj": `Marlton borders both townships next door. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> and <a href="/service-areas/cherry-hill-nj">Gutter guards in Cherry Hill, NJ</a>. Also nearby: <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> for Main Street and Laurel Creek, and <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for the historic district and West Haddonfield.`,
-  "medford-nj": `Mount Laurel is the neighboring township on the way toward Cherry Hill. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> for Ramblewood, Rancocas Woods and the rest of that township.`,
-  "maple-shade-nj": `Maple Shade sits between these towns. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> for Larchmont to Rancocas Woods, <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> for Main Street, Lenola and Laurel Creek, and <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for Kings Highway and Birdwood.`,
-  "voorhees-nj": `Cherry Hill is the next township over and our home base. See <a href="/service-areas/cherry-hill-nj">Gutter guards in Cherry Hill, NJ</a> for Kingston Estates, Barclay Farm, Woodcrest and Erlton. West of Cherry Hill, see <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for the historic district and West Haddonfield. <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> covers the Burlington County side, from Lenola to Laurel Creek.`,
-  "haddonfield-nj": `Cherry Hill wraps around this borough. See <a href="/service-areas/cherry-hill-nj">Gutter guards in Cherry Hill, NJ</a> for micro-mesh installation in Kingston Estates, Barclay Farm, Woodcrest and Erlton. North of Maple Shade, see <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> for Main Street, Stanwick, Lenola and Laurel Creek.`,
-  "cherry-hill-nj": `Haddonfield is the borough on this township's west side. See <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for Kings Highway, the Estate Section, Birdwood, West Haddonfield and Hopkins Pond. <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> is the next township north, for Main Street, Stanwick, Lenola and Laurel Creek.`,
-  "mount-laurel-nj": `Moorestown shares the west line. See <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> for Main Street, Stanwick, Lenola, Moorestown Estates and Laurel Creek. <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> is the Camden County borough past Cherry Hill, with short historic eaves along Kings Highway.`,
-  "collingswood-nj": `Haddonfield is the next borough east. See <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for Kings Highway, West Haddonfield and Birdwood. <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> is the Burlington County township north of Maple Shade, from Lenola to Laurel Creek.`,
+  "moorestown-nj": `Moorestown shares a line with Mount Laurel. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> for micro-mesh on Bridlewood, Larchmont, Ramblewood and Rancocas Woods roofs. The borough to the southwest is a different roof. See <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for Kings Highway, the Estate Section and Birdwood. East of here, <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> covers Kings Grant, Brush Hollow and Greentree, and <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a> covers Taunton Lakes, Birchwood Lakes and Centennial Lake.`,
+  "marlton-nj": `Marlton borders both townships next door. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> and <a href="/service-areas/cherry-hill-nj">Gutter guards in Cherry Hill, NJ</a>. The Pine Barrens side is <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a>, from the Medford Lakes border to Centennial Lake. Across the county line, <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon. Also nearby: <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> for Main Street and Laurel Creek, and <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for the historic district and West Haddonfield.`,
+  "medford-nj": `Mount Laurel is the neighboring township on the way toward Cherry Hill. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> for Ramblewood, Rancocas Woods and the rest of that township. Marlton, which is Evesham Township, is the next suburb west. See <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> for Kings Grant, Brush Hollow, Marlton Lakes and Greentree. <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> is the Camden County township past Marlton, for Sturbridge Lakes and Ashland.`,
+  "maple-shade-nj": `Maple Shade sits between these towns. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> for Larchmont to Rancocas Woods, <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> for Main Street, Lenola and Laurel Creek, and <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for Kings Highway and Birdwood. Farther east, <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> covers Kings Grant and Greentree, and <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a> covers the pines at Taunton Lakes and Centennial Lake.`,
+  "voorhees-nj": `Cherry Hill is the next township over and our home base. See <a href="/service-areas/cherry-hill-nj">Gutter guards in Cherry Hill, NJ</a> for Kingston Estates, Barclay Farm, Woodcrest and Erlton. West of Cherry Hill, see <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for the historic district and West Haddonfield. Marlton shares the north line. See <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> for Kings Grant, Marlton Lakes, Brush Hollow and the Greentree corridor. <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> covers the Burlington County side, from Lenola to Laurel Creek.`,
+  "haddonfield-nj": `Cherry Hill wraps around this borough. See <a href="/service-areas/cherry-hill-nj">Gutter guards in Cherry Hill, NJ</a> for micro-mesh installation in Kingston Estates, Barclay Farm, Woodcrest and Erlton. North of Maple Shade, see <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> for Main Street, Stanwick, Lenola and Laurel Creek. East of Cherry Hill, <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon, and <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> covers Kings Grant and Greentree in Evesham.`,
+  "cherry-hill-nj": `Haddonfield is the borough on this township's west side. See <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for Kings Highway, the Estate Section, Birdwood, West Haddonfield and Hopkins Pond. <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> is the next township north, for Main Street, Stanwick, Lenola and Laurel Creek. East of here, <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon. <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> is Evesham Township, from Kings Grant and Brush Hollow to Marlton Lakes and Greentree.`,
+  "mount-laurel-nj": `Moorestown shares the west line. See <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> for Main Street, Stanwick, Lenola, Moorestown Estates and Laurel Creek. <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> is the Camden County borough past Cherry Hill, with short historic eaves along Kings Highway. Marlton is the next township south. See <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> for Kings Grant, Brush Hollow, Marlton Lakes and Greentree. <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a> is the wooded township past Marlton, from Taunton Lakes to Centennial Lake.`,
+  "collingswood-nj": `Haddonfield is the next borough east. See <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for Kings Highway, West Haddonfield and Birdwood. <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> is the Burlington County township north of Maple Shade, from Lenola to Laurel Creek. Farther east, <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> covers Sturbridge Lakes, Kirkwood and Echelon, and <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> covers Kings Grant and the Greentree corridor.`,
+  "berlin-nj": `Voorhees is the township on the way back toward Cherry Hill. See <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> for Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon. Marlton is the next town north. See <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> for Kings Grant, Brush Hollow, Marlton Lakes and Greentree. <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a> stays in the pines, from the Medford Lakes border to Centennial Lake.`,
+  "lindenwold-nj": `Voorhees wraps the north side of this borough. See <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> for Kirkwood, Ashland, Sturbridge Lakes and the Echelon streets around Voorhees Town Center. <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> is the Evesham Township page, for Kings Grant, Marlton Lakes and Greentree.`,
+  "tabernacle-nj": `Medford is the township between here and the suburbs. See <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a> for the Medford Lakes border, Taunton Lakes, Birchwood Lakes, Deerbrook and Centennial Lake. <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> is the next township west, for Kings Grant and Brush Hollow on the Pinelands edge.`,
 };
 
 function nearbyChipLabel(fromSlug, town) {
@@ -1469,11 +1533,20 @@ function countyIntroParagraphs(county) {
   if (county.slug === "camden-county-nj" && county.towns.includes(HADDONFIELD_SLUG)) {
     bits.push(`Haddonfield is the borough on the west side of that route. See <a href="/service-areas/${HADDONFIELD_SLUG}">Gutter guards in Haddonfield, NJ</a> for micro-mesh on Kings Highway, the Estate Section, Birdwood, West Haddonfield, and the streets around Hopkins Pond and Tavistock.`);
   }
+  if (county.slug === "camden-county-nj" && county.towns.includes(VOORHEES_SLUG)) {
+    bits.push(`Voorhees is the township east of Cherry Hill. See <a href="/service-areas/${VOORHEES_SLUG}">Gutter guards in Voorhees, NJ</a> for Sturbridge Lakes, Alluvium, Kirkwood, Ashland, and the Echelon streets around Voorhees Town Center.`);
+  }
   if (county.slug === "burlington-county-nj" && county.towns.includes(MOUNT_LAUREL_SLUG)) {
     bits.push(`Mount Laurel is the large township in the middle of this route. See <a href="/service-areas/${MOUNT_LAUREL_SLUG}">Gutter guards in Mount Laurel, NJ</a> for micro-mesh installation in Bridlewood, Larchmont, Ramblewood, Rancocas Woods, Holiday Village and Laurel Acres.`);
   }
   if (county.slug === "burlington-county-nj" && county.towns.includes(MOORESTOWN_SLUG)) {
     bits.push(`Moorestown is the older township on the west side of the same county. See <a href="/service-areas/${MOORESTOWN_SLUG}">Gutter guards in Moorestown, NJ</a> for Main Street, Stanwick, Lenola, Moorestown Estates, and Laurel Creek along Centerton Road.`);
+  }
+  if (county.slug === "burlington-county-nj" && county.towns.includes(MARLTON_SLUG)) {
+    bits.push(`Marlton is the Evesham Township post office in the middle of this route. See <a href="/service-areas/${MARLTON_SLUG}">Gutter guards in Marlton, NJ</a> for Kings Grant, Brush Hollow, Marlton Lakes, Heritage Village, and the Greentree corridor at Routes 70 and 73.`);
+  }
+  if (county.slug === "burlington-county-nj" && county.towns.includes(MEDFORD_SLUG)) {
+    bits.push(`Medford is the wooded township on the Pine Barrens side. See <a href="/service-areas/${MEDFORD_SLUG}">Gutter guards in Medford, NJ</a> for the Medford Lakes border, Taunton Lakes, Main Street, Birchwood Lakes, Deerbrook, and Centennial Lake.`);
   }
   return bits.map((p) => `<p style="max-width:75ch;margin-bottom:1.25rem">${p}</p>`).join("");
 }
@@ -1482,6 +1555,9 @@ function countyTownLabel(county, town) {
   if (county.slug === "burlington-county-nj" && town.slug === MOUNT_LAUREL_SLUG) return "Gutter guards in Mount Laurel, NJ";
   if (county.slug === "burlington-county-nj" && town.slug === MOORESTOWN_SLUG) return "Gutter guards in Moorestown, NJ";
   if (county.slug === "camden-county-nj" && town.slug === HADDONFIELD_SLUG) return "Gutter guards in Haddonfield, NJ";
+  if (county.slug === "camden-county-nj" && town.slug === VOORHEES_SLUG) return "Gutter guards in Voorhees, NJ";
+  if (county.slug === "burlington-county-nj" && town.slug === MARLTON_SLUG) return "Gutter guards in Marlton, NJ";
+  if (county.slug === "burlington-county-nj" && town.slug === MEDFORD_SLUG) return "Gutter guards in Medford, NJ";
   return `Gutter guards in ${town.name}`;
 }
 
