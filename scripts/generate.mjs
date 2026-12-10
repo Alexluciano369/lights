@@ -409,7 +409,8 @@ ${geo ? `<meta name="geo.region" content="US-${esc(geo.state)}">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" as="image" href="/inner-hero-bg.webp">
+<link rel="preload" as="image" href="/inner-hero-mobile.webp" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
+<link rel="preload" as="image" href="/inner-hero-desktop.webp" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
 <link rel="stylesheet" href="/styles.css">
 ${jsonLdBlocks.join("\n")}
 </head>
@@ -424,7 +425,7 @@ function header() {
 <picture><source srcset="/logo.webp" type="image/webp"><img src="/logo2.png" alt="${esc(BIZ_NAME)} logo" width="52" height="40"></picture>
 <span class="brand-name"><span class="clean">CleanGutters</span> <span class="lighting">Lighting</span></span>
 </a>
-<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">Menu</button>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
 <nav id="primary-nav" class="primary-nav" aria-label="Primary">
 <a href="/">Home</a>
 <a href="/gutters">Gutter Guards</a>
@@ -528,26 +529,26 @@ function footer() {
 <div class="container">
 <div class="grid">
 <div>
-<h4>${esc(BIZ_NAME)}</h4>
+<h2>${esc(BIZ_NAME)}</h2>
 <p>Owner-installed micro-mesh gutter guards since 2009. Gutter cleaning, seamless gutters and permanent LED roofline lighting. Serving New Jersey, Eastern Pennsylvania and Delaware.</p>
 <p style="margin-top:0.75rem"><a href="tel:${PHONE_TEL}" style="color:#ffd700;font-weight:800">${PHONE}</a></p>
 <p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
 </div>
 <div>
-<h4>Services</h4>
+<h2>Services</h2>
 <ul style="list-style:none;display:grid;gap:0.4rem">
 ${services.map((s) => `<li><a href="/${s.slug === "permanent-outdoor-lighting" ? "lighting" : s.slug === "gutter-guards" ? "gutters" : s.slug}">${esc(s.shortName)}</a></li>`).join("")}
 </ul>
 </div>
 <div>
-<h4>Top Service Areas</h4>
+<h2>Top Service Areas</h2>
 <ul style="list-style:none;display:grid;gap:0.4rem">
 ${cities.slice(0, 8).map((c) => `<li><a href="/service-areas/${c.slug}">${esc(c.name)}, ${esc(c.state)}</a></li>`).join("")}
 <li><a href="/service-areas">View all</a></li>
 </ul>
 </div>
 <div>
-<h4>Company</h4>
+<h2>Company</h2>
 <ul style="list-style:none;display:grid;gap:0.4rem">
 <li><a href="/gutters">Gutter Guards</a></li>
 <li><a href="/locations">Service Areas</a></li>

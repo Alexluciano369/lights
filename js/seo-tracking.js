@@ -14,10 +14,30 @@
     window.gtag("js", new Date());
     window.gtag("config", MEASUREMENT_ID);
     window.gtag("config", ADS_ID);
-    var analyticsScript = document.createElement("script");
-    analyticsScript.async = true;
-    analyticsScript.src = "https://www.googletagmanager.com/gtag/js?id=" + MEASUREMENT_ID;
-    document.head.appendChild(analyticsScript);
+    // Queue page_view and lead events immediately, but download gtag.js only after
+    // a real interaction so it does not compete with first paint or LCP.
+    var analyticsLoaded = false;
+    function loadAnalytics() {
+      if (analyticsLoaded) return;
+      analyticsLoaded = true;
+      var analyticsScript = document.createElement("script");
+      analyticsScript.async = true;
+      analyticsScript.src = "https://www.googletagmanager.com/gtag/js?id=" + MEASUREMENT_ID;
+      document.head.appendChild(analyticsScript);
+    }
+    var startEvents = ["pointerdown", "keydown"];
+    function onStart() {
+      startEvents.forEach(function (name) { document.removeEventListener(name, onStart, true); });
+      loadAnalytics();
+    }
+    startEvents.forEach(function (name) {
+      document.addEventListener(name, onStart, { once: true, capture: true });
+    });
+    document.addEventListener("scroll", function onScroll() {
+      if (window.scrollY <= 50) return;
+      document.removeEventListener("scroll", onScroll, true);
+      loadAnalytics();
+    }, { passive: true, capture: true });
   }
 
   var log = [];
