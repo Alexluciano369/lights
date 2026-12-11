@@ -1501,7 +1501,7 @@ function townGuardPage(city) {
 <section class="section"><div class="container">
 <h2>Gutter guard installation for ${esc(city.name)} homes</h2>
 ${[...paragraphs, ...coreExtra].map((p) => `<p style="max-width:75ch;margin-bottom:0.9rem">${esc(p)}</p>`).join("\n")}
-<p style="max-width:75ch;margin-bottom:0.9rem">${esc(townFactsLine(city))}${city.lead && city.paragraphs || city.slug === MOUNT_LAUREL_SLUG ? "" : ` ${esc(scheduleLine(city, miles))}`}</p>
+<p style="max-width:75ch;margin-bottom:0.9rem">${esc(townFactsLine(city))}${city.lead && city.paragraphs || city.slug === MOUNT_LAUREL_SLUG ? "" : ` ${esc(scheduleLine(city, miles))}`}</p>${CORE_CTR_META[city.slug] ? `<p style="max-width:75ch;margin-bottom:0.9rem">Comparing options for your ${esc(city.name)} home? Our <a href="/gutters">gutter guard installation</a> page covers the micro-mesh we install, typical pricing, financing and warranties, and Alex gives every ${esc(city.name)} homeowner a free written estimate.</p>` : ""}
 ${glanceSection(city, miles)}
 </div></section>
 ${zoneSection(city)}
@@ -1794,6 +1794,7 @@ function blogGutterGuardsVsCleaning() {
 const RYZE_ARTICLE_SLUGS = [
   "permanent-roofline-lighting-installers-ranked-by-craftsmanship",
   "best-low-maintenance-gutter-guards-for-elderly-homeowners",
+  "leafblaster-pro-product-review",
 ];
 
 async function loadRyzeArticles() {
@@ -1854,7 +1855,8 @@ function ryzeArticlePage(a) {
 <p class="eyebrow">Published <time datetime="${esc(a.published_at)}">${esc(longDate(a.published_at))}</time></p>
 ${a.image?.url ? `<img src="${esc(a.image.url)}" alt="${esc(a.image.alt || a.title)}" style="width:100%;height:auto;border-radius:12px;margin:1rem 0 1.5rem">` : ""}
 <div class="ryze-article">${a.body_html}</div>
-${/gutter-guard/i.test(a.slug) ? `<p>See our <a href="/gutters">gutter guard installation</a> page for professionally installed micro-mesh and a free on-site estimate.</p>` : ""}
+${/gutter-guard/i.test(a.slug) ? `<p>See our <a href="/gutters">gutter guard installation</a> page for professionally installed micro-mesh and a free on-site estimate.</p>` : ""}${a.slug === "leafblaster-pro-product-review" ? `<p>See our <a href="/gutters">gutter guard installation</a> page for the micro-mesh we install, typical pricing, financing and a free on-site estimate.</p>
+<p><a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a> <a href="/gutters#contact" class="btn btn-outline" style="color:var(--brand-navy);border-color:var(--brand-navy)">Get a Free Estimate</a></p>` : ""}
 <p style="margin-top:2rem"><a href="/blog">&larr; Back to all articles</a></p>
 </div></article></main>` +
     footer()
@@ -1901,9 +1903,10 @@ async function sitemapXml(previousLastmod, touchedLocs) {
   const redirected = new Set(
     (await readFile(join(OUT, "_redirects"), "utf8"))
       .split("\n")
-      .map((line) => line.trim().split(/\s+/)[0])
-      .filter((from) => from && !from.startsWith("#"))
-      .map((from) => from.replace(/\/+$/, "") || "/")
+      .map((line) => line.trim().split(/\s+/))
+      // Query-param rules (for example "/blog post=slug /blog/slug 301!") only redirect that query, not the whole path.
+      .filter(([from, second]) => from && !from.startsWith("#") && !(second || "").includes("="))
+      .map(([from]) => from.replace(/\/+$/, "") || "/")
   );
   const urls = [];
   for (const abs of await listHtml(OUT)) {
@@ -1919,7 +1922,8 @@ async function sitemapXml(previousLastmod, touchedLocs) {
     if (canonicals.length !== 1 || canonicals[0] !== loc) continue;
     const modified = html.match(/"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})/) || html.match(/"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})/);
     let lastmod = previousLastmod.has(loc) ? previousLastmod.get(loc) : modified ? modified[1] : null;
-    if (REWRITE_DEC9.has(loc) || /\/service-areas\/[^/]+$/.test(loc) && !loc.includes("/county/")) lastmod = "2026-12-09";
+    if (REFRESH_DEC11.has(loc)) lastmod = "2026-12-11";
+    else if (REWRITE_DEC9.has(loc) || /\/service-areas\/[^/]+$/.test(loc) && !loc.includes("/county/")) lastmod = "2026-12-09";
     else if (CORE_TOWN_REFRESH.has(loc)) lastmod = "2026-12-07";
     else if (NEW_SITEMAP_LOCS.has(loc)) lastmod = "2026-12-09";
     else if (touchedLocs.has(loc)) lastmod = "2026-12-05";
@@ -2050,6 +2054,17 @@ for (const t of newTowns) {
 }
 for (const t of moreTowns) NEW_SITEMAP_LOCS.add(`${SITE}/service-areas/${t.slug}`);
 for (const path of ["/gutter-guards-cost", "/types-of-gutter-guards"]) NEW_SITEMAP_LOCS.add(SITE + path);
+// Dec 11, 2026: generic gutter guard SEO upgrade. /gutters, the homepage and the seven core town pages were
+// updated, and the LeafBlaster Pro review became a static page (was only rendered client-side by Soro).
+NEW_SITEMAP_LOCS.add(SITE + "/blog/leafblaster-pro-product-review");
+const REFRESH_DEC11 = new Set(
+  [
+    "/",
+    "/gutters",
+    "/blog/leafblaster-pro-product-review",
+    ...Object.keys(CORE_CTR_META).map((slug) => `/service-areas/${slug}`),
+  ].map((path) => SITE + path)
+);
 const REWRITE_DEC9 = new Set(
   ["/", "/gutters", "/service-areas", "/locations", "/gutter-cleaning", "/gutter-cleaning-vs-guards-cost", "/best-gutter-guards-pine-needles-nj", "/gutter-guards-cost", "/types-of-gutter-guards"].map((p) => (p === "/" ? SITE + "/" : SITE + p))
 );
