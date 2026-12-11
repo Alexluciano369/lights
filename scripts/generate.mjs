@@ -465,7 +465,7 @@ function reviewsFor(citySlug, serviceSlug) {
 function reviewGrid(list) {
   return `<div class="review-grid">${list
     .map(
-      (t) => `<article class="review"><div class="stars" aria-label="${t.rating} out of 5">${"\u2605".repeat(t.rating)}</div><p>"${esc(t.body)}"</p><p class="who"><strong>${esc(t.name)}</strong> &middot; ${esc(t.city)}</p></article>`
+      (t) => `<article class="review"><div class="stars" aria-label="${t.rating} out of 5">${"\u2605".repeat(t.rating)}</div><p>"${esc(t.body)}"</p><p class="who"><strong>${esc(t.name)}</strong> &middot; Google review</p></article>`
     )
     .join("")}</div>`;
 }
@@ -671,7 +671,7 @@ ${nearbyText ? `<section class="section"><div class="container"><p style="max-wi
 <section class="section section-alt"><div class="container">
 <p class="eyebrow">Why ${esc(city.name)} homeowners choose us</p>
 <h2>${esc(service.shortName)} built for ${esc(city.stateFull)}</h2>
-${benefitGrid(service.benefits)}
+${benefitGrid(service.benefits.map((b) => ({ ...b, title: interp(b.title, ctx), body: interp(b.body, ctx) })))}
 </div></section>
 
 <section class="section section-alt"><div class="container split">
@@ -692,8 +692,8 @@ ${service.process.map((p) => `<li>${esc(p)}</li>`).join("")}
 </div></section>
 
 <section class="section"><div class="container">
-<p class="eyebrow">${esc(city.name)}, ${esc(city.state)} reviews</p>
-<h2>What ${esc(city.name)}-area homeowners say</h2>
+<p class="eyebrow">Google reviews</p>
+<h2>What our customers say on Google</h2>
 ${reviewGrid(reviews)}
 </div></section>
 
@@ -1439,7 +1439,9 @@ function townGuardPage(city) {
   ];
   const guards = serviceMap["gutter-guards"];
   const faqs = generatedFaqs(city, miles, copy.faqs);
-  const reviews = townReviews(city).filter((r) => !/leafblaster|gutterglove/i.test(r.body));
+  // Towns whose page showed a testimonial before the testimonials were replaced with real Google reviews.
+  const TESTIMONIAL_TOWNS = new Set(["bensalem-pa", "haddonfield-nj", "marlton-nj", "moorestown-nj", "philadelphia-pa", "princeton-nj", "toms-river-nj", "voorhees-nj", "wilmington-de"]);
+  const reviews = TESTIMONIAL_TOWNS.has(city.slug) ? townReviews(city) : [];
   const pair = detail ? copy.photos : JOB_PAIRS[pairForTown(city.slug)];
   const idx = hashSlug(city.slug, "img");
   const grid = detail ? copy.photos.more : [JOB_GRID[idx % JOB_GRID.length], JOB_GRID[(idx + 2) % JOB_GRID.length]];
@@ -1541,7 +1543,7 @@ ${services
 </div>
 <p style="max-width:75ch;margin-top:1rem">Comparing options? Read <a href="/gutter-cleaning-vs-guards-cost">gutter guards vs. regular gutter cleaning</a> or <a href="/best-gutter-guards-pine-needles-nj">the best gutter guards for pine needles</a>.</p>
 </div></section>
-${reviews.length ? `<section class="section section-alt"><div class="container"><h2>What a ${esc(city.name)} customer wrote</h2>${reviewGrid(reviews)}</div></section>` : ""}
+${reviews.length ? `<section class="section section-alt"><div class="container"><h2>What our customers say on Google</h2>${reviewGrid(reviews)}</div></section>` : ""}
 ${nearbyLinksSection(city, county)}
 <section class="section"><div class="container">
 <h2>Gutter guard questions from ${esc(city.name)} homeowners</h2>
