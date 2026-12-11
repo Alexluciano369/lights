@@ -22,6 +22,6 @@ export const testimonials = [
     body: "Very professional and got back to me right away. Took his suggestion to install the guards and haven't had any more clogs" },
   { name: "Pat Letterio", city: "Princeton, NJ", rating: 5, service: "seamless-gutters",
     body: "They helped me get my gutters replaced and with new gutter guards. Looks great and no more cleanings." },
-  { name: "Premier C", city: "Toms River, NJ", rating: 5, service: "gutter-guards",
+  { name: "Mike Chiango", city: "Toms River, NJ", rating: 5, service: "gutter-guards",
     body: "They did a great job! No more climbing ladders. I had a close call and that was it for me. Clean Gutters and Lighting solved my clogged gutter problem. Thanks guys." },
 ];
