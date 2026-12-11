@@ -17,6 +17,12 @@ import { ZONES, zoneFor } from "../data/zones.mjs";
 import { townRoofNotes } from "../data/town-roof-notes.mjs";
 import { priorityTownExtra } from "../data/priority-town-extra.mjs";
 import { CHERRY_HILL_SLUG, cherryHillNeighborhoods, cherryHillNeighborhoodCards, cherryHillSections, cherryHillFaqs, cherryHillAreaServed } from "../data/cherry-hill-extra.mjs";
+import { MOUNT_LAUREL_SLUG, mountLaurelNeighborhoods, mountLaurelNeighborhoodCards, mountLaurelSections, mountLaurelFaqs, mountLaurelAreaServed } from "../data/mount-laurel-extra.mjs";
+import { HADDONFIELD_SLUG, haddonfieldNeighborhoods, haddonfieldNeighborhoodCards, haddonfieldSections, haddonfieldFaqs, haddonfieldAreaServed } from "../data/haddonfield-extra.mjs";
+import { MOORESTOWN_SLUG, moorestownNeighborhoods, moorestownNeighborhoodCards, moorestownSections, moorestownFaqs, moorestownAreaServed } from "../data/moorestown-extra.mjs";
+import { MARLTON_SLUG, marltonNeighborhoods, marltonNeighborhoodCards, marltonSections, marltonFaqs, marltonAreaServed } from "../data/marlton-extra.mjs";
+import { MEDFORD_SLUG, medfordNeighborhoods, medfordNeighborhoodCards, medfordSections, medfordFaqs, medfordAreaServed } from "../data/medford-extra.mjs";
+import { VOORHEES_SLUG, voorheesNeighborhoods, voorheesNeighborhoodCards, voorheesSections, voorheesFaqs, voorheesAreaServed } from "../data/voorhees-extra.mjs";
 
 const guardCopy = { ...townGuardPages, ...extraTownGuardPages };
 
@@ -403,7 +409,8 @@ ${geo ? `<meta name="geo.region" content="US-${esc(geo.state)}">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preload" as="image" href="/inner-hero-bg.webp">
+<link rel="preload" as="image" href="/inner-hero-mobile.webp" type="image/webp" media="(max-width: 767px)" fetchpriority="high">
+<link rel="preload" as="image" href="/inner-hero-desktop.webp" type="image/webp" media="(min-width: 768px)" fetchpriority="high">
 <link rel="stylesheet" href="/styles.css">
 ${jsonLdBlocks.join("\n")}
 </head>
@@ -418,7 +425,7 @@ function header() {
 <picture><source srcset="/logo.webp" type="image/webp"><img src="/logo2.png" alt="${esc(BIZ_NAME)} logo" width="52" height="40"></picture>
 <span class="brand-name"><span class="clean">CleanGutters</span> <span class="lighting">Lighting</span></span>
 </a>
-<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">Menu</button>
+<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
 <nav id="primary-nav" class="primary-nav" aria-label="Primary">
 <a href="/">Home</a>
 <a href="/gutters">Gutter Guards</a>
@@ -522,26 +529,26 @@ function footer() {
 <div class="container">
 <div class="grid">
 <div>
-<h4>${esc(BIZ_NAME)}</h4>
+<h2>${esc(BIZ_NAME)}</h2>
 <p>Owner-installed micro-mesh gutter guards since 2009. Gutter cleaning, seamless gutters and permanent LED roofline lighting. Serving New Jersey, Eastern Pennsylvania and Delaware.</p>
 <p style="margin-top:0.75rem"><a href="tel:${PHONE_TEL}" style="color:#ffd700;font-weight:800">${PHONE}</a></p>
 <p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
 </div>
 <div>
-<h4>Services</h4>
+<h2>Services</h2>
 <ul style="list-style:none;display:grid;gap:0.4rem">
 ${services.map((s) => `<li><a href="/${s.slug === "permanent-outdoor-lighting" ? "lighting" : s.slug === "gutter-guards" ? "gutters" : s.slug}">${esc(s.shortName)}</a></li>`).join("")}
 </ul>
 </div>
 <div>
-<h4>Top Service Areas</h4>
+<h2>Top Service Areas</h2>
 <ul style="list-style:none;display:grid;gap:0.4rem">
 ${cities.slice(0, 8).map((c) => `<li><a href="/service-areas/${c.slug}">${esc(c.name)}, ${esc(c.state)}</a></li>`).join("")}
 <li><a href="/service-areas">View all</a></li>
 </ul>
 </div>
 <div>
-<h4>Company</h4>
+<h2>Company</h2>
 <ul style="list-style:none;display:grid;gap:0.4rem">
 <li><a href="/gutters">Gutter Guards</a></li>
 <li><a href="/locations">Service Areas</a></li>
@@ -894,7 +901,40 @@ function scheduleLine(city, miles) {
   return `At roughly ${m} miles from Cherry Hill, ${city.name} is toward the outer edge of our area. Estimates are grouped on scheduled days so the drive makes sense, and they are still free.`;
 }
 
+// SERP title and meta description only. JSON-LD keeps townDescription().
+const CORE_CTR_META = {
+  "cherry-hill-nj": {
+    title: "Gutter Guard Installation Cherry Hill, NJ | CleanGutters",
+    description: "Gutter guard installation in Cherry Hill, NJ with stainless steel micro-mesh. Clog-free gutters. Local owner since 2009. Free estimate: (856) 874-6640.",
+  },
+  "mount-laurel-nj": {
+    title: "Gutter Guard Installation Mount Laurel, NJ | CleanGutters",
+    description: "Gutter guard installation in Mount Laurel, NJ with stainless steel micro-mesh. Clog-free gutters. Local owner since 2009. Free estimate: (856) 874-6640.",
+  },
+  "haddonfield-nj": {
+    title: "Gutter Guard Installation Haddonfield, NJ | CleanGutters",
+    description: "Gutter guard installation in Haddonfield, NJ with stainless steel micro-mesh. Clog-free gutters. Local owner since 2009. Free estimate: (856) 874-6640.",
+  },
+  "moorestown-nj": {
+    title: "Gutter Guard Installation Moorestown, NJ | CleanGutters",
+    description: "Gutter guard installation in Moorestown, NJ with stainless steel micro-mesh. Clog-free gutters. Local owner since 2009. Free estimate: (856) 874-6640.",
+  },
+  "marlton-nj": {
+    title: "Gutter Guard Installation Marlton, NJ | CleanGutters",
+    description: "Gutter guard installation in Marlton, NJ with stainless steel micro-mesh. Clog-free gutters. Local owner since 2009. Free estimate: (856) 874-6640.",
+  },
+  "medford-nj": {
+    title: "Gutter Guard Installation Medford, NJ | CleanGutters",
+    description: "Gutter guard installation in Medford, NJ with stainless steel micro-mesh. Clog-free gutters. Local owner since 2009. Free estimate: (856) 874-6640.",
+  },
+  "voorhees-nj": {
+    title: "Gutter Guard Installation Voorhees, NJ | CleanGutters",
+    description: "Gutter guard installation in Voorhees, NJ with stainless steel micro-mesh. Clog-free gutters. Local owner since 2009. Free estimate: (856) 874-6640.",
+  },
+};
+
 function townTitle(city) {
+  if (CORE_CTR_META[city.slug]) return CORE_CTR_META[city.slug].title;
   const loc = `${city.name}, ${city.state}`;
   const opts = [
     `Gutter Guards in ${loc} | Micro-Mesh Installation`,
@@ -1006,16 +1046,95 @@ const BRAND_NOTES = [
   "Every installation is covered in writing twice: by CleanGutters' lifetime transferable workmanship warranty, which includes a free return visit if the guard clogs, and by the 40-year limited parts warranty on the Gutterglove LeafBlaster Pro mesh. Alex goes over both before the job is booked.",
 ];
 
+function neighborhoodCardSection(heading, intro, cards) {
+  return `<section class="section section-alt"><div class="container">
+<h2>${esc(heading)}</h2>
+<p style="max-width:75ch;margin-bottom:0.9rem">${esc(intro)}</p>
+<div class="service-grid" style="margin-top:1.25rem">${cards.map(([n, t]) => `<article class="service-card"><h3>${esc(n)}</h3><p>${esc(t)}</p></article>`).join("")}</div>
+</div></section>`;
+}
+
+// Deep local pages. Neighborhood cards are inserted after the first two hand-written sections.
+const DEEP_TOWN = {
+  [CHERRY_HILL_SLUG]: {
+    sections: cherryHillSections,
+    neighborhoods: cherryHillNeighborhoods,
+    cards: cherryHillNeighborhoodCards,
+    cardHeading: "Gutter guards in Cherry Hill, by neighborhood",
+    cardIntro: "Cherry Hill is a large township, and gutter problems change from street to street. These are the neighborhoods we serve and what Alex checks first in each one.",
+    faqs: cherryHillFaqs,
+    areaServed: cherryHillAreaServed,
+    placeName: "Cherry Hill, NJ",
+  },
+  [MOUNT_LAUREL_SLUG]: {
+    sections: mountLaurelSections,
+    neighborhoods: mountLaurelNeighborhoods,
+    cards: mountLaurelNeighborhoodCards,
+    cardHeading: "Gutter guards in Mount Laurel, by neighborhood",
+    cardIntro: "Mount Laurel covers townhomes, 55-and-over villages and wooded single-family lots. These are the neighborhoods we serve and what Alex checks first in each one.",
+    faqs: mountLaurelFaqs,
+    areaServed: mountLaurelAreaServed,
+    placeName: "Mount Laurel, NJ",
+  },
+  [HADDONFIELD_SLUG]: {
+    sections: haddonfieldSections,
+    neighborhoods: haddonfieldNeighborhoods,
+    cards: haddonfieldNeighborhoodCards,
+    cardHeading: "Gutter guards in Haddonfield, by neighborhood",
+    cardIntro: "Haddonfield is a small borough, and the gutter on Kings Highway is not the gutter facing Hopkins Pond. These are the neighborhoods we serve and what Alex checks first in each one.",
+    faqs: haddonfieldFaqs,
+    areaServed: haddonfieldAreaServed,
+    placeName: "Haddonfield, NJ",
+  },
+  [MOORESTOWN_SLUG]: {
+    sections: moorestownSections,
+    neighborhoods: moorestownNeighborhoods,
+    cards: moorestownNeighborhoodCards,
+    cardHeading: "Gutter guards in Moorestown, by neighborhood",
+    cardIntro: "Moorestown runs from historic Main Street houses to newer golf-course roofs. These are the neighborhoods we serve and what Alex checks first in each one.",
+    faqs: moorestownFaqs,
+    areaServed: moorestownAreaServed,
+    placeName: "Moorestown, NJ",
+  },
+  [MARLTON_SLUG]: {
+    sections: marltonSections,
+    neighborhoods: marltonNeighborhoods,
+    cards: marltonNeighborhoodCards,
+    cardHeading: "Gutter guards in Marlton, by neighborhood",
+    cardIntro: "Marlton is the name on the mailbox. Evesham Township is the municipality, and the gutter at Kings Grant is not the gutter off Route 70. These are the neighborhoods we serve and what Alex checks first in each one.",
+    faqs: marltonFaqs,
+    areaServed: marltonAreaServed,
+    placeName: "Marlton, NJ",
+  },
+  [MEDFORD_SLUG]: {
+    sections: medfordSections,
+    neighborhoods: medfordNeighborhoods,
+    cards: medfordNeighborhoodCards,
+    cardHeading: "Gutter guards in Medford, by neighborhood",
+    cardIntro: "Medford runs from the historic village to lake lots in the pines. These are the neighborhoods we serve and what Alex checks first in each one.",
+    faqs: medfordFaqs,
+    areaServed: medfordAreaServed,
+    placeName: "Medford, NJ",
+  },
+  [VOORHEES_SLUG]: {
+    sections: voorheesSections,
+    neighborhoods: voorheesNeighborhoods,
+    cards: voorheesNeighborhoodCards,
+    cardHeading: "Gutter guards in Voorhees, by neighborhood",
+    cardIntro: "Voorhees is lake lots, older cottages, and the streets around the Town Center. These are the neighborhoods we serve and what Alex checks first in each one.",
+    faqs: voorheesFaqs,
+    areaServed: voorheesAreaServed,
+    placeName: "Voorhees, NJ",
+  },
+};
+
 function priorityExtraSection(city) {
-  const isCH = city.slug === CHERRY_HILL_SLUG;
-  const blocks = isCH ? [...(priorityTownExtra[city.slug] || []), ...cherryHillSections] : priorityTownExtra[city.slug];
+  const deep = DEEP_TOWN[city.slug];
+  const extra = deep ? deep.sections : null;
+  const blocks = extra ? [...(priorityTownExtra[city.slug] || []), ...extra] : priorityTownExtra[city.slug];
   if (!blocks) return "";
-  const hoodCards = isCH
-    ? `<section class="section section-alt"><div class="container">
-<h2>Gutter guards in Cherry Hill, by neighborhood</h2>
-<p style="max-width:75ch;margin-bottom:0.9rem">Cherry Hill is a large township, and gutter problems change from street to street. These are the neighborhoods we serve and what Alex checks first in each one.</p>
-<div class="service-grid" style="margin-top:1.25rem">${cherryHillNeighborhoodCards.map(([n, t]) => `<article class="service-card"><h3>${esc(n)}</h3><p>${esc(t)}</p></article>`).join("")}</div>
-</div></section>`
+  const hoodCards = deep
+    ? neighborhoodCardSection(deep.cardHeading, deep.cardIntro, deep.cards)
     : "";
   // Paragraph strings may contain a vetted internal <a> link; everything else is escaped.
   const safe = (t) => esc(t).replace(/&lt;a href=&quot;(\/[a-z0-9\-\/]+)&quot;&gt;([^&<]+)&lt;\/a&gt;/g, '<a href="$1">$2</a>');
@@ -1023,8 +1142,8 @@ function priorityExtraSection(city) {
 <h2>${esc(b.h2)}</h2>
 ${b.p.map((t) => `<p style="max-width:75ch;margin-bottom:0.9rem">${safe(t)}</p>`).join("\n")}
 </div></section>`);
-  // On the Cherry Hill page the neighborhood cards go right after the first two hand-written sections.
-  if (isCH) rendered.splice(2, 0, hoodCards);
+  // Neighborhood cards go right after the first two hand-written sections.
+  if (deep) rendered.splice(Math.min(2, rendered.length), 0, hoodCards);
   return rendered.join("\n");
 }
 
@@ -1129,7 +1248,7 @@ function generatedFaqs(city, miles, copyFaqs) {
     if (out.length >= want) break;
     if (!ownQs.has(f.q.toLowerCase())) out.push(f);
   }
-  if (city.slug === CHERRY_HILL_SLUG) out.push(...cherryHillFaqs);
+  if (DEEP_TOWN[city.slug]) out.push(...DEEP_TOWN[city.slug].faqs);
   return out;
 }
 
@@ -1161,6 +1280,87 @@ const FEATURED_LEADS = [
   (a) => `The same crew also covers ${a}.`,
 ];
 
+// Descriptive anchors on the town pages that sit next to Mount Laurel or Cherry Hill.
+// Chip text stays a place name except for these pairs, where the keyword anchor is the link.
+const NEARBY_KEYWORD_ANCHORS = {
+  "moorestown-nj": { "mount-laurel-nj": "Gutter guards in Mount Laurel, NJ" },
+  "marlton-nj": {
+    "mount-laurel-nj": "Gutter guards in Mount Laurel, NJ",
+    "cherry-hill-nj": "Gutter guards in Cherry Hill, NJ",
+    "moorestown-nj": "Gutter guards in Moorestown, NJ",
+    "haddonfield-nj": "Gutter guards in Haddonfield, NJ",
+    "medford-nj": "Gutter guards in Medford, NJ",
+    "voorhees-nj": "Gutter guards in Voorhees, NJ",
+  },
+  "medford-nj": {
+    "mount-laurel-nj": "Gutter guards in Mount Laurel, NJ",
+    "marlton-nj": "Gutter guards in Marlton, NJ",
+    "voorhees-nj": "Gutter guards in Voorhees, NJ",
+  },
+  "maple-shade-nj": {
+    "mount-laurel-nj": "Gutter guards in Mount Laurel, NJ",
+    "moorestown-nj": "Gutter guards in Moorestown, NJ",
+    "haddonfield-nj": "Gutter guards in Haddonfield, NJ",
+  },
+  "voorhees-nj": {
+    "cherry-hill-nj": "Gutter guards in Cherry Hill, NJ",
+    "haddonfield-nj": "Gutter guards in Haddonfield, NJ",
+    "marlton-nj": "Gutter guards in Marlton, NJ",
+  },
+  "haddonfield-nj": { "cherry-hill-nj": "Gutter guards in Cherry Hill, NJ" },
+  "cherry-hill-nj": {
+    "haddonfield-nj": "Gutter guards in Haddonfield, NJ",
+    "voorhees-nj": "Gutter guards in Voorhees, NJ",
+    "marlton-nj": "Gutter guards in Marlton, NJ",
+  },
+  "mount-laurel-nj": {
+    "moorestown-nj": "Gutter guards in Moorestown, NJ",
+    "marlton-nj": "Gutter guards in Marlton, NJ",
+    "medford-nj": "Gutter guards in Medford, NJ",
+  },
+  "collingswood-nj": { "haddonfield-nj": "Gutter guards in Haddonfield, NJ" },
+  "berlin-nj": {
+    "voorhees-nj": "Gutter guards in Voorhees, NJ",
+    "marlton-nj": "Gutter guards in Marlton, NJ",
+    "medford-nj": "Gutter guards in Medford, NJ",
+  },
+  "lindenwold-nj": {
+    "voorhees-nj": "Gutter guards in Voorhees, NJ",
+    "marlton-nj": "Gutter guards in Marlton, NJ",
+  },
+  "tabernacle-nj": {
+    "medford-nj": "Gutter guards in Medford, NJ",
+    "marlton-nj": "Gutter guards in Marlton, NJ",
+  },
+};
+
+const NEARBY_KEYWORD_LINES = {
+  "moorestown-nj": `Moorestown shares a line with Mount Laurel. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> for micro-mesh on Bridlewood, Larchmont, Ramblewood and Rancocas Woods roofs. The borough to the southwest is a different roof. See <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for Kings Highway, the Estate Section and Birdwood. East of here, <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> covers Kings Grant, Brush Hollow and Greentree, and <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a> covers Taunton Lakes, Birchwood Lakes and Centennial Lake.`,
+  "marlton-nj": `Marlton borders both townships next door. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> and <a href="/service-areas/cherry-hill-nj">Gutter guards in Cherry Hill, NJ</a>. The Pine Barrens side is <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a>, from the Medford Lakes border to Centennial Lake. Across the county line, <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon. Also nearby: <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> for Main Street and Laurel Creek, and <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for the historic district and West Haddonfield.`,
+  "medford-nj": `Mount Laurel is the neighboring township on the way toward Cherry Hill. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> for Ramblewood, Rancocas Woods and the rest of that township. Marlton, which is Evesham Township, is the next suburb west. See <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> for Kings Grant, Brush Hollow, Marlton Lakes and Greentree. <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> is the Camden County township past Marlton, for Sturbridge Lakes and Ashland.`,
+  "maple-shade-nj": `Maple Shade sits between these towns. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> for Larchmont to Rancocas Woods, <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> for Main Street, Lenola and Laurel Creek, and <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for Kings Highway and Birdwood. Farther east, <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> covers Kings Grant and Greentree, and <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a> covers the pines at Taunton Lakes and Centennial Lake.`,
+  "voorhees-nj": `Cherry Hill is the next township over and our home base. See <a href="/service-areas/cherry-hill-nj">Gutter guards in Cherry Hill, NJ</a> for Kingston Estates, Barclay Farm, Woodcrest and Erlton. West of Cherry Hill, see <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for the historic district and West Haddonfield. Marlton shares the north line. See <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> for Kings Grant, Marlton Lakes, Brush Hollow and the Greentree corridor. <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> covers the Burlington County side, from Lenola to Laurel Creek.`,
+  "haddonfield-nj": `Cherry Hill wraps around this borough. See <a href="/service-areas/cherry-hill-nj">Gutter guards in Cherry Hill, NJ</a> for micro-mesh installation in Kingston Estates, Barclay Farm, Woodcrest and Erlton. North of Maple Shade, see <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> for Main Street, Stanwick, Lenola and Laurel Creek. East of Cherry Hill, <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon, and <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> covers Kings Grant and Greentree in Evesham.`,
+  "cherry-hill-nj": `Haddonfield is the borough on this township's west side. See <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for Kings Highway, the Estate Section, Birdwood, West Haddonfield and Hopkins Pond. <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> is the next township north, for Main Street, Stanwick, Lenola and Laurel Creek. East of here, <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon. <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> is Evesham Township, from Kings Grant and Brush Hollow to Marlton Lakes and Greentree.`,
+  "mount-laurel-nj": `Moorestown shares the west line. See <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> for Main Street, Stanwick, Lenola, Moorestown Estates and Laurel Creek. <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> is the Camden County borough past Cherry Hill, with short historic eaves along Kings Highway. Marlton is the next township south. See <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> for Kings Grant, Brush Hollow, Marlton Lakes and Greentree. <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a> is the wooded township past Marlton, from Taunton Lakes to Centennial Lake.`,
+  "collingswood-nj": `Haddonfield is the next borough east. See <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for Kings Highway, West Haddonfield and Birdwood. <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> is the Burlington County township north of Maple Shade, from Lenola to Laurel Creek. Farther east, <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> covers Sturbridge Lakes, Kirkwood and Echelon, and <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> covers Kings Grant and the Greentree corridor.`,
+  "berlin-nj": `Voorhees is the township on the way back toward Cherry Hill. See <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> for Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon. Marlton is the next town north. See <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> for Kings Grant, Brush Hollow, Marlton Lakes and Greentree. <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a> stays in the pines, from the Medford Lakes border to Centennial Lake.`,
+  "lindenwold-nj": `Voorhees wraps the north side of this borough. See <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> for Kirkwood, Ashland, Sturbridge Lakes and the Echelon streets around Voorhees Town Center. <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> is the Evesham Township page, for Kings Grant, Marlton Lakes and Greentree.`,
+  "tabernacle-nj": `Medford is the township between here and the suburbs. See <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a> for the Medford Lakes border, Taunton Lakes, Birchwood Lakes, Deerbrook and Centennial Lake. <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> is the next township west, for Kings Grant and Brush Hollow on the Pinelands edge.`,
+};
+
+function nearbyChipLabel(fromSlug, town) {
+  return NEARBY_KEYWORD_ANCHORS[fromSlug]?.[town.slug] || `${town.name}, ${town.state}`;
+}
+
+function nearbyKeywordLine(fromSlug, links) {
+  const html = NEARBY_KEYWORD_LINES[fromSlug];
+  if (!html) return "";
+  const needed = Object.keys(NEARBY_KEYWORD_ANCHORS[fromSlug] || {});
+  if (!needed.every((slug) => links.some((t) => t.slug === slug))) return "";
+  return `<p style="max-width:75ch;margin-bottom:0.75rem">${html}</p>\n`;
+}
+
 function nearbyLinksSection(city, county) {
   const near = nearestTowns(city, 6);
   const named = (city.nearbyTowns || [])
@@ -1173,7 +1373,7 @@ function nearbyLinksSection(city, county) {
   const featuredLine = featured.length
     ? `<p style="max-width:75ch;margin-bottom:1rem">${pick(FEATURED_LEADS, city.slug, "fl")(featured.map((t) => `<a href="/service-areas/${t.slug}">${esc(t.name)}, ${esc(t.state)}</a>`).join(" and "))}</p>\n`
     : "";
-  const hoods = city.slug === CHERRY_HILL_SLUG ? cherryHillNeighborhoods : city.neighborhoods || [];
+  const hoods = DEEP_TOWN[city.slug]?.neighborhoods || city.neighborhoods || [];
   const marks = (city.landmarks || []).filter((l) => !hoods.includes(l));
   return `<section class="section section-alt"><div class="container">
 <h2>Where we work in and around ${esc(city.name)}</h2>
@@ -1184,7 +1384,7 @@ ${marks.length ? `<p style="font-weight:700;color:var(--brand-navy);margin-botto
 ${(city.zips || []).length ? `<p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">ZIP codes:</p>
 <div class="zip-list" style="margin-bottom:1.5rem">${city.zips.map((z) => `<span>${esc(z)}</span>`).join("")}</div>` : ""}
 <p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Gutter guards in nearby towns:</p>
-<div class="chip-list" style="margin-bottom:1rem">${links.map((t) => `<a class="chip" href="/service-areas/${t.slug}">${esc(t.name)}, ${esc(t.state)}</a>`).join("")}</div>
+${nearbyKeywordLine(city.slug, links)}<div class="chip-list" style="margin-bottom:1rem">${links.map((t) => `<a class="chip" href="/service-areas/${t.slug}">${esc(nearbyChipLabel(city.slug, t))}</a>`).join("")}</div>
 ${featuredLine}<p style="max-width:75ch">${county ? `${esc(city.name)} is part of our <a href="/service-areas/county/${county.slug}">${esc(county.name)}, ${esc(county.state)} service area</a>. ` : ""}<a href="/locations">See every town we serve</a>.</p>
 </div></section>`;
 }
@@ -1220,6 +1420,14 @@ function townGuardPage(city) {
   const loc = `${city.name}, ${city.state}`;
   const title = townTitle(city);
   const description = townDescription(city);
+  const metaDescription = CORE_CTR_META[city.slug]?.description || description;
+  if (CORE_CTR_META[city.slug]) {
+    if (title.length < 50 || title.length > 60) throw new Error(`CTR title length ${title.length} for ${city.slug}: ${title}`);
+    if (metaDescription.length < 140 || metaDescription.length > 155) throw new Error(`CTR description length ${metaDescription.length} for ${city.slug}: ${metaDescription}`);
+    if (/insured|leafblaster|\$99/i.test(`${title} ${metaDescription}`) || /13VH14394100/.test(`${title} ${metaDescription}`)) {
+      throw new Error(`Forbidden wording in CTR meta for ${city.slug}`);
+    }
+  }
   if (description.length > 160) throw new Error(`Description over 160 for ${city.slug}: ${description.length}`);
   const county = countyForTown.get(city.slug);
   const miles = milesBetween(BIZ_GEO, city);
@@ -1254,13 +1462,13 @@ function townGuardPage(city) {
     url: canonical,
   };
   const lbLd = localBusinessSchema(city, canonical);
-  if (city.slug === CHERRY_HILL_SLUG) {
-    // Home town: tie the business, the service and the page to Cherry Hill and its neighborhoods.
-    const area = cherryHillAreaServed({ county: city.county, stateFull: city.stateFull });
+  const deepTown = DEEP_TOWN[city.slug];
+  if (deepTown) {
+    const area = deepTown.areaServed({ county: city.county, stateFull: city.stateFull });
     lbLd.areaServed = area;
     lbLd.hasOfferCatalog = {
       "@type": "OfferCatalog",
-      name: "Gutter guard installation in Cherry Hill, NJ",
+      name: `Gutter guard installation in ${deepTown.placeName}`,
       itemListElement: [{ "@type": "Offer", itemOffered: { "@type": "Service", name: `Gutter Guard Installation in ${loc}`, url: canonical } }],
     };
     serviceLd.areaServed = area;
@@ -1276,7 +1484,7 @@ function townGuardPage(city) {
   const eyebrow = detail ? copy.eyebrow : `${city.county || city.stateFull} · professionally installed micro-mesh`;
 
   return (
-    head({ title, description, canonical, ogImage: `${SITE}/${city.hero}`, jsonLdBlocks, geo: city }) +
+    head({ title, description: metaDescription, canonical, ogImage: `${SITE}/${city.hero}`, jsonLdBlocks, geo: city }) +
     header() +
     breadcrumbs(crumbs.map((c) => ({ name: c.name, href: c.href }))) +
     `<section class="hero hero-guard"><div class="container"><div>
@@ -1293,7 +1501,7 @@ function townGuardPage(city) {
 <section class="section"><div class="container">
 <h2>Gutter guard installation for ${esc(city.name)} homes</h2>
 ${[...paragraphs, ...coreExtra].map((p) => `<p style="max-width:75ch;margin-bottom:0.9rem">${esc(p)}</p>`).join("\n")}
-<p style="max-width:75ch;margin-bottom:0.9rem">${esc(townFactsLine(city))}${city.lead && city.paragraphs ? "" : ` ${esc(scheduleLine(city, miles))}`}</p>
+<p style="max-width:75ch;margin-bottom:0.9rem">${esc(townFactsLine(city))}${city.lead && city.paragraphs || city.slug === MOUNT_LAUREL_SLUG ? "" : ` ${esc(scheduleLine(city, miles))}`}</p>
 ${glanceSection(city, miles)}
 </div></section>
 ${zoneSection(city)}
@@ -1359,6 +1567,42 @@ function serviceAreaTownHub(city) {
   return townGuardPage(city);
 }
 
+function countyIntroParagraphs(county) {
+  const bits = [];
+  if (county.slug === "camden-county-nj" && county.towns.includes(CHERRY_HILL_SLUG)) {
+    bits.push(`CleanGutters Lighting is based in Cherry Hill. See <a href="/service-areas/${CHERRY_HILL_SLUG}">Gutter guards in Cherry Hill</a> for micro-mesh installation in Kingston Estates, Barclay Farm, Woodcrest, Erlton and the rest of the township.`);
+  }
+  if (county.slug === "camden-county-nj" && county.towns.includes(HADDONFIELD_SLUG)) {
+    bits.push(`Haddonfield is the borough on the west side of that route. See <a href="/service-areas/${HADDONFIELD_SLUG}">Gutter guards in Haddonfield, NJ</a> for micro-mesh on Kings Highway, the Estate Section, Birdwood, West Haddonfield, and the streets around Hopkins Pond and Tavistock.`);
+  }
+  if (county.slug === "camden-county-nj" && county.towns.includes(VOORHEES_SLUG)) {
+    bits.push(`Voorhees is the township east of Cherry Hill. See <a href="/service-areas/${VOORHEES_SLUG}">Gutter guards in Voorhees, NJ</a> for Sturbridge Lakes, Alluvium, Kirkwood, Ashland, and the Echelon streets around Voorhees Town Center.`);
+  }
+  if (county.slug === "burlington-county-nj" && county.towns.includes(MOUNT_LAUREL_SLUG)) {
+    bits.push(`Mount Laurel is the large township in the middle of this route. See <a href="/service-areas/${MOUNT_LAUREL_SLUG}">Gutter guards in Mount Laurel, NJ</a> for micro-mesh installation in Bridlewood, Larchmont, Ramblewood, Rancocas Woods, Holiday Village and Laurel Acres.`);
+  }
+  if (county.slug === "burlington-county-nj" && county.towns.includes(MOORESTOWN_SLUG)) {
+    bits.push(`Moorestown is the older township on the west side of the same county. See <a href="/service-areas/${MOORESTOWN_SLUG}">Gutter guards in Moorestown, NJ</a> for Main Street, Stanwick, Lenola, Moorestown Estates, and Laurel Creek along Centerton Road.`);
+  }
+  if (county.slug === "burlington-county-nj" && county.towns.includes(MARLTON_SLUG)) {
+    bits.push(`Marlton is the Evesham Township post office in the middle of this route. See <a href="/service-areas/${MARLTON_SLUG}">Gutter guards in Marlton, NJ</a> for Kings Grant, Brush Hollow, Marlton Lakes, Heritage Village, and the Greentree corridor at Routes 70 and 73.`);
+  }
+  if (county.slug === "burlington-county-nj" && county.towns.includes(MEDFORD_SLUG)) {
+    bits.push(`Medford is the wooded township on the Pine Barrens side. See <a href="/service-areas/${MEDFORD_SLUG}">Gutter guards in Medford, NJ</a> for the Medford Lakes border, Taunton Lakes, Main Street, Birchwood Lakes, Deerbrook, and Centennial Lake.`);
+  }
+  return bits.map((p) => `<p style="max-width:75ch;margin-bottom:1.25rem">${p}</p>`).join("");
+}
+
+function countyTownLabel(county, town) {
+  if (county.slug === "burlington-county-nj" && town.slug === MOUNT_LAUREL_SLUG) return "Gutter guards in Mount Laurel, NJ";
+  if (county.slug === "burlington-county-nj" && town.slug === MOORESTOWN_SLUG) return "Gutter guards in Moorestown, NJ";
+  if (county.slug === "camden-county-nj" && town.slug === HADDONFIELD_SLUG) return "Gutter guards in Haddonfield, NJ";
+  if (county.slug === "camden-county-nj" && town.slug === VOORHEES_SLUG) return "Gutter guards in Voorhees, NJ";
+  if (county.slug === "burlington-county-nj" && town.slug === MARLTON_SLUG) return "Gutter guards in Marlton, NJ";
+  if (county.slug === "burlington-county-nj" && town.slug === MEDFORD_SLUG) return "Gutter guards in Medford, NJ";
+  return `Gutter guards in ${town.name}`;
+}
+
 function countyHub(county) {
   const canonical = `${SITE}/service-areas/county/${county.slug}`;
   const label = `${county.name}, ${county.state}`;
@@ -1389,12 +1633,13 @@ ${county.intro.map((p) => `<p class="lead">${esc(p)}</p>`).join("\n")}
 <div class="cta-row"><a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a><a href="/locations" class="btn btn-outline">All service areas</a></div>
 </div></div></section>
 <main id="main"><section class="section"><div class="container">
-<h2>${esc(county.name)} towns we serve</h2>${county.slug === "camden-county-nj" && county.towns.includes(CHERRY_HILL_SLUG) ? `<p style="max-width:75ch;margin-bottom:1.25rem">CleanGutters Lighting is based in Cherry Hill. See <a href="/service-areas/${CHERRY_HILL_SLUG}">Gutter guards in Cherry Hill</a> for micro-mesh installation in Kingston Estates, Barclay Farm, Woodcrest, Erlton and the rest of the township.</p>` : ""}
+<h2>${esc(county.name)} towns we serve</h2>${countyIntroParagraphs(county)}
 <div class="service-grid">
 ${towns
-  .map(
-    (t) => `<article class="service-card"><h3>${esc(t.name)}, ${esc(county.state)}</h3><a class="link" href="/service-areas/${t.slug}">Gutter guards in ${esc(t.name)} &rarr;</a></article>`
-  )
+  .map((t) => {
+    const label = countyTownLabel(county, t);
+    return `<article class="service-card"><h3>${esc(t.name)}, ${esc(county.state)}</h3><a class="link" href="/service-areas/${t.slug}">${esc(label)} &rarr;</a></article>`;
+  })
   .join("")}
 </div>
 </div></section></main>` +
