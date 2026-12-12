@@ -125,6 +125,57 @@ function addFooterLinks(html) {
   return html.replace(found[0], () => foot);
 }
 
+function sameBizGeo(lat, lng) {
+  return Math.abs(Number(lat) - BIZ_GEO.lat) < 0.00015 && Math.abs(Number(lng) - BIZ_GEO.lng) < 0.00015;
+}
+
+function sanitizeLd(node) {
+  if (!node || typeof node !== "object") return;
+  if (Array.isArray(node)) {
+    node.forEach(sanitizeLd);
+    return;
+  }
+  if (node.address && typeof node.address === "object" && !Array.isArray(node.address)) delete node.address.streetAddress;
+  if (node.geo && typeof node.geo === "object" && !Array.isArray(node.geo) && !sameBizGeo(node.geo.latitude, node.geo.longitude)) delete node.geo;
+  for (const value of Object.values(node)) sanitizeLd(value);
+}
+
+// Runs on every built HTML file. Drops residential street addresses, per-town business
+// coordinates, and links to town or location URLs this build no longer publishes.
+function sanitizePublishedHtml(html) {
+  html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi, (full, json) => {
+    try {
+      const data = JSON.parse(json);
+      const before = JSON.stringify(data);
+      sanitizeLd(data);
+      if (JSON.stringify(data) === before) return full;
+      return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+    } catch {
+      return full;
+    }
+  });
+  html = html.replace(/<span itemprop="streetAddress">[^<]*<\/span>,\s*/gi, "");
+  html = html.replace(/132 Cherry Parke,\s*/g, "");
+  html = html.replace(/<meta name="geo\.position" content="([^"]*)">\s*/gi, (full, val) => {
+    const [lat, lng] = val.split(";");
+    return sameBizGeo(lat, lng) ? full : "";
+  });
+  html = html.replace(/<meta name="ICBM" content="([^"]*)">\s*/gi, (full, val) => {
+    const [lat, lng] = val.split(",");
+    return sameBizGeo(lat, lng) ? full : "";
+  });
+  html = html.replace(/<a\b[^>]*href="(?:https:\/\/cleangutterslighting\.com)?\/?service-areas\/([a-z0-9-]+)(?:\.html)?"[^>]*>([\s\S]*?)<\/a>/gi, (full, slug, inner) => {
+    if (!DROPPED_SLUGS.has(slug)) return full;
+    if (/gutter guards in /i.test(inner) || /display:\s*(inline-)?block/i.test(full)) return "";
+    return inner;
+  });
+  html = html.replace(/<a\b([^>]*?)href="(?:https:\/\/cleangutterslighting\.com)?\/locations\/[a-z0-9-]+\/(gutter-cleaning|seamless-gutters|permanent-outdoor-lighting)(?:\.html|\/)?"([^>]*)>([\s\S]*?)<\/a>/gi, (full, pre, service, post, inner) => {
+    const dest = service === "permanent-outdoor-lighting" ? "/lighting" : `/${service}`;
+    return `<a${pre} href="${dest}"${post}>${inner}</a>`;
+  });
+  return html;
+}
+
 async function postProcessHtmlTree(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
   for (const entry of entries) {
@@ -136,6 +187,7 @@ async function postProcessHtmlTree(dir) {
     if (!entry.isFile() || !entry.name.endsWith(".html")) continue;
 
     let html = await readFile(abs, "utf8");
+    html = sanitizePublishedHtml(html);
     html = html.replaceAll("G-XXXXXXXXXX", "G-E7NG44429T");
     html = html.replaceAll('href="/gutter-guards"', 'href="/gutters"');
     html = html.replaceAll('"url":"https://cleangutterslighting.com/gutter-guards"', '"url":"https://cleangutterslighting.com/gutters"');
@@ -166,8 +218,10 @@ async function postProcessHtmlTree(dir) {
         html = html.replace(/<\/head>/i, '<meta property="og:image" content="https://cleangutterslighting.com/hero-friendly-gutter-protection.webp"><meta property="og:image:alt" content="Owner-installed micro-mesh gutter protection on a local home"><meta name="twitter:card" content="summary_large_image"></head>');
       }
     } else if (rel === "service-areas.html") {
-      const title = "Gutter Guard Service Areas | 190+ NJ, PA & DE Towns";
-      const description = "Micro-mesh gutter guards installed by the owner in 190+ towns across NJ, PA and DE, from Cherry Hill to Morristown and Lancaster. Free estimate: 856-874-6640.";
+      const title = `Gutter Guard Service Areas | ${KEPT_TOWNS.length} NJ, PA & DE Towns`;
+      const description = `Micro-mesh gutter guards installed by the owner in ${KEPT_TOWNS.length} towns within 50 miles of Cherry Hill. South Jersey, Philadelphia and Delaware. Call 856-874-6640.`;
+      if (title.length > 60) throw new Error(`Service areas title is ${title.length} characters`);
+      if (description.length > 160) throw new Error(`Service areas description is ${description.length} characters`);
       html = html.replace(/<title>[^<]*<\/title>/i, `<title>${title}</title>`);
       html = html.replace(/<meta name="description" content="[^"]*">/i, `<meta name="description" content="${description}">`);
     }
@@ -277,7 +331,10 @@ function localBusinessSchema(city, canonical) {
       postalCode: BIZ_ADDR.postal,
       addressCountry: BIZ_ADDR.country,
     },
-    geo: { "@type": "GeoCoordinates", latitude: city ? city.lat : BIZ_GEO.lat, longitude: city ? city.lng : BIZ_GEO.lng },
+    // Service-area business with a hidden address. The town belongs in areaServed.
+    // Cherry Hill coordinates stay only on pages that are not a specific town, so
+    // a town page never publishes that town's latitude and longitude as the business.
+    ...(!city ? { geo: { "@type": "GeoCoordinates", latitude: BIZ_GEO.lat, longitude: BIZ_GEO.lng } } : {}),
     openingHoursSpecification,
     areaServed,
     sameAs: SOCIAL_PROFILES,
@@ -318,7 +375,7 @@ function serviceSchema(service, city, canonical) {
     ? services.map((s) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name: s.shortName },
-        url: s.slug === "gutter-guards" ? `${SITE}/service-areas/${city.slug}` : `${SITE}/locations/${city.slug}/${s.slug}`,
+        url: s.slug === "gutter-guards" ? `${SITE}/service-areas/${city.slug}` : `${SITE}/${s.slug === "permanent-outdoor-lighting" ? "lighting" : s.slug}`,
       }))
     : services.map((s) => ({
         "@type": "Offer",
@@ -826,6 +883,33 @@ function driveMiles(a, b) {
   if (pair === "DE-NJ") return milesBetween(a, DE_MEMORIAL_BRIDGE) + milesBetween(DE_MEMORIAL_BRIDGE, b);
   return milesBetween(a, b);
 }
+
+// Distance rule: great-circle miles from Cherry Hill, NJ 08002.
+// Origin is BIZ_GEO (39.9346, -75.0307), the Cherry Hill point already used on this site.
+// Formula is milesBetween (haversine, earth radius 3958.8 statute miles).
+// A town page is kept when that distance is 50.0 miles or less, and dropped when it is greater.
+const MAX_SERVICE_MILES = 50;
+const KEPT_TOWNS = ALL_TOWNS.filter((t) => typeof t.lat === "number" && typeof t.lng === "number" && milesBetween(BIZ_GEO, t) <= MAX_SERVICE_MILES);
+const DROPPED_TOWNS = ALL_TOWNS.filter((t) => !KEPT_TOWNS.includes(t));
+const KEPT_SLUGS = new Set(KEPT_TOWNS.map((t) => t.slug));
+const DROPPED_SLUGS = new Set(DROPPED_TOWNS.map((t) => t.slug));
+function nearestKeptTown(city) {
+  let best = null;
+  let bestD = Infinity;
+  for (const t of KEPT_TOWNS) {
+    const d = milesBetween(city, t);
+    if (d < bestD - 1e-9 || (Math.abs(d - bestD) <= 1e-9 && (!best || t.slug < best.slug))) {
+      best = t;
+      bestD = d;
+    }
+  }
+  return best;
+}
+const LOCATION_SERVICE_DEST = {
+  "gutter-cleaning": "/gutter-cleaning",
+  "seamless-gutters": "/seamless-gutters",
+  "permanent-outdoor-lighting": "/lighting",
+};
 // Core-town detail fields often restate the intro paragraphs. Drop sentences that mostly repeat one already on the page.
 function dedupeAgainst(extra, base) {
   const words = (t) => new Set(String(t).toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 3));
@@ -846,7 +930,7 @@ function dedupeAgainst(extra, base) {
 }
 
 function nearestTowns(city, n = 6) {
-  return ALL_TOWNS.filter((t) => t.slug !== city.slug && t.lat && t.lng)
+  return KEPT_TOWNS.filter((t) => t.slug !== city.slug && t.lat && t.lng)
     .map((t) => ({ t, d: driveMiles(city, t) }))
     .sort((a, b) => a.d - b.d)
     .slice(0, n)
@@ -1494,7 +1578,7 @@ function townGuardPage(city) {
   const eyebrow = detail ? copy.eyebrow : `${city.county || city.stateFull} · professionally installed micro-mesh`;
 
   return (
-    head({ title, description: metaDescription, canonical, ogImage: `${SITE}/${city.hero}`, jsonLdBlocks, geo: city }) +
+    head({ title, description: metaDescription, canonical, ogImage: `${SITE}/${city.hero}`, jsonLdBlocks }) +
     header() +
     breadcrumbs(crumbs.map((c) => ({ name: c.name, href: c.href }))) +
     `<section class="hero hero-guard"><div class="container"><div>
@@ -1511,7 +1595,7 @@ function townGuardPage(city) {
 <section class="section"><div class="container">
 <h2>Gutter guard installation for ${esc(city.name)} homes</h2>
 ${[...paragraphs, ...coreExtra].map((p) => `<p style="max-width:75ch;margin-bottom:0.9rem">${esc(p)}</p>`).join("\n")}
-<p style="max-width:75ch;margin-bottom:0.9rem">${esc(townFactsLine(city))}${city.lead && city.paragraphs || city.slug === MOUNT_LAUREL_SLUG ? "" : ` ${esc(scheduleLine(city, miles))}`}</p>${CORE_CTR_META[city.slug] ? `<p style="max-width:75ch;margin-bottom:0.9rem">Comparing options for your ${esc(city.name)} home? Our <a href="/gutters">gutter guard installation</a> page covers the micro-mesh we install, typical pricing, financing and warranties, and Alex gives every ${esc(city.name)} homeowner a free written estimate.</p>` : ""}
+<p style="max-width:75ch;margin-bottom:0.9rem">${esc(townFactsLine(city))}${city.lead && city.paragraphs || city.slug === MOUNT_LAUREL_SLUG ? "" : ` ${esc(scheduleLine(city, miles))}`}</p><p style="max-width:75ch;margin-bottom:0.9rem">Comparing options for your ${esc(city.name)} home? Our <a href="/gutters">gutter guard installation</a> page covers guard types, typical pricing, Acorn financing and warranties. Alex gives every ${esc(city.name)} homeowner a free written estimate.</p>
 ${glanceSection(city, miles)}
 </div></section>
 ${zoneSection(city)}
@@ -1541,9 +1625,8 @@ ${steps.map((step) => `<li>${esc(cleanCopy(step))}</li>`).join("")}
 ${services
   .map((s) => {
     const isGuards = s.slug === "gutter-guards";
-    const hasLocal = cities.some((c) => c.slug === city.slug) && !isGuards;
-    const href = isGuards ? "/gutters" : hasLocal ? `/locations/${city.slug}/${s.slug}` : s.slug === "permanent-outdoor-lighting" ? "/lighting" : `/${s.slug}`;
-    const label = isGuards ? "Gutter guard installation" : hasLocal ? `${s.shortName} in ${city.name}` : s.shortName;
+    const href = isGuards ? "/gutters" : s.slug === "permanent-outdoor-lighting" ? "/lighting" : `/${s.slug}`;
+    const label = isGuards ? "Gutter guard installation" : s.shortName;
     const blurb = detail && copy.serviceBlurbs?.[s.slug] ? cleanCopy(copy.serviceBlurbs[s.slug]) : pick(SERVICE_BLURBS[s.slug] || [s.tagline], city.slug, "sb" + s.slug);
     return `<article class="service-card"><h3>${esc(s.shortName)}</h3><p>${esc(blurb)}</p><a class="link" href="${href}">${esc(label)} &rarr;</a></article>`;
   })
@@ -1622,7 +1705,7 @@ function countyHub(county) {
     { name: "Service Areas", href: "/locations", item: `${SITE}/locations` },
     { name: label, href: canonical, item: canonical },
   ];
-  const towns = county.towns.map((slug) => {
+  const towns = county.towns.filter((slug) => KEPT_SLUGS.has(slug)).map((slug) => {
     const city = cities.find((c) => c.slug === slug);
     const name = city ? city.name : placeFromServiceAreaSlug(slug).replace(/, [A-Z]{2}$/, "");
     return { slug, name, city };
@@ -1663,7 +1746,7 @@ function locationGroups() {
   const listed = [];
   const seen = new Set();
   for (const city of [...cities, ...extraTowns.filter((c) => c.localFactsOnly), ...moreTowns]) {
-    if (seen.has(city.slug)) continue;
+    if (!KEPT_SLUGS.has(city.slug) || seen.has(city.slug)) continue;
     seen.add(city.slug);
     listed.push(city);
   }
@@ -1700,7 +1783,7 @@ ${group
 function locationsIndex() {
   const canonical = `${SITE}/locations`;
   const title = `Service Areas | ${BIZ_NAME}`;
-  const description = `Gutter guards, seamless gutters, cleaning, and permanent LED lighting across ${cities.length}+ priority cities in South Jersey, Eastern PA, and Delaware.`;
+  const description = `Gutter guards, seamless gutters, cleaning, and permanent LED lighting in ${KEPT_TOWNS.length} towns within 50 miles of Cherry Hill. Free estimate: ${PHONE}.`;
   const crumbs = [
     { name: "Home", href: "/", item: `${SITE}/` },
     { name: "Locations", href: canonical, item: canonical },
@@ -1716,8 +1799,8 @@ function locationsIndex() {
     `<section class="hero"><div class="container"><div>
 <p class="eyebrow">Priority service areas</p>
 <h1>Cities we serve across NJ, PA &amp; DE</h1>
-<p class="lead">Dedicated crews cover ${cities.length} priority cities and 60+ surrounding towns. Pick your city for local pricing, reviews, and a free written estimate.</p>
-<div class="cta-row"><a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a><a href="/service-areas" class="btn btn-outline">All 60+ towns</a></div>
+<p class="lead">These ${KEPT_TOWNS.length} town pages cover South Jersey, the Philadelphia area and Delaware within 50 miles of our Cherry Hill base. Each one links to <a href="/gutters">gutter guard installation</a> for guard types, cost and financing.</p>
+<div class="cta-row"><a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a><a href="/service-areas" class="btn btn-outline">All ${KEPT_TOWNS.length} towns</a></div>
 </div><div>${quoteForm({ city: null, service: null, heading: "Not sure which city?", sub: "Tell us your address and we'll route the closest crew." })}</div></div></section>
 <main id="main"><section class="section"><div class="container">
 <h2>Choose your city</h2>
@@ -2187,7 +2270,7 @@ const TABLE = (head, rows) =>
     .map((r) => `<tr>${r.map((c) => `<td style="padding:0.6rem;border-bottom:1px solid #e5e7eb;vertical-align:top">${c}</td>`).join("")}</tr>`)
     .join("")}</tbody></table></div>`;
 
-const TOWN_LINKS = `<p style="max-width:75ch">Local pages: <a href="/service-areas/cherry-hill-nj">Cherry Hill</a>, <a href="/service-areas/mount-laurel-nj">Mount Laurel</a>, <a href="/service-areas/princeton-nj">Princeton</a>, <a href="/service-areas/morristown-nj">Morristown</a>, <a href="/service-areas/philadelphia-pa">Philadelphia</a>, <a href="/service-areas/doylestown-pa">Doylestown</a>, <a href="/service-areas/wilmington-de">Wilmington</a> and <a href="/service-areas">every other town we serve</a>.</p>`;
+const TOWN_LINKS = `<p style="max-width:75ch">Local pages: <a href="/service-areas/cherry-hill-nj">Cherry Hill</a>, <a href="/service-areas/mount-laurel-nj">Mount Laurel</a>, <a href="/service-areas/princeton-nj">Princeton</a>, <a href="/service-areas/philadelphia-pa">Philadelphia</a>, <a href="/service-areas/doylestown-pa">Doylestown</a>, <a href="/service-areas/wilmington-de">Wilmington</a> and <a href="/service-areas">every other town we serve</a>.</p>`;
 
 function costGuidePage() {
   const faqs = [
@@ -2379,9 +2462,8 @@ function pineNeedlesPage() {
       "Where pine needles are the main problem",
       UL([
         "<strong>South Jersey Pinelands:</strong> pitch pine and scrub oak around <a href=\"/service-areas/medford-nj\">Medford</a>, <a href=\"/service-areas/marlton-nj\">Marlton</a>, <a href=\"/service-areas/hammonton-nj\">Hammonton</a>, <a href=\"/service-areas/jackson-nj\">Jackson</a> and <a href=\"/service-areas/toms-river-nj\">Toms River</a>.",
-        "<strong>Jersey Shore:</strong> yard pines and wind-blown needles in <a href=\"/service-areas/brick-nj\">Brick</a>, <a href=\"/service-areas/point-pleasant-beach-nj\">Point Pleasant Beach</a> and <a href=\"/service-areas/eatontown-nj\">Eatontown</a>.",
-        "<strong>North Jersey hills:</strong> white pines and hemlocks in <a href=\"/service-areas/randolph-nj\">Randolph</a>, <a href=\"/service-areas/mount-olive-nj\">Mount Olive</a>, <a href=\"/service-areas/sparta-nj\">Sparta</a> and <a href=\"/service-areas/mahwah-nj\">Mahwah</a>.",
-        "<strong>Delaware:</strong> loblolly pines in <a href=\"/service-areas/dover-de\">Dover</a> and <a href=\"/service-areas/middletown-de\">Middletown</a>.",
+        "<strong>Jersey Shore and the bay towns we publish:</strong> yard pines and wind-blown needles in <a href=\"/service-areas/brick-nj\">Brick</a>, <a href=\"/service-areas/howell-nj\">Howell</a> and <a href=\"/service-areas/toms-river-nj\">Toms River</a>.",
+        "<strong>Delaware:</strong> loblolly pines in <a href=\"/service-areas/middletown-de\">Middletown</a> and <a href=\"/service-areas/newark-de\">Newark</a>.",
       ])
     ) +
     SEC(
@@ -2490,6 +2572,78 @@ const TOPIC_PAGES = [
   ["gutter-cleaning-vs-guards-cost", guardsVsCleaningPage],
 ];
 
+async function assertBuiltSite(builtLocs) {
+  const missing = [];
+  for (const loc of builtLocs) {
+    const path = loc.slice(SITE.length) || "/";
+    const rel = path === "/" ? "index.html" : `${path.replace(/^\//, "")}.html`;
+    if (!existsSync(join(OUT, rel))) missing.push(`${loc} -> ${rel}`);
+  }
+  if (missing.length) throw new Error(`Sitemap URL is not a file in dist/: ${missing.slice(0, 8).join("; ")}`);
+  for (const slug of DROPPED_SLUGS) {
+    if (builtLocs.has(`${SITE}/service-areas/${slug}`)) throw new Error(`Removed town still in sitemap: ${slug}`);
+    if (existsSync(join(OUT, "service-areas", `${slug}.html`))) throw new Error(`Removed town file still in dist/: ${slug}`);
+  }
+  for (const city of cities) {
+    for (const service of services) {
+      if (service.slug === "gutter-guards") continue;
+      const loc = `${SITE}/locations/${city.slug}/${service.slug}`;
+      if (builtLocs.has(loc)) throw new Error(`Thin location page still in sitemap: ${loc}`);
+      if (existsSync(join(OUT, "locations", city.slug, `${service.slug}.html`))) throw new Error(`Thin location file still in dist/: ${loc}`);
+    }
+  }
+  const geos = new Set();
+  for (const abs of await listHtml(OUT)) {
+    const rel = relative(OUT, abs).replaceAll("\\", "/");
+    const html = await readFile(abs, "utf8");
+    if (/132 Cherry Parke|Cherry Parke|streetAddress|LeafBlocker/i.test(html)) throw new Error(`Street address or forbidden brand in ${rel}`);
+    if (/\binsured\b|\blicensed\b/i.test(html)) throw new Error(`Forbidden wording in ${rel}`);
+    for (const match of html.matchAll(/href="(?:https:\/\/cleangutterslighting\.com)?\/?service-areas\/([a-z0-9-]+)"/gi)) {
+      if (DROPPED_SLUGS.has(match[1])) throw new Error(`Link to removed town /service-areas/${match[1]} in ${rel}`);
+    }
+    if (/href="(?:https:\/\/cleangutterslighting\.com)?\/locations\/[a-z0-9-]+\/(?:gutter-cleaning|seamless-gutters|permanent-outdoor-lighting)/i.test(html)) {
+      throw new Error(`Link to a removed location service page in ${rel}`);
+    }
+    for (const block of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
+      const data = JSON.parse(block[1]);
+      const walk = (node) => {
+        if (!node || typeof node !== "object") return;
+        if (Array.isArray(node)) {
+          node.forEach(walk);
+          return;
+        }
+        if (node.streetAddress) throw new Error(`streetAddress in JSON-LD of ${rel}`);
+        if (node["@type"] === "GeoCoordinates" && node.latitude != null) {
+          if (!sameBizGeo(node.latitude, node.longitude)) throw new Error(`Per-town geo ${node.latitude},${node.longitude} in ${rel}`);
+          geos.add(`${node.latitude},${node.longitude}`);
+        }
+        for (const value of Object.values(node)) walk(value);
+      };
+      walk(data);
+    }
+  }
+  const gutters = await readFile(join(OUT, "gutters.html"), "utf8");
+  const title = (gutters.match(/<title>([^<]*)<\/title>/i) || [])[1] || "";
+  const description = (gutters.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || "";
+  if (/leafblaster/i.test(title) || /leafblaster/i.test(description)) throw new Error(`Gutters title or meta still names LeafBlaster: ${title}`);
+  if (!/gutter guard installation/i.test(title)) throw new Error(`Gutters title does not target installation: ${title}`);
+  const faq = [...gutters.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)]
+    .map((match) => JSON.parse(match[1]))
+    .find((block) => block["@type"] === "FAQPage");
+  if (!faq) throw new Error("Gutters page has no FAQPage schema");
+  const visible = gutters.replace(/<script[\s\S]*?<\/script>/gi, " ");
+  for (const q of faq.mainEntity) {
+    if (!visible.includes(q.name) || !visible.includes(q.acceptedAnswer.text)) {
+      throw new Error(`FAQ schema does not match visible text: ${q.name}`);
+    }
+  }
+  if (!/Acorn Finance/.test(gutters) || !/types of gutter guards/i.test(gutters)) {
+    throw new Error("Gutters page is missing financing or guard types");
+  }
+  if (!gutters.includes('href="/blog/leafblaster-pro-product-review"')) throw new Error("Gutters page does not link to the LeafBlaster Pro review");
+  console.log(`Checks passed. Kept ${KEPT_TOWNS.length} towns within ${MAX_SERVICE_MILES} miles, removed ${DROPPED_TOWNS.length} towns, sitemap ${builtLocs.size} URLs, business geo values ${geos.size}.`);
+}
+
 async function run() {
   let previousLastmod = new Map();
   const prevSitemap = join(OUT, "sitemap.xml");
@@ -2538,17 +2692,30 @@ async function run() {
     count++;
     htmlRedirects.push(`/locations/${city.slug}/gutter-guards /service-areas/${city.slug} 301!`);
     htmlRedirects.push(`/locations/${city.slug}/gutter-guards.html /service-areas/${city.slug} 301!`);
-    await rm(resolve(OUT, "locations", city.slug, "gutter-guards.html"), { force: true });
-    await rm(resolve(OUT, "locations", city.slug, "gutter-guards"), { recursive: true, force: true });
+    // /locations/{town}/{service} is the same template with the city name swapped.
+    // Merge each one into the matching service page. The town hub already 301s to /service-areas/{town}.
     for (const service of services) {
       if (service.slug === "gutter-guards") continue;
-      htmlRedirects.push(await writePage(`locations/${city.slug}/${service.slug}`, serviceCityPage(city, service)));
-      count++;
+      const dest = LOCATION_SERVICE_DEST[service.slug];
+      htmlRedirects.push(`/locations/${city.slug}/${service.slug} ${dest} 301!`);
+      htmlRedirects.push(`/locations/${city.slug}/${service.slug}.html ${dest} 301!`);
+      htmlRedirects.push(`/locations/${city.slug}/${service.slug}/ ${dest} 301!`);
     }
+    await rm(resolve(OUT, "locations", city.slug), { recursive: true, force: true });
+    await rm(resolve(ROOT, "locations", city.slug), { recursive: true, force: true });
   }
   for (const city of [...extraTowns, ...newTowns, ...moreTowns]) {
+    if (!KEPT_SLUGS.has(city.slug)) continue;
     await write(`service-areas/${city.slug}.html`, serviceAreaTownHub(city));
     count++;
+  }
+  for (const city of DROPPED_TOWNS) {
+    const nearest = nearestKeptTown(city);
+    const dest = nearest ? `/service-areas/${nearest.slug}` : "/gutters";
+    htmlRedirects.push(`/service-areas/${city.slug} ${dest} 301!`);
+    htmlRedirects.push(`/service-areas/${city.slug}.html ${dest} 301!`);
+    await rm(resolve(OUT, `service-areas/${city.slug}.html`), { force: true });
+    await rm(resolve(ROOT, `service-areas/${city.slug}.html`), { force: true });
   }
   for (const [path, build] of TOPIC_PAGES) {
     htmlRedirects.push(await writePage(path, build()));
@@ -2556,26 +2723,41 @@ async function run() {
   }
   const redirectsFile = join(OUT, "_redirects");
   const redirects = (await readFile(redirectsFile, "utf8")).replace(/\s*$/, "\n");
-  await writeFile(redirectsFile, redirects + htmlRedirects.join("\n") + "\n", "utf8");
+  const have = new Set(redirects.split("\n").map((line) => line.trim()).filter(Boolean));
+  const extraRedirects = htmlRedirects.filter((line) => !have.has(line.trim()));
+  const redirectBody = redirects + extraRedirects.join("\n") + (extraRedirects.length ? "\n" : "");
+  await writeFile(redirectsFile, redirectBody, "utf8");
+  // Root _redirects is the file Netlify reads if the repo root is published. Keep it identical.
+  await writeFile(join(ROOT, "_redirects"), redirectBody, "utf8");
   await write("robots.txt", robotsTxt());
   await postProcessHtmlTree(OUT);
+  await mkdir(join(ROOT, "locations"), { recursive: true });
+  await writeFile(join(ROOT, "locations", "index.html"), await readFile(join(OUT, "locations.html"), "utf8"));
   for (const rel of ["best-gutter-guards-pine-needles-nj.html", "gutter-cleaning-vs-guards-cost.html"]) {
     await writeFile(join(ROOT, rel), await readFile(join(OUT, rel), "utf8"));
   }
   for (const city of [...extraTowns, ...newTowns, ...moreTowns]) {
+    if (!KEPT_SLUGS.has(city.slug)) continue;
     const rel = `service-areas/${city.slug}.html`;
     await writeFile(join(ROOT, rel), await readFile(join(OUT, rel), "utf8"));
   }
+  const removedLocs = new Set([
+    ...DROPPED_TOWNS.map((city) => `${SITE}/service-areas/${city.slug}`),
+    ...cities.flatMap((city) =>
+      services.filter((service) => service.slug !== "gutter-guards").map((service) => `${SITE}/locations/${city.slug}/${service.slug}`)
+    ),
+  ]);
   const sitemap = await sitemapXml(previousLastmod, touchedLocs);
   const builtLocs = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
   if (previousLastmod.size) {
     for (const loc of previousLastmod.keys()) {
-      if (!builtLocs.has(loc)) throw new Error(`Sitemap dropped ${loc}`);
+      if (!builtLocs.has(loc) && !removedLocs.has(loc)) throw new Error(`Sitemap dropped ${loc}`);
     }
     for (const loc of builtLocs) {
       if (!previousLastmod.has(loc) && !NEW_SITEMAP_LOCS.has(loc)) throw new Error(`Sitemap added ${loc}`);
     }
   }
+  await assertBuiltSite(builtLocs);
   await write("sitemap.xml", sitemap);
   // Keep the root copy in sync so the repo never carries a stale sitemap next to dist/.
   await writeFile(join(ROOT, "sitemap.xml"), sitemap, "utf8");
