@@ -136,7 +136,8 @@ function sanitizeLd(node) {
     return;
   }
   if (node.address && typeof node.address === "object" && !Array.isArray(node.address)) delete node.address.streetAddress;
-  if (node.geo && typeof node.geo === "object" && !Array.isArray(node.geo) && !sameBizGeo(node.geo.latitude, node.geo.longitude)) delete node.geo;
+  // Service-area business with a hidden address: no business coordinates on any page.
+  if (node.geo) delete node.geo;
   for (const value of Object.values(node)) sanitizeLd(value);
 }
 
@@ -219,7 +220,7 @@ async function postProcessHtmlTree(dir) {
       }
     } else if (rel === "service-areas.html") {
       const title = `Gutter Guard Service Areas | ${KEPT_TOWNS.length} NJ, PA & DE Towns`;
-      const description = `Micro-mesh gutter guards installed by the owner in ${KEPT_TOWNS.length} towns within 50 miles of Cherry Hill. South Jersey, Philadelphia and Delaware. Call 856-874-6640.`;
+      const description = `Micro-mesh gutter guards in ${KEPT_TOWNS.length} towns within 50 miles of Cherry Hill. South Jersey, Philadelphia, Southeastern PA and Delaware. Call 856-874-6640.`;
       if (title.length > 60) throw new Error(`Service areas title is ${title.length} characters`);
       if (description.length > 160) throw new Error(`Service areas description is ${description.length} characters`);
       html = html.replace(/<title>[^<]*<\/title>/i, `<title>${title}</title>`);
@@ -315,7 +316,7 @@ function localBusinessSchema(city, canonical) {
     "@type": "HomeAndConstructionBusiness",
     "@id": SITE + "/#business",
     name: BIZ_NAME,
-    description: "Professionally installed micro-mesh gutter guards, gutter cleaning, seamless gutters and permanent LED roofline lighting across New Jersey, Eastern Pennsylvania and Delaware.",
+    description: "Professionally installed micro-mesh gutter guards, gutter cleaning, seamless gutters and permanent LED roofline lighting across South Jersey, Philadelphia and Southeastern Pennsylvania, and Delaware.",
     keywords: "gutter guards, gutter guard installation, micro mesh gutter guards, gutter guards near me, gutter cleaning, seamless gutters, permanent outdoor lighting",
     url: SITE,
     telephone: PHONE_INTL,
@@ -331,10 +332,6 @@ function localBusinessSchema(city, canonical) {
       postalCode: BIZ_ADDR.postal,
       addressCountry: BIZ_ADDR.country,
     },
-    // Service-area business with a hidden address. The town belongs in areaServed.
-    // Cherry Hill coordinates stay only on pages that are not a specific town, so
-    // a town page never publishes that town's latitude and longitude as the business.
-    ...(!city ? { geo: { "@type": "GeoCoordinates", latitude: BIZ_GEO.lat, longitude: BIZ_GEO.lng } } : {}),
     openingHoursSpecification,
     areaServed,
     sameAs: SOCIAL_PROFILES,
@@ -587,7 +584,7 @@ function footer() {
 <div class="grid">
 <div>
 <h2>${esc(BIZ_NAME)}</h2>
-<p>Owner-installed micro-mesh gutter guards since 2009. Gutter cleaning, seamless gutters and permanent LED roofline lighting. Serving New Jersey, Eastern Pennsylvania and Delaware.</p>
+<p>Owner-installed micro-mesh gutter guards since 2009. Gutter cleaning, seamless gutters and permanent LED roofline lighting. Serving South Jersey, Philadelphia and Southeastern Pennsylvania, and Delaware.</p>
 <p style="margin-top:0.75rem"><a href="tel:${PHONE_TEL}" style="color:#ffd700;font-weight:800">${PHONE}</a></p>
 <p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
 </div>
@@ -1799,7 +1796,7 @@ function locationsIndex() {
     `<section class="hero"><div class="container"><div>
 <p class="eyebrow">Priority service areas</p>
 <h1>Cities we serve across NJ, PA &amp; DE</h1>
-<p class="lead">These ${KEPT_TOWNS.length} town pages cover South Jersey, the Philadelphia area and Delaware within 50 miles of our Cherry Hill base. Each one links to <a href="/gutters">gutter guard installation</a> for guard types, cost and financing.</p>
+<p class="lead">These ${KEPT_TOWNS.length} town pages cover South Jersey, Philadelphia and Southeastern Pennsylvania, and Delaware, within 50 miles of our Cherry Hill base. Each one links to <a href="/gutters">gutter guard installation</a> for guard types, cost and financing.</p>
 <div class="cta-row"><a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a><a href="/service-areas" class="btn btn-outline">All ${KEPT_TOWNS.length} towns</a></div>
 </div><div>${quoteForm({ city: null, service: null, heading: "Not sure which city?", sub: "Tell us your address and we'll route the closest crew." })}</div></div></section>
 <main id="main"><section class="section"><div class="container">
@@ -1874,7 +1871,7 @@ function blogGutterGuardsVsCleaning() {
 <p>While regular cleaning spreads costs out in recurring increments, professional micro-mesh <a href="/gutters">gutter guard installation</a> pays for itself in roughly 4 to 6 years \u2014 all while providing permanent peace of mind, a lifetime warranty, and lasting curb appeal.</p>
 
 <h2>Protect Your Home Today</h2>
-<p>Ready to retire your ladder? <strong>${esc(BIZ_NAME)}</strong> provides professional micro-mesh gutter guard installation across New Jersey, Eastern PA and Delaware.</p>
+<p>Ready to retire your ladder? <strong>${esc(BIZ_NAME)}</strong> provides professional micro-mesh gutter guard installation across South Jersey, Philadelphia and Southeastern Pennsylvania, and Delaware.</p>
 <p>Call <a href="tel:${PHONE_TEL}"><strong>${PHONE}</strong></a> or <a href="#quote" class="btn btn-primary" style="margin-left:0.5rem">Request a free estimate</a> today.</p>
 
 <div id="quote" style="margin-top:2rem">${quoteForm({ city: null, service: serviceMap["gutter-guards"], heading: "Get my free gutter guard estimate", sub: "Micro-mesh gutter guards \u2014 firm written quote." })}</div>
@@ -2247,7 +2244,7 @@ ${relatedHtml}
 <section class="section section-alt" id="quote"><div class="container split">
 <div>
 <h2>Get a free gutter guard estimate</h2>
-<p>Alex inspects and measures your gutters, explains the options and writes the price before anything is scheduled. Serving New Jersey, Eastern Pennsylvania and Delaware. Call ${PHONE}.</p>
+<p>Alex inspects and measures your gutters, explains the options and writes the price before anything is scheduled. Serving South Jersey, Philadelphia and Southeastern Pennsylvania, and Delaware. Call ${PHONE}.</p>
 <div class="cta-row" style="margin-top:1rem">
 <a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a>
 <a href="/service-areas" class="btn btn-outline" style="color:var(--brand-navy);border-color:var(--brand-navy)">Find your town</a>
@@ -2436,7 +2433,7 @@ function pineNeedlesPage() {
     { q: "Do gutter guards work with pine trees?", a: "The right type does. Screens let needles through, foam holds them, and brushes tangle them. Micro-mesh is the type that keeps needles out." },
     { q: "Will needles pile up on top of micro-mesh?", a: "On low-pitch roofs under heavy pines, some needles can rest on the mesh until wind or rain moves them. A rinse with a hose from the ground or a soft brush clears them. That is far less work than cleaning an open gutter." },
     { q: "When do pine trees drop needles?", a: "Pines shed some needles all year, with heavier drops in late summer and fall. That is why homes under pines often need gutter cleaning more than twice a year." },
-    { q: "Do you install pine-needle gutter guards outside the Pinelands?", a: "Yes. We install micro-mesh across New Jersey, Eastern Pennsylvania and Delaware, including north Jersey towns with white pines and hemlocks and Delaware towns with loblolly pines." },
+    { q: "Do you install pine-needle gutter guards outside the Pinelands?", a: "Yes. We install micro-mesh across South Jersey, Philadelphia and Southeastern Pennsylvania, and northern Delaware, including shore towns with pines and Delaware towns with loblolly pines." },
   ];
   const body =
     SEC(
@@ -2592,7 +2589,7 @@ async function assertBuiltSite(builtLocs) {
       if (existsSync(join(OUT, "locations", city.slug, `${service.slug}.html`))) throw new Error(`Thin location file still in dist/: ${loc}`);
     }
   }
-  const geos = new Set();
+  if (existsSync(join(OUT, "gutter-guards"))) throw new Error("dist/gutter-guards is shadowed by the /gutter-guards redirect and should not be built");
   for (const abs of await listHtml(OUT)) {
     const rel = relative(OUT, abs).replaceAll("\\", "/");
     const html = await readFile(abs, "utf8");
@@ -2604,6 +2601,8 @@ async function assertBuiltSite(builtLocs) {
     if (/href="(?:https:\/\/cleangutterslighting\.com)?\/locations\/[a-z0-9-]+\/(?:gutter-cleaning|seamless-gutters|permanent-outdoor-lighting)/i.test(html)) {
       throw new Error(`Link to a removed location service page in ${rel}`);
     }
+    if (/Northeastern Maryland/i.test(html)) throw new Error(`Northeastern Maryland is still claimed in ${rel}`);
+    if (/in business since 2009/i.test(html)) throw new Error(`"in business since 2009" is still in ${rel}`);
     for (const block of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
       const data = JSON.parse(block[1]);
       const walk = (node) => {
@@ -2613,10 +2612,8 @@ async function assertBuiltSite(builtLocs) {
           return;
         }
         if (node.streetAddress) throw new Error(`streetAddress in JSON-LD of ${rel}`);
-        if (node["@type"] === "GeoCoordinates" && node.latitude != null) {
-          if (!sameBizGeo(node.latitude, node.longitude)) throw new Error(`Per-town geo ${node.latitude},${node.longitude} in ${rel}`);
-          geos.add(`${node.latitude},${node.longitude}`);
-        }
+        const types = [].concat(node["@type"] || []);
+        if (types.includes("GeoCoordinates") || node.geo) throw new Error(`Business GeoCoordinates in ${rel}`);
         for (const value of Object.values(node)) walk(value);
       };
       walk(data);
@@ -2641,7 +2638,8 @@ async function assertBuiltSite(builtLocs) {
     throw new Error("Gutters page is missing financing or guard types");
   }
   if (!gutters.includes('href="/blog/leafblaster-pro-product-review"')) throw new Error("Gutters page does not link to the LeafBlaster Pro review");
-  console.log(`Checks passed. Kept ${KEPT_TOWNS.length} towns within ${MAX_SERVICE_MILES} miles, removed ${DROPPED_TOWNS.length} towns, sitemap ${builtLocs.size} URLs, business geo values ${geos.size}.`);
+  if (/Northeastern Maryland/i.test(await readFile(join(OUT, "gutters.html"), "utf8"))) throw new Error("Gutters page still claims Northeastern Maryland");
+  console.log(`Checks passed. Kept ${KEPT_TOWNS.length} towns within ${MAX_SERVICE_MILES} miles, removed ${DROPPED_TOWNS.length} towns, sitemap ${builtLocs.size} URLs, no business geo.`);
 }
 
 async function run() {
@@ -2664,6 +2662,9 @@ async function run() {
   if (existsSync(OUT)) await rm(OUT, { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
   await copyStaticAssets();
+  // /gutter-guards already 301s to /gutters. The old directory page is not served and links to removed URLs.
+  await rm(resolve(OUT, "gutter-guards"), { recursive: true, force: true });
+  await rm(resolve(ROOT, "gutter-guards"), { recursive: true, force: true });
   const blogDir = join(OUT, "content/blog");
   if (existsSync(blogDir) && keptBlogJson.size) {
     for (const name of await readdir(blogDir)) {
