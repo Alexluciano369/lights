@@ -416,7 +416,7 @@ export const njGuardPages = {
       },
       {
         q: `Is Deptford the same visit as West Deptford or Woodbury?`,
-        a: `No. West Deptford and Woodbury were set off from Deptford Township and have their own pages. Deptford Mall and Tall Pines State Preserve are the landmarks on this page. The gutter is the one he climbed.`,
+        a: `No. West Deptford and Woodbury were set off from Deptford Township and have their own pages. Deptford Mall and Tall Pines State Preserve are the landmarks on this page.`,
       },
       {
         q: `Can you clean or repair gutters in Deptford before a guard goes on?`,
