@@ -108,6 +108,46 @@ function addServiceAreasNavLink(html) {
   return html.slice(0, target.index) + block + html.slice(target.index + target[0].length);
 }
 
+function addNjHicToFooter(html) {
+  const found = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i);
+  if (found && found[0].includes(NJ_HIC_REG)) return html;
+  if (!found) {
+    if (html.includes(NJ_HIC_REG)) return html;
+    return html.replace(
+      /<\/body>/i,
+      `<footer class="footer"><p class="footer-hic" style="margin:0;padding:1rem;text-align:center;font-size:.85rem">${NJ_HIC_FOOTER_TEXT} · Cherry Hill, NJ · <a href="tel:${PHONE_TEL}">${PHONE}</a></p></footer></body>`
+    );
+  }
+  let foot = found[0];
+  const legalSpan = "<span>Cherry Hill, NJ 08002</span>";
+  if (foot.includes(legalSpan) && !foot.includes(`<span>${NJ_HIC_FOOTER_TEXT}</span>`)) {
+    foot = foot.replace(legalSpan, `${legalSpan}<span>${NJ_HIC_FOOTER_TEXT}</span>`);
+  } else if (/856-874-6640<\/a>/.test(foot)) {
+    foot = foot.replace(/(856-874-6640<\/a>)/, `$1 · ${NJ_HIC_FOOTER_TEXT}`);
+  } else {
+    foot = foot.replace(/<\/footer>$/i, `<p class="footer-hic" style="margin-top:.6rem;text-align:center;font-size:.85rem">${NJ_HIC_FOOTER_TEXT} · Cherry Hill, NJ · <a href="tel:${PHONE_TEL}">${PHONE}</a></p></footer>`);
+  }
+  return html.replace(found[0], () => foot);
+}
+
+function addNjHicBadge(html, rel) {
+  if (html.includes(NJ_HIC_BADGE)) return html;
+  const citySlug = (rel.match(/^service-areas\/([^/]+)\.html$/) || [])[1];
+  const wants = rel === "index.html" || rel === "gutters.html" || cities.some((c) => c.slug === citySlug);
+  if (!wants) return html;
+  if (rel === "index.html" || rel === "gutters.html") {
+    if (!/<div class="hero-badge">/.test(html)) return html;
+    return html.replace(
+      /(<div class="hero-badge">[\s\S]*?<\/div>)/,
+      `$1<p class="hic-trust" style="margin:.35rem 0 1rem;font-weight:700;color:#fff">${NJ_HIC_BADGE}</p>`
+    );
+  }
+  return html.replace(
+    /(<p class="hero-rating">Free on-site estimate &middot; owner-installed since \d{4}<\/p>)/,
+    `$1<p class="hero-rating">${NJ_HIC_BADGE}</p>`
+  );
+}
+
 function addFooterLinks(html) {
   const found = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i);
   if (!found || found[0].includes("footer-towns")) return html;
@@ -139,6 +179,10 @@ function sanitizeLd(node) {
   // Service-area business with a hidden address: no business coordinates, and 2009 is not the LLC founding year.
   if (node.geo) delete node.geo;
   if ("foundingDate" in node) delete node.foundingDate;
+  const types = [].concat(node["@type"] || []);
+  const isBusiness = types.some((type) => type === "LocalBusiness" || type === "HomeAndConstructionBusiness");
+  const isCanonicalBusiness = node["@id"] === `${SITE}/#business`;
+  if ((isCanonicalBusiness || (isBusiness && node.address)) && !node.hasCredential) node.hasCredential = NJ_HIC_CREDENTIAL;
   for (const value of Object.values(node)) sanitizeLd(value);
 }
 
@@ -200,6 +244,8 @@ async function postProcessHtmlTree(dir) {
       html = addServiceAreasNavLink(html);
       html = addFooterLinks(html);
     }
+    html = addNjHicBadge(html, rel);
+    html = addNjHicToFooter(html);
 
     if (cityMatch && countyForTown.has(cityMatch[1]) && !html.includes("/service-areas/county/")) {
       const county = countyForTown.get(cityMatch[1]);
@@ -243,6 +289,16 @@ const FOUNDING_DATE = "2009";
 const BIZ_NAME = "CleanGutters Lighting";
 const BIZ_ADDR = { city: "Cherry Hill", region: "NJ", postal: "08002", country: "US" };
 const BIZ_GEO = { lat: 39.9346, lng: -75.0307 };
+const NJ_HIC_REG = "13VH14394100";
+const NJ_HIC_FOOTER_TEXT = `NJ HIC #${NJ_HIC_REG}`;
+const NJ_HIC_BADGE = `NJ Registered Home Improvement Contractor #${NJ_HIC_REG} &middot; Fully Insured`;
+const NJ_HIC_CREDENTIAL = {
+  "@type": "EducationalOccupationalCredential",
+  credentialCategory: "license",
+  identifier: NJ_HIC_REG,
+  name: "New Jersey Home Improvement Contractor registration",
+  recognizedBy: { "@type": "GovernmentOrganization", name: "New Jersey Division of Consumer Affairs" },
+};
 const SOCIAL_PROFILES = [
   "https://www.facebook.com/profile.php?id=61583698254672",
   "https://www.instagram.com/cleangutterslighting/",
@@ -323,6 +379,7 @@ function localBusinessSchema(city, canonical) {
     telephone: PHONE_INTL,
     email: EMAIL,
     priceRange: "$",
+    hasCredential: NJ_HIC_CREDENTIAL,
     image: SITE + "/logo.png",
     logo: SITE + "/logo.png",
     address: {
@@ -617,6 +674,7 @@ ${footerTownList({ onDark: true })}
 <div class="legal">
 <span>&copy; 2009&ndash;${new Date().getFullYear()} ${esc(BIZ_NAME)}. All rights reserved.</span>
 <span>Cherry Hill, NJ 08002</span>
+<span>${NJ_HIC_FOOTER_TEXT}</span>
 </div>
 </div>
 </footer>
@@ -1512,7 +1570,7 @@ function townGuardPage(city) {
   if (CORE_CTR_META[city.slug]) {
     if (title.length < 50 || title.length > 60) throw new Error(`CTR title length ${title.length} for ${city.slug}: ${title}`);
     if (metaDescription.length < 140 || metaDescription.length > 155) throw new Error(`CTR description length ${metaDescription.length} for ${city.slug}: ${metaDescription}`);
-    if (/insured|leafblaster|\$99/i.test(`${title} ${metaDescription}`) || /13VH14394100/.test(`${title} ${metaDescription}`)) {
+    if (/leafblaster|\$99/i.test(`${title} ${metaDescription}`)) {
       throw new Error(`Forbidden wording in CTR meta for ${city.slug}`);
     }
   }
@@ -1586,6 +1644,7 @@ function townGuardPage(city) {
 <a href="#quote" class="btn btn-outline">Get Free Estimate</a>
 </div>
 <p class="hero-rating">Free on-site estimate &middot; owner-installed since ${FOUNDING_DATE}</p>
+${cities.some((c) => c.slug === city.slug) ? `<p class="hero-rating">${NJ_HIC_BADGE}</p>` : ""}
 </div></div></section>
 <main id="main">
 <section class="section"><div class="container">
@@ -2593,7 +2652,7 @@ async function assertBuiltSite(builtLocs) {
     const rel = relative(OUT, abs).replaceAll("\\", "/");
     const html = await readFile(abs, "utf8");
     if (/132 Cherry Parke|Cherry Parke|streetAddress|LeafBlocker/i.test(html)) throw new Error(`Street address or forbidden brand in ${rel}`);
-    if (/\binsured\b|\blicensed\b/i.test(html)) throw new Error(`Forbidden wording in ${rel}`);
+    if (/\blicensed\b/i.test(html)) throw new Error(`Licensed claim in ${rel}`);
     for (const match of html.matchAll(/href="(?:https:\/\/cleangutterslighting\.com)?\/?service-areas\/([a-z0-9-]+)"/gi)) {
       if (DROPPED_SLUGS.has(match[1])) throw new Error(`Link to removed town /service-areas/${match[1]} in ${rel}`);
     }
@@ -2603,7 +2662,11 @@ async function assertBuiltSite(builtLocs) {
     if (/Northeastern Maryland/i.test(html)) throw new Error(`Northeastern Maryland is still claimed in ${rel}`);
     if (/in business since 2009/i.test(html)) throw new Error(`"in business since 2009" is still in ${rel}`);
     if (/foundingDate/i.test(html)) throw new Error(`foundingDate is still in ${rel}`);
-    if (/\bHIC\b|13VH\d+/.test(html)) throw new Error(`License wording in ${rel}`);
+    const footerBlock = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i);
+    if (!footerBlock || !footerBlock[0].includes(NJ_HIC_REG)) throw new Error(`Footer missing NJ HIC number on ${rel}`);
+    const citySlug = (rel.match(/^service-areas\/([^/]+)\.html$/) || [])[1];
+    const needsBadge = rel === "index.html" || rel === "gutters.html" || cities.some((c) => c.slug === citySlug);
+    if (needsBadge && !html.includes(NJ_HIC_BADGE)) throw new Error(`Trust badge missing on ${rel}`);
     for (const block of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
       const data = JSON.parse(block[1]);
       const walk = (node) => {
