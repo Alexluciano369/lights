@@ -136,8 +136,9 @@ function sanitizeLd(node) {
     return;
   }
   if (node.address && typeof node.address === "object" && !Array.isArray(node.address)) delete node.address.streetAddress;
-  // Service-area business with a hidden address: no business coordinates on any page.
+  // Service-area business with a hidden address: no business coordinates, and 2009 is not the LLC founding year.
   if (node.geo) delete node.geo;
+  if ("foundingDate" in node) delete node.foundingDate;
   for (const value of Object.values(node)) sanitizeLd(value);
 }
 
@@ -322,7 +323,6 @@ function localBusinessSchema(city, canonical) {
     telephone: PHONE_INTL,
     email: EMAIL,
     priceRange: "$",
-    foundingDate: FOUNDING_DATE,
     image: SITE + "/logo.png",
     logo: SITE + "/logo.png",
     address: {
@@ -393,7 +393,6 @@ function serviceSchema(service, city, canonical) {
       "@type": "HomeAndConstructionBusiness",
       name: BIZ_NAME,
       telephone: PHONE_INTL,
-      foundingDate: FOUNDING_DATE,
       priceRange: "$",
     },
     areaServed,
@@ -2603,6 +2602,8 @@ async function assertBuiltSite(builtLocs) {
     }
     if (/Northeastern Maryland/i.test(html)) throw new Error(`Northeastern Maryland is still claimed in ${rel}`);
     if (/in business since 2009/i.test(html)) throw new Error(`"in business since 2009" is still in ${rel}`);
+    if (/foundingDate/i.test(html)) throw new Error(`foundingDate is still in ${rel}`);
+    if (/\bHIC\b|13VH\d+/.test(html)) throw new Error(`License wording in ${rel}`);
     for (const block of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
       const data = JSON.parse(block[1]);
       const walk = (node) => {
@@ -2612,8 +2613,15 @@ async function assertBuiltSite(builtLocs) {
           return;
         }
         if (node.streetAddress) throw new Error(`streetAddress in JSON-LD of ${rel}`);
+        if (node.foundingDate) throw new Error(`foundingDate in JSON-LD of ${rel}`);
         const types = [].concat(node["@type"] || []);
         if (types.includes("GeoCoordinates") || node.geo) throw new Error(`Business GeoCoordinates in ${rel}`);
+        const area = node.areaServed;
+        const areas = Array.isArray(area) ? area : area ? [area] : [];
+        for (const place of areas) {
+          const name = typeof place?.name === "string" ? place.name : "";
+          if (/maryland/i.test(name)) throw new Error(`Maryland is still in areaServed on ${rel}`);
+        }
         for (const value of Object.values(node)) walk(value);
       };
       walk(data);
