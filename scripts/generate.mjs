@@ -234,30 +234,7 @@ function rewriteStaffLanguage(text) {
     [/trained technicians/gi, "the owner"],
     [/our technicians are trained to walk-avoid/gi, "we stay off"],
     [/our technicians/gi, "we"],
-    [/certified crew/gi, "the owner"],
-    [/rotating crew/gi, "someone different each visit"],
     [/one crew, not two/gi, "one person, not two companies"],
-    [/one crew/gi, "one person"],
-    [/separate crews/gi, "separate companies"],
-    [/two crews/gi, "two companies"],
-    [/local crews/gi, "local companies"],
-    [/repair crew/gi, "repair visit"],
-    [/qualified crew/gi, "qualified person"],
-    [/a single technician/gi, "one person"],
-    [/a different technician/gi, "someone else"],
-    [/how a technician/gi, "how we"],
-    [/how technicians/gi, "how we"],
-    [/a technician/gi, "someone"],
-    [/the technician/gi, "the owner"],
-    [/technicians/gi, "we"],
-    [/technician/gi, "the owner"],
-    [/crew['’]s/gi, "Alex's"],
-    [/\bthe crews\b/gi, "other companies"],
-    [/\bcrews\b/gi, "other companies"],
-    [/\bthe crew\b/gi, "Alex"],
-    [/\ba crew\b/gi, "Alex"],
-    [/\beach crew\b/gi, "each visit"],
-    [/\bcrews?\b/gi, "Alex"],
     [/our team of [a-z]+/gi, "we"],
     [/the owner, employees, or a subcontractor/gi, "the owner or a subcontractor"],
     [/its own employees/gi, "its own people"],
@@ -266,8 +243,6 @@ function rewriteStaffLanguage(text) {
     [/\bemployees\b/gi, "people"],
   ];
   for (const [re, to] of pairs) s = s.replace(re, to);
-  s = s.replace(/\b(?:A|An|The) Alex\b/g, "Alex");
-  s = s.replace(/\b(?:a|an|the) Alex\b/g, "Alex");
   return s.replace(/[ \t]{2,}/g, " ");
 }
 
@@ -1115,7 +1090,7 @@ function nearestTowns(city, n = 6) {
 }
 
 // Sentences in older copy that talked about the website itself rather than the town.
-const META_SENTENCE = /County is the county\.|are the landmarks\.|is the center people name\.|\bpage\b|is not written as|is written as|written from|\bpins?\b(?! oak)|shows up in searches|is not an? [A-Z][\w'-]*( [A-Z][\w'-]*)* (house|roof|address)|not a roof|landmark, not|describe a downspout|\bsheet\b(?!s over)|measurement|copy an? [A-Z][\w-]* note|separate notes|follows the ladder|follows (the inspection|repairs)\.|community name the caller|\bplaces (both|the old|Rockville)|is the address|the address he|writes (the|that) address|writes the [A-Z][\w ]* side|estimate names the address|is in the habit|not a citywide figure|Alex measures the one he is on|He measures each side\.|He will not\.|He traces that tie-in\.|He checks miters\.|He installs (it|that guard) himself\.|Call 856-874-6640\.?$|wants to see which stoop|another person reading a note|is the name on the (?:mailbox|mail)\b|is the county on the paperwork\b|is the name people use\.?$|is the named (?:lakes?|creeks?|trails?)\b/;
+const META_SENTENCE = /County is the county\.|are the landmarks\.|is the center people name\.|\bpage\b|is not written as|is written as|written from|\bpins?\b(?! oak)|shows up in searches|is not an? [A-Z][\w'-]*( [A-Z][\w'-]*)* (house|roof|address)|not a roof|landmark, not|describe a downspout|\bsheet\b(?!s over)|copy an? [A-Z][\w-]* note|separate notes|follows the ladder|follows (the inspection|repairs)\.|community name the caller|\bplaces (both|the old|Rockville)|is the address|the address he|writes (the|that) address|writes the [A-Z][\w ]* side|estimate names the address|is in the habit|not a citywide figure|Alex measures the one he is on|He measures each side\.|He will not\.|He traces that tie-in\.|He checks miters\.|He installs (it|that guard) himself\.|Call 856-874-6640\.?$|wants to see which stoop|another person reading a note|is the name on the (?:mailbox|mail)\b|is the county on the paperwork\b|is the name people use\.?$|is the named (?:lakes?|creeks?|trails?)\b/;
 const SHORT_HE = /^(He|Alex) \w+( \w+){0,3}\.$/;
 function stripFillerSentences(text) {
   const parts = String(text || "").split(/(?<=[.!?])\s+(?=[A-Z0-9"'])/);
@@ -2795,7 +2770,11 @@ async function assertBuiltSite(builtLocs) {
     if (/Northeastern Maryland/i.test(html)) throw new Error(`Northeastern Maryland is still claimed in ${rel}`);
     if (/in business since 2009/i.test(html)) throw new Error(`"in business since 2009" is still in ${rel}`);
     if (/foundingDate/i.test(html)) throw new Error(`foundingDate is still in ${rel}`);
-    if (/\b(crews?|technicians?)\b/i.test(html) || /our team of/i.test(html)) throw new Error(`Staff wording is still in ${rel}`);
+    if (/\b(?:a|an|our|the|trained|dedicated|lighting|assigned|subcontractor|rotating|professional|gutter)\s+Alex\b/i.test(html) || /runs Alex|someone different each visit|Our Alex|better than Alex/i.test(html)) {
+      throw new Error(`Ungrammatical Alex wording in ${rel}`);
+    }
+    const contentHtml = html.replace(/<p\b[^>]*\bform-status\b[^>]*>\s*<\/p>/gi, "");
+    if (/<li\b[^>]*>\s*<\/li>/i.test(contentHtml) || /<p\b[^>]*>\s*<\/p>/i.test(contentHtml)) throw new Error(`Empty list item or paragraph in ${rel}`);
     if (/<div class="town-links">\s*<\/div>/i.test(html)) throw new Error(`Empty town-links block in ${rel}`);
     const localRefs = [];
     for (const match of html.matchAll(/\b(?:src|poster)=["']([^"']+)["']/gi)) localRefs.push(match[1]);
