@@ -672,7 +672,7 @@ ${cities.slice(0, 8).map((c) => `<li><a href="/service-areas/${c.slug}">${esc(c.
 </div>
 ${footerTownList({ onDark: true })}
 <div class="legal">
-<span>&copy; 2009&ndash;${new Date().getFullYear()} ${esc(BIZ_NAME)}. All rights reserved.</span>
+<span>&copy; 2025 ${esc(BIZ_NAME)}</span>
 <span>Cherry Hill, NJ 08002</span>
 <span>${NJ_HIC_FOOTER_TEXT}</span>
 </div>
