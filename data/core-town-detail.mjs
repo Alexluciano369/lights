@@ -703,8 +703,8 @@ export const coreTownDetail = {
         a: "Because the trough may be full, leaking, or off the fascia. It needs to be opened, the outlet cleared, and the metal judged. A cover on a failed gutter does not move the water away from the foundation.",
       },
       {
-        q: "How do Western Section inside corners change the measurement versus Littlebrook?",
-        a: "Corners add footage and they add miters that leak on their own. A simpler Littlebrook roof is closer to a measured rectangle. They are written as different estimates.",
+        q: "Are gutter guards worth it for a Princeton home?",
+        a: "For most homes with trees nearby, yes. Paying for cleanings twice a year or more adds up, and every cleaning is another ladder trip. If your house has little debris, regular cleaning can be the better deal, and Alex will tell you that at the estimate.",
       },
       {
         q: "What has to stay untouched on a house with original slate?",

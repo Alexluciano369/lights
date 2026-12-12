@@ -1101,10 +1101,51 @@ function stripFillerSentences(text) {
     .trim();
 }
 
+// Sentences the old broad "measurement" filter was hiding. These are filler, not the
+// install step "Free on-site assessment and roof pitch measurement".
+const JUNK_MEASUREMENT_SENTENCES = new Set([
+  "a glasgow appointment does not lend its measurements to a dutch neck house",
+  "their measurements stay on their own jobs",
+  "a willingboro roof is a separate measurement on a separate day",
+  "a wider parkside front and a tight east camden row keep separate measurements",
+  "access near the busier roads is planned with the measurements",
+  "a house by ash park and a house in the historic district are both coatesville, and they are not the same measurement",
+  "freeland and perkiomen bridge are the same modern borough and still not the same measurement when the houses differ",
+  "there is no later visit by someone else to reinterpret a measurement taken on a valley or a rear eave tucked into the pines",
+  "calling both streets one florence gutter problem is how a measurement goes wrong before anyone climbs",
+  "they are not a measurement he copies from one volunteer fire company district to the next",
+  "buckingham is not given a furlong measurement either",
+  "a havertown roof and a house on the bryn mawr side of the township are not the same measurement",
+  "they are not a measurement of the gutter",
+  "kenwood and lakeside do not share a measurement",
+  "a levels house with three inside corners and a downtown house with one short front are both on that calendar only as separate measurements",
+  "the ranch eaves are a different measurement, usually one long front run",
+  "southampton is the more open neighbor and not these measurements",
+  "a merchantville-edge house does not inherit a river-side measurement",
+  "how do western section inside corners change the measurement versus littlebrook",
+  "that is history, not a measurement",
+  "a salem visit does not pick up their measurements on the way out of town",
+  "the house still gets its own measurements",
+  "paoli is not given a chesterbrook measurement",
+  "none of those is a west chester measurement with the name changed",
+  "thorofare, colonial manor, crown point road, and the river lots are all in the township, and they are not one eave with one measurement",
+  "it is not a measurement we copy from one park section to the next",
+  "they are not a measurement alex copies from one side of the cdp to the other",
+  "a highlands house with a long eave and a smaller trolley square roof need different measurements and different access",
+  "each roof keeps its own measurement",
+  "lower makefield setbacks and a main street roof are different climbs, and 19067 does not make them one measurement",
+  "a house on the millville side of that line is not given a vineland measurement",
+  "palermo is not given a strathmere measurement",
+]);
+function isJunkMeasurementSentence(sentence) {
+  const key = String(sentence).replace(/\s+/g, " ").trim().replace(/[.!?]+$/g, "").toLowerCase();
+  return JUNK_MEASUREMENT_SENTENCES.has(key);
+}
+
 function cleanCopy(text) {
   const parts = String(text || "").split(/(?<=[.!?])\s+(?=[A-Z0-9"'])/);
   return parts
-    .filter((s) => !META_SENTENCE.test(s) && !SHORT_HE.test(s.trim()))
+    .filter((s) => !META_SENTENCE.test(s) && !SHORT_HE.test(s.trim()) && !isJunkMeasurementSentence(s))
     .join(" ")
     .replace(/\s+/g, " ")
     .trim();
