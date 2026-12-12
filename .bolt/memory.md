@@ -14,6 +14,7 @@
 - Reviews heading fixed as "What Our Customers Say"; reviewers labeled with real town only. Never fabricate jobs/photos/prices — use TODO placeholders; never ship visible placeholder text.
 - Warranty phrasing: CleanGutters' lifetime transferable warranty (in writing) is ours; 40-year limited parts warranty is Gutterglove's on LeafBlaster Pro; Oelo lighting covered by Oelo's written warranty. No "blanket lifetime" phrasing.
 - Canonical review stats (sitewide, user-mandated): 47 Google reviews, 4.98 average; JSON-LD "4.98"/"47". Never 45/36/32 or 5.0/4.97/4.9.
+- Grammar: "an" before vowel-sound town names; town names starting with consonant sounds (Hockessin, Horsham) correctly take "a".
 
 ## Visual design & UX direction
 
@@ -23,9 +24,9 @@
 
 ## Decisions, constraints & rationale
 
-- Latest work (this turn): replaced the footer town-list block ("Serving 65+/50+ Cities…" heading + NJ:/PA:/DE: paragraphs, ~130 towns) with one line "Serving South Jersey, Eastern PA and Delaware." on 16 pages (home, gutters, gutter-services, gutter-cleaning, gutter-installation, gutter-repair, downspout-services, fascia-soffit-repair, seamless-gutters, same-day-gutter-service, services, lighting, reviews, faq, privacy, terms) + their dist/ copies. Verified no footer contains "Maurice River Township" or "NJ:". Build copies pages as written; generator/data files don't re-add the list. User instructed: keep nav links, Gutter Services links, address (132 Cherry Parke, Cherry Hill, NJ 08002), phone, email, social icons, copyright; no "insured"/license number; don't touch JSON-LD or Terms body town list (Terms has none in body).
-- GitHub sync: pulled main to commit 784296a, which already contained this footer change (PR #19) plus three town-page source files not affecting live pages; project now matches GitHub exactly. Ready for user publish.
-- Prior syncs: ddaa99d strengthened /gutters (H1 "Gutter Guard Installation in South Jersey, PA & DE", 7-question FAQ) + new /blog/leafblaster-pro-product-review (old blog link 301s to it, `_redirects` updated); 2265e71 refocused Cherry Hill guard *cost* page on pricing (dedupe); 028e29e Cherry Hill guard page / comparison title fixes; 655db08 added 24 `/service-areas/` guard town pages.
+- Latest sync (this turn): pulled GitHub main to commit 929f717 verbatim — 86 files updated (removes leftover machine-written sentences on town pages, removes Deptford FAQ junk sentence, fixes "a"→"an" before vowel-sound town names). No edits, rewrites, or regeneration performed. Awaiting user publish.
+- Footer change (from earlier commit 784296a / PR #19, now live in repo): footer town-list block replaced with one line "Serving South Jersey, Eastern PA and Delaware." on 16 pages (home, gutters, gutter-services, gutter-cleaning, gutter-installation, gutter-repair, downspout-services, fascia-soffit-repair, seamless-gutters, same-day-gutter-service, services, lighting, reviews, faq, privacy, terms) + dist/ copies. Keep nav links, Gutter Services links, address (132 Cherry Parke, Cherry Hill, NJ 08002), phone, email, social icons, copyright; no "insured"/license number; don't touch JSON-LD or Terms body.
+- Prior syncs: ddaa99d strengthened /gutters (H1 "Gutter Guard Installation in South Jersey, PA & DE", 7-question FAQ) + new /blog/leafblaster-pro-product-review (old blog link 301s to it, `_redirects` updated); 2265e71 refocused Cherry Hill guard *cost* page on pricing; 028e29e Cherry Hill guard page / comparison title fixes; 655db08 added 24 `/service-areas/` guard town pages.
 - Known rebuild hazard: regenerating overwrites "Gutter Guards vs. Cleaning" blog page with an older version, losing a GitHub-only fix; must be fixed in source to be safe.
 - Home page is hand-written, not generated; edits made directly, hand fixes mirrored in generator. Generator is single source of truth for generated pages; stale static folders deleted/regenerated.
 - Review stats normalization (47/4.98) complete sitewide; star glyphs removed from rating boxes.
@@ -36,7 +37,7 @@
 ## Open questions & assumptions
 
 - "Gutter Guards vs. Cleaning" blog fix lives only in GitHub's copy; must land in generator/source or rebuilds may regress it.
-- Awaiting publish of current state (footer change + 784296a sync) and sitemap.xml re-submission in Search Console.
+- Awaiting publish of commit 929f717 state and sitemap.xml re-submission in Search Console.
 - Hero approval unconfirmed (dark navy left panel, left-aligned desktop text); mobile view unverified.
 - Pending approval: repoint 16 old `/service-areas/<town>/<service>` links to `/locations/<town>/<service>`.
 - Discrepancy: the 16 edited footers had no "Gutter Guards by Town" 12-town links row (user asked to keep it) — confirm no other footers still have the old town-list block or that row elsewhere.
