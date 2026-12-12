@@ -312,7 +312,7 @@ export const njGuardPages = {
       `Scotland Run Golf Club is in Williamstown, near U.S. Route 322. Cross Keys Airport is here, and Skydive Cross Keys operates from it. Hospitality Creek is a campground in the community. The first school stood where the Washington Hotel now stands. Those are the pins. ZIP code 08094 is the postal code. None of them is a hanger count.`,
       `Glassboro is the neighboring town named in the local history, from the years when glass works drew people to this part of Gloucester County. A Williamstown gutter is measured in Williamstown. It is not folded into a Glassboro estimate because the towns share a past. Monroe Township is the municipality the community sits in. The address still decides the sheet.`,
       `He checks pitch, outlets, and whether the metal still holds to the house. If a section needs repair before it can drain, the repair is written first. Stainless micro-mesh goes on the runs that are sound. Gutter cleaning and gutter repair are quoted when the existing gutters need that work first. The golf club, the airport, and Hospitality Creek place the call. The outlet is what he opens.`,
-      `He installs what the sheet says. On a community inside a township, two streets can share 08094 and not share a slope. He writes the street he climbed. U.S. Route 322 is the road by the golf club. It is a direction, not a footage he copies down the highway.`,
+      `He installs what the sheet says. On a community inside a township, two streets can share 08094 and not share a slope. U.S. Route 322 is the road by the golf club. It is a direction, not a footage he copies down the highway.`,
       `The estimate is free and written on site. Call 856-874-6640. Williamstown stays the Gloucester County community in Monroe Township, with Glassboro as the neighbor and its own roofs.`,
     ],
     faqs: [
@@ -360,7 +360,7 @@ export const njGuardPages = {
     paragraphs: [
       `Gloucester Township is a Camden County township, not Gloucester City and not the old Gloucester County that once stretched from the Delaware to the ocean. The postal names people use are Blackwood, Glendora, Erial, and a Clementon ZIP that reaches into the township. Blenheim, Chews Landing, Davisville, Hilltop, Lakeland, and Little Gloucester are the other localities inside the same municipal line. Alex writes the locality on the estimate. A Blackwood eave and a Glendora eave are not one footage.`,
       `Big Timber Creek flows through the township toward the Delaware River. The Gabreil Daveis Tavern House at 4th Avenue in Glendora is the pre-Revolutionary inn that later served boatmen on that creek, and it is now the township's historic centerpiece on the National Register of Historic Places. The creek and the tavern place Glendora. They do not describe the hangers in Erial or Chews Landing.`,
-      `Winslow Township was taken out of Gloucester Township in 1845, and the two still share a border, along with Lindenwold, Pine Hill, and Deptford Township over the county line. A Winslow address is not written up as Gloucester Township. He checks pitch, outlets, and whether the metal still holds, and he names the section he climbed.`,
+      `Winslow Township was taken out of Gloucester Township in 1845, and the two still share a border, along with Lindenwold, Pine Hill, and Deptford Township over the county line. A Winslow address is not written up as Gloucester Township. He checks pitch, outlets, and whether the metal still holds.`,
       `If a run has to be repaired before water can leave, that repair is the first line. Stainless micro-mesh follows on the runs that are sound. Gutter cleaning and gutter repair are quoted when the gutters need that work first. The estimate is free and written on site. Call 856-874-6640.`,
     ],
     faqs: [
@@ -416,7 +416,7 @@ export const njGuardPages = {
       },
       {
         q: `Is Deptford the same visit as West Deptford or Woodbury?`,
-        a: `No. West Deptford and Woodbury were set off from Deptford Township and have their own pages. Deptford Mall and Tall Pines State Preserve are the landmarks on this page. The gutter is the one he climbed.`,
+        a: `No. West Deptford and Woodbury were set off from Deptford Township and have their own pages. Deptford Mall and Tall Pines State Preserve are the landmarks on this page.`,
       },
       {
         q: `Can you clean or repair gutters in Deptford before a guard goes on?`,
@@ -452,7 +452,7 @@ export const njGuardPages = {
     paragraphs: [
       `Pennsville Township is in Salem County and is the westernmost town in New Jersey. It is named for William Penn. Deepwater, Fort Mott, Penn Beach, Central Park, Churchtown, Harrisonville, and Valley Park are localities inside it. ZIP code 08070 is the postal code. Fort Mott is a landmark at the river edge. It is not the gutter on a house in Central Park or Churchtown.`,
       `The Salem River flows along the township's eastern and southern boundaries. The Delaware River is the western edge. The township borders Carneys Point, Elsinboro, Mannington, and Salem. Carneys Point and Salem already have their own pages. A Deepwater downspout is not written up as a Salem city downspout, and a Fort Mott-area roof is not a Carneys Point roof.`,
-      `He finds the locality first, then the house. Hangers, pitch, and the path of the leader to daylight are the inspection. Two streets in 08070 can differ at the outlet. He writes the one he climbed.`,
+      `He finds the locality first, then the house. Hangers, pitch, and the path of the leader to daylight are the inspection. Two streets in 08070 can differ at the outlet. `,
       `Stainless micro-mesh goes on after any repair the metal needs. Gutter cleaning and gutter repair stay separate lines. The estimate is free and on site. Call 856-874-6640.`,
     ],
     faqs: [
@@ -475,7 +475,7 @@ export const njGuardPages = {
     paragraphs: [
       `Pittsgrove Township is in Salem County. It was formed in 1769 and named for William Pitt. Upper Pittsgrove Township and Elmer borough were later taken out of it. Norma, Centerton, Daretown, Brotmanville, Alliance, Greenville, Palatine, and a locality called Willow Grove are inside the township. That Willow Grove is a Pittsgrove place. It is not Willow Grove in Montgomery County, Pennsylvania. ZIP code 08318 is the postal code.`,
       `Parvin Lake and Rainbow Lake are the named lakes in the township. They place a call the way Centerton and Daretown do. A house at Parvin Lake and a house in Norma are separate climbs. He does not average the township because the lakes and the villages share a mayor.`,
-      `Pittsgrove borders Elmer and Upper Pittsgrove in Salem County, and Deerfield, Upper Deerfield, and Vineland in Cumberland County. Vineland has its own page. Upper Deerfield has its own page. He writes the Pittsgrove address only.`,
+      `Pittsgrove borders Elmer and Upper Pittsgrove in Salem County, and Deerfield, Upper Deerfield, and Vineland in Cumberland County. Vineland has its own page. Upper Deerfield has its own page. `,
       `The inspection is hangers, pitch, and outlets. Stainless micro-mesh follows on sound runs. Gutter cleaning and gutter repair are quoted when they have to come first. Call 856-874-6640 for the free written estimate.`,
     ],
     faqs: [
@@ -543,7 +543,7 @@ export const njGuardPages = {
     lead: `Millville took its name from a plan to build a mill town, and the Maurice River still runs through the city.`,
     paragraphs: [
       `Millville is a city in Cumberland County. The name comes from a proposal to create a mill town. It was incorporated as a township in 1801 from portions of Fairfield Township, and it became a city in 1866. Landis Township, later part of Vineland, was taken from Millville in 1864. ZIP code 08332 is the city's postal code. Laurel Lake is the named lake. The Maurice River is the water through the city.`,
-      `Vineland borders Millville and has its own page, including the Rowan College campus that sits partly in each city. A house on the Millville side of that line is not given a Vineland measurement. Commercial Township, Maurice River Township, and Deerfield Township are the other neighbors. He writes the city address he climbed.`,
+      `Vineland borders Millville and has its own page, including the Rowan College campus that sits partly in each city. A house on the Millville side of that line is not given a Vineland measurement. Commercial Township, Maurice River Township, and Deerfield Township are the other neighbors. `,
       `The river orients the city the way Laurel Lake orients one residential edge. Neither one is a hanger count. He checks pitch and outlets, and he traces the downspout to daylight, before any mesh is discussed.`,
       `Stainless micro-mesh goes on the runs that can carry water. Gutter cleaning and gutter repair are quoted first when the gutters need that work. Call 856-874-6640. The estimate is free and written on site.`,
     ],
@@ -635,7 +635,7 @@ export const njGuardPages = {
     lead: `This Fairfield is the Cumberland County township on Delaware Bay, with Fairton and Sea Breeze as its centers.`,
     paragraphs: [
       `Fairfield Township in Cumberland County is the one on Delaware Bay, not a Fairfield in Essex County or anywhere else. Fairton, originally the main village, and Sea Breeze are the population centers. Back Neck, Ben Davis Point, Fordville, Lanings Wharf, New England Crossroads, and Tindells Landing are the other localities. ZIP code 08320 is Fairton's postal code. Stow Creek is the named creek. The bay is the southern edge.`,
-      `Millville was formed in 1801 from portions of this township, so the city up the road is not a Fairfield address. Upper Deerfield and Bridgeton are the inland neighbors. A Sea Breeze house faces the bay. A Fairton house sits inland. He writes them as different roofs.`,
+      `Millville was formed in 1801 from portions of this township, so the city up the road is not a Fairfield address. Upper Deerfield and Bridgeton are the inland neighbors. A Sea Breeze house faces the bay. A Fairton house sits inland. `,
       `He does not guess the outlet from the bay road. The inspection is the hangers and the leader on that house. Stainless micro-mesh is discussed only for runs that can carry water.`,
       `Gutter cleaning and gutter repair are quoted first when the gutters need that work. The estimate is free, on site, and written down before anything is scheduled. Call 856-874-6640.`,
     ],
@@ -682,7 +682,7 @@ export const njGuardPages = {
     paragraphs: [
       `Pleasantville is a city in Atlantic County. It was incorporated as a borough in 1889 from portions of Egg Harbor Township, after a referendum in December 1888, and it became a city in 1914. David Ingersoll named it for its surroundings. ZIP code 08232 is the postal code. The city is its own municipality between Atlantic City and the mainland townships, not a neighborhood of either one.`,
       `A stretch of the old Atlantic City and Shore Railroad right-of-way, between Pleasantville and Somers Point, has been turned into the Somers Point Bike Path. The path is the landmark that points toward Somers Point. It is not a roof, and Somers Point is not this page. Egg Harbor Township, which the borough was taken from, is not this page either.`,
-      `He inspects the house inside the city limits. Hangers, pitch, and outlets are the notes. Two blocks in 08232 can differ at the leader. He writes the block he climbed.`,
+      `He inspects the house inside the city limits. Hangers, pitch, and outlets are the notes. Two blocks in 08232 can differ at the leader. `,
       `Stainless micro-mesh follows only on runs that can carry water. Gutter cleaning and gutter repair are quoted first when the gutters need that work. The estimate is free and on site. Call 856-874-6640.`,
     ],
     faqs: [
@@ -773,7 +773,7 @@ export const njGuardPages = {
     lead: `Ewing Township faces the Delaware at West Trenton, with The College of New Jersey and the Shabakunk Creek inland.`,
     paragraphs: [
       `Ewing Township is in Mercer County, on the Delaware River across from Lower Makefield Township in Bucks County. The older hamlets were Birmingham, now West Trenton, Greensburg, now Wilburtha, and Ewingville. Braeburn Heights is one of the later neighborhood names. The College of New Jersey occupies a campus in the township. Lake Sylva, on that campus, was made by damming the Shabakunk Creek. The West Branch Shabakunk Creek is the other named branch. ZIP codes include 08628 and 08618.`,
-      `West Trenton station is the end of SEPTA's West Trenton Line. The West Trenton Railroad Bridge crosses the Delaware here. Trenton borders the township on the city side, and Trenton has its own page. A house in Wilburtha is not a downtown Trenton house. A house in Ewingville is not a West Trenton house. He writes the neighborhood he climbed.`,
+      `West Trenton station is the end of SEPTA's West Trenton Line. The West Trenton Railroad Bridge crosses the Delaware here. Trenton borders the township on the city side, and Trenton has its own page. A house in Wilburtha is not a downtown Trenton house. A house in Ewingville is not a West Trenton house. `,
       `Trenton-Mercer Airport sits at the high ground of the township, which is a landmark for directions, not a roof. He still has to see the hangers. The river border does not tell him whether a leader reaches daylight.`,
       `Stainless micro-mesh is for the runs that can carry water, after repairs are written first. Gutter cleaning and gutter repair are separate quotes. Call 856-874-6640.`,
     ],

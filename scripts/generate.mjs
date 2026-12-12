@@ -969,9 +969,17 @@ function townDescription(city) {
   return `Micro-mesh gutter guards in ${loc}. Free estimate: ${PHONE}.`;
 }
 
+// "a"/"an" before a town name, by sound. Uwchlan is pronounced "YOOK-lan", so it keeps "a".
+const A_SOUND_EXCEPTIONS = /^(Uwchlan|Uni|Use|Eu|One)/i;
+function indefArticle(name) {
+  const n = String(name || "").trim();
+  if (A_SOUND_EXCEPTIONS.test(n)) return "a";
+  return /^[AEIOU]/i.test(n) ? "an" : "a";
+}
+
 const COST_INTROS = [
-  (T) => `There is no honest flat price without seeing the house. For an average home with about 200 to 250 feet of gutter, professionally installed micro-mesh usually lands somewhere around $2,000 to $4,000. Where a ${T} job falls in that range comes down to a few things:`,
-  (T) => `Most homeowners want a number before anyone climbs a ladder. A fair rule of thumb: an average house with 200 to 250 feet of gutter usually comes in around $2,000 to $4,000 for professionally installed micro-mesh. On a ${T} house, these are what move it up or down:`,
+  (T) => `There is no honest flat price without seeing the house. For an average home with about 200 to 250 feet of gutter, professionally installed micro-mesh usually lands somewhere around $2,000 to $4,000. Where ${indefArticle(T)} ${T} job falls in that range comes down to a few things:`,
+  (T) => `Most homeowners want a number before anyone climbs a ladder. A fair rule of thumb: an average house with 200 to 250 feet of gutter usually comes in around $2,000 to $4,000 for professionally installed micro-mesh. On ${indefArticle(T)} ${T} house, these are what move it up or down:`,
   (T) => `Price follows the house, not the zip code. As a starting point, micro-mesh on a typical home with roughly 200 to 250 feet of gutter tends to run about $2,000 to $4,000 installed. For ${T} homes, the estimate is built from these pieces:`,
 ];
 const COST_ITEMS = [
@@ -1005,7 +1013,7 @@ function costDrivers(city) {
   const intro = pick(COST_INTROS, city.slug, "ci")(T);
   const items = pick(COST_ITEMS, city.slug, "cl");
   const outro = pick(COST_OUTROS, city.slug, "co");
-  const heads = [`What a ${T} gutter guard estimate depends on`, `Gutter guard cost in ${T}`, `How ${T} gutter guard prices are figured`];
+  const heads = [`What ${indefArticle(T)} ${T} gutter guard estimate depends on`, `Gutter guard cost in ${T}`, `How ${T} gutter guard prices are figured`];
   return `<section class="section"><div class="container">
 <h2>${esc(pick(heads, city.slug, "ch"))}</h2>
 <p style="max-width:75ch;margin-bottom:0.9rem">${esc(intro)}</p>
@@ -1191,7 +1199,7 @@ function generatedFaqs(city, miles, copyFaqs) {
     {
       q: v("q0", [`How much do gutter guards cost in ${loc}?`, `What do gutter guards cost in ${loc}?`, `How much is gutter guard installation in ${T}?`]),
       a: v("a0", [
-        `For an average home with about 200 to 250 feet of gutter, professionally installed micro-mesh usually runs around $2,000 to $4,000. Footage, roof height, pitch and any repairs move the price. The exact number for a ${T} home comes from a free on-site estimate.`,
+        `For an average home with about 200 to 250 feet of gutter, professionally installed micro-mesh usually runs around $2,000 to $4,000. Footage, roof height, pitch and any repairs move the price. The exact number for ${indefArticle(T)} ${T} home comes from a free on-site estimate.`,
         `A typical house with 200 to 250 feet of gutter usually falls around $2,000 to $4,000 for micro-mesh, installed. Taller homes, steep roofs and gutters that need repair cost more. Alex measures your ${T} house and writes the price at a free estimate.`,
         `Most average-size homes land in the $2,000 to $4,000 range for professionally installed micro-mesh, based on about 200 to 250 feet of gutter. Your ${T} price depends on footage, height and gutter condition, and it is written up at a free on-site visit.`,
       ]),
@@ -1209,7 +1217,7 @@ function generatedFaqs(city, miles, copyFaqs) {
       a: `Yes. ${scheduleLine(city, miles)}${nearby.length ? ` Nearby towns on the same days include ${nearby.join(", ")}.` : ""}`,
     },
     {
-      q: v("q3", [`Are gutter guards worth it for a ${T} home?`, `Is it worth putting gutter guards on a house in ${T}?`, `Are micro-mesh gutter guards worth the money in ${T}?`]),
+      q: v("q3", [`Are gutter guards worth it for ${indefArticle(T)} ${T} home?`, `Is it worth putting gutter guards on a house in ${T}?`, `Are micro-mesh gutter guards worth the money in ${T}?`]),
       a: v("a3", [
         `If trees overhang the roof or the gutters are hard to reach, usually yes. Micro-mesh turns repeated gutter cleanings into occasional rinsing, and it keeps water moving to the downspouts during storms. If your gutters are in the open with little debris, cleaning may be the cheaper choice, and the estimate will say so.`,
         `For most homes with trees nearby, yes. Paying for cleanings twice a year or more adds up, and every cleaning is another ladder trip. If your house has little debris, regular cleaning can be the better deal, and Alex will tell you that at the estimate.`,
@@ -1521,7 +1529,7 @@ ${grid.map((photo) => `<figure class="ba-card">${jobImg(photo)}</figure>`).join(
 </div></section>
 ${costDrivers(city)}
 <section class="section section-alt"><div class="container">
-<h2>${detail ? esc(copy.stepsTitle) : `How a ${esc(city.name)} gutter guard installation goes`}</h2>
+<h2>${detail ? esc(copy.stepsTitle) : `How ${indefArticle(city.name)} ${esc(city.name)} gutter guard installation goes`}</h2>
 <ol style="margin-top:1rem;padding-left:1.25rem;display:grid;gap:0.6rem;max-width:75ch">
 ${steps.map((step) => `<li>${esc(cleanCopy(step))}</li>`).join("")}
 </ol>
