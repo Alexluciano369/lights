@@ -169,31 +169,119 @@ function sameBizGeo(lat, lng) {
   return Math.abs(Number(lat) - BIZ_GEO.lat) < 0.00015 && Math.abs(Number(lng) - BIZ_GEO.lng) < 0.00015;
 }
 
-function sanitizeLd(node) {
+function showsPublishedRating(html) {
+  const visible = html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ");
+  return /4\.98/.test(visible) && /(?:from\s+47\b|47\s+Google reviews|47\s+reviews)/i.test(visible);
+}
+
+function areaPlaceKept(place) {
+  if (!place || typeof place !== "object" || Array.isArray(place)) return true;
+  const name = typeof place.name === "string" ? place.name.trim() : "";
+  if (!name) return true;
+  if (/maryland/i.test(name)) return false;
+  if (DROPPED_TOWNS.some((town) => name === town.name || name === `${town.name}, ${town.state}`)) return false;
+  const county = name.match(/^(.+), ([A-Z]{2})$/);
+  if (county && /County$/i.test(county[1])) {
+    return KEPT_TOWNS.some((town) => town.county === county[1] && town.state === county[2]);
+  }
+  return true;
+}
+
+function sanitizeLd(node, keepRating) {
   if (!node || typeof node !== "object") return;
   if (Array.isArray(node)) {
-    node.forEach(sanitizeLd);
+    node.forEach((item) => sanitizeLd(item, keepRating));
     return;
   }
   if (node.address && typeof node.address === "object" && !Array.isArray(node.address)) delete node.address.streetAddress;
   // Service-area business with a hidden address: no business coordinates, and 2009 is not the LLC founding year.
   if (node.geo) delete node.geo;
   if ("foundingDate" in node) delete node.foundingDate;
+  if (!keepRating && node.aggregateRating) delete node.aggregateRating;
+  if (typeof node.telephone === "string" && node.telephone.replace(/\D/g, "").endsWith("8568746640")) node.telephone = "+1-856-874-6640";
+  if (Array.isArray(node.areaServed)) node.areaServed = node.areaServed.filter(areaPlaceKept);
+  else if (node.areaServed && !areaPlaceKept(node.areaServed)) delete node.areaServed;
   const types = [].concat(node["@type"] || []);
   const isBusiness = types.some((type) => type === "LocalBusiness" || type === "HomeAndConstructionBusiness");
   const isCanonicalBusiness = node["@id"] === `${SITE}/#business`;
   if ((isCanonicalBusiness || (isBusiness && node.address)) && !node.hasCredential) node.hasCredential = NJ_HIC_CREDENTIAL;
-  for (const value of Object.values(node)) sanitizeLd(value);
+  for (const value of Object.values(node)) sanitizeLd(value, keepRating);
+}
+
+// The owner installs the work. Published copy must not describe a crew, technicians, or employees.
+function rewriteStaffLanguage(text) {
+  let s = String(text);
+  const pairs = [
+    [/no mystery crew/gi, "no one else showing up"],
+    [/completed by our own crew/gi, "completed by the owner"],
+    [/See real installs by our own crew/gi, "See real installs by the owner"],
+    [/our own crew/gi, "the owner"],
+    [/by our crew/gi, "by the owner"],
+    [/Owner-installed, local crew/gi, "Owner-installed"],
+    [/local crew/gi, "the owner"],
+    [/we'll route the closest crew/gi, "we'll come to you"],
+    [/we&#39;ll route the closest crew/gi, "we&#39;ll come to you"],
+    [/closest crew/gi, "visit"],
+    [/same crew rotation/gi, "same days"],
+    [/The same crew also covers/g, "Alex also covers"],
+    [/the same crew also covers/gi, "Alex also covers"],
+    [/There is no second crew\.?/g, "Alex installs it himself."],
+    [/There is not a second crew\.?/g, "Alex installs it himself."],
+    [/no second crew/gi, "Alex installs it himself"],
+    [/a second crew/gi, "someone who had not seen the roof"],
+    [/a later crew/gi, "someone who had not measured it"],
+    [/the crew that serves them is the owner/gi, "Alex installs those houses himself"],
+    [/trained technicians/gi, "the owner"],
+    [/our technicians are trained to walk-avoid/gi, "we stay off"],
+    [/our technicians/gi, "we"],
+    [/certified crew/gi, "the owner"],
+    [/rotating crew/gi, "someone different each visit"],
+    [/one crew, not two/gi, "one person, not two companies"],
+    [/one crew/gi, "one person"],
+    [/separate crews/gi, "separate companies"],
+    [/two crews/gi, "two companies"],
+    [/local crews/gi, "local companies"],
+    [/repair crew/gi, "repair visit"],
+    [/qualified crew/gi, "qualified person"],
+    [/a single technician/gi, "one person"],
+    [/a different technician/gi, "someone else"],
+    [/how a technician/gi, "how we"],
+    [/how technicians/gi, "how we"],
+    [/a technician/gi, "someone"],
+    [/the technician/gi, "the owner"],
+    [/technicians/gi, "we"],
+    [/technician/gi, "the owner"],
+    [/crew['’]s/gi, "Alex's"],
+    [/\bthe crews\b/gi, "other companies"],
+    [/\bcrews\b/gi, "other companies"],
+    [/\bthe crew\b/gi, "Alex"],
+    [/\ba crew\b/gi, "Alex"],
+    [/\beach crew\b/gi, "each visit"],
+    [/\bcrews?\b/gi, "Alex"],
+    [/our team of [a-z]+/gi, "we"],
+    [/the owner, employees, or a subcontractor/gi, "the owner or a subcontractor"],
+    [/its own employees/gi, "its own people"],
+    [/uses employees, subcontractors, or both/gi, "uses its own people, subcontractors, or both"],
+    [/\bour employees\b/gi, "us"],
+    [/\bemployees\b/gi, "people"],
+  ];
+  for (const [re, to] of pairs) s = s.replace(re, to);
+  s = s.replace(/\b(?:A|An|The) Alex\b/g, "Alex");
+  s = s.replace(/\b(?:a|an|the) Alex\b/g, "Alex");
+  return s.replace(/[ \t]{2,}/g, " ");
 }
 
 // Runs on every built HTML file. Drops residential street addresses, per-town business
 // coordinates, and links to town or location URLs this build no longer publishes.
 function sanitizePublishedHtml(html) {
+  const keepRating = showsPublishedRating(html);
+  html = rewriteStaffLanguage(html);
+  html = html.replace(/<div>\s*<h3>(?:(?!<\/h3>)[\s\S])*<\/h3>\s*<div class="town-links">\s*<\/div>\s*<\/div>/gi, "");
   html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi, (full, json) => {
     try {
       const data = JSON.parse(json);
       const before = JSON.stringify(data);
-      sanitizeLd(data);
+      sanitizeLd(data, keepRating);
       if (JSON.stringify(data) === before) return full;
       return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
     } catch {
@@ -212,7 +300,8 @@ function sanitizePublishedHtml(html) {
   });
   html = html.replace(/<a\b[^>]*href="(?:https:\/\/cleangutterslighting\.com)?\/?service-areas\/([a-z0-9-]+)(?:\.html)?"[^>]*>([\s\S]*?)<\/a>/gi, (full, slug, inner) => {
     if (!DROPPED_SLUGS.has(slug)) return full;
-    if (/gutter guards in /i.test(inner) || /display:\s*(inline-)?block/i.test(full)) return "";
+    const label = inner.replace(/<[^>]+>/g, "").trim();
+    if (/gutter guards in /i.test(label) || /class="chip"/i.test(full) || /display:\s*(inline-)?block/i.test(full) || /^[^,]{1,40},\s*[A-Z]{2}$/.test(label)) return "";
     return inner;
   });
   html = html.replace(/<a\b([^>]*?)href="(?:https:\/\/cleangutterslighting\.com)?\/locations\/[a-z0-9-]+\/(gutter-cleaning|seamless-gutters|permanent-outdoor-lighting)(?:\.html|\/)?"([^>]*)>([\s\S]*?)<\/a>/gi, (full, pre, service, post, inner) => {
@@ -220,6 +309,40 @@ function sanitizePublishedHtml(html) {
     return `<a${pre} href="${dest}"${post}>${inner}</a>`;
   });
   return html;
+}
+
+async function stripDroppedTownsFromHealthReport() {
+  for (const file of [join(OUT, "site-health-report.json"), join(ROOT, "site-health-report.json")]) {
+    if (!existsSync(file)) continue;
+    const data = JSON.parse(await readFile(file, "utf8"));
+    const mentionsDropped = (value) => DROPPED_SLUGS.size && [...DROPPED_SLUGS].some((slug) => String(value || "").includes(`/service-areas/${slug}`));
+    let removed = 0;
+    for (const key of Object.keys(data)) {
+      if (!Array.isArray(data[key])) continue;
+      const next = data[key].filter((item) => {
+        const blob = typeof item === "string" ? item : JSON.stringify(item);
+        return !mentionsDropped(blob);
+      });
+      removed += data[key].length - next.length;
+      data[key] = next;
+    }
+    if (removed) await writeFile(file, JSON.stringify(data, null, 2) + "\n");
+  }
+}
+
+async function rewritePublishedText(dir) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    const abs = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      await rewritePublishedText(abs);
+      continue;
+    }
+    if (!entry.isFile() || !/\.(json|txt|md)$/i.test(entry.name)) continue;
+    const text = await readFile(abs, "utf8");
+    const next = rewriteStaffLanguage(text);
+    if (next !== text) await writeFile(abs, next, "utf8");
+  }
 }
 
 async function postProcessHtmlTree(dir) {
@@ -777,7 +900,7 @@ function serviceCityPage(city, service) {
     `<section class="trust-strip"><div class="container row"><span><strong>${countyForTown.has(city.slug) ? `<a href="/service-areas/county/${countyForTown.get(city.slug).slug}" style="color:inherit;text-decoration:underline">${esc(city.county)}</a>` : esc(city.county || city.stateFull)}</strong>${city.county ? ` &middot; ${esc(city.stateFull)}` : ""}</span><span><strong>Zip codes:</strong> ${city.zips.map((z) => esc(z)).join(", ")}</span><span><strong>Neighborhoods:</strong> ${city.neighborhoods.slice(0, 3).map((n) => esc(n)).join(", ")}</span>${nearbyText ? `<span><strong>Also near:</strong> ${esc(nearbyText)}</span>` : ""}</div></section>` +
     `<main id="main">
 ${ecoContext(city)}
-${nearbyText ? `<section class="section"><div class="container"><p style="max-width:75ch">The same ${esc(city.name)} crew routes through nearby <strong>${esc(nearbyText)}</strong> most weeks, so ${esc(city.county || city.stateFull)} homeowners get consistent pricing and scheduling on ${esc(service.shortName.toLowerCase())} projects.</p></div></section>` : ""}
+${nearbyText ? `<section class="section"><div class="container"><p style="max-width:75ch">Alex also works nearby in <strong>${esc(nearbyText)}</strong> most weeks, so ${esc(city.county || city.stateFull)} homeowners get the same pricing and scheduling on ${esc(service.shortName.toLowerCase())} projects.</p></div></section>` : ""}
 
 <section class="section section-alt"><div class="container">
 <p class="eyebrow">Why ${esc(city.name)} homeowners choose us</p>
@@ -992,8 +1115,17 @@ function nearestTowns(city, n = 6) {
 }
 
 // Sentences in older copy that talked about the website itself rather than the town.
-const META_SENTENCE = /County is the county\.|are the landmarks\.|is the center people name\.|\bpage\b|is not written as|is written as|written from|\bpins?\b(?! oak)|shows up in searches|is not an? [A-Z][\w'-]*( [A-Z][\w'-]*)* (house|roof|address)|not a roof|landmark, not|describe a downspout|\bsheet\b(?!s over)|measurement|copy an? [A-Z][\w-]* note|separate notes|follows the ladder|follows (the inspection|repairs)\.|community name the caller|\bplaces (both|the old|Rockville)|is the address|the address he|writes (the|that) address|writes the [A-Z][\w ]* side|estimate names the address|is in the habit|not a citywide figure|Alex measures the one he is on|He measures each side\.|He will not\.|He traces that tie-in\.|He checks miters\.|He installs (it|that guard) himself\.|Call 856-874-6640\.?$|wants to see which stoop|another person reading a note/;
+const META_SENTENCE = /County is the county\.|are the landmarks\.|is the center people name\.|\bpage\b|is not written as|is written as|written from|\bpins?\b(?! oak)|shows up in searches|is not an? [A-Z][\w'-]*( [A-Z][\w'-]*)* (house|roof|address)|not a roof|landmark, not|describe a downspout|\bsheet\b(?!s over)|measurement|copy an? [A-Z][\w-]* note|separate notes|follows the ladder|follows (the inspection|repairs)\.|community name the caller|\bplaces (both|the old|Rockville)|is the address|the address he|writes (the|that) address|writes the [A-Z][\w ]* side|estimate names the address|is in the habit|not a citywide figure|Alex measures the one he is on|He measures each side\.|He will not\.|He traces that tie-in\.|He checks miters\.|He installs (it|that guard) himself\.|Call 856-874-6640\.?$|wants to see which stoop|another person reading a note|is the name on the (?:mailbox|mail)\b|is the county on the paperwork\b|is the name people use\.?$|is the named (?:lakes?|creeks?|trails?)\b/;
 const SHORT_HE = /^(He|Alex) \w+( \w+){0,3}\.$/;
+function stripFillerSentences(text) {
+  const parts = String(text || "").split(/(?<=[.!?])\s+(?=[A-Z0-9"'])/);
+  return parts
+    .filter((s) => !/is the name on the (?:mailbox|mail)\b|is the county on the paperwork\b|is the name people use\.?$|is the named (?:lakes?|creeks?|trails?)\b/.test(s))
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function cleanCopy(text) {
   const parts = String(text || "").split(/(?<=[.!?])\s+(?=[A-Z0-9"'])/);
   return parts
@@ -1193,9 +1325,10 @@ const BRAND_NOTES = [
 ];
 
 function neighborhoodCardSection(heading, intro, cards) {
+  const introText = cleanCopy(intro);
   return `<section class="section section-alt"><div class="container">
 <h2>${esc(heading)}</h2>
-<p style="max-width:75ch;margin-bottom:0.9rem">${esc(intro)}</p>
+${introText ? `<p style="max-width:75ch;margin-bottom:0.9rem">${esc(introText)}</p>` : ""}
 <div class="service-grid" style="margin-top:1.25rem">${cards.map(([n, t]) => `<article class="service-card"><h3>${esc(n)}</h3><p>${esc(t)}</p></article>`).join("")}</div>
 </div></section>`;
 }
@@ -1247,7 +1380,7 @@ const DEEP_TOWN = {
     neighborhoods: marltonNeighborhoods,
     cards: marltonNeighborhoodCards,
     cardHeading: "Gutter guards in Marlton, by neighborhood",
-    cardIntro: "Marlton is the name on the mailbox. Evesham Township is the municipality, and the gutter at Kings Grant is not the gutter off Route 70. These are the neighborhoods we serve and what Alex checks first in each one.",
+    cardIntro: "Evesham Township is the municipality, and the gutter at Kings Grant is not the gutter off Route 70. These are the neighborhoods we serve and what Alex checks first in each one.",
     faqs: marltonFaqs,
     areaServed: marltonAreaServed,
     placeName: "Marlton, NJ",
@@ -1286,7 +1419,7 @@ function priorityExtraSection(city) {
   const safe = (t) => esc(t).replace(/&lt;a href=&quot;(\/[a-z0-9\-\/]+)&quot;&gt;([^&<]+)&lt;\/a&gt;/g, '<a href="$1">$2</a>');
   const rendered = blocks.map((b) => `<section class="section"><div class="container">
 <h2>${esc(b.h2)}</h2>
-${b.p.map((t) => `<p style="max-width:75ch;margin-bottom:0.9rem">${safe(t)}</p>`).join("\n")}
+${b.p.map((t) => stripFillerSentences(t)).filter(Boolean).map((t) => `<p style="max-width:75ch;margin-bottom:0.9rem">${safe(t)}</p>`).join("\n")}
 </div></section>`);
   // Neighborhood cards go right after the first two hand-written sections.
   if (deep) rendered.splice(Math.min(2, rendered.length), 0, hoodCards);
@@ -1401,7 +1534,7 @@ function generatedFaqs(city, miles, copyFaqs) {
 // Inbound links for the second batch of town pages (data/more-towns.mjs) and for three pages Google has not
 // indexed yet (Lakewood NJ, Newark DE, Cape May NJ). Each target is linked from its nearest existing town
 // pages, even when it falls outside their six nearest-town chips, so crawlers always find it.
-const FEATURED_SLUGS = ["lakewood-nj", "newark-de", "cape-may-nj"];
+const FEATURED_SLUGS = ["lakewood-nj", "newark-de", "cape-may-nj"].filter((slug) => KEPT_SLUGS.has(slug));
 const NEW_BATCH_SLUGS = new Set(moreTowns.map((t) => t.slug));
 const INBOUND = (() => {
   const map = new Map();
@@ -1423,7 +1556,7 @@ const INBOUND = (() => {
 const FEATURED_LEADS = [
   (a) => `Working near here? Alex also installs micro-mesh gutter guards in ${a}.`,
   (a) => `Next town over? See gutter guards in ${a}.`,
-  (a) => `The same crew also covers ${a}.`,
+  (a) => `Alex also covers ${a}.`,
 ];
 
 // Descriptive anchors on the town pages that sit next to Mount Laurel or Cherry Hill.
@@ -1511,9 +1644,9 @@ function nearbyLinksSection(city, county) {
   const near = nearestTowns(city, 6);
   const named = (city.nearbyTowns || [])
     .map((n) => TOWN_BY_NAME.get(n.toLowerCase()))
-    .filter((t) => t && t.slug !== city.slug && !near.includes(t));
+    .filter((t) => t && KEPT_SLUGS.has(t.slug) && t.slug !== city.slug && !near.includes(t));
   const base = [...near, ...named].slice(0, 8);
-  const inbound = (INBOUND.get(city.slug) || []).map((slug) => TOWN_BY_SLUG.get(slug)).filter((t) => t && !base.includes(t));
+  const inbound = (INBOUND.get(city.slug) || []).map((slug) => TOWN_BY_SLUG.get(slug)).filter((t) => t && KEPT_SLUGS.has(t.slug) && !base.includes(t));
   const links = [...base, ...inbound];
   const featured = links.filter((t) => FEATURED_SLUGS.includes(t.slug));
   const featuredLine = featured.length
@@ -1856,7 +1989,7 @@ function locationsIndex() {
 <h1>Cities we serve across NJ, PA &amp; DE</h1>
 <p class="lead">These ${KEPT_TOWNS.length} town pages cover South Jersey, Philadelphia and Southeastern Pennsylvania, and Delaware, within 50 miles of our Cherry Hill base. Each one links to <a href="/gutters">gutter guard installation</a> for guard types, cost and financing.</p>
 <div class="cta-row"><a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a><a href="/service-areas" class="btn btn-outline">All ${KEPT_TOWNS.length} towns</a></div>
-</div><div>${quoteForm({ city: null, service: null, heading: "Not sure which city?", sub: "Tell us your address and we'll route the closest crew." })}</div></div></section>
+</div><div>${quoteForm({ city: null, service: null, heading: "Not sure which city?", sub: "Tell us your address and we'll come to you." })}</div></div></section>
 <main id="main"><section class="section"><div class="container">
 <h2>Choose your city</h2>
 ${locationGroups()}
@@ -2339,7 +2472,7 @@ function costGuidePage() {
   const body =
     SEC(
       "The short answer",
-      P("For a typical house with about 200 to 250 feet of gutter, professionally installed stainless micro-mesh gutter guards usually cost around <strong>$2,000 to $4,000</strong>. That range covers most homes we see across South Jersey, central and north Jersey, the Philadelphia suburbs, the Lehigh Valley, Lancaster and Berks, and northern Delaware.") +
+      P("For a typical house with about 200 to 250 feet of gutter, professionally installed stainless micro-mesh gutter guards usually cost around <strong>$2,000 to $4,000</strong>. That range covers most homes we see across South Jersey, the Philadelphia suburbs, the Lehigh Valley and Berks, and Delaware.") +
         P("No honest installer can give you an exact number over the phone, because gutter guard pricing depends on the house. What follows are the things that move the price, so you can read any estimate, ours or anyone else's, and know what you are paying for.") +
         P("Want the number for your house? The <a href=\"#quote\">estimate is free</a> and done on site.")
     ) +
@@ -2383,7 +2516,7 @@ function costGuidePage() {
         "Ask for the measured footage, so you are comparing the same house.",
         "Ask what the guard is made of: stainless micro-mesh, aluminum screen, plastic or foam.",
         "Ask whether cleaning, repairs and downspout work are included or extra.",
-        "Ask who will do the installation: the person who measured, or a crew you have not met.",
+        "Ask who will do the installation: the person who measured, or someone you have not met.",
         "Get the warranty terms in writing, both for the product and for the workmanship.",
       ]) +
         P("Every CleanGutters Lighting estimate is free, on site and written by the owner, Alex, who also does the installation. Micro-mesh jobs carry a lifetime transferable workmanship warranty in writing and the manufacturer's limited parts warranty on the mesh.") +
@@ -2662,6 +2795,21 @@ async function assertBuiltSite(builtLocs) {
     if (/Northeastern Maryland/i.test(html)) throw new Error(`Northeastern Maryland is still claimed in ${rel}`);
     if (/in business since 2009/i.test(html)) throw new Error(`"in business since 2009" is still in ${rel}`);
     if (/foundingDate/i.test(html)) throw new Error(`foundingDate is still in ${rel}`);
+    if (/\b(crews?|technicians?)\b/i.test(html) || /our team of/i.test(html)) throw new Error(`Staff wording is still in ${rel}`);
+    if (/<div class="town-links">\s*<\/div>/i.test(html)) throw new Error(`Empty town-links block in ${rel}`);
+    const localRefs = [];
+    for (const match of html.matchAll(/\b(?:src|poster)=["']([^"']+)["']/gi)) localRefs.push(match[1]);
+    for (const match of html.matchAll(/\bsrcset=["']([^"']+)["']/gi)) {
+      for (const part of match[1].split(",")) localRefs.push(part.trim().split(/\s+/)[0]);
+    }
+    for (const match of html.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/gi)) localRefs.push(match[1]);
+    for (const ref of localRefs) {
+      if (!ref || /^(https?:|data:|mailto:|tel:|#|\/\/)/i.test(ref)) continue;
+      const clean = decodeURIComponent(ref.split(/[?#]/)[0]);
+      if (!clean || clean.endsWith("/")) continue;
+      const file = clean.startsWith("/") ? join(OUT, clean.slice(1)) : join(dirname(abs), clean);
+      if (!existsSync(file)) throw new Error(`Missing local image ${ref} referenced by ${rel}`);
+    }
     const footerBlock = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i);
     if (!footerBlock || !footerBlock[0].includes(NJ_HIC_REG)) throw new Error(`Footer missing NJ HIC number on ${rel}`);
     const citySlug = (rel.match(/^service-areas\/([^/]+)\.html$/) || [])[1];
@@ -2677,6 +2825,8 @@ async function assertBuiltSite(builtLocs) {
         }
         if (node.streetAddress) throw new Error(`streetAddress in JSON-LD of ${rel}`);
         if (node.foundingDate) throw new Error(`foundingDate in JSON-LD of ${rel}`);
+        if (typeof node.telephone === "string" && node.telephone !== "+1-856-874-6640") throw new Error(`Schema telephone is ${node.telephone} in ${rel}`);
+        if (node.aggregateRating && !showsPublishedRating(html)) throw new Error(`aggregateRating is not visible as 4.98 from 47 reviews on ${rel}`);
         const types = [].concat(node["@type"] || []);
         if (types.includes("GeoCoordinates") || node.geo) throw new Error(`Business GeoCoordinates in ${rel}`);
         const area = node.areaServed;
@@ -2733,6 +2883,7 @@ async function run() {
   if (existsSync(OUT)) await rm(OUT, { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
   await copyStaticAssets();
+  await stripDroppedTownsFromHealthReport();
   // /gutter-guards already 301s to /gutters. The old directory page is not served and links to removed URLs.
   await rm(resolve(OUT, "gutter-guards"), { recursive: true, force: true });
   await rm(resolve(ROOT, "gutter-guards"), { recursive: true, force: true });
@@ -2803,6 +2954,7 @@ async function run() {
   await writeFile(join(ROOT, "_redirects"), redirectBody, "utf8");
   await write("robots.txt", robotsTxt());
   await postProcessHtmlTree(OUT);
+  await rewritePublishedText(OUT);
   await mkdir(join(ROOT, "locations"), { recursive: true });
   await writeFile(join(ROOT, "locations", "index.html"), await readFile(join(OUT, "locations.html"), "utf8"));
   for (const rel of ["best-gutter-guards-pine-needles-nj.html", "gutter-cleaning-vs-guards-cost.html"]) {

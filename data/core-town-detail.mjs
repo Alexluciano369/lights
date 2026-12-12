@@ -29,7 +29,7 @@ export const coreTownDetail = {
     eyebrow: "Camden County · postwar colonials and split-levels",
     housing: "Cherry Hill took its name in 1961, when Delaware Township renamed itself, and most of the houses people still live in went up in that postwar wave. Barclay Farm and Kingston Estates are colonials and split-levels with long front eaves. Woodcrest and Chapel Hill mix ranches with two-story sections. Erlton sits tighter to the older roads, and a lot of those troughs have been rehung at least once. A guard visit starts by saying which of those runs is straight enough to keep and which hanger has let go.",
     trees: "The clog is shade trees, not a mystery product problem. Oaks and maples stand over those lots. Fall lays down a leaf mat, and the maples throw helicopter seeds in spring that slip through a coarse screen and then glue the leaves on top. Wooded streets east of the mall also drop acorns into the same trough. Once the outlet is packed, a summer thunderstorm overtops the gutter onto the foundation plantings. Mesh belongs on a trough that still pitches toward an open downspout.",
-    places: "People locate the house with Cherry Hill Mall, the Barclay Farmstead, Croft Farm, or the Route 70 corridor. Kings Highway's older blocks shed more roof grit from aging shingles than the deeper lots in Woodcrest. The mailing zips on this route are 08002, 08003, and 08034. Camden County is the county on the paperwork.",
+    places: "People locate the house with Cherry Hill Mall, the Barclay Farmstead, Croft Farm, or the Route 70 corridor. Kings Highway's older blocks shed more roof grit from aging shingles than the deeper lots in Woodcrest. The mailing zips on this route are 08002, 08003, and 08034.",
     installBefore: "Chapel Hill colonials and Erlton split-levels do not share a footage number. How the mesh, the pitch check, and the written warranties work is on the ",
     installAfter: " page. This page is only the Cherry Hill roof.",
     workTitle: "Job photos from guard installations",
@@ -109,7 +109,7 @@ export const coreTownDetail = {
       "Look at the original aluminum: straight and tight to the fascia, or open at a miter.",
       "Pull the pine needles and leaf mat out of the outlet so the downspout can be judged empty or packed.",
       "Put micro-mesh on the runs that still drain. Say so, out loud, if a repair comes first.",
-      "Leave a written number. The owner installs it. There is not a second crew.",
+      "Leave a written number. The owner installs it himself.",
     ],
     warranty: "You will see two papers before work is booked in Voorhees. One is CleanGutters' transferable workmanship warranty, in writing, with a free return if the guard itself clogs. The other is Gutterglove's 40-year limited parts warranty on the LeafBlaster Pro mesh. The price is the written one from the ladder, not a phone quote.",
     servicesTitle: "Other services that come up on Voorhees roofs",
@@ -215,7 +215,7 @@ export const coreTownDetail = {
 
   "marlton-nj": {
     eyebrow: "Evesham Township · oaks along Route 70 and the Pinelands edge",
-    housing: "Marlton is the name on the mailbox. Evesham Township is the municipality, in Burlington County. The established streets along Route 70 and Marlton Pike are older colonials and ranches under mature oaks. Sanctuary, Kings Grant, Heritage Village, and Willowbrook are later sections: some open to the road, some backed into woods the builder did not clear. Long front gutters and a shorter rear run under leftover trees are a common pair on 08053, and both get measured.",
+    housing: "Evesham Township is the municipality, in Burlington County. The established streets along Route 70 and Marlton Pike are older colonials and ranches under mature oaks. Sanctuary, Kings Grant, Heritage Village, and Willowbrook are later sections: some open to the road, some backed into woods the builder did not clear. Long front gutters and a shorter rear run under leftover trees are a common pair on 08053, and both get measured.",
     trees: "Acorns are the local problem people underestimate. Oak leaves are obvious. Acorns and small twigs ride in with them and sit in the outlet. This is also the Pinelands edge, so pine needles and oak tassels show up on streets that look like ordinary suburb. A wide screen lets the needles through and then holds the leaf-and-acorn mix on top. The inspection is how those roofs get told apart: pitch, outlet size, and whether the aluminum is worth keeping.",
     places: "The Promenade at Sagemore, Marlton Lakes, and the Route 70 corridor are the landmarks. Marlton Pike is the older commercial spine, with houses just off it that take the heaviest oak drop. Medford, Mount Laurel, Voorhees, and Cherry Hill are the next towns over. Burlington County is the county. The rear run under the trees is usually the one that has pulled off the fascia, and that is the line the estimate leads with.",
     installBefore: "If the rear run has left the fascia, the written order is repair, then guard. Product details and the warranty sheets live on the ",

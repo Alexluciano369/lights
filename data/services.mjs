@@ -131,11 +131,11 @@ export const services = [
       },
       {
         q: "Will you damage my roof shingles?",
-        a: "No. We use standoff ladder stabilizers on the fascia — never on the shingles — and our technicians are trained to walk-avoid steep pitches entirely.",
+        a: "No. We use standoff ladder stabilizers on the fascia — never on the shingles — and we stay off steep pitches entirely.",
       },
       {
         q: "Do you offer same-day service?",
-        a: "Yes, when the schedule allows. Call before noon in {{cityName}} and we can usually get a crew to you the same day for a standard cleanout.",
+        a: "Yes, when the schedule allows. Call before noon in {{cityName}} and we can usually get to you the same day for a standard cleanout.",
       },
     ],
     priority: 0.95,

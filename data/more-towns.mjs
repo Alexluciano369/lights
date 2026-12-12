@@ -19,7 +19,7 @@ export const moreTowns = [
     paragraphs: [
       "Center Valley is an unincorporated community, so it has no borough lines to go by. It is the part of Upper Saucon Township one mile north of Coopersburg, built up around Stabler Corporate Center, Promenade Saucon Valley and the DeSales University and Penn State Lehigh Valley campuses. Much of the housing here is newer and larger than in the older Lehigh Valley boroughs, which usually means two-story walls, long gutter runs and tall gables that nobody wants to climb to clean.",
       "Many lots back onto the tree lines and open fields that give the Saucon Valley its look. Oak and maple leaves collect on the roof in fall and blow into valleys and corners, and the seeds and catkins that follow in spring are the fine debris that slips through a coarse screen. Stainless micro-mesh is fastened under the first course of shingles and keeps both on top while rain goes through, so the trough underneath stays clear.",
-      "Center Valley is about 45 miles from our Cherry Hill base, so estimates here are booked on Lehigh Valley days along with Coopersburg, Allentown and Bethlehem. The estimate is free, on site and written down before any work is scheduled. If a run is sagging or a hanger has pulled loose, that is repaired and itemized before a guard goes on.",
+      "Center Valley is about 45 miles from our Cherry Hill base, so estimates here are booked on Lehigh Valley days along with Coopersburg. The estimate is free, on site and written down before any work is scheduled. If a run is sagging or a hanger has pulled loose, that is repaired and itemized before a guard goes on.",
     ],
     faqs: [
       { q: "Do you cover all of Upper Saucon Township or just Center Valley?", a: "Both. Center Valley, Coopersburg and the neighborhoods around them are scheduled on the same Lehigh Valley days, and the estimate is free and on site." },
@@ -91,7 +91,7 @@ export const moreTowns = [
     paragraphs: [
       "Coopersburg covers just 0.9 square miles and had 2,447 residents in the 2020 Census, so it is mostly closely spaced streets rather than sprawling subdivisions. Pennsylvania Route 309 runs along Third Street through the eastern side of the borough. Because the borough is nearly encircled by Upper Saucon Township, many of our Coopersburg customers live a block or two from the line and are scheduled together with Center Valley.",
       "Smaller lots usually mean shared tree cover, and the gutters on older borough homes tend to be well worn. During the first visit, the runs are checked for pitch, loose hangers and seams that leak. Micro-mesh then gets fastened to the gutter and tucked under the first row of shingles, which lets leaves, seed pods and shingle grit blow off instead of building up on the troughs.",
-      "Coopersburg is about 45 miles from our Cherry Hill base, so estimates are grouped on Lehigh Valley days with Center Valley, Allentown and Bethlehem. The estimate is free and written before anything is booked.",
+      "Coopersburg is about 45 miles from our Cherry Hill base, so estimates are grouped on Lehigh Valley days with Center Valley. The estimate is free and written before anything is booked.",
     ],
     faqs: [
       { q: "Do you cover homes just outside the Coopersburg borough line?", a: "Yes. The surrounding Upper Saucon Township neighborhoods, including Center Valley, are on the same schedule as the borough." },
@@ -200,7 +200,7 @@ export const moreTowns = [
     paragraphs: [
       "Marlboro was formed in 1848 from part of Freehold Township and was named for its marl, a clay-and-lime soil that farmers dug and spread on their fields. Its Lenape villages were in the Wickatunk and Crawford's Corner sections, and the township center is historically the crossing of Route 79 and School Road. The 2020 Census counted 41,502 residents, up 3.3% from 2010 and 16.3% the decade before, so many houses are relatively recent.",
       "A typical Marlboro estimate is a large two-story colonial on a lot cut out of former farmland, in a neighborhood such as Morganville, Robertsville or Wickatunk. Those houses have long, high gutter runs, deep roof valleys and tree lines left standing between properties. Leaves and twigs blow into the gutters from the edges of those lots as well as from the yard. Stainless micro-mesh sits flat under the shingles and keeps that debris out without trapping snow the way a hinged cover can.",
-      "Marlboro is about 50 miles from our Cherry Hill base, so estimates are booked on Monmouth County days with Freehold, Howell and Eatontown. The estimate is free, on site and written before any work is scheduled.",
+      "Marlboro is about 50 miles from our Cherry Hill base, so estimates are booked on Monmouth County days with Freehold and Howell. The estimate is free, on site and written before any work is scheduled.",
     ],
     faqs: [
       { q: "Do you cover Morganville, Robertsville and Wickatunk?", a: "Yes. They are part of Marlboro Township, and they are scheduled on the same Monmouth County days as Freehold and Manalapan." },

@@ -94,7 +94,7 @@ export const ZONES = {
     bestGuard: "Stainless micro-mesh on a rigid frame, fastened to the gutter. It handles leaves and needles and does not bend under snow.",
   },
   valley: {
-    label: "Lehigh Valley, Berks and Lancaster",
+    label: "Lehigh Valley and Berks",
     trees: ["maple", "oak", "ash", "black walnut", "spruce"],
     treeText: [
       "Around {T}, yard trees are mostly maples and oaks, with walnut and spruce on older properties. Many lots back onto fields or tree lines, so wind carries seeds and leaves in from beyond the yard.",
