@@ -63,7 +63,7 @@ async function copyTree(src, dst) {
 async function copyStaticAssets() {
   const entries = await readdir(ROOT, { withFileTypes: true });
   for (const entry of entries) {
-    if (SKIP_TOP.has(entry.name)) continue;
+    if (SKIP_TOP.has(entry.name) || entry.name === "site-health-report.json") continue;
     const from = join(ROOT, entry.name);
     const to = join(OUT, entry.name);
     if (entry.isDirectory()) {
@@ -119,9 +119,11 @@ function addNjHicToFooter(html) {
     );
   }
   let foot = found[0];
-  const legalSpan = "<span>Cherry Hill, NJ 08002</span>";
+  const legalSpan = "<span>Cherry Hill, NJ</span>";
+  const oldLegalSpan = "<span>Cherry Hill, NJ 08002</span>";
+  if (foot.includes(oldLegalSpan)) foot = foot.replaceAll(oldLegalSpan, legalSpan);
   if (foot.includes(legalSpan) && !foot.includes(`<span>${NJ_HIC_FOOTER_TEXT}</span>`)) {
-    foot = foot.replace(legalSpan, `${legalSpan}<span>${NJ_HIC_FOOTER_TEXT}</span>`);
+    foot = foot.replace(legalSpan, `${legalSpan} <span>${NJ_HIC_FOOTER_TEXT}</span>`);
   } else if (/856-874-6640<\/a>/.test(foot)) {
     foot = foot.replace(/(856-874-6640<\/a>)/, `$1 · ${NJ_HIC_FOOTER_TEXT}`);
   } else {
@@ -201,6 +203,7 @@ function sanitizeLd(node, keepRating) {
   if (typeof node.telephone === "string" && node.telephone.replace(/\D/g, "").endsWith("8568746640")) node.telephone = "+1-856-874-6640";
   if (node.priceRange === "$") node.priceRange = "$$";
   if (node.postalCode) delete node.postalCode;
+  if (node.credentialCategory === "license") node.credentialCategory = "registration";
   if (Array.isArray(node.areaServed)) node.areaServed = node.areaServed.filter(areaPlaceKept);
   else if (node.areaServed && !areaPlaceKept(node.areaServed)) delete node.areaServed;
   const types = [].concat(node["@type"] || []);
@@ -258,7 +261,7 @@ function sentenceKey(text) {
 // that the FAQ still needs is removed from the body so the answer stays intact.
 function dedupeCopyRegion(region, seen) {
   return region.replace(/<(p|li)\b([^>]*)>([\s\S]*?)<\/\1>/gi, (full, tag, attrs, inner) => {
-    if (/review/i.test(attrs)) return full;
+    if (/review/i.test(attrs) || /What we recommend in/i.test(inner)) return full;
     const pieces = inner.split(/(<[^>]+>)/);
     let changed = false;
     const nextInner = pieces
@@ -457,7 +460,7 @@ const NJ_HIC_FOOTER_TEXT = `NJ HIC #${NJ_HIC_REG}`;
 const NJ_HIC_BADGE = `NJ Registered Home Improvement Contractor #${NJ_HIC_REG} &middot; Fully Insured`;
 const NJ_HIC_CREDENTIAL = {
   "@type": "EducationalOccupationalCredential",
-  credentialCategory: "license",
+  credentialCategory: "registration",
   identifier: NJ_HIC_REG,
   name: "New Jersey Home Improvement Contractor registration",
   recognizedBy: { "@type": "GovernmentOrganization", name: "New Jersey Division of Consumer Affairs" },
@@ -656,7 +659,6 @@ function head({ title, description, canonical, ogImage, jsonLdBlocks, geo }) {
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1e3a5f">
 <title>${esc(title)}</title>
@@ -835,7 +837,7 @@ ${cities.slice(0, 8).map((c) => `<li><a href="/service-areas/${c.slug}">${esc(c.
 ${footerTownList({ onDark: true })}
 <div class="legal">
 <span>&copy; 2025 ${esc(BIZ_NAME)}</span>
-<span>Cherry Hill, NJ 08002</span>
+<span>Cherry Hill, NJ</span>
 <span>${NJ_HIC_FOOTER_TEXT}</span>
 </div>
 </div>
@@ -1100,7 +1102,7 @@ function driveMiles(a, b) {
   return milesBetween(a, b);
 }
 
-// Distance rule: great-circle miles from Cherry Hill, NJ 08002.
+// Distance rule: great-circle miles from Cherry Hill, NJ.
 // Origin is BIZ_GEO (39.9346, -75.0307), the Cherry Hill point already used on this site.
 // Formula is milesBetween (haversine, earth radius 3958.8 statute miles).
 // A town page is kept when that distance is 50.0 miles or less, and dropped when it is greater.
@@ -1529,6 +1531,49 @@ ${b.p.map((t) => stripFillerSentences(t)).filter(Boolean).map((t) => `<p style="
   return rendered.join("\n");
 }
 
+const TOWN_RECOMMEND = {
+  "alloway-nj": "Micro-mesh for Alloway, because oak leaves and sweetgum balls from the lake streets stay on the mesh instead of packing the gutter.",
+  "amity-pa": "Stainless micro-mesh for Amity, because oak leaves and maple seeds are what fill these gutters.",
+  "bear-de": "Stainless micro-mesh for Bear, because pine needles and sweetgum balls stay on top of it instead of filling the gutter.",
+  "blackwood-nj": "Micro-mesh for Blackwood, because oak leaves, maple seeds and sweetgum balls stay on the mesh while rain goes through.",
+  "brick-nj": "Fastened stainless micro-mesh for Brick, because salt air and wind-blown needles and grit get past a plastic screen.",
+  "bridgeton-nj": "Micro-mesh for Bridgeton, because wet oak and maple debris stays on the mesh instead of sitting in the trough.",
+  "burlington-nj": "Micro-mesh for Burlington, because street-tree leaves and seeds stay on the mesh and the downspout can still drain.",
+  "camden-nj": "Rigid micro-mesh for Camden row houses, because short gutters fill with street-tree seeds and roof grit.",
+  "carneys-point-nj": "Micro-mesh for Carneys Point, because oak leaves and maple seeds stay on the mesh instead of clogging the outlet.",
+  "chester-pa": "Rigid micro-mesh for Chester, because short runs fill with street-tree leaves and grit.",
+  "coopersburg-pa": "Rigid stainless micro-mesh for Coopersburg, fastened down, because oak leaves and wind-blown seeds need a fine cover that can take snow.",
+  "deptford-nj": "Micro-mesh for Deptford, because oak leaves, maple seeds and sweetgum balls stay on top while rain goes through.",
+  "florence-nj": "Micro-mesh for Florence, because shade-tree leaves and seeds stay on the mesh instead of packing a low gutter.",
+  "glassboro-nj": "Micro-mesh for Glassboro houses, because oak leaves and maple seeds are the debris on the residential streets.",
+  "haddon-township-nj": "Micro-mesh for Haddon Township, because oak and maple debris from the street trees stays on the mesh.",
+  "haddonfield-nj": "Stainless micro-mesh for Haddonfield, because the short historic eaves fill with oak leaves and maple seeds.",
+  "maple-shade-nj": "Micro-mesh for Maple Shade, because oak leaves and maple seeds stay on the mesh while rain goes through.",
+  "maurice-river-nj": "Stainless micro-mesh for Maurice River, because pine needles stay on top instead of matting in the gutter.",
+  "middletown-de": "Stainless micro-mesh for Middletown, because pine needles and sweetgum balls stay on the mesh.",
+  "millville-nj": "Stainless micro-mesh for Millville, because pine needles are small enough to pass a screen and mat in the gutter.",
+  "mount-ephraim-nj": "Micro-mesh for Mount Ephraim, because oak leaves and maple seeds stay on the mesh instead of filling a short borough gutter.",
+  "mullica-hill-nj": "Micro-mesh for Mullica Hill, because oak leaves and sweetgum balls stay on the mesh while rain goes through.",
+  "new-castle-de": "Stainless micro-mesh for New Castle, because pine needles and sweetgum balls stay on top of the mesh.",
+  "norristown-pa": "Rigid micro-mesh for Norristown, because street-tree seeds and grit clog the short runs.",
+  "paulsboro-nj": "Micro-mesh for Paulsboro, because wet oak and maple debris stays on the mesh instead of sitting in the trough.",
+  "pennsauken-nj": "Micro-mesh for Pennsauken, because oak leaves, maple seeds and sweetgum balls stay on the mesh.",
+  "pennsville-nj": "Micro-mesh for Pennsville, because oak leaves and maple seeds stay on the mesh while rain goes through.",
+  "philadelphia-pa": "Rigid micro-mesh for Philadelphia houses with a real roof edge, because street-tree seeds and grit clog short gutters.",
+  "pilesgrove-nj": "Micro-mesh for Pilesgrove, because oak leaves and maple seeds stay on the mesh instead of packing the gutter.",
+  "pittsgrove-nj": "Micro-mesh for Pittsgrove, because oak and maple debris stays on the mesh while rain goes through.",
+  "pleasantville-nj": "Fastened stainless micro-mesh for Pleasantville, because salt air and fine needles and grit get past a plastic screen.",
+  "salem-nj": "Micro-mesh for Salem, because wet oak and maple leaves stay on the mesh instead of sitting in the trough.",
+  "sewell-nj": "Micro-mesh for Sewell, because oak leaves and maple seeds from the township streets stay on the mesh.",
+  "trenton-nj": "Rigid micro-mesh for Trenton houses, because short gutters fill with street-tree seeds and grit.",
+  "upper-darby-pa": "Rigid micro-mesh for Upper Darby, because short twin-house gutters fill with maple and oak leaves and grit.",
+  "upper-deerfield-nj": "Micro-mesh for Upper Deerfield, because oak leaves and maple seeds stay on the mesh while rain goes through.",
+  "voorhees-nj": "Stainless micro-mesh for Voorhees, because oak leaves and pine needles both show up and a screen lets the needles through.",
+  "west-deptford-nj": "Micro-mesh for West Deptford, because oak leaves and maple seeds stay on the mesh instead of packing the gutter.",
+  "willingboro-nj": "Micro-mesh for Willingboro, because pin-oak debris and maple seeds stay on the mesh instead of holding water in the trough.",
+  "woodbury-nj": "Micro-mesh for Woodbury, because oak leaves and maple seeds pack the short downtown runs.",
+};
+
 function zoneSection(city) {
   const key = zoneFor(city);
   const z = ZONES[key];
@@ -1543,7 +1588,7 @@ function zoneSection(city) {
 <p style="max-width:75ch;margin-bottom:0.9rem">${esc(fill(trees))}</p>
 <p style="max-width:75ch;margin-bottom:0.9rem">${esc(fill(weather))}</p>
 ${climate ? `<p style="max-width:75ch;margin-bottom:0.9rem">${esc(climate)}</p>` : ""}
-<p style="max-width:75ch"><strong>What we recommend in ${esc(city.name)}:</strong> ${esc(z.bestGuard)} See how <a href="/types-of-gutter-guards">micro-mesh compares with screens, foam and brush guards</a>.</p>
+<p style="max-width:75ch"><strong>What we recommend in ${esc(city.name)}:</strong> ${esc(TOWN_RECOMMEND[city.slug] || z.bestGuard)} See how <a href="/types-of-gutter-guards">micro-mesh compares with screens, foam and brush guards</a>.</p>
 </div></section>`;
 }
 
@@ -1717,22 +1762,22 @@ const NEARBY_KEYWORD_ANCHORS = {
 };
 
 const NEARBY_KEYWORD_LINES = {
-  "moorestown-nj": `Moorestown shares a line with Mount Laurel. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> for micro-mesh on Bridlewood, Larchmont, Ramblewood and Rancocas Woods roofs. The borough to the southwest is a different roof. See <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for Kings Highway, the Estate Section and Birdwood. East of here, <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> covers Kings Grant, Brush Hollow and Greentree, and <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a> covers Taunton Lakes, Birchwood Lakes and Centennial Lake.`,
-  "marlton-nj": `Marlton borders both townships next door. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> and <a href="/service-areas/cherry-hill-nj">Gutter guards in Cherry Hill, NJ</a>. The Pine Barrens side is <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a>, from the Medford Lakes border to Centennial Lake. Across the county line, <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon. Also nearby: <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> for Main Street and Laurel Creek, and <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for the historic district and West Haddonfield.`,
-  "medford-nj": `Mount Laurel is the neighboring township on the way toward Cherry Hill. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> for Ramblewood, Rancocas Woods and the rest of that township. Marlton, which is Evesham Township, is the next suburb west. See <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> for Kings Grant, Brush Hollow, Marlton Lakes and Greentree. <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> is the Camden County township past Marlton, for Sturbridge Lakes and Ashland.`,
-  "maple-shade-nj": `Maple Shade sits between these towns. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> for Larchmont to Rancocas Woods, <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> for Main Street, Lenola and Laurel Creek, and <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for Kings Highway and Birdwood. Farther east, <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> covers Kings Grant and Greentree, and <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a> covers the pines at Taunton Lakes and Centennial Lake.`,
-  "voorhees-nj": `Cherry Hill is the next township over and our home base. See <a href="/service-areas/cherry-hill-nj">Gutter guards in Cherry Hill, NJ</a> for Kingston Estates, Barclay Farm, Woodcrest and Erlton. West of Cherry Hill, see <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for the historic district and West Haddonfield. Marlton shares the north line. See <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> for Kings Grant, Marlton Lakes, Brush Hollow and the Greentree corridor. <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> covers the Burlington County side, from Lenola to Laurel Creek.`,
-  "haddonfield-nj": `Cherry Hill wraps around this borough. See <a href="/service-areas/cherry-hill-nj">Gutter guards in Cherry Hill, NJ</a> for micro-mesh installation in Kingston Estates, Barclay Farm, Woodcrest and Erlton. North of Maple Shade, see <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> for Main Street, Stanwick, Lenola and Laurel Creek. East of Cherry Hill, <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon, and <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> covers Kings Grant and Greentree in Evesham.`,
-  "cherry-hill-nj": `Haddonfield is the borough on this township's west side. See <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for Kings Highway, the Estate Section, Birdwood, West Haddonfield and Hopkins Pond. <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> is the next township north, for Main Street, Stanwick, Lenola and Laurel Creek. East of here, <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon. <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> is Evesham Township, from Kings Grant and Brush Hollow to Marlton Lakes and Greentree.`,
-  "mount-laurel-nj": `Moorestown shares the west line. See <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> for Main Street, Stanwick, Lenola, Moorestown Estates and Laurel Creek. <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> is the Camden County borough past Cherry Hill, with short historic eaves along Kings Highway. Marlton is the next township south. See <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> for Kings Grant, Brush Hollow, Marlton Lakes and Greentree. <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a> is the wooded township past Marlton, from Taunton Lakes to Centennial Lake.`,
-  "collingswood-nj": `Haddonfield is the next borough east. See <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for Kings Highway, West Haddonfield and Birdwood. <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> is the Burlington County township north of Maple Shade, from Lenola to Laurel Creek. Farther east, <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> covers Sturbridge Lakes, Kirkwood and Echelon, and <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> covers Kings Grant and the Greentree corridor.`,
-  "berlin-nj": `Voorhees is the township on the way back toward Cherry Hill. See <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> for Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon. Marlton is the next town north. See <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> for Kings Grant, Brush Hollow, Marlton Lakes and Greentree. <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a> stays in the pines, from the Medford Lakes border to Centennial Lake.`,
-  "lindenwold-nj": `Voorhees wraps the north side of this borough. See <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> for Kirkwood, Ashland, Sturbridge Lakes and the Echelon streets around Voorhees Town Center. <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> is the Evesham Township page, for Kings Grant, Marlton Lakes and Greentree.`,
-  "tabernacle-nj": `Medford is the township between here and the suburbs. See <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a> for the Medford Lakes border, Taunton Lakes, Birchwood Lakes, Deerbrook and Centennial Lake. <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> is the next township west, for Kings Grant and Brush Hollow on the Pinelands edge.`,
+  "moorestown-nj": `Moorestown shares a line with Mount Laurel. See <a href="/service-areas/mount-laurel-nj">Mount Laurel</a> for micro-mesh on Bridlewood, Larchmont, Ramblewood and Rancocas Woods roofs. The borough to the southwest is a different roof. See <a href="/service-areas/haddonfield-nj">Haddonfield</a> for Kings Highway, the Estate Section and Birdwood. East of here, <a href="/service-areas/marlton-nj">Marlton</a> covers Kings Grant, Brush Hollow and Greentree, and <a href="/service-areas/medford-nj">Medford</a> covers Taunton Lakes, Birchwood Lakes and Centennial Lake.`,
+  "marlton-nj": `Marlton borders both townships next door. See <a href="/service-areas/mount-laurel-nj">Mount Laurel</a> and <a href="/service-areas/cherry-hill-nj">Cherry Hill</a>. The Pine Barrens side is <a href="/service-areas/medford-nj">Medford</a>, from the Medford Lakes border to Centennial Lake. Across the county line, <a href="/service-areas/voorhees-nj">Voorhees</a> covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon. Also nearby: <a href="/service-areas/moorestown-nj">Moorestown</a> for Main Street and Laurel Creek, and <a href="/service-areas/haddonfield-nj">Haddonfield</a> for the historic district and West Haddonfield.`,
+  "medford-nj": `Mount Laurel is the neighboring township on the way toward Cherry Hill. See <a href="/service-areas/mount-laurel-nj">Mount Laurel</a> for Ramblewood, Rancocas Woods and the rest of that township. Marlton, which is Evesham Township, is the next suburb west. See <a href="/service-areas/marlton-nj">Marlton</a> for Kings Grant, Brush Hollow, Marlton Lakes and Greentree. <a href="/service-areas/voorhees-nj">Voorhees</a> is the Camden County township past Marlton, for Sturbridge Lakes and Ashland.`,
+  "maple-shade-nj": `Maple Shade sits between these towns. See <a href="/service-areas/mount-laurel-nj">Mount Laurel</a> for Larchmont to Rancocas Woods, <a href="/service-areas/moorestown-nj">Moorestown</a> for Main Street, Lenola and Laurel Creek, and <a href="/service-areas/haddonfield-nj">Haddonfield</a> for Kings Highway and Birdwood. Farther east, <a href="/service-areas/marlton-nj">Marlton</a> covers Kings Grant and Greentree, and <a href="/service-areas/medford-nj">Medford</a> covers the pines at Taunton Lakes and Centennial Lake.`,
+  "voorhees-nj": `Cherry Hill is the next township over and our home base. See <a href="/service-areas/cherry-hill-nj">Cherry Hill</a> for Kingston Estates, Barclay Farm, Woodcrest and Erlton. West of Cherry Hill, see <a href="/service-areas/haddonfield-nj">Haddonfield</a> for the historic district and West Haddonfield. Marlton shares the north line. See <a href="/service-areas/marlton-nj">Marlton</a> for Kings Grant, Marlton Lakes, Brush Hollow and the Greentree corridor. <a href="/service-areas/moorestown-nj">Moorestown</a> covers the Burlington County side, from Lenola to Laurel Creek.`,
+  "haddonfield-nj": `Cherry Hill wraps around this borough. See <a href="/service-areas/cherry-hill-nj">Cherry Hill</a> for micro-mesh installation in Kingston Estates, Barclay Farm, Woodcrest and Erlton. North of Maple Shade, see <a href="/service-areas/moorestown-nj">Moorestown</a> for Main Street, Stanwick, Lenola and Laurel Creek. East of Cherry Hill, <a href="/service-areas/voorhees-nj">Voorhees</a> covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon, and <a href="/service-areas/marlton-nj">Marlton</a> covers Kings Grant and Greentree in Evesham.`,
+  "cherry-hill-nj": `Haddonfield is the borough on this township's west side. See <a href="/service-areas/haddonfield-nj">Haddonfield</a> for Kings Highway, the Estate Section, Birdwood, West Haddonfield and Hopkins Pond. <a href="/service-areas/moorestown-nj">Moorestown</a> is the next township north, for Main Street, Stanwick, Lenola and Laurel Creek. East of here, <a href="/service-areas/voorhees-nj">Voorhees</a> covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon. <a href="/service-areas/marlton-nj">Marlton</a> is Evesham Township, from Kings Grant and Brush Hollow to Marlton Lakes and Greentree.`,
+  "mount-laurel-nj": `Moorestown shares the west line. See <a href="/service-areas/moorestown-nj">Moorestown</a> for Main Street, Stanwick, Lenola, Moorestown Estates and Laurel Creek. <a href="/service-areas/haddonfield-nj">Haddonfield</a> is the Camden County borough past Cherry Hill, with short historic eaves along Kings Highway. Marlton is the next township south. See <a href="/service-areas/marlton-nj">Marlton</a> for Kings Grant, Brush Hollow, Marlton Lakes and Greentree. <a href="/service-areas/medford-nj">Medford</a> is the wooded township past Marlton, from Taunton Lakes to Centennial Lake.`,
+  "collingswood-nj": `Haddonfield is the next borough east. See <a href="/service-areas/haddonfield-nj">Haddonfield</a> for Kings Highway, West Haddonfield and Birdwood. <a href="/service-areas/moorestown-nj">Moorestown</a> is the Burlington County township north of Maple Shade, from Lenola to Laurel Creek. Farther east, <a href="/service-areas/voorhees-nj">Voorhees</a> covers Sturbridge Lakes, Kirkwood and Echelon, and <a href="/service-areas/marlton-nj">Marlton</a> covers Kings Grant and the Greentree corridor.`,
+  "berlin-nj": `Voorhees is the township on the way back toward Cherry Hill. See <a href="/service-areas/voorhees-nj">Voorhees</a> for Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon. Marlton is the next town north. See <a href="/service-areas/marlton-nj">Marlton</a> for Kings Grant, Brush Hollow, Marlton Lakes and Greentree. <a href="/service-areas/medford-nj">Medford</a> stays in the pines, from the Medford Lakes border to Centennial Lake.`,
+  "lindenwold-nj": `Voorhees wraps the north side of this borough. See <a href="/service-areas/voorhees-nj">Voorhees</a> for Kirkwood, Ashland, Sturbridge Lakes and the Echelon streets around Voorhees Town Center. <a href="/service-areas/marlton-nj">Marlton</a> is the Evesham Township page, for Kings Grant, Marlton Lakes and Greentree.`,
+  "tabernacle-nj": `Medford is the township between here and the suburbs. See <a href="/service-areas/medford-nj">Medford</a> for the Medford Lakes border, Taunton Lakes, Birchwood Lakes, Deerbrook and Centennial Lake. <a href="/service-areas/marlton-nj">Marlton</a> is the next township west, for Kings Grant and Brush Hollow on the Pinelands edge.`,
 };
 
-function nearbyChipLabel(fromSlug, town) {
-  return NEARBY_KEYWORD_ANCHORS[fromSlug]?.[town.slug] || `${town.name}, ${town.state}`;
+function nearbyChipLabel(_fromSlug, town) {
+  return town.name;
 }
 
 function nearbyKeywordLine(fromSlug, links) {
@@ -1954,37 +1999,31 @@ function serviceAreaTownHub(city) {
 function countyIntroParagraphs(county) {
   const bits = [];
   if (county.slug === "camden-county-nj" && county.towns.includes(CHERRY_HILL_SLUG)) {
-    bits.push(`CleanGutters Lighting is based in Cherry Hill. See <a href="/service-areas/${CHERRY_HILL_SLUG}">Gutter guards in Cherry Hill</a> for micro-mesh installation in Kingston Estates, Barclay Farm, Woodcrest, Erlton and the rest of the township.`);
+    bits.push(`CleanGutters Lighting is based in Cherry Hill. See <a href="/service-areas/${CHERRY_HILL_SLUG}">Cherry Hill</a> for micro-mesh installation in Kingston Estates, Barclay Farm, Woodcrest, Erlton and the rest of the township.`);
   }
   if (county.slug === "camden-county-nj" && county.towns.includes(HADDONFIELD_SLUG)) {
-    bits.push(`Haddonfield is the borough on the west side of that route. See <a href="/service-areas/${HADDONFIELD_SLUG}">Gutter guards in Haddonfield, NJ</a> for micro-mesh on Kings Highway, the Estate Section, Birdwood, West Haddonfield, and the streets around Hopkins Pond and Tavistock.`);
+    bits.push(`Haddonfield is the borough on the west side of that route. See <a href="/service-areas/${HADDONFIELD_SLUG}">Haddonfield</a> for micro-mesh on Kings Highway, the Estate Section, Birdwood, West Haddonfield, and the streets around Hopkins Pond and Tavistock.`);
   }
   if (county.slug === "camden-county-nj" && county.towns.includes(VOORHEES_SLUG)) {
-    bits.push(`Voorhees is the township east of Cherry Hill. See <a href="/service-areas/${VOORHEES_SLUG}">Gutter guards in Voorhees, NJ</a> for Sturbridge Lakes, Alluvium, Kirkwood, Ashland, and the Echelon streets around Voorhees Town Center.`);
+    bits.push(`Voorhees is the township east of Cherry Hill. See <a href="/service-areas/${VOORHEES_SLUG}">Voorhees</a> for Sturbridge Lakes, Alluvium, Kirkwood, Ashland, and the Echelon streets around Voorhees Town Center.`);
   }
   if (county.slug === "burlington-county-nj" && county.towns.includes(MOUNT_LAUREL_SLUG)) {
-    bits.push(`Mount Laurel is the large township in the middle of this route. See <a href="/service-areas/${MOUNT_LAUREL_SLUG}">Gutter guards in Mount Laurel, NJ</a> for micro-mesh installation in Bridlewood, Larchmont, Ramblewood, Rancocas Woods, Holiday Village and Laurel Acres.`);
+    bits.push(`Mount Laurel is the large township in the middle of this route. See <a href="/service-areas/${MOUNT_LAUREL_SLUG}">Mount Laurel</a> for micro-mesh installation in Bridlewood, Larchmont, Ramblewood, Rancocas Woods, Holiday Village and Laurel Acres.`);
   }
   if (county.slug === "burlington-county-nj" && county.towns.includes(MOORESTOWN_SLUG)) {
-    bits.push(`Moorestown is the older township on the west side of the same county. See <a href="/service-areas/${MOORESTOWN_SLUG}">Gutter guards in Moorestown, NJ</a> for Main Street, Stanwick, Lenola, Moorestown Estates, and Laurel Creek along Centerton Road.`);
+    bits.push(`Moorestown is the older township on the west side of the same county. See <a href="/service-areas/${MOORESTOWN_SLUG}">Moorestown</a> for Main Street, Stanwick, Lenola, Moorestown Estates, and Laurel Creek along Centerton Road.`);
   }
   if (county.slug === "burlington-county-nj" && county.towns.includes(MARLTON_SLUG)) {
-    bits.push(`Marlton is the Evesham Township post office in the middle of this route. See <a href="/service-areas/${MARLTON_SLUG}">Gutter guards in Marlton, NJ</a> for Kings Grant, Brush Hollow, Marlton Lakes, Heritage Village, and the Greentree corridor at Routes 70 and 73.`);
+    bits.push(`Marlton is the Evesham Township post office in the middle of this route. See <a href="/service-areas/${MARLTON_SLUG}">Marlton</a> for Kings Grant, Brush Hollow, Marlton Lakes, Heritage Village, and the Greentree corridor at Routes 70 and 73.`);
   }
   if (county.slug === "burlington-county-nj" && county.towns.includes(MEDFORD_SLUG)) {
-    bits.push(`Medford is the wooded township on the Pine Barrens side. See <a href="/service-areas/${MEDFORD_SLUG}">Gutter guards in Medford, NJ</a> for the Medford Lakes border, Taunton Lakes, Main Street, Birchwood Lakes, Deerbrook, and Centennial Lake.`);
+    bits.push(`Medford is the wooded township on the Pine Barrens side. See <a href="/service-areas/${MEDFORD_SLUG}">Medford</a> for the Medford Lakes border, Taunton Lakes, Main Street, Birchwood Lakes, Deerbrook, and Centennial Lake.`);
   }
   return bits.map((p) => `<p style="max-width:75ch;margin-bottom:1.25rem">${p}</p>`).join("");
 }
 
-function countyTownLabel(county, town) {
-  if (county.slug === "burlington-county-nj" && town.slug === MOUNT_LAUREL_SLUG) return "Gutter guards in Mount Laurel, NJ";
-  if (county.slug === "burlington-county-nj" && town.slug === MOORESTOWN_SLUG) return "Gutter guards in Moorestown, NJ";
-  if (county.slug === "camden-county-nj" && town.slug === HADDONFIELD_SLUG) return "Gutter guards in Haddonfield, NJ";
-  if (county.slug === "camden-county-nj" && town.slug === VOORHEES_SLUG) return "Gutter guards in Voorhees, NJ";
-  if (county.slug === "burlington-county-nj" && town.slug === MARLTON_SLUG) return "Gutter guards in Marlton, NJ";
-  if (county.slug === "burlington-county-nj" && town.slug === MEDFORD_SLUG) return "Gutter guards in Medford, NJ";
-  return `Gutter guards in ${town.name}`;
+function countyTownLabel(_county, town) {
+  return town.name;
 }
 
 function countyHub(county) {
@@ -2143,8 +2182,8 @@ function blogGutterGuardsVsCleaning() {
 <h2>The True Cost of Manual Gutter Cleaning</h2>
 <p>Most single-family homes in South Jersey require at least two thorough gutter cleanings per year \u2014 late spring after seed drop and late autumn after defoliation.</p>
 <ul>
-<li><strong>Average Cleaning Cost:</strong> $150 to $250 per visit (depending on home height and linear footage).</li>
-<li><strong>Annual Cost:</strong> $300 to $500+ every single year.</li>
+<li><strong>Average Cleaning Cost:</strong> $150 to $300 per visit (depending on home height and linear footage).</li>
+<li><strong>Annual Cost:</strong> $300 to $600 a year for two cleanings.</li>
 <li><strong>10-Year Out-of-Pocket:</strong> several thousand dollars, with no equity added to the home and a ladder trip every visit.</li>
 </ul>
 <p>If heavy pine needles or maple helicopters drop between visits, an unexpected downpour can still overflow clogged gutters, leading to fascia rot, landscape erosion, and basement seepage before the next scheduled visit.</p>
@@ -2162,7 +2201,7 @@ function blogGutterGuardsVsCleaning() {
 <p>When gutters overflow in winter, water pools around foundations and freezes into destructive ice dams along the eaves. Micro-mesh guards ensure unrestricted flow directly to downspouts, preventing soffit rot and foundation cracking.</p>
 
 <h2>The Verdict: Long-Term ROI</h2>
-<p>While regular cleaning spreads costs out in recurring increments, professional micro-mesh <a href="/gutters">gutter guard installation</a> pays for itself in roughly 4 to 6 years \u2014 all while providing permanent peace of mind, a lifetime warranty, and lasting curb appeal.</p>
+<p>While regular cleaning spreads costs out in recurring increments, professional micro-mesh <a href="/gutters">gutter guard installation</a> can pay for itself over several years for homes that need frequent cleanings.</p>
 
 <h2>Protect Your Home Today</h2>
 <p>Ready to retire your ladder? <strong>${esc(BIZ_NAME)}</strong> provides professional micro-mesh gutter guard installation across South Jersey, Philadelphia and Southeastern Pennsylvania, and Delaware.</p>
@@ -2461,6 +2500,10 @@ const RETIRED_SITEMAP_LOCS = new Set(
     "/gutter-guard-roi-south-jersey",
     "/permanent-lighting-home-value",
     "/led-outdoor-lighting-energy-savings-guide",
+    "/hurricane-season-gutter-guards-nj-2026",
+    "/gutter-guards-mosquito-prevention",
+    "/ladder-safety-gutters-lighting",
+    "/south-jersey-storm-season-gutter-prep",
   ].map((path) => SITE + path)
 );
 
@@ -2875,6 +2918,13 @@ const TOPIC_PAGES = [
 ];
 
 async function assertBuiltSite(builtLocs) {
+  const redirectSources = new Set(
+    (await readFile(join(OUT, "_redirects"), "utf8"))
+      .split("\n")
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith("#") && /\s301!?$/.test(line) && !line.includes("="))
+      .map((line) => line.split(/\s+/)[0].replace(/\/+$/, "") || "/")
+  );
   const missing = [];
   for (const loc of builtLocs) {
     const path = loc.slice(SITE.length) || "/";
@@ -2895,7 +2945,8 @@ async function assertBuiltSite(builtLocs) {
     }
   }
   if (existsSync(join(OUT, "gutter-guards"))) throw new Error("dist/gutter-guards is shadowed by the /gutter-guards redirect and should not be built");
-  if (existsSync(join(OUT, "content/blog"))) throw new Error("dist/content/blog JSON must not be published");
+    if (existsSync(join(OUT, "content/blog"))) throw new Error("dist/content/blog JSON must not be published");
+    if (existsSync(join(OUT, "site-health-report.json"))) throw new Error("dist/site-health-report.json must not be published");
   for (const abs of await listHtml(OUT)) {
     const rel = relative(OUT, abs).replaceAll("\\", "/");
     const html = await readFile(abs, "utf8");
@@ -2944,11 +2995,32 @@ async function assertBuiltSite(builtLocs) {
     }
     const metaDesc = (html.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || "";
     if (metaDesc.length > 155 && !/noindex/i.test(html)) throw new Error(`Meta description is ${metaDesc.length} characters in ${rel}`);
+    const visibleForGuards = html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ");
+    if (/NJ 08002\b/.test(visibleForGuards)) throw new Error(`Visible business ZIP in ${rel}`);
+    if (/<meta[^>]+http-equiv=["']Content-Security-Policy["']/i.test(html)) throw new Error(`Page-level CSP meta tag in ${rel}`);
+    for (const match of html.matchAll(/href="([^"]+)"/gi)) {
+      let href = match[1].split(/[?#]/)[0];
+      if (/^https?:\/\//i.test(href) && !href.includes("cleangutterslighting.com")) continue;
+      href = href.replace(/^https:\/\/cleangutterslighting\.com/i, "");
+      if (!href.startsWith("/")) href = `/${href}`;
+      href = href.replace(/\/+$/, "") || "/";
+      if (redirectSources.has(href)) {
+        throw new Error(`Link to a redirected URL ${href} in ${rel}`);
+      }
+    }
+    if (/What we recommend in [^:]+:\s*See how/i.test(visibleForGuards)) throw new Error(`Empty recommendation line in ${rel}`);
+    if (/\bis\s*<a\b[^>]*>\s*Gutter guards in /i.test(html) || /next door is Gutter guards/i.test(visibleForGuards)) {
+      throw new Error(`Link text used as a place name in ${rel}`);
+    }
+    if (/adds curb appeal and adds curb appeal|very little electricity — very little electricity|800,000\+|eliminate the need for gutter cleaning entirely|Pre-summer discounts|price quotes locked in for a full year|4 to 6 years|50,000\+ gallons|99% water flow|20-30%|600\+ hours/i.test(visibleForGuards)) {
+      throw new Error(`Removed claim still visible in ${rel}`);
+    }
     const duplicateScope = html
       .replace(/<script[\s\S]*?<\/script>/gi, "\n")
       .replace(/<style[\s\S]*?<\/style>/gi, "\n")
       .replace(/<form\b[\s\S]*?<\/form>/gi, "\n")
-      .replace(/<[^>]*\bthank-you-message\b[^>]*>[\s\S]*?<\/(?:div|p)>/gi, "\n");
+      .replace(/<[^>]*\bthank-you-message\b[^>]*>[\s\S]*?<\/(?:div|p)>/gi, "\n")
+      .replace(/<p\b[^>]*>[\s\S]*?What we recommend in[\s\S]*?<\/p>/gi, "\n");
     const seenSentences = new Map();
     for (const sentence of duplicateScope.split(/<[^>]+>/).flatMap((chunk) => chunk.split(/(?<=[.!?])\s+/))) {
       const key = sentence.replace(/\s+/g, " ").trim().toLowerCase().replace(/[.!?]+$/g, "");
@@ -3069,6 +3141,7 @@ async function run() {
   for (const outline of ["gutters.outline.txt", "lighting.outline.txt", "services.outline.txt"]) {
     await rm(join(OUT, outline), { force: true });
   }
+  await rm(join(OUT, "site-health-report.json"), { force: true });
   await stripDroppedTownsFromHealthReport();
   // /gutter-guards already 301s to /gutters. The old directory page is not served and links to removed URLs.
   await rm(resolve(OUT, "gutter-guards"), { recursive: true, force: true });

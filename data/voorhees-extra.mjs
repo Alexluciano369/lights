@@ -30,7 +30,7 @@ export const voorheesSections = [
     p: [
       "Voorhees Township is the next town east of Cherry Hill, in Camden County, one zip, 08043. It was set off in 1899, and the houses people live in now are mostly later than that. Ashland and Kirkwood are the older sections. Sturbridge Lakes and Alluvium are the 1970s and 1980s build-out, much of it against water and woods. Echelon is the Town Center side. A Kirkwood cottage and a Sturbridge colonial do not share a gutter length, and the estimate should not pretend they do.",
       "The free estimate is a walk of that roofline. Alex measures every run, counts inside corners, and checks fascia, hangers, and each downspout. Straight aluminum that pitches to an open outlet gets stainless micro-mesh. A sag, an open miter, or a downspout packed solid is repaired or replaced first, on its own line. On an attached row near the Town Center, each unit is written separately.",
-      "It is the same township and the same on-site estimate. Call 856-874-6640 or use the form.",
+      "Call 856-874-6640 or use the form.",
     ],
   },
   {
@@ -62,7 +62,7 @@ export const voorheesSections = [
 export const voorheesFaqs = [
   {
     q: "Do you install gutter guards in Voorhees, NJ?",
-    a: "Yes. Gutter guards in Voorhees, NJ are stainless micro-mesh, measured on site and installed by the owner. The visit covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland, and Echelon around Voorhees Town Center. People also search the same job as gutter guards Voorhees NJ. Call 856-874-6640 or use the form. The estimate is free and written down before any work is scheduled.",
+    a: "Yes. Gutter guards in Voorhees, NJ are stainless micro-mesh, measured on site and installed by the owner. The visit covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland, and Echelon around Voorhees Town Center.  Call 856-874-6640 or use the form. The estimate is free and written down before any work is scheduled.",
   },
   {
     q: "Do you offer gutter cleaning in Voorhees, NJ?",

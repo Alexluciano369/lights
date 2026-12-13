@@ -61,7 +61,7 @@ export const marltonSections = [
 export const marltonFaqs = [
   {
     q: "Do you install gutter guards in Marlton, NJ?",
-    a: "Yes. Gutter guards in Marlton, NJ are stainless micro-mesh, measured on site and installed by the owner. The visit covers Kings Grant, Brush Hollow, Marlton Lakes, Heritage Village, and Greentree along Routes 70 and 73. People also search the same job as gutter guards Marlton NJ. Call 856-874-6640 or use the form. The estimate is free and written down before any work is scheduled.",
+    a: "Yes. Gutter guards in Marlton, NJ are stainless micro-mesh, measured on site and installed by the owner. The visit covers Kings Grant, Brush Hollow, Marlton Lakes, Heritage Village, and Greentree along Routes 70 and 73.  Call 856-874-6640 or use the form. The estimate is free and written down before any work is scheduled.",
   },
   {
     q: "Do you install gutter guards in Evesham, NJ?",

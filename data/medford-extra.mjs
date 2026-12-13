@@ -63,7 +63,7 @@ export const medfordSections = [
 export const medfordFaqs = [
   {
     q: "Do you install gutter guards in Medford, NJ?",
-    a: "Yes. Gutter guards in Medford, NJ are stainless micro-mesh, measured and installed by the owner. The visit covers the Medford Lakes border, Taunton Lakes, the Main Street village, Birchwood Lakes, Deerbrook, and Centennial Lake. People also search the same job as gutter guards Medford NJ. Call 856-874-6640 or use the form. The estimate is free and written on site.",
+    a: "Yes. Gutter guards in Medford, NJ are stainless micro-mesh, measured and installed by the owner. The visit covers the Medford Lakes border, Taunton Lakes, the Main Street village, Birchwood Lakes, Deerbrook, and Centennial Lake.  Call 856-874-6640 or use the form. The estimate is free and written on site.",
   },
   {
     q: "Do you offer gutter cleaning in Medford, NJ?",

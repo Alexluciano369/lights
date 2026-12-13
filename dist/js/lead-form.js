@@ -22,6 +22,15 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       if (form.dataset.sending === "1") return;
+      var missing = false;
+      form.querySelectorAll("[required]").forEach(function (field) {
+        if (!String(field.value || "").trim()) missing = true;
+      });
+      if (missing) {
+        var status = form.querySelector(".form-status");
+        if (status) { status.className = "form-status err"; status.textContent = "Please fill in every required field."; }
+        return;
+      }
       form.dataset.sending = "1";
       var status = form.querySelector(".form-status");
       var button = form.querySelector('button[type="submit"]');
