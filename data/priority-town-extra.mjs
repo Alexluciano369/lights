@@ -22,7 +22,7 @@ export const priorityTownExtra = {
     {
       h2: "Gutter guard installation across Mount Laurel's developments",
       p: [
-        "Mount Laurel is about a 15-minute drive from our Cherry Hill shop. Much of the township was built out between the 1970s and the 2000s, in developments such as Ramblewood, Larchmont, Birchfield, Laurel Acres and Holiday Village, and the houses in each one tend to share the same roof lines and gutter sizes. That makes the estimate straightforward: Alex measures the runs, counts the corners and downspouts, and checks the condition of the existing gutters.",
+        "Mount Laurel is about a 15-minute drive from Cherry Hill. Much of the township was built out between the 1970s and the 2000s, in developments such as Ramblewood, Larchmont, Birchfield, Laurel Acres and Holiday Village, and the houses in each one tend to share the same roof lines and gutter sizes. That makes the estimate straightforward: Alex measures the runs, counts the corners and downspouts, and checks the condition of the existing gutters.",
         "Two-story colonials with long back runs over a deck are common, along with townhome rows where the gutters are shared between units. On townhomes, check with your association before scheduling; many allow gutter guards but want them to match. Alex can write the estimate so it is easy to hand to the HOA.",
         "The tree mix around Laurel Acres Park, Rancocas Creek and the older Masonville area is mostly oak, maple and some pines. Pine needles are the one debris type that beats cheap screens, because they slide through the holes and lodge in the gutter. Micro-mesh openings are small enough to stop them.",
       ],

@@ -7,9 +7,9 @@ export const counties = [
     lat: 39.8,
     lng: -74.96,
     description:
-      "Gutter guards, gutter cleaning, seamless gutters and permanent lighting across Camden County, NJ, from our Cherry Hill shop. Free estimate: 856-874-6640.",
+      "Gutter guards, gutter cleaning, seamless gutters and permanent lighting across Camden County, NJ, from Cherry Hill. Free estimate: 856-874-6640.",
     intro: [
-      "Camden County is home base. Our shop is in Cherry Hill, so towns like Haddonfield, Voorhees, Collingswood and Pennsauken are a short drive for Alex, and estimates here are usually the quickest to schedule.",
+      "Camden County is home base. Alex is based in Cherry Hill, so towns like Haddonfield, Voorhees, Collingswood and Pennsauken are a short drive for Alex, and estimates here are usually the quickest to schedule.",
       "Much of the county was built out before and just after the Second World War, which means mature oaks, maples and sycamores hanging over older rooflines. Boroughs such as Haddonfield and Collingswood tend to have narrow lots, steep roofs and original downspout runs, while Cherry Hill and Voorhees split-levels carry long, low gutter runs that fill fast every fall.",
     ],
     towns: ["cherry-hill-nj", "haddonfield-nj", "voorhees-nj", "collingswood-nj", "pennsauken-nj", "camden-nj", "mount-ephraim-nj", "haddon-heights-nj", "haddon-township-nj", "audubon-nj", "bellmawr-nj", "lindenwold-nj", "blackwood-nj", "berlin-nj"],

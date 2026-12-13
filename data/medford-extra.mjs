@@ -29,7 +29,7 @@ export const medfordSections = [
   {
     h2: "Gutter guard installation across Medford's pines and village",
     p: [
-      "Medford Township is a short drive from our Cherry Hill shop, on the wooded side of Burlington County. The housing is not one style. Main Street is the historic village. Birchwood Lakes and Centennial Lake are mid-century houses under a full canopy. Deerbrook is 1970s colonials on larger lots. Taunton Lakes is a small colony of unmatched houses on the lake. Medford Lakes, the next borough over, is log houses in the pines. A village facade and a Centennial Lake rear eave do not share a gutter length or a debris load.",
+      "Medford Township is a short drive from Cherry Hill, on the wooded side of Burlington County. The housing is not one style. Main Street is the historic village. Birchwood Lakes and Centennial Lake are mid-century houses under a full canopy. Deerbrook is 1970s colonials on larger lots. Taunton Lakes is a small colony of unmatched houses on the lake. Medford Lakes, the next borough over, is log houses in the pines. A village facade and a Centennial Lake rear eave do not share a gutter length or a debris load.",
       "The free estimate starts on that roof. Alex measures every run, checks fascia and hangers, and opens each downspout. Straight gutters that pitch to an open outlet get stainless micro-mesh. Anything loose, leaking, or pulling away is repaired first, on its own line. A screen that is already holding a mat of needles gets pulled off so the trough can be judged empty or packed.",
       "Call 856-874-6640 or use the form. The estimate is free, on site, and written by the owner. People also type this search as gutter guards Medford NJ.",
     ],

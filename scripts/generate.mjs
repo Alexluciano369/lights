@@ -1,5 +1,5 @@
 import { mkdir, writeFile, readFile, readdir, stat, copyFile, rm } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { cities, REGION_NOTES, ECO_PROFILES } from "../data/cities.mjs";
@@ -199,6 +199,7 @@ function sanitizeLd(node, keepRating) {
   if ("foundingDate" in node) delete node.foundingDate;
   if (!keepRating && node.aggregateRating) delete node.aggregateRating;
   if (typeof node.telephone === "string" && node.telephone.replace(/\D/g, "").endsWith("8568746640")) node.telephone = "+1-856-874-6640";
+  if (node.priceRange === "$") node.priceRange = "$$";
   if (Array.isArray(node.areaServed)) node.areaServed = node.areaServed.filter(areaPlaceKept);
   else if (node.areaServed && !areaPlaceKept(node.areaServed)) delete node.areaServed;
   const types = [].concat(node["@type"] || []);
@@ -248,9 +249,46 @@ function rewriteStaffLanguage(text) {
 
 // Runs on every built HTML file. Drops residential street addresses, per-town business
 // coordinates, and links to town or location URLs this build no longer publishes.
+function sentenceKey(text) {
+  return text.replace(/\s+/g, " ").trim().toLowerCase().replace(/[.!?]+$/g, "");
+}
+function dedupeRepeatedSentences(html) {
+  const parts = html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>)/gi);
+  const seen = new Set();
+  return parts
+    .map((part) => {
+      if (/^<script|^<style/i.test(part)) return part;
+      return part.replace(/>([^<]+)</g, (full, text) => {
+        const bits = text.split(/(?<=[.!?])\s+/);
+        const kept = [];
+        for (const bit of bits) {
+          const key = sentenceKey(bit);
+          if (key.length < 40) {
+            kept.push(bit);
+            continue;
+          }
+          if (seen.has(key)) continue;
+          seen.add(key);
+          kept.push(bit);
+        }
+        const next = kept.join(" ").replace(/^\s+|\s+$/g, "").replace(/[ ]{2,}/g, " ");
+        if (next === text) return full;
+        return `>${next}<`;
+      });
+    })
+    .join("");
+}
+
+function retargetDeadContactLinks(html) {
+  if (/id=["']contact["']/i.test(html)) return html;
+  return html.replace(/href=(["'])#contact\1/gi, "href=$1/#contact$1");
+}
+
 function sanitizePublishedHtml(html) {
   const keepRating = showsPublishedRating(html);
   html = rewriteStaffLanguage(html);
+  html = retargetDeadContactLinks(html);
+  html = dedupeRepeatedSentences(html);
   html = html.replace(/<div>\s*<h3>(?:(?!<\/h3>)[\s\S])*<\/h3>\s*<div class="town-links">\s*<\/div>\s*<\/div>/gi, "");
   html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi, (full, json) => {
     try {
@@ -476,7 +514,7 @@ function localBusinessSchema(city, canonical) {
     url: SITE,
     telephone: PHONE_INTL,
     email: EMAIL,
-    priceRange: "$",
+    priceRange: "$$",
     hasCredential: NJ_HIC_CREDENTIAL,
     image: SITE + "/logo.png",
     logo: SITE + "/logo.png",
@@ -548,7 +586,7 @@ function serviceSchema(service, city, canonical) {
       "@type": "HomeAndConstructionBusiness",
       name: BIZ_NAME,
       telephone: PHONE_INTL,
-      priceRange: "$",
+      priceRange: "$$",
     },
     areaServed,
     url: canonical,
@@ -1142,10 +1180,34 @@ function isJunkMeasurementSentence(sentence) {
   return JUNK_MEASUREMENT_SENTENCES.has(key);
 }
 
+const AUDIT_DELETE_SENTENCES = new Set(
+  JSON.parse(readFileSync(new URL("../data/audit-delete-sentences.json", import.meta.url), "utf8")).map((s) =>
+    String(s).replace(/\s+/g, " ").trim().replace(/[.!?]+$/g, "").toLowerCase()
+  )
+);
+function isAuditDeleteSentence(sentence) {
+  const key = String(sentence).replace(/\s+/g, " ").trim().replace(/[.!?]+$/g, "").toLowerCase();
+  if (AUDIT_DELETE_SENTENCES.has(key)) return true;
+  if (/sits in (?:hardwood|pine-and-oak) country$/i.test(key)) return true;
+  for (const junk of AUDIT_DELETE_SENTENCES) {
+    if (junk.length > 40 && key.startsWith(junk)) return true;
+  }
+  return false;
+}
+function softenShopWording(text) {
+  return String(text)
+    .replace(/Proximity to the shop changes the drive\.?\s*/gi, "")
+    .replace(/Our shop is in Cherry Hill/gi, "Alex is based in Cherry Hill")
+    .replace(/our Cherry Hill shop/gi, "Cherry Hill")
+    .replace(/the shop in Cherry Hill/gi, "Cherry Hill")
+    .replace(/\bour shop\b/gi, "Cherry Hill")
+    .replace(/\bthe shop\b/gi, "Cherry Hill");
+}
+
 function cleanCopy(text) {
-  const parts = String(text || "").split(/(?<=[.!?])\s+(?=[A-Z0-9"'])/);
+  const parts = softenShopWording(text).split(/(?<=[.!?])\s+(?=[A-Z0-9"'])/);
   return parts
-    .filter((s) => !META_SENTENCE.test(s) && !SHORT_HE.test(s.trim()) && !isJunkMeasurementSentence(s))
+    .filter((s) => !META_SENTENCE.test(s) && !SHORT_HE.test(s.trim()) && !isJunkMeasurementSentence(s) && !isAuditDeleteSentence(s))
     .join(" ")
     .replace(/\s+/g, " ")
     .trim();
@@ -1174,8 +1236,7 @@ function townFactsLine(city) {
   const county = city.county ? `${city.county}, ${city.stateFull}` : city.stateFull;
   const pop = f.pop2020 ? `, with about ${f.pop2020.toLocaleString("en-US")} residents in the 2020 Census` : "";
   const seat = f.countySeat ? ` It is the seat of ${city.county}.` : "";
-  const est = f.est ? ` Its history goes back to ${f.est}.` : "";
-  return `${city.name} is a ${kind} in ${county}${pop}.${seat}${est}`;
+  return `${city.name} is a ${kind} in ${county}${pop}.${seat}`;
 }
 
 function scheduleLine(city, miles) {
@@ -1376,7 +1437,7 @@ const DEEP_TOWN = {
     neighborhoods: haddonfieldNeighborhoods,
     cards: haddonfieldNeighborhoodCards,
     cardHeading: "Gutter guards in Haddonfield, by neighborhood",
-    cardIntro: "Haddonfield is a small borough, and the gutter on Kings Highway is not the gutter facing Hopkins Pond. These are the neighborhoods we serve and what Alex checks first in each one.",
+    cardIntro: "Haddonfield is a small borough, but gutters on Kings Highway and near Hopkins Pond face different conditions. These are the neighborhoods we serve and what Alex checks first in each one.",
     faqs: haddonfieldFaqs,
     areaServed: haddonfieldAreaServed,
     placeName: "Haddonfield, NJ",
@@ -1396,7 +1457,7 @@ const DEEP_TOWN = {
     neighborhoods: marltonNeighborhoods,
     cards: marltonNeighborhoodCards,
     cardHeading: "Gutter guards in Marlton, by neighborhood",
-    cardIntro: "Evesham Township is the municipality, and the gutter at Kings Grant is not the gutter off Route 70. These are the neighborhoods we serve and what Alex checks first in each one.",
+    cardIntro: "Marlton is part of Evesham Township, and gutters in Kings Grant and along Route 70 face different debris. These are the neighborhoods we serve and what Alex checks first in each one.",
     faqs: marltonFaqs,
     areaServed: marltonAreaServed,
     placeName: "Marlton, NJ",
@@ -2058,7 +2119,7 @@ function blogGutterGuardsVsCleaning() {
 <ul>
 <li><strong>Average Cleaning Cost:</strong> $150 to $250 per visit (depending on home height and linear footage).</li>
 <li><strong>Annual Cost:</strong> $300 to $500+ every single year.</li>
-<li><strong>10-Year Out-of-Pocket:</strong> $3,000 to $5,000+ \u2014 with zero equity added to your home and recurring ladder hazard risks.</li>
+<li><strong>10-Year Out-of-Pocket:</strong> several thousand dollars, with no equity added to the home and a ladder trip every visit.</li>
 </ul>
 <p>If heavy pine needles or maple helicopters drop between visits, an unexpected downpour can still overflow clogged gutters, leading to fascia rot, landscape erosion, and basement seepage before the next scheduled visit.</p>
 
@@ -2797,6 +2858,7 @@ async function assertBuiltSite(builtLocs) {
     }
   }
   if (existsSync(join(OUT, "gutter-guards"))) throw new Error("dist/gutter-guards is shadowed by the /gutter-guards redirect and should not be built");
+  if (existsSync(join(OUT, "content/blog"))) throw new Error("dist/content/blog JSON must not be published");
   for (const abs of await listHtml(OUT)) {
     const rel = relative(OUT, abs).replaceAll("\\", "/");
     const html = await readFile(abs, "utf8");
@@ -2816,6 +2878,33 @@ async function assertBuiltSite(builtLocs) {
     }
     const contentHtml = html.replace(/<p\b[^>]*\bform-status\b[^>]*>\s*<\/p>/gi, "");
     if (/<li\b[^>]*>\s*<\/li>/i.test(contentHtml) || /<p\b[^>]*>\s*<\/p>/i.test(contentHtml)) throw new Error(`Empty list item or paragraph in ${rel}`);
+    if (/\b(crews?|technicians?|staff)\b|\bteam of\b|\bteam\b/i.test(html)) throw new Error(`Staff wording in ${rel}`);
+    if (/\bfamily business\b/i.test(html)) throw new Error(`Family business wording in ${rel}`);
+    if (/\bcommercial\b/i.test(html)) throw new Error(`Commercial wording in ${rel}`);
+    if (/\bshop\b/i.test(html)) throw new Error(`Shop wording in ${rel}`);
+    if (/\b18 years\b/i.test(html)) throw new Error(`18 years wording in ${rel}`);
+    const visibleSentences = html
+      .replace(/<script[\s\S]*?<\/script>/gi, "\n")
+      .replace(/<style[\s\S]*?<\/style>/gi, "\n")
+      .split(/<[^>]+>/)
+      .flatMap((chunk) => chunk.split(/(?<=[.!?])\s+/));
+    for (const sentence of visibleSentences) {
+      if (!/since 2009/i.test(sentence)) continue;
+      if (/\bAlex\b/.test(sentence)) continue;
+      if (/\b(CleanGutters|we|we've|company)\b/i.test(sentence)) throw new Error(`since 2009 is attached to the business in ${rel}: ${sentence.slice(0, 140)}`);
+    }
+    if (/\$\s?(?:1,500|2,300|2,500|2,600|3,000|3,200|3,500|4,250|4,500|5,000|5,500|5,650|6,000|7,000|8,000|15,000|20,000|32,000|48,000)\b/.test(html)) {
+      throw new Error(`Price other than $2,000–$4,000 in ${rel}`);
+    }
+    const seenSentences = new Map();
+    for (const sentence of visibleSentences) {
+      const key = sentence.replace(/\s+/g, " ").trim().toLowerCase().replace(/[.!?]+$/g, "");
+      if (key.length < 40) continue;
+      seenSentences.set(key, (seenSentences.get(key) || 0) + 1);
+    }
+    for (const [sentence, count] of seenSentences) {
+      if (count > 1) throw new Error(`Duplicate sentence in ${rel}: ${sentence.slice(0, 120)}`);
+    }
     if (/<div class="town-links">\s*<\/div>/i.test(html)) throw new Error(`Empty town-links block in ${rel}`);
     const localRefs = [];
     for (const match of html.matchAll(/\b(?:src|poster)=["']([^"']+)["']/gi)) localRefs.push(match[1]);
@@ -2869,10 +2958,12 @@ async function assertBuiltSite(builtLocs) {
     .map((match) => JSON.parse(match[1]))
     .find((block) => block["@type"] === "FAQPage");
   if (!faq) throw new Error("Gutters page has no FAQPage schema");
-  const visible = gutters.replace(/<script[\s\S]*?<\/script>/gi, " ");
+  const visible = gutters.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<[^>]+>/g, " ");
   for (const q of faq.mainEntity) {
-    if (!visible.includes(q.name) || !visible.includes(q.acceptedAnswer.text)) {
-      throw new Error(`FAQ schema does not match visible text: ${q.name}`);
+    if (!visible.includes(q.name)) throw new Error(`FAQ schema does not match visible text: ${q.name}`);
+    for (const sentence of String(q.acceptedAnswer.text).split(/(?<=[.!?])\s+/)) {
+      const bit = sentence.trim();
+      if (bit && !visible.includes(bit)) throw new Error(`FAQ schema does not match visible text: ${q.name}`);
     }
   }
   if (!/Acorn Finance/.test(gutters) || !/types of gutter guards/i.test(gutters)) {
@@ -2903,6 +2994,10 @@ async function run() {
   if (existsSync(OUT)) await rm(OUT, { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
   await copyStaticAssets();
+  await rm(join(OUT, "content/blog"), { recursive: true, force: true });
+  for (const outline of ["gutters.outline.txt", "lighting.outline.txt", "services.outline.txt"]) {
+    await rm(join(OUT, outline), { force: true });
+  }
   await stripDroppedTownsFromHealthReport();
   // /gutter-guards already 301s to /gutters. The old directory page is not served and links to removed URLs.
   await rm(resolve(OUT, "gutter-guards"), { recursive: true, force: true });
@@ -2964,6 +3059,7 @@ async function run() {
     htmlRedirects.push(await writePage(path, build()));
     count++;
   }
+  htmlRedirects.push("/content/blog/* /404.html 404");
   const redirectsFile = join(OUT, "_redirects");
   const redirects = (await readFile(redirectsFile, "utf8")).replace(/\s*$/, "\n");
   const have = new Set(redirects.split("\n").map((line) => line.trim()).filter(Boolean));

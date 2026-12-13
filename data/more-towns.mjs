@@ -108,7 +108,7 @@ export const moreTowns = [
     lead: "Quakertown is the upper Bucks County borough that sits on the edge of both the Philadelphia area and the Lehigh Valley, surrounded by Richland Township.",
     paragraphs: [
       "Quakertown is 35 miles north of Philadelphia and 13 miles south of Allentown and Bethlehem, and the 2020 Census counted 9,359 people in its two square miles. Licking Run passes through the borough from west to east and drains into Tohickon Creek, which flows past its northeastern edge. The old Lehigh Valley Transit station still stands at Main and Broad streets, a reminder that the trolley once ran down Main Street.",
-      "The mix of homes is wide: older borough blocks near Main Street and the Red Lion Inn, and newer houses in Richland Township around the borough and along the busy Route 309 commercial strip. Older roofs tend to have long, worn gutter runs and newer ones tall gables. Both collect oak and maple leaves in the fall. Micro-mesh keeps that debris out of the trough so downspouts keep draining.",
+      "The mix of homes is wide: older borough blocks near Main Street and the Red Lion Inn, and newer houses in Richland Township around the borough and along the busy Route 309 retail strip. Older roofs tend to have long, worn gutter runs and newer ones tall gables. Both collect oak and maple leaves in the fall. Micro-mesh keeps that debris out of the trough so downspouts keep draining.",
       "Quakertown is roughly 40 miles from our Cherry Hill base, so estimates are booked on upper Bucks days along with Perkasie and Doylestown. Each estimate is free, on site and written down first.",
     ],
     faqs: [
@@ -233,7 +233,7 @@ export const moreTowns = [
     landmarks: ["Route 38", "Route 73", "the Cherry Hill border", "Maple Shade Main Street"],
     lat: 39.9524, lng: -74.9949,
     heroAlt: "Micro-mesh gutter guards on a Maple Shade NJ home near Cherry Hill",
-    lead: "Maple Shade is the Burlington County township right on the Cherry Hill line, about as close to our shop as any Burlington County town gets.",
+    lead: "Maple Shade is the Burlington County township right on the Cherry Hill line, about as close to Cherry Hill as any Burlington County town gets.",
     paragraphs: [
       "Maple Shade started out as Chester Township in 1688 and took its current name by a vote in 1945. It covers 3.8 square miles, borders Cherry Hill and Pennsauken in Camden County and Moorestown, Cinnaminson and Mount Laurel in Burlington County, and had 19,980 residents in 2020. It is a small, built-out township where the Route 38 and Route 73 corridors carry traffic through, and most of the houses on the side streets are modest single-family homes from the 20th century.",
       "Those homes were built under shade trees, as the name suggests, and many streets now have large red maples, oaks and sycamores overhead. The roofs are often lower ranches, Cape Cods and split-levels, which makes the gutters accessible but also full: a low gutter under a big tree catches everything. Stainless micro-mesh keeps leaves, helicopter seeds and shingle grit out and lets rain through, so the trough and downspouts stay open.",
@@ -381,7 +381,7 @@ export const moreTowns = [
     lead: "Bellmawr is a 3-square-mile Camden County borough that sits on the line with Gloucester County and has one of the state's largest post offices.",
     paragraphs: [
       "Bellmawr was authorized as a borough in 1926 from part of Centre Township, in the same two-day stretch that created Mount Ephraim, Runnemede and Lawnside, and it was named for Ernest C. Bell, who owned a farm here. It had 11,707 residents in 2020 and borders Barrington, Brooklawn, Gloucester City, Haddon Heights, Mount Ephraim and Runnemede in Camden County, and Deptford and Westville in Gloucester County. Its main post office handles an average of 4.5 million pieces of mail a day.",
-      "Housing is mostly single-family homes from the mid-1900s, including small ranches, Cape Cods and twins, on compact lots. Even with the highways and commercial areas nearby, the residential blocks have shade trees, and the gutters under them take a hit every October. A guard helps most on the low rooflines where leaves pile into the trough every year, and it saves the annual cleanup.",
+      "Housing is mostly single-family homes from the mid-1900s, including small ranches, Cape Cods and twins, on compact lots. Even with the highways and retail areas nearby, the residential blocks have shade trees, and the gutters under them take a hit every October. A guard helps most on the low rooflines where leaves pile into the trough every year, and it saves the annual cleanup.",
       "Bellmawr is about 5 miles from our Cherry Hill base, so it is easy to schedule, often with Mount Ephraim and Haddon Heights. The estimate is free, on site and written down before any work starts.",
     ],
     faqs: [

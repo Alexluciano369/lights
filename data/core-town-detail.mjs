@@ -217,7 +217,7 @@ export const coreTownDetail = {
     eyebrow: "Evesham Township · oaks along Route 70 and the Pinelands edge",
     housing: "Evesham Township is the municipality, in Burlington County. The established streets along Route 70 and Marlton Pike are older colonials and ranches under mature oaks. Sanctuary, Kings Grant, Heritage Village, and Willowbrook are later sections: some open to the road, some backed into woods the builder did not clear. Long front gutters and a shorter rear run under leftover trees are a common pair on 08053, and both get measured.",
     trees: "Acorns are the local problem people underestimate. Oak leaves are obvious. Acorns and small twigs ride in with them and sit in the outlet. This is also the Pinelands edge, so pine needles and oak tassels show up on streets that look like ordinary suburb. A wide screen lets the needles through and then holds the leaf-and-acorn mix on top. The inspection is how those roofs get told apart: pitch, outlet size, and whether the aluminum is worth keeping.",
-    places: "The Promenade at Sagemore, Marlton Lakes, and the Route 70 corridor are the landmarks. Marlton Pike is the older commercial spine, with houses just off it that take the heaviest oak drop. Medford, Mount Laurel, Voorhees, and Cherry Hill are the next towns over. Burlington County is the county. The rear run under the trees is usually the one that has pulled off the fascia, and that is the line the estimate leads with.",
+    places: "The Promenade at Sagemore, Marlton Lakes, and the Route 70 corridor are the landmarks. Marlton Pike is the older retail spine, with houses just off it that take the heaviest oak drop. Medford, Mount Laurel, Voorhees, and Cherry Hill are the next towns over. Burlington County is the county. The rear run under the trees is usually the one that has pulled off the fascia, and that is the line the estimate leads with.",
     installBefore: "If the rear run has left the fascia, the written order is repair, then guard. Product details and the warranty sheets live on the ",
     installAfter: " page.",
     workTitle: "Before and after on a tree-lined gutter",
@@ -529,7 +529,7 @@ export const coreTownDetail = {
   "bensalem-pa": {
     eyebrow: "Bucks County · colonials, ranches, and woodland edges",
     housing: "Bensalem's houses are a mix of older colonials, postwar ranches, and later streets that back up to woods. Andalusia, Cornwells Heights, and Eddington carry the heavier tree load. Trevose is another pocket of mature trees over gutters that were hung for a lighter yard. An open lot by Street Road does not collect what a woodland-edge colonial collects. Zip 19020 covers that whole range, so the estimate is written from the ladder.",
-    trees: "Leaves and seed debris are steady, and they are heavier near the Delaware and along the wooded belts than on the commercial strip. Twigs come off the woodland lots. Houses closer to the stores pick up grit and the occasional wind-blown mat from trees a block away. A sagging run toward a foundation planting, or a seam that has been leaking onto brick, gets written down before a guard is discussed. Water that misses the gutter has already defeated the cover.",
+    trees: "Leaves and seed debris are steady, and they are heavier near the Delaware and along the wooded belts than on the retail strip. Twigs come off the woodland lots. Houses closer to the stores pick up grit and the occasional wind-blown mat from trees a block away. A sagging run toward a foundation planting, or a seam that has been leaking onto brick, gets written down before a guard is discussed. Water that misses the gutter has already defeated the cover.",
     places: "Neshaminy State Park, the Parx corridor, and Street Road are how people give directions. They are not identical roofs. Feasterville, Bristol, and Levittown are the neighboring calls, and Trevose sits inside the same conversation as the township. Bucks County is the county. The Delaware side and the Street Road side are different debris stories on the same zip.",
     installBefore: "Existing aluminum gets kept when it is straight, hung properly, and open at the outlet. The mesh we use and the papers that come with it are on the ",
     installAfter: " page.",
@@ -574,7 +574,7 @@ export const coreTownDetail = {
     faqs: [
       {
         q: "Why do Andalusia and Cornwells Heights gutters fill when Street Road lots do not?",
-        a: "The woodland edge and the Delaware side drop leaves, seeds, and twigs onto the eave. An open lot by the commercial strip mostly sees wind-blown scraps. The zip code is the same. The roof is not.",
+        a: "The woodland edge and the Delaware side drop leaves, seeds, and twigs onto the eave. An open lot by the retail strip mostly sees wind-blown scraps. The zip code is the same. The roof is not.",
       },
       {
         q: "What should happen if a seam has been leaking onto the brick?",
@@ -643,7 +643,7 @@ export const coreTownDetail = {
         a: "Trolley Square and Wawaset are often smaller roofs with tighter access. The Highlands, Greenville, and Hockessin edges are longer eaves under the same canopy. They are measured as different jobs.",
       },
       {
-        q: "What gets said before mesh goes on a gutter that should be replaced?",
+        q: "What happens if a gutter should be replaced instead of covered?",
         a: "That it should be replaced. A cover does not rescue a tired trough, and we will say when a run should stay and when it should come off first.",
       },
     ],

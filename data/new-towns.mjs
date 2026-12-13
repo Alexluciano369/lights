@@ -524,7 +524,7 @@ export const newTowns = [
     heroAlt: "Professionally installed micro-mesh gutter guards on a King of Prussia PA home",
     lead: "King of Prussia is best known for its mall, but its Upper Merion neighborhoods are mid-century homes under tall oaks and maples.",
     paragraphs: [
-      "King of Prussia is a census-designated place in Upper Merion Township, about 15 miles northwest of Philadelphia, with roughly 24,700 residents. Away from the mall and office parks, the housing is mostly split-levels, ranches and colonials from the 1950s through the 1970s, many on lots near Valley Forge park or along wooded streams.",
+      "King of Prussia is a census-designated place in Upper Merion Township, about 20 miles from Cherry Hill, with roughly 24,700 residents. Away from the mall and office parks, the housing is mostly split-levels, ranches and colonials from the 1950s through the 1970s, many on lots near Valley Forge park or along wooded streams.",
       "Those houses are old enough that their trees now tower over the roof, and their original gutters were never meant to handle that leaf load. Stainless micro-mesh keeps leaves, seeds and needles out so the gutter drains. The free inspection checks pitch, hangers and downspout size first, and anything that needs repair is listed separately.",
       "King of Prussia estimates are free and on site, scheduled with Norristown, Plymouth Meeting and the Main Line.",
     ],

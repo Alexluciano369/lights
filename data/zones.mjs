@@ -22,7 +22,7 @@ export const ZONES = {
     label: "Pinelands",
     trees: ["pitch pine", "scrub oak", "white cedar", "blackjack oak"],
     treeText: [
-      "{T} sits in pine-and-oak country. Pitch pines drop needles almost every month, and scrub and blackjack oaks add leaves and catkins. Needles are the problem: they slide through screens and the holes in most plastic covers, then knit together into a mat that holds water.",
+      "Pitch pines drop needles almost every month, and scrub and blackjack oaks add leaves and catkins. Needles are the problem: they slide through screens and the holes in most plastic covers, then knit together into a mat that holds water.",
       "Around {T}, the trees over the roof are usually pitch pine and oak, sometimes cedar. Pine needles fall in every season, not just in the fall, which is why homeowners here end up cleaning gutters more than twice a year.",
       "Pine needles are the main debris in {T}. They are thin enough to pass through a standard screen or the gaps in a reverse-curve cover, and they are stiff enough to stand up in foam inserts. Oak catkins in spring and oak leaves in fall add to the load.",
     ],
@@ -69,7 +69,7 @@ export const ZONES = {
     treeText: [
       "The rolling ground around {T} holds big hardwoods: oaks, maples, tulip poplars and beeches, many older than the houses. They drop a deep leaf layer in the fall, and the maples and poplars add seeds and flowers in spring.",
       "Mature oaks and tulip poplars are common over {T} roofs. Oak leaves are heavy and stay wet, and poplar flowers and maple seeds are small enough to slip through screens. Together they clog a gutter fast.",
-      "{T} sits in hardwood country. The leaves come down in a big wave from late October through November, and if the gutter is open, that wave packs it in a few weeks. Spring adds a second, finer round of seeds and pollen.",
+      "The leaves come down in a big wave from late October through November, and if the gutter is open, that wave packs it in a few weeks. Spring adds a second, finer round of seeds and pollen.",
     ],
     weatherText: [
       "Winters here bring more freeze-thaw than South Jersey and an occasional heavy snow. Packed gutters hold slush that refreezes, which pulls hangers loose over time. Summer storms are the other test.",
