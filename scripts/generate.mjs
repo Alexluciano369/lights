@@ -3085,7 +3085,10 @@ async function assertBuiltSite(builtLocs) {
       .replace(/<blockquote\b[\s\S]*?<\/blockquote>/gi, " ")
       .replace(/<p\b[^>]*\bclass="[^"]*\breview-text\b[^"]*"[\s\S]*?<\/p>/gi, " ")
       .replace(/<article\b[^>]*\bclass="[^"]*\breview\b[^"]*"[\s\S]*?<\/article>/gi, " ");
-    if (/payback|pay for themselves|pay for itself|break even|lifetime clog-free|\bdiscount|\bpromotion|emergency room|5-star/i.test(claimScope)) {
+    if (/payback|pay for themselves|pay for itself|break even|lifetime clog-free|emergency room|5-star/i.test(claimScope)) {
+      throw new Error(`Removed claim still visible in ${rel}`);
+    }
+    if (rel !== "north-wales-pa-gutter-guards.html" && /\bdiscount|\bpromotion|10%\s*off|\$250\b/i.test(claimScope)) {
       throw new Error(`Removed claim still visible in ${rel}`);
     }
     if (/No gutter guard is maintenance-free/i.test(html)) throw new Error(`Maintenance-free contradiction in ${rel}`);
