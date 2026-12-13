@@ -37,7 +37,7 @@ export const voorheesSections = [
     h2: "What to expect on install day in Voorhees",
     p: [
       "Alex cleans and flushes the gutters first, resets loose hangers, and checks the pitch so water runs to the downspouts. On a Voorhees house that can mean pulling pine needles and an oak mat out of a lake-lot outlet, or opening an Ashland downspout that has been silted with shingle grit. Then the micro-mesh is cut to each run, trimmed at miters and porch returns, and fastened to the gutter. Before he leaves, he runs water through the system so you can see it reach the outlet.",
-      "You get both warranties in writing the same day: CleanGutters' lifetime transferable workmanship warranty, including a free return if the guard clogs, and Gutterglove 40-year limited parts warranty, transferable to the next owner on the LeafBlaster Pro mesh. The price is the written one from the ladder, not a phone quote.",
+      "You get both warranties in writing the same day: CleanGutters' lifetime transferable workmanship warranty, including a free return if the guard clogs, and the Gutterglove 40-year limited parts warranty on the LeafBlaster Pro mesh, transferable to the next owner. The price is the written one from the ladder, not a phone quote.",
     ],
   },
   {
@@ -53,7 +53,7 @@ export const voorheesSections = [
     p: [
       "Ashland and the Eagle Point streets often still have the original 5-inch runs. Sturbridge and Alluvium were built with seamless aluminum already: longer runs, more downspouts, and a garage or porch roof measured on its own. Kirkwood is the short eave, sometimes an add-on trough over a later ell. Micro-mesh goes on aluminum that is straight, tight, and pitched to an open outlet. It does not close an open miter or straighten a sag.",
       "Loose hangers are reset. A seam that drips is resealed or that section is replaced. When the original Ashland trough has opened at the corners and is not worth keeping, a new seamless gutter comes first. That work is on <a href=\"/locations/voorhees-nj/seamless-gutters\">seamless gutters in Voorhees</a>, on its own line of the estimate.",
-      "Seasonal cleaning is the right call when the lot is open and the trees are small. Under Sturbridge oaks, an Alluvium canopy, or the maples off Echelon, most open gutters need a spring visit and a fall visit. Guards replace that cycle with an occasional rinse of the mesh. The comparison is in <a href=\"/gutter-cleaning-vs-guards-cost\">gutter guards vs. regular gutter cleaning</a>. Pricing is in the <a href=\"/gutter-guards-cost\">gutter guard cost guide</a>.",
+      "Seasonal cleaning is the right call when the lot is open and the trees are small. Under Sturbridge oaks, an Alluvium canopy, or the maples off Echelon, most open gutters need a spring visit and a fall visit. Guards replace that cycle. The micro-mesh is maintenance-free. The comparison is in <a href=\"/gutter-cleaning-vs-guards-cost\">gutter guards vs. regular gutter cleaning</a>. Pricing is in the <a href=\"/gutter-guards-cost\">gutter guard cost guide</a>.",
       "Voorhees is part of our <a href=\"/service-areas/county/camden-county-nj\">Camden County, NJ service area</a>. Next door are <a href=\"/service-areas/cherry-hill-nj\">Cherry Hill</a>, <a href=\"/service-areas/marlton-nj\">Marlton</a>, and Berlin. Call 856-874-6640 or send the form.",
     ],
   },

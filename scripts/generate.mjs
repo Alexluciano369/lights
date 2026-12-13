@@ -1424,8 +1424,8 @@ const PROCESS_VARIANTS = [
 ];
 
 const BRAND_NOTES = [
-  "The guard Alex installs is Gutterglove's LeafBlaster Pro stainless micro-mesh, which carries the Gutterglove 40-year limited parts warranty, transferable to the next owner. CleanGutters adds its own lifetime transferable workmanship warranty in writing, including a free return if the guard itself clogs. Both documents are reviewed with you before work is scheduled.",
-  "Two warranties come with the job. The mesh itself, Gutterglove's LeafBlaster Pro, has a Gutterglove 40-year limited parts warranty, transferable to the next owner. The installation has CleanGutters' lifetime transferable workmanship warranty, and if the guard clogs, Alex comes back at no charge. You get both in writing.",
+  "The guard Alex installs is Gutterglove's LeafBlaster Pro stainless micro-mesh, which carries a 40-year limited parts warranty, transferable to the next owner. CleanGutters adds its own lifetime transferable workmanship warranty in writing, including a free return if the guard itself clogs. Both documents are reviewed with you before work is scheduled.",
+  "Two warranties come with the job. The mesh itself, Gutterglove's LeafBlaster Pro, has a 40-year limited parts warranty from Gutterglove, transferable to the next owner. The installation has CleanGutters' lifetime transferable workmanship warranty, and if the guard clogs, Alex comes back at no charge. You get both in writing.",
   "Every installation is covered in writing twice: by CleanGutters' lifetime transferable workmanship warranty, which includes a free return visit if the guard clogs, and by the Gutterglove 40-year limited parts warranty, transferable to the next owner. Alex goes over both before the job is booked.",
 ];
 
@@ -1701,9 +1701,23 @@ const INBOUND = (() => {
   return map;
 })();
 
+// Real borders, checked by hand. "Next town over" and "next door" may only link these towns.
+const NEXT_TOWN = {
+  "berkeley-township-nj": ["toms-river-nj"],
+  "carneys-point-nj": ["penns-grove-nj"],
+};
+const NEXT_DOOR_OK = {
+  "index.html": ["haddonfield-nj"],
+  "service-areas/berkeley-township-nj.html": ["toms-river-nj"],
+  "service-areas/carneys-point-nj.html": ["penns-grove-nj"],
+  "service-areas/marlton-nj.html": ["medford-nj", "mount-laurel-nj", "voorhees-nj", "cherry-hill-nj"],
+  "service-areas/moorestown-nj.html": ["mount-laurel-nj", "maple-shade-nj"],
+  "service-areas/voorhees-nj.html": ["cherry-hill-nj", "marlton-nj", "berlin-nj"],
+};
+
 const FEATURED_LEADS = [
   (a) => `Working near here? Alex also installs micro-mesh gutter guards in ${a}.`,
-  (a) => `Next town over? See ${a}.`,
+  (a) => `Alex also takes jobs in ${a}.`,
   (a) => `Alex also covers ${a}.`,
 ];
 
@@ -1797,6 +1811,10 @@ function nearbyLinksSection(city, county) {
   const inbound = (INBOUND.get(city.slug) || []).map((slug) => TOWN_BY_SLUG.get(slug)).filter((t) => t && KEPT_SLUGS.has(t.slug) && !base.includes(t));
   const links = [...base, ...inbound];
   const featured = links.filter((t) => FEATURED_SLUGS.includes(t.slug));
+  const nextTowns = (NEXT_TOWN[city.slug] || []).map((slug) => TOWN_BY_SLUG.get(slug)).filter(Boolean);
+  const nextTownLine = nextTowns.length
+    ? `<p style="max-width:75ch;margin-bottom:1rem">Next town over? See ${nextTowns.map((t) => `<a href="/service-areas/${t.slug}">${esc(t.name)}, ${esc(t.state)}</a>`).join(" and ")}.</p>\n`
+    : "";
   const featuredLine = featured.length
     ? `<p style="max-width:75ch;margin-bottom:1rem">${pick(FEATURED_LEADS, city.slug, "fl")(featured.map((t) => `<a href="/service-areas/${t.slug}">${esc(t.name)}, ${esc(t.state)}</a>`).join(" and "))}</p>\n`
     : "";
@@ -1812,7 +1830,7 @@ ${(city.zips || []).length ? `<p style="font-weight:700;color:var(--brand-navy);
 <div class="zip-list" style="margin-bottom:1.5rem">${city.zips.map((z) => `<span>${esc(z)}</span>`).join("")}</div>` : ""}
 <p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Gutter guards in nearby towns:</p>
 ${nearbyKeywordLine(city.slug, links)}<div class="chip-list" style="margin-bottom:1rem">${links.map((t) => `<a class="chip" href="/service-areas/${t.slug}">${esc(nearbyChipLabel(city.slug, t))}</a>`).join("")}</div>
-${featuredLine}<p style="max-width:75ch">${county ? `${esc(city.name)} is part of our <a href="/service-areas/county/${county.slug}">${esc(county.name)}, ${esc(county.state)} service area</a>. ` : ""}<a href="/locations">See every town we serve</a>.</p>
+${nextTownLine}${featuredLine}<p style="max-width:75ch">${county ? `${esc(city.name)} is part of our <a href="/service-areas/county/${county.slug}">${esc(county.name)}, ${esc(county.state)} service area</a>. ` : ""}<a href="/locations">See every town we serve</a>.</p>
 </div></section>`;
 }
 
@@ -1999,7 +2017,7 @@ function serviceAreaTownHub(city) {
 function countyIntroParagraphs(county) {
   const bits = [];
   if (county.slug === "camden-county-nj" && county.towns.includes(CHERRY_HILL_SLUG)) {
-    bits.push(`CleanGutters Lighting is based in Cherry Hill. See <a href="/service-areas/${CHERRY_HILL_SLUG}">Cherry Hill</a> for micro-mesh installation in Kingston Estates, Barclay Farm, Woodcrest, Erlton and the rest of the township.`);
+    bits.push(`CleanGutters Lighting is based in Cherry Hill. See the <a href="/service-areas/${CHERRY_HILL_SLUG}">Cherry Hill page</a> for micro-mesh installation in Kingston Estates, Barclay Farm, Woodcrest, Erlton and the rest of the township.`);
   }
   if (county.slug === "camden-county-nj" && county.towns.includes(HADDONFIELD_SLUG)) {
     bits.push(`Haddonfield is the borough on the west side of that route. See <a href="/service-areas/${HADDONFIELD_SLUG}">Haddonfield</a> for micro-mesh on Kings Highway, the Estate Section, Birdwood, West Haddonfield, and the streets around Hopkins Pond and Tavistock.`);
@@ -2192,15 +2210,15 @@ function blogGutterGuardsVsCleaning() {
 <p>Not all <a href="/gutters">gutter guards</a> perform equally. Cheap plastic covers, slotted vinyl shields, and large-gap wire mesh often trap debris on top or let fine pine needles and roof grit slip directly into the channel.</p>
 
 <h3>1. Zero-Maintenance Filtration</h3>
-<p>Medical-grade stainless steel micro-mesh \u2014 like <strong>LeafBlaster Pro by GutterGlove</strong> \u2014 blocks everything down to roof grit, pine needles, and pests while accepting heavy rainfall loads without overflowing.</p>
+<p>Medical-grade stainless steel micro-mesh \u2014 like <strong>LeafBlaster Pro by GutterGlove</strong> \u2014 blocks roof grit, pine needles and leaves and handles heavy rain.</p>
 
 <h3>2. Eliminating Ladder Hazards</h3>
-<p>Over 500,000 ladder-related injuries occur annually in the U.S. Installing a permanent, heavy-duty guard system ends dangerous climbs to clear wet, rotting sludge.</p>
+<p>A guard system cuts out most of the climbs to clear wet, rotting sludge.</p>
 
 <h3>3. Preventing Costly Water Damage</h3>
 <p>When gutters overflow in winter, water pools around foundations and freezes into destructive ice dams along the eaves. Micro-mesh guards ensure unrestricted flow directly to downspouts, preventing soffit rot and foundation cracking.</p>
 
-<h2>The Verdict: Long-Term ROI</h2>
+<h2>The Verdict</h2>
 <p>While regular cleaning spreads costs out in recurring increments, professional micro-mesh <a href="/gutters">gutter guard installation</a> is a one-time job. Homes that need frequent cleanings are the ones that notice the difference.</p>
 
 <h2>Protect Your Home Today</h2>
@@ -2621,7 +2639,7 @@ function costGuidePage() {
   const faqs = [
     { q: "How much do gutter guards cost?", a: "For an average home with about 200 to 250 feet of gutter, professionally installed micro-mesh usually costs around $2,000 to $4,000 in New Jersey, Pennsylvania and Delaware. Taller homes, steep roofs, complicated rooflines and gutters that need repair cost more. The exact price comes from an on-site measurement." },
     { q: "Why do gutter guard quotes vary so much?", a: "Quotes differ in footage measured, guard type, whether repairs and downspout work are included, and how the price is presented. Ask every company for the measured footage, the guard material, what repairs are included and what the warranty covers, in writing." },
-    { q: "Are cheaper gutter guards worth it?", a: "Screens, foam and brush inserts cost much less up front, but they let fine debris through or hold it, so the gutters still need cleaning. Micro-mesh costs more because it is meant to make the gutters close to maintenance-free." },
+    { q: "Are cheaper gutter guards worth it?", a: "Screens, foam and brush inserts cost much less up front, but they let fine debris through or hold it, so the gutters still need cleaning. Micro-mesh costs more because it makes the gutters maintenance-free." },
     { q: "Is the gutter guard estimate free?", a: "Yes. CleanGutters Lighting estimates are free and done on site. Alex inspects the gutters, measures every run and writes the price before anything is scheduled." },
     { q: "Do I need new gutters before getting guards?", a: "Usually not. If the gutters pitch correctly and are firmly attached, guards go on the existing gutters. Sections that are failing are repaired or replaced first and listed separately on the estimate." },
     { q: "How should I compare gutter guards with cleaning?", a: "It depends on how often the gutters need cleaning. Cleaning is a recurring visit and a ladder trip each time. A guard is a one-time installation. If the trees are light and one cleaning a year is enough, cleaning can be the better choice, and Alex will say so." },
@@ -2700,7 +2718,7 @@ function costGuidePage() {
 
 function typesPage() {
   const faqs = [
-    { q: "What is the best type of gutter guard?", a: "For most homes under trees, stainless steel micro-mesh. It blocks leaves, pine needles, seeds and roof grit while letting rain through, so the gutter stays close to maintenance-free. Cheaper types cost less up front but usually still need cleaning." },
+    { q: "What is the best type of gutter guard?", a: "For most homes under trees, stainless steel micro-mesh. It blocks leaves, pine needles, seeds and roof grit while letting rain through, so the gutter stays maintenance-free. Cheaper types cost less up front but usually still need cleaning." },
     { q: "What is a micro-mesh gutter guard?", a: "A panel of fine stainless steel mesh on a rigid frame that is fastened to the gutter and tucked under the edge of the roof. The openings are small enough to keep out pine needles and shingle grit, and water passes through by surface tension." },
     { q: "Do foam gutter guards work?", a: "Foam inserts keep large leaves out at first, but small debris settles on and into the foam, and seeds can sprout in it. Most foam inserts need to be pulled out and cleaned or replaced." },
     { q: "Are brush gutter guards any good?", a: "Brush inserts are cheap and easy to install, but leaves and needles tangle in the bristles. They have to be pulled and cleaned, which is close to the work of cleaning the gutter." },
@@ -2724,7 +2742,7 @@ function typesPage() {
     SEC(
       "Micro-mesh gutter guards",
       P("Micro-mesh is the type we install, and it is the type most homeowners in tree-heavy parts of New Jersey, Pennsylvania and Delaware end up with after trying something cheaper. A stainless steel mesh with very small openings sits on a rigid aluminum frame. The frame screws to the front of the gutter and tucks under the first course of shingles, so the guard follows the roof line and does not lift in wind.") +
-        P("Because the openings are so small, pine needles, maple seeds, oak flowers and shingle grit stay on top, where they dry and blow off. Water passes through the mesh and into the gutter. That is what makes micro-mesh close to maintenance-free rather than just lower-maintenance.") +
+        P("Because the openings are so small, pine needles, maple seeds, oak flowers and shingle grit stay on top, where they dry and blow off. Water passes through the mesh and into the gutter. That is what makes micro-mesh maintenance-free.") +
         P("The trade-off is cost: professionally installed micro-mesh costs more than screens or inserts. See the <a href=\"/gutter-guards-cost\">gutter guard cost guide</a> for typical ranges.")
     ) +
     SEC(
@@ -2844,7 +2862,7 @@ function guardsVsCleaningPage() {
   const faqs = [
     { q: "Are gutter guards worth it?", a: "For most homes under trees, yes. Micro-mesh replaces repeated cleanings and ladder trips and keeps gutters draining in storms. For a house in the open with little debris, regular cleaning can be the cheaper choice." },
     { q: "How often should gutters be cleaned without guards?", a: "At least twice a year for most homes with trees nearby, usually late spring and late fall. Homes under pines or heavy oak canopy may need more." },
-    { q: "Do gutter guards end routine gutter cleaning?", a: "Micro-mesh makes gutters close to maintenance-free. In heavy-tree areas, the top of the mesh may need an occasional rinse, which is much easier than cleaning an open gutter. Guards are not a reason to skip looking at your gutters after a big storm." },
+    { q: "Do gutter guards end routine gutter cleaning?", a: "Yes. Micro-mesh gutter guards are maintenance-free." },
     { q: "How much does gutter cleaning cost compared with guards?", a: "Professional cleaning in our area usually runs about $150 to $300 per visit. Professionally installed micro-mesh for an average home usually runs about $2,000 to $4,000 once." },
     { q: "Can you clean my gutters now and quote guards later?", a: "Yes. Gutter cleaning is a separate service, and we can quote guards at the same visit if you want to compare." },
   ];
@@ -3063,8 +3081,32 @@ async function assertBuiltSite(builtLocs) {
       .replace(/<blockquote\b[\s\S]*?<\/blockquote>/gi, " ")
       .replace(/<p\b[^>]*\bclass="[^"]*\breview-text\b[^"]*"[\s\S]*?<\/p>/gi, " ")
       .replace(/<article\b[^>]*\bclass="[^"]*\breview\b[^"]*"[\s\S]*?<\/article>/gi, " ");
-    if (/payback|pay for themselves|pay for itself|break even|never clean|never climb|lifetime clog-free|\bdiscount|\bpromotion|emergency room|5-star/i.test(claimScope)) {
+    if (/payback|pay for themselves|pay for itself|break even|lifetime clog-free|\bdiscount|\bpromotion|emergency room|5-star/i.test(claimScope)) {
       throw new Error(`Removed claim still visible in ${rel}`);
+    }
+    if (/No gutter guard is maintenance-free/i.test(html)) throw new Error(`Maintenance-free contradiction in ${rel}`);
+    if (/Gutterglove offers a Gutterglove|a Gutterglove 40-year/i.test(html)) throw new Error(`Doubled Gutterglove warranty wording in ${rel}`);
+    if (/\d+,\d{3}\+? .*injur/i.test(html)) throw new Error(`Unsourced injury statistic in ${rel}`);
+    if (/\bROI\b/.test(html)) throw new Error(`ROI claim in ${rel}`);
+    if (/\b([A-Z][a-z]+(?: [A-Z][a-z]+)*),? (?:NJ|PA|DE)\. See \1\b/.test(visibleForGuards) || /\b([A-Z][a-z]+(?: [A-Z][a-z]+)*)\. See \1\b/.test(visibleForGuards)) {
+      throw new Error(`Repeated town name in ${rel}`);
+    }
+    if (/(?:lifespan|equates to|approximately)\s[^.]{0,40}\d+\s+years|\d+\s+years of (?:\d+-hour|nightly|8-hour)|100,000\+?\s*hours[^.]{0,50}\d+\s+years/i.test(html)) throw new Error(`LED lifespan in years in ${rel}`);
+    if (/Oelo[\s\S]{0,160}(?:7|5)[-\s]years?|(?:7|5)[-\s]years?[\s\S]{0,160}Oelo/i.test(html)) throw new Error(`Oelo warranty length in ${rel}`);
+    for (const para of html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
+      for (const sentence of para[1].split(/(?<=[.?!])\s+/)) {
+        if (!/Next town over\?|(?:^|>)\s*Next door are |are the townships next door|borough next door is/i.test(sentence)) continue;
+        const slugs = [...sentence.matchAll(/\/service-areas\/(?!county\/)([a-z0-9-]+)/g)].map((m) => m[1]);
+        if (!slugs.length) continue;
+        const allowed = NEXT_DOOR_OK[rel];
+        if (!allowed) throw new Error(`Unlisted next-town sentence in ${rel}`);
+        for (const slug of slugs) {
+          const state = slug.slice(-2);
+          const pageState = rel.includes("-pa.") ? "pa" : rel.includes("-de.") ? "de" : "nj";
+          if (state !== pageState) throw new Error(`Cross-state next town ${slug} in ${rel}`);
+          if (!allowed.includes(slug)) throw new Error(`Next town ${slug} is not a neighbor in ${rel}`);
+        }
+      }
     }
     const duplicateScope = html
       .replace(/<script[\s\S]*?<\/script>/gi, "\n")

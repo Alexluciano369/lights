@@ -362,7 +362,7 @@ export const coreTownDetail = {
       "Fit a low mesh to the sound aluminum only.",
       "Write the Haddonfield note for that fascia and those trees. The owner does the install.",
     ],
-    warranty: "Haddonfield's papers are the written CleanGutters lifetime transferable workmanship warranty, with a free re-fix if the guard clogs, and Gutterglove 40-year limited parts warranty, transferable to the next owner on the LeafBlaster Pro mesh. Alex covers both before the job is put on the calendar. A warranty does not repair fascia that was soft on the day of the estimate.",
+    warranty: "Haddonfield's papers are the written CleanGutters lifetime transferable workmanship warranty, with a free re-fix if the guard clogs, and the Gutterglove 40-year limited parts warranty on the LeafBlaster Pro mesh, transferable to the next owner. Alex covers both before the job is put on the calendar. A warranty does not repair fascia that was soft on the day of the estimate.",
     servicesTitle: "What else borough houses ask for",
     serviceBlurbs: {
       "gutter-guards": "Low mesh that stops oak and maple debris without chewing up original fascia.",
@@ -612,7 +612,7 @@ export const coreTownDetail = {
       "Keep the profile low. A tall guard on these facades is a no.",
       "Walk the written warranties before the work is scheduled. Alex does the inspection and the installation.",
     ],
-    warranty: "In Wilmington the warranty talk is part of the estimate, on the documents: CleanGutters' lifetime transferable workmanship warranty in writing, including a free re-fix if the guard clogs, and Gutterglove 40-year limited parts warranty, transferable to the next owner on the LeafBlaster Pro mesh. Slate and copper do not get a slogan in place of those pages.",
+    warranty: "In Wilmington the warranty talk is part of the estimate, on the documents: CleanGutters' lifetime transferable workmanship warranty in writing, including a free re-fix if the guard clogs, and the Gutterglove 40-year limited parts warranty on the LeafBlaster Pro mesh, transferable to the next owner. Slate and copper do not get a slogan in place of those pages.",
     servicesTitle: "Guards and the repairs Brandywine roofs often need first",
     serviceBlurbs: {
       "gutter-guards": "Low-profile micro-mesh when the gutter is sound and the facade needs to stay quiet.",
@@ -738,7 +738,7 @@ export const coreTownDetail = {
       "Use stainless micro-mesh when the gutter is sound enough to keep. Salt air is why the mesh is stainless.",
       "Write the estimate on site. Alex installs it, including when the ladder sits over sand, shrubs, or a tight side yard.",
     ],
-    warranty: "Toms River jobs carry CleanGutters' written lifetime transferable workmanship warranty, with a free re-fix if the guard clogs, and Gutterglove 40-year limited parts warranty, transferable to the next owner on the LeafBlaster Pro stainless mesh. Salt air is a reason to be specific about those papers. It is not a reason to skip a failed trough.",
+    warranty: "Toms River jobs carry CleanGutters' written lifetime transferable workmanship warranty, with a free re-fix if the guard clogs, and the Gutterglove 40-year limited parts warranty on the LeafBlaster Pro stainless mesh, transferable to the next owner. Salt air is a reason to be specific about those papers. It is not a reason to skip a failed trough.",
     servicesTitle: "Guards, re-pitching, and lighting at the shore",
     serviceBlurbs: {
       "gutter-guards": "Stainless micro-mesh for pine needles and salt air, on gutters that still drain.",

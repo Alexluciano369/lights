@@ -321,12 +321,12 @@ export const newTowns = [
     lead: "Kutztown sits between Reading and Allentown, and its older borough homes and rentals near the university carry a lot of tree debris.",
     paragraphs: [
       "Kutztown is about 18 miles southwest of Allentown and 17 miles northeast of Reading, with Kutztown University just outside the borough. The center has older brick and frame homes, many divided into apartments, under large street trees. Outside the center the homes are newer, often on lots that border farms.",
-      "For landlords, gutter guards are mostly about not having to schedule cleanings at multiple properties. For homeowners, it is about the ladder. Stainless micro-mesh solves both: it keeps leaves and seeds out of the gutter and the system needs little more than an occasional rinse. Berks County winters are colder than the Philadelphia suburbs, so the guard is fastened, not snapped in.",
+      "For landlords, gutter guards are mostly about not having to schedule cleanings at multiple properties. For homeowners, it is about the ladder. Stainless micro-mesh solves both: it keeps leaves and seeds out of the gutter, and the guards are maintenance-free. Berks County winters are colder than the Philadelphia suburbs, so the guard is fastened, not snapped in.",
       "Kutztown estimates are free and on site, scheduled with Reading, Hamburg and the Lehigh Valley.",
     ],
     faqs: [
       { q: "Do you install guards on rental properties near the university?", a: "Yes. Rentals are priced the same way as any home: by footage, height and condition, after a free on-site estimate." },
-      { q: "Do guards need cleaning?", a: "Very little. Most debris dries and blows off. In heavy-tree areas the surface may need an occasional rinse, which is far easier than cleaning an open gutter." },
+      { q: "Do guards need cleaning?", a: "No. The stainless micro-mesh guards are maintenance-free." },
     ],
   }),
   t({
