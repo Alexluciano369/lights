@@ -6,7 +6,7 @@
 - Core SEO goal: one strong page per town per service, interlinked (hub-and-spoke; `/locations` master hub). Pages reinforce, not compete.
 - Tracking stack on every page: GA4 (G-E7NG44429T), Google Ads (AW-18146670851) with conversion label, shared `seo-tracking.js`, phone 856-874-6640 (also SMS/text links). Ads-only sites off-limits (e.g., North Wales ads page).
 - Owner "Alex" installs every job; lifetime transferable warranty is the differentiator. Alex install photos preferred as hero imagery.
-- GitHub repo (Alexluciano369/lights, main) is source of truth; user pulls into Bolt and forbids hand edits/unauthorized changes. User wants dist/ published as-is when already built; but Bolt rebuilds on publish.
+- GitHub repo (Alexluciano369/lights, main) is source of truth; user pulls into Bolt and forbids hand edits/unauthorized changes. Rebuild-on-publish is fine now (see Decisions).
 
 ## Brand personality & voice
 
@@ -24,10 +24,9 @@
 
 ## Decisions, constraints & rationale
 
-- Latest sync (this turn): project already matches GitHub main at 38309c5; no edits made. dist/ contains `_headers` and `_redirects`. Publish still pending; confirmed Bolt rebuilds on publish, so committed dist/ cannot be published byte-for-byte — only the "Gutter Guards vs. Cleaning" blog page differs (reverts to older version). Offered user two options: disable build step, or move the blog fix into the generator source. Awaiting choice.
-- Rebuild hazard now empirically confirmed: only regression from a rebuild is the "Gutter Guards vs. Cleaning" blog page; all other pages identical.
+- Latest sync (this turn): project matches GitHub main at bab6a88; no edits made. Rebuild-on-publish is now safe — a test rebuild on a copy reproduced every page byte-for-byte, including the "Gutter Guards vs. Cleaning" blog page. No build changes needed; user told to tap Publish and re-submit sitemap in Search Console.
+- Prior syncs: 38309c5 (dist/ had `_headers`/`_redirects`; rebuild regression on that blog page — since resolved in main); ddaa99d strengthened /gutters + new /blog/leafblaster-pro-product-review (old blog link 301s to it); 2265e71 refocused Cherry Hill guard *cost* page on pricing; 655db08 added 24 `/service-areas/` guard town pages.
 - Footer change (commit 784296a / PR #19, live): footer town-list block replaced with "Serving South Jersey, Eastern PA and Delaware." on 16 pages + dist/ copies. Keep nav links, Gutter Services links, address (132 Cherry Parke, Cherry Hill, NJ 08002), phone, email, social icons, copyright; no "insured"/license number; don't touch JSON-LD or Terms body.
-- Prior syncs: ddaa99d strengthened /gutters + new /blog/leafblaster-pro-product-review (old blog link 301s to it); 2265e71 refocused Cherry Hill guard *cost* page on pricing; 655db08 added 24 `/service-areas/` guard town pages.
 - Home page is hand-written, not generated; edits made directly, hand fixes mirrored in generator. Generator is single source of truth for generated pages; stale static folders deleted/regenerated.
 - Review stats normalization (47/4.98) complete sitewide; star glyphs removed from rating boxes.
 - Earlier publish cycle: `/locations` town cards grouped by county → `/locations/<town>/gutter-guards`; `/service-areas/<town>` retitled "Gutter Services in <Town>, <State> | CleanGutters Lighting"; guard town pages titled "Gutter Guards in <Town>, <State> | CleanGutters" (≤48 chars); county hubs in `data/counties.mjs`.
@@ -36,7 +35,6 @@
 
 ## Open questions & assumptions
 
-- Which fix for the rebuild regression: disable Bolt build step (publish dist/ as-is) vs. move "Gutter Guards vs. Cleaning" blog fix into generator source?
 - Awaiting publish and sitemap.xml re-submission in Search Console.
 - Hero approval unconfirmed (dark navy left panel, left-aligned desktop text); mobile view unverified.
 - Pending approval: repoint 16 old `/service-areas/<town>/<service>` links to `/locations/<town>/<service>`.
