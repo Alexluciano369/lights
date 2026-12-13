@@ -53,7 +53,7 @@ export const marltonSections = [
       "Two gutter setups show up on the same Marlton block. The older one is a K-style trough on the original fascia, sometimes still on spikes, along Marlton Pike and in Brush Hollow. The newer one is seamless aluminum on a Kings Grant colonial or a Heritage Village addition. Micro-mesh can go on either if the run is straight, tight to the fascia, and pitched to an open downspout. It does not straighten a sag or close a leaking miter.",
       "Loose hangers get reset. A seam that drips is resealed or that section is replaced. Soft fascia is repaired before anything is fastened near it. When the whole rear run has pulled away, a new seamless gutter comes first and the guard is priced on the new metal. That work is on <a href=\"/locations/marlton-nj/seamless-gutters\">seamless gutters in Marlton</a>, on its own line.",
       "Seasonal cleaning is the right call when the lot is open and the debris is light. Under Kings Grant pines, a Marlton Lakes canopy, or Brush Hollow oaks, most open gutters need a spring visit and a fall visit. Guards replace that cycle with an occasional rinse of the mesh. The comparison is in <a href=\"/gutter-cleaning-vs-guards-cost\">gutter guards vs. regular gutter cleaning</a>. Pricing is in the <a href=\"/gutter-guards-cost\">gutter guard cost guide</a>.",
-      "Marlton is part of our <a href=\"/service-areas/county/burlington-county-nj\">Burlington County, NJ service area</a>. Next door are <a href=\"/service-areas/medford-nj\">Gutter guards in Medford, NJ</a>, <a href=\"/service-areas/mount-laurel-nj\">Gutter guards in Mount Laurel, NJ</a>, and <a href=\"/service-areas/voorhees-nj\">Gutter guards in Voorhees, NJ</a>. Cherry Hill is across the line at <a href=\"/service-areas/cherry-hill-nj\">Gutter guards in Cherry Hill, NJ</a>. Call 856-874-6640 or send the form.",
+      "Marlton is part of our <a href=\"/service-areas/county/burlington-county-nj\">Burlington County, NJ service area</a>. Next door are <a href=\"/service-areas/medford-nj\">Medford</a>, <a href=\"/service-areas/mount-laurel-nj\">Mount Laurel</a>, and <a href=\"/service-areas/voorhees-nj\">Voorhees</a>. Cherry Hill is across the line; see <a href=\"/service-areas/cherry-hill-nj\">gutter guards in Cherry Hill, NJ</a>. Call 856-874-6640 or send the form.",
     ],
   },
 ];
@@ -65,11 +65,11 @@ export const marltonFaqs = [
   },
   {
     q: "Do you install gutter guards in Evesham, NJ?",
-    a: "Yes. Gutter guards in Evesham, NJ are the same work as Marlton. Evesham Township is the municipality, and Marlton is the 08053 post office name. Kings Grant, Brush Hollow, Marlton Lakes, Heritage Village, and the Greentree corridor are all on the route. People also type this as gutter guards Evesham NJ. The estimate is free, on site, and written by the owner.",
+    a: "Yes. Evesham addresses get the same work as Marlton. Evesham Township is the municipality, and Marlton is the 08053 post office name. Kings Grant, Brush Hollow, Marlton Lakes, Heritage Village, and the Greentree corridor are all on the route. The estimate is free, on site, and written by the owner.",
   },
   {
     q: "Do you offer gutter cleaning in Marlton, NJ?",
-    a: "Yes. Gutter cleaning in Marlton, NJ is a hand cleanout and a downspout flush, with notes on hangers, seams, and fascia. That is the right first step when a rear run under oaks or pines is already packed with acorns and needles. If the gutters are sound, micro-mesh can go on at the same visit. If you only want the cleaning, the estimate says that. Homeowners also type this as gutter cleaning Marlton NJ.",
+    a: "Yes. Gutter cleaning in Marlton, NJ is a hand cleanout and a downspout flush, with notes on hangers, seams, and fascia. That is the right first step when a rear run under oaks or pines is already packed with acorns and needles. If the gutters are sound, micro-mesh can go on at the same visit. If you only want the cleaning, the estimate says that.",
   },
   {
     q: "Why do pine needles and shingle grit get through a screen in Marlton?",

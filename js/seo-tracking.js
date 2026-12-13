@@ -101,7 +101,21 @@
       if (!params.form_name && form && form.id) params.form_name = form.id;
       var transactionId = newTransactionId();
       send("generate_lead", params);
-      send("conversion", { send_to: FORM_CONVERSION, transaction_id: transactionId });
+      var conversion = { send_to: FORM_CONVERSION, transaction_id: transactionId };
+      var ads = window.cgLeadAds;
+      if (ads && ads.value) {
+        conversion.value = ads.value;
+        conversion.currency = ads.currency || "USD";
+      }
+      send("conversion", conversion);
+      if (ads && ads.event) {
+        send(ads.event, {
+          territory: ads.territory || "",
+          lead_source: ads.lead_source || "google_ads",
+          value: ads.value,
+          currency: conversion.currency || "USD"
+        });
+      }
     } catch (e) {}
   }
 

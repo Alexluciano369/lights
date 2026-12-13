@@ -57,7 +57,7 @@ export const haddonfieldSections = [
       "Two gutter setups show up on the same block. The older one is a half-round or a spiked K-style trough on original wood fascia. The newer one is seamless aluminum, often hung when a kitchen was added or the old metal came down. Micro-mesh can go on either if the run is straight, tight to the fascia and pitched to an open downspout. It does not go on a trough that sags, leaks or has pulled away.",
       "Loose hangers get reset. A leaking seam is resealed or that section is replaced. Soft fascia is repaired before anything is fastened near it. When the whole run is finished, a new seamless gutter comes first and the guard is priced on the new metal. That work is on <a href=\"/locations/haddonfield-nj/seamless-gutters\">seamless gutters in Haddonfield</a>, on its own line of the estimate.",
       "Seasonal cleaning is the other path. A short eave under open sky may not need a guard, and Alex will say so. A house under oaks on Maple Avenue or facing Hopkins Pond usually fills in spring and again in fall. Comparing the two is in <a href=\"/gutter-cleaning-vs-guards-cost\">gutter guards vs. regular gutter cleaning</a>. Pricing is in the <a href=\"/gutter-guards-cost\">gutter guard cost guide</a>, and guard styles are on <a href=\"/types-of-gutter-guards\">types of gutter guards</a>.",
-      "Haddonfield is part of our <a href=\"/service-areas/county/camden-county-nj\">Camden County, NJ service area</a>. The next roofs over are <a href=\"/service-areas/cherry-hill-nj\">Gutter guards in Cherry Hill, NJ</a> and <a href=\"/service-areas/collingswood-nj\">Collingswood</a>. People also type this search as gutter guards Haddonfield NJ. It is the same borough, the same 08033 roofs, and the same on-site estimate. Call 856-874-6640 or send the form.",
+      "Haddonfield is part of our <a href=\"/service-areas/county/camden-county-nj\">Camden County, NJ service area</a>. The next towns over are <a href=\"/service-areas/cherry-hill-nj\">Cherry Hill</a> and <a href=\"/service-areas/collingswood-nj\">Collingswood</a>. It is the same borough, the same 08033 roofs, and the same on-site estimate. Call 856-874-6640 or send the form.",
     ],
   },
 ];
@@ -70,7 +70,7 @@ export const haddonfieldFaqs = [
   },
   {
     q: "Do you offer gutter cleaning in Haddonfield, NJ?",
-    a: "Yes. Gutter cleaning in Haddonfield, NJ is a hand cleanout and a downspout flush, with notes on hangers, seams and fascia. That is the right first step when a Kings Highway trough or a rear ell is already packed. If the gutters are sound, micro-mesh can go on at the same visit. If you only want the cleaning, the estimate says that. Homeowners also type this as gutter cleaning Haddonfield NJ. Details are on the gutter cleaning in Haddonfield page.",
+    a: "Yes. Gutter cleaning in Haddonfield, NJ is a hand cleanout and a downspout flush, with notes on hangers, seams and fascia. That is the right first step when a Kings Highway trough or a rear ell is already packed. If the gutters are sound, micro-mesh can go on at the same visit. If you only want the cleaning, the estimate says that. Details are on the gutter cleaning in Haddonfield page.",
   },
   {
     q: "Which gutter guard handles oak leaves and maple seeds in Haddonfield?",

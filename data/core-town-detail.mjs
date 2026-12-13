@@ -217,7 +217,7 @@ export const coreTownDetail = {
     eyebrow: "Evesham Township · oaks along Route 70 and the Pinelands edge",
     housing: "Evesham Township is the municipality, in Burlington County. The established streets along Route 70 and Marlton Pike are older colonials and ranches under mature oaks. Sanctuary, Kings Grant, Heritage Village, and Willowbrook are later sections: some open to the road, some backed into woods the builder did not clear. Long front gutters and a shorter rear run under leftover trees are a common pair on 08053, and both get measured.",
     trees: "Acorns are the local problem people underestimate. Oak leaves are obvious. Acorns and small twigs ride in with them and sit in the outlet. This is also the Pinelands edge, so pine needles and oak tassels show up on streets that look like ordinary suburb. A wide screen lets the needles through and then holds the leaf-and-acorn mix on top. The inspection is how those roofs get told apart: pitch, outlet size, and whether the aluminum is worth keeping.",
-    places: "The Promenade at Sagemore, Marlton Lakes, and the Route 70 corridor are the landmarks. Marlton Pike is the older retail spine, with houses just off it that take the heaviest oak drop. Medford, Mount Laurel, Voorhees, and Cherry Hill are the next towns over. Burlington County is the county. The rear run under the trees is usually the one that has pulled off the fascia, and that is the line the estimate leads with.",
+    places: "The Promenade at Sagemore, Marlton Lakes, and the Route 70 corridor are the landmarks. Marlton Pike is the older business corridor, with houses just off it that take the heaviest oak drop. Medford, Mount Laurel, Voorhees, and Cherry Hill are the next towns over. Burlington County is the county. The rear run under the trees is usually the one that has pulled off the fascia, and that is the line the estimate leads with.",
     installBefore: "If the rear run has left the fascia, the written order is repair, then guard. Product details and the warranty sheets live on the ",
     installAfter: " page.",
     workTitle: "Before and after on a tree-lined gutter",
@@ -386,7 +386,7 @@ export const coreTownDetail = {
     faqs: [
       {
         q: "Can micro-mesh go on without fastening through original fascia?",
-        a: "The fastening follows the fascia we find. Soft or original wood that should not be pierced gets repaired or the guard is fitted to sound aluminum another way. We do not bolt through rotten fascia to finish the visit.",
+        a: "The fastening follows the fascia we find. Soft or original wood that should not be pierced gets repaired or the guard is fitted to sound aluminum another way. Soft wood is repaired, or the guard is fitted to sound aluminum another way.",
       },
       {
         q: "Why does overflow on a borough house show up on the walk instead of in the backyard?",
@@ -465,7 +465,7 @@ export const coreTownDetail = {
 
   "philadelphia-pa": {
     eyebrow: "Philadelphia County · twins, rows, and park-edge roofs",
-    housing: "The Philadelphia work we take is houses with a real roof edge: Chestnut Hill and Mount Airy twins and detached houses, Manayunk and Roxborough rows, and Northeast houses with trees over a short eave. Center City towers are not the job. A three-story row with a party wall is. Those roofs are often short, the gutters are often older, and a shared wall changes how the ladder goes up. A Mount Airy twin and a Manayunk row do not get the same footage or the same access note.",
+    housing: "The Philadelphia work we take is houses with a real roof edge: Chestnut Hill and Mount Airy twins and detached houses, Manayunk and Roxborough rows, and Northeast houses with trees over a short eave. A three-story row with a party wall is. Those roofs are often short, the gutters are often older, and a shared wall changes how the ladder goes up. A Mount Airy twin and a Manayunk row do not get the same footage or the same access note.",
     trees: "Fairmount Park and the Wissahickon Valley put a deep hardwood load on the houses along their edges. Street trees do the same on the blocks just off the park. Oak and maple leaves mix with grit from aging shingles. Overflow stains brick before anyone sees it from the sidewalk, because a short downspout dumps straight to the walk. A guard that lets grit through will pack the outlet even if the big leaves stay on top.",
     places: "Chestnut Hill's business district, the Wissahickon, and Fairmount Park are the landmarks. The zips on the schedule are 19118, 19119, 19127, and 19128, plus 19102, 19103, 19106, and 19147 where the building is a house. Philadelphia County is the county. Cheltenham, Bala Cynwyd, Jenkintown, and Bensalem are the nearby calls outside the city.",
     installBefore: "Access on a row is part of the price, and it is written down, not guessed from the curb. Mesh and warranties are explained on the ",
@@ -530,7 +530,7 @@ export const coreTownDetail = {
     eyebrow: "Bucks County · colonials, ranches, and woodland edges",
     housing: "Bensalem's houses are a mix of older colonials, postwar ranches, and later streets that back up to woods. Andalusia, Cornwells Heights, and Eddington carry the heavier tree load. Trevose is another pocket of mature trees over gutters that were hung for a lighter yard. An open lot by Street Road does not collect what a woodland-edge colonial collects. Zip 19020 covers that whole range, so the estimate is written from the ladder.",
     trees: "Leaves and seed debris are steady, and they are heavier near the Delaware and along the wooded belts than on the retail strip. Twigs come off the woodland lots. Houses closer to the stores pick up grit and the occasional wind-blown mat from trees a block away. A sagging run toward a foundation planting, or a seam that has been leaking onto brick, gets written down before a guard is discussed. Water that misses the gutter has already defeated the cover.",
-    places: "Neshaminy State Park, the Parx corridor, and Street Road are how people give directions. They are not identical roofs. Feasterville, Bristol, and Levittown are the neighboring calls, and Trevose sits inside the same conversation as the township. Bucks County is the county. The Delaware side and the Street Road side are different debris stories on the same zip.",
+    places: "Neshaminy State Park, the Parx corridor, and Street Road are landmarks, not identical roofs. Feasterville, Bristol, and Levittown are the neighboring calls, and Trevose sits inside the same conversation as the township. Bucks County is the county. The Delaware side and the Street Road side are different debris stories on the same zip.",
     installBefore: "Existing aluminum gets kept when it is straight, hung properly, and open at the outlet. The mesh we use and the papers that come with it are on the ",
     installAfter: " page.",
     workTitle: "Covered and uncovered gutters from recent jobs",
@@ -574,7 +574,7 @@ export const coreTownDetail = {
     faqs: [
       {
         q: "Why do Andalusia and Cornwells Heights gutters fill when Street Road lots do not?",
-        a: "The woodland edge and the Delaware side drop leaves, seeds, and twigs onto the eave. An open lot by the retail strip mostly sees wind-blown scraps. The zip code is the same. The roof is not.",
+        a: "The woodland edge and the Delaware side drop leaves, seeds, and twigs onto the eave. An open lot by the retail strip mostly sees wind-blown scraps. The zip code is the same, and the roof is not.",
       },
       {
         q: "What should happen if a seam has been leaking onto the brick?",

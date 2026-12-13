@@ -200,6 +200,7 @@ function sanitizeLd(node, keepRating) {
   if (!keepRating && node.aggregateRating) delete node.aggregateRating;
   if (typeof node.telephone === "string" && node.telephone.replace(/\D/g, "").endsWith("8568746640")) node.telephone = "+1-856-874-6640";
   if (node.priceRange === "$") node.priceRange = "$$";
+  if (node.postalCode) delete node.postalCode;
   if (Array.isArray(node.areaServed)) node.areaServed = node.areaServed.filter(areaPlaceKept);
   else if (node.areaServed && !areaPlaceKept(node.areaServed)) delete node.areaServed;
   const types = [].concat(node["@type"] || []);
@@ -252,14 +253,18 @@ function rewriteStaffLanguage(text) {
 function sentenceKey(text) {
   return text.replace(/\s+/g, " ").trim().toLowerCase().replace(/[.!?]+$/g, "");
 }
-function dedupeRepeatedSentences(html) {
-  const parts = html.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>)/gi);
-  const seen = new Set();
-  return parts
-    .map((part) => {
-      if (/^<script|^<style/i.test(part)) return part;
-      return part.replace(/>([^<]+)</g, (full, text) => {
-        const bits = text.split(/(?<=[.!?])\s+/);
+// Drops a second copy of a long sentence from ordinary paragraphs and list items.
+// Headings, forms, reviews, FAQ answers and footers are left alone, and a sentence
+// that the FAQ still needs is removed from the body so the answer stays intact.
+function dedupeCopyRegion(region, seen) {
+  return region.replace(/<(p|li)\b([^>]*)>([\s\S]*?)<\/\1>/gi, (full, tag, attrs, inner) => {
+    if (/review/i.test(attrs)) return full;
+    const pieces = inner.split(/(<[^>]+>)/);
+    let changed = false;
+    const nextInner = pieces
+      .map((piece) => {
+        if (piece.startsWith("<")) return piece;
+        const bits = piece.split(/(?<=[.!?])\s+/);
         const kept = [];
         for (const bit of bits) {
           const key = sentenceKey(bit);
@@ -267,16 +272,38 @@ function dedupeRepeatedSentences(html) {
             kept.push(bit);
             continue;
           }
-          if (seen.has(key)) continue;
+          if (seen.has(key)) {
+            changed = true;
+            continue;
+          }
           seen.add(key);
           kept.push(bit);
         }
-        const next = kept.join(" ").replace(/^\s+|\s+$/g, "").replace(/[ ]{2,}/g, " ");
-        if (next === text) return full;
-        return `>${next}<`;
-      });
-    })
-    .join("");
+        return kept.join(" ").replace(/[ ]{2,}/g, " ");
+      })
+      .join("");
+    if (!changed) return full;
+    if (!nextInner.replace(/<[^>]+>/g, "").trim()) return "";
+    return `<${tag}${attrs}>${nextInner.replace(/^\s+|\s+$/g, "")}</${tag}>`;
+  });
+}
+function dedupeRepeatedSentences(html) {
+  const protectedRe = /<(?:script|style|h[1-6]|form|footer|blockquote|details)\b[\s\S]*?<\/(?:script|style|h[1-6]|form|footer|blockquote|details)>|<article\b[^>]*\bclass="[^"]*\breview\b[^"]*"[\s\S]*?<\/article>|<p\b[^>]*\bclass="[^"]*\breview-text\b[^"]*"[\s\S]*?<\/p>/gi;
+  const seen = new Set();
+  for (const block of html.matchAll(/<(?:details|h[1-6])\b[\s\S]*?<\/(?:details|h[1-6])>/gi)) {
+    for (const bit of block[0].replace(/<[^>]+>/g, " ").split(/(?<=[.!?])\s+/)) {
+      const key = sentenceKey(bit);
+      if (key.length >= 40) seen.add(key);
+    }
+  }
+  let out = "";
+  let last = 0;
+  for (const match of html.matchAll(protectedRe)) {
+    out += dedupeCopyRegion(html.slice(last, match.index), seen);
+    out += match[0];
+    last = match.index + match[0].length;
+  }
+  return out + dedupeCopyRegion(html.slice(last), seen);
 }
 
 function retargetDeadContactLinks(html) {
@@ -522,7 +549,6 @@ function localBusinessSchema(city, canonical) {
       "@type": "PostalAddress",
       addressLocality: BIZ_ADDR.city,
       addressRegion: BIZ_ADDR.region,
-      postalCode: BIZ_ADDR.postal,
       addressCountry: BIZ_ADDR.country,
     },
     openingHoursSpecification,
@@ -1311,7 +1337,7 @@ function townDescription(city) {
   const lead = pick(leads, city.slug, "d");
   for (const t of tails) {
     const d = lead(t);
-    if (d.length <= 160) return d;
+    if (d.length <= 155) return d;
   }
   return `Micro-mesh gutter guards in ${loc}. Free estimate: ${PHONE}.`;
 }
@@ -1784,7 +1810,7 @@ function townGuardPage(city) {
       throw new Error(`Forbidden wording in CTR meta for ${city.slug}`);
     }
   }
-  if (description.length > 160) throw new Error(`Description over 160 for ${city.slug}: ${description.length}`);
+  if (description.length > 155) throw new Error(`Description over 155 for ${city.slug}: ${description.length}`);
   const county = countyForTown.get(city.slug);
   const miles = milesBetween(BIZ_GEO, city);
   const crumbs = [
@@ -2108,7 +2134,7 @@ function blogGutterGuardsVsCleaning() {
     head({ title, description, canonical, ogImage, jsonLdBlocks }) +
     header() +
     breadcrumbs(crumbs.map((c) => ({ name: c.name, href: c.href }))) +
-    `<article class="section"><div class="container" style="max-width:820px">
+    `<article class="section" id="main"><div class="container" style="max-width:820px">
 <p class="eyebrow">Gutter guards &middot; Buyer's guide</p>
 <h1>Best Gutter Guards Near Me: Why South Jersey Homeowners Are Upgrading</h1>
 <p class="lead">Between heavy oak pollen in the spring, severe summer storms, and thick autumn leaves across Camden and Burlington counties, South Jersey homes demand serious exterior maintenance. For homeowners in Cherry Hill, Voorhees, Marlton, and surrounding areas, the choice comes down to two options: paying for recurring manual cleanings or installing permanent <a href="/gutters">micro-mesh gutter guards</a>.</p>
@@ -2427,6 +2453,17 @@ const REWRITE_DEC9 = new Set(
   ["/", "/gutters", "/service-areas", "/locations", "/gutter-cleaning", "/gutter-cleaning-vs-guards-cost", "/best-gutter-guards-pine-needles-nj", "/gutter-guards-cost", "/types-of-gutter-guards"].map((p) => (p === "/" ? SITE + "/" : SITE + p))
 );
 
+// Pages retired because they were cost or ROI articles built on unsourced figures.
+const RETIRED_SITEMAP_LOCS = new Set(
+  [
+    "/permanent-lights-cost-south-jersey",
+    "/permanent-lights-vs-christmas-lights",
+    "/gutter-guard-roi-south-jersey",
+    "/permanent-lighting-home-value",
+    "/led-outdoor-lighting-energy-savings-guide",
+  ].map((path) => SITE + path)
+);
+
 const SITEMAP_TOUCHED_PATHS = [
   "/gutter-services",
   "/services",
@@ -2603,7 +2640,7 @@ function costGuidePage() {
   return topicPage({
     path: "gutter-guards-cost",
     title: "Gutter Guards Cost in NJ, PA & DE | 2026 Price Guide",
-    description: "How much do gutter guards cost? Micro-mesh usually runs $2,000-$4,000 for an average home in NJ, PA and DE. See what drives price. Free estimate: 856-874-6640.",
+    description: "How much do gutter guards cost? Most homes run $2,000-$4,000 installed in NJ, PA and DE. Free estimate: 856-874-6640.",
     h1: "How Much Do Gutter Guards Cost in New Jersey, Pennsylvania and Delaware?",
     eyebrow: "Gutter guard cost guide · 2026",
     lead: "Most homes with 200 to 250 feet of gutter pay about $2,000 to $4,000 for professionally installed micro-mesh. Here is what moves that number, and how to compare quotes.",
@@ -2815,7 +2852,7 @@ function guardsVsCleaningPage() {
   return topicPage({
     path: "gutter-cleaning-vs-guards-cost",
     title: "Are Gutter Guards Worth It? Guards vs. Gutter Cleaning",
-    description: "Gutter guards vs. regular gutter cleaning: real costs, how often cleaning is needed, and when micro-mesh pays off. Free estimate in NJ, PA and DE: 856-874-6640.",
+    description: "Gutter guards vs. regular cleaning: what each costs and when micro-mesh pays off. Free estimate: 856-874-6640.",
     h1: "Are Gutter Guards Worth It? Gutter Guards vs. Regular Gutter Cleaning",
     eyebrow: "Guards vs. cleaning",
     lead: "Paying for cleanings every season or installing micro-mesh once: here is how the costs and the work compare, and when each one makes more sense.",
@@ -2878,9 +2915,15 @@ async function assertBuiltSite(builtLocs) {
     }
     const contentHtml = html.replace(/<p\b[^>]*\bform-status\b[^>]*>\s*<\/p>/gi, "");
     if (/<li\b[^>]*>\s*<\/li>/i.test(contentHtml) || /<p\b[^>]*>\s*<\/p>/i.test(contentHtml)) throw new Error(`Empty list item or paragraph in ${rel}`);
-    if (/\b(crews?|technicians?|staff)\b|\bteam of\b|\bteam\b/i.test(html)) throw new Error(`Staff wording in ${rel}`);
+    if (/<h[1-6]\b[^>]*>\s*<\/h[1-6]>/i.test(html)) throw new Error(`Empty heading in ${rel}`);
+    const staffScope = html
+      .replace(/<article\b[^>]*\bclass="[^"]*\breview\b[^"]*"[\s\S]*?<\/article>/gi, "")
+      .replace(/<p\b[^>]*\bclass="[^"]*\breview-text\b[^"]*"[\s\S]*?<\/p>/gi, "")
+      .replace(/<blockquote\b[\s\S]*?<\/blockquote>/gi, "")
+      .replace(/"reviewBody"\s*:\s*"(?:\\.|[^"\\])*"/g, "");
+    if (/\b(crews?|technicians?|staff)\b|\bteam of\b|\bteam\b/i.test(staffScope)) throw new Error(`Staff wording in ${rel}`);
     if (/\bfamily business\b/i.test(html)) throw new Error(`Family business wording in ${rel}`);
-    if (/\bcommercial\b/i.test(html)) throw new Error(`Commercial wording in ${rel}`);
+    if (/\bcommercial\b/i.test(html.replace(/Commercial Township/g, ""))) throw new Error(`Commercial wording in ${rel}`);
     if (/\bshop\b/i.test(html)) throw new Error(`Shop wording in ${rel}`);
     if (/\b18 years\b/i.test(html)) throw new Error(`18 years wording in ${rel}`);
     const visibleSentences = html
@@ -2893,11 +2936,21 @@ async function assertBuiltSite(builtLocs) {
       if (/\bAlex\b/.test(sentence)) continue;
       if (/\b(CleanGutters|we|we've|company)\b/i.test(sentence)) throw new Error(`since 2009 is attached to the business in ${rel}: ${sentence.slice(0, 140)}`);
     }
-    if (/\$\s?(?:1,500|2,300|2,500|2,600|3,000|3,200|3,500|4,250|4,500|5,000|5,500|5,650|6,000|7,000|8,000|15,000|20,000|32,000|48,000)\b/.test(html)) {
+    if (/\$\s?(?:0\.34|1,400|1,500|2,300|2,500|2,600|3,000|3,150|3,200|3,500|4,250|4,500|5,000|5,500|5,650|6,000|7,000|8,000|10,000|15,000|20,000|32,000|48,000|50,000)\b/.test(html)) {
       throw new Error(`Price other than $2,000–$4,000 in ${rel}`);
     }
+    if (/500\+\s*(?:satisfied\s+)?homeowners|39%|120%\+\s*ROI|30% of state cases|80% of burglaries|50,000\+\s*hours|premier regional expert|10-year ROI|National average ROI/i.test(html)) {
+      throw new Error(`Unsourced statistic in ${rel}`);
+    }
+    const metaDesc = (html.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || "";
+    if (metaDesc.length > 155 && !/noindex/i.test(html)) throw new Error(`Meta description is ${metaDesc.length} characters in ${rel}`);
+    const duplicateScope = html
+      .replace(/<script[\s\S]*?<\/script>/gi, "\n")
+      .replace(/<style[\s\S]*?<\/style>/gi, "\n")
+      .replace(/<form\b[\s\S]*?<\/form>/gi, "\n")
+      .replace(/<[^>]*\bthank-you-message\b[^>]*>[\s\S]*?<\/(?:div|p)>/gi, "\n");
     const seenSentences = new Map();
-    for (const sentence of visibleSentences) {
+    for (const sentence of duplicateScope.split(/<[^>]+>/).flatMap((chunk) => chunk.split(/(?<=[.!?])\s+/))) {
       const key = sentence.replace(/\s+/g, " ").trim().toLowerCase().replace(/[.!?]+$/g, "");
       if (key.length < 40) continue;
       seenSentences.set(key, (seenSentences.get(key) || 0) + 1);
@@ -2938,6 +2991,24 @@ async function assertBuiltSite(builtLocs) {
         if (node.aggregateRating && !showsPublishedRating(html)) throw new Error(`aggregateRating is not visible as 4.98 from 47 reviews on ${rel}`);
         const types = [].concat(node["@type"] || []);
         if (types.includes("GeoCoordinates") || node.geo) throw new Error(`Business GeoCoordinates in ${rel}`);
+        if (types.includes("FAQPage") && Array.isArray(node.mainEntity)) {
+          const norm = (value) =>
+            String(value || "")
+              .replace(/<[^>]+>/g, " ")
+              .replace(/&amp;/g, "&")
+              .replace(/&#39;|&apos;/g, "'")
+              .replace(/&quot;/g, '"')
+              .replace(/\s+/g, " ")
+              .replace(/\s+([.,;:!?])/g, "$1")
+              .trim();
+          const visible = norm(html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " "));
+          for (const q of node.mainEntity) {
+            const question = norm(q?.name);
+            const answer = norm(q?.acceptedAnswer?.text);
+            if (question && !visible.includes(question)) throw new Error(`FAQ schema question is not visible on ${rel}: ${question}`);
+            if (answer && !visible.includes(answer)) throw new Error(`FAQ schema answer is not visible on ${rel}: ${question}`);
+          }
+        }
         const area = node.areaServed;
         const areas = Array.isArray(area) ? area : area ? [area] : [];
         for (const place of areas) {
@@ -3091,7 +3162,7 @@ async function run() {
   const builtLocs = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
   if (previousLastmod.size) {
     for (const loc of previousLastmod.keys()) {
-      if (!builtLocs.has(loc) && !removedLocs.has(loc)) throw new Error(`Sitemap dropped ${loc}`);
+      if (!builtLocs.has(loc) && !removedLocs.has(loc) && !RETIRED_SITEMAP_LOCS.has(loc)) throw new Error(`Sitemap dropped ${loc}`);
     }
     for (const loc of builtLocs) {
       if (!previousLastmod.has(loc) && !NEW_SITEMAP_LOCS.has(loc)) throw new Error(`Sitemap added ${loc}`);

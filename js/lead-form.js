@@ -47,7 +47,7 @@
       submitLead(payload)
         .then(function (accepted) {
           if (accepted) {
-            if (status) { status.className = "form-status ok"; status.textContent = "Thank you—Alex will text or call you within 5 minutes."; }
+            if (status) { status.className = "form-status ok"; status.textContent = "Thank you—Alex will text or call you within 24 hours."; }
             try {
               if (typeof window.cgLead === "function") {
                 window.cgLead(form, { event_category: "lead", event_label: payload.service || "unknown", form_name: "service_page_form" });

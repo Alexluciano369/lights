@@ -17,7 +17,7 @@ export const medfordNeighborhoods = [
 ];
 
 export const medfordNeighborhoodCards = [
-  ["Medford Lakes border", "Medford Lakes is its own borough of log houses on the lakes, tucked against Medford Township. The roofs are not colonials. Eaves are often shorter, the cabins sit under pitch pine, and a neighbor's canopy lands on your gutter. Alex treats the borough and the township houses along the border as different roofs. Needles are the debris. A coarse screen lets them through and then holds the oak leaves on top."],
+  ["Medford Lakes border", "Medford Lakes is its own borough of log houses on the lakes, tucked against Medford Township. The roofs are not colonials. Eaves are often shorter, the cabins sit under pitch pine, and a neighbor's canopy lands on your gutter. Alex treats the borough and the township houses along the border as different roofs. Pine needles are the debris here. A coarse screen lets them through and then holds the oak leaves on top."],
   ["Taunton Lakes", "Taunton Lakes, also called the Old Taunton Colony, is a small lake community in the pines, with houses that do not match each other. Some sit on Taunton Lake. Some sit back in the woods. A lakefront eave and a house under a full pine stand are measured separately. The outlets here pack with needles for most of the year, not only in October. Alex opens the downspout before he talks about a guard."],
   ["Main Street historic village", "Medford's historic village runs along Main Street, which is also Stokes Road, Route 541, past the shops and out toward Kirby's Mill. The houses are older than the lake subdivisions: more inside corners, more gutters that were added later, and fascias you can see from the sidewalk. A low micro-mesh is the fit when the trough still carries water. A tall cover is the wrong look on these fronts. Overflow here hits walks and foundation plantings, not a deep backyard."],
   ["Birchwood Lakes", "Birchwood Lakes is the older lake neighborhood off Jackson Road, on North Lakeside Drive, with houses from the 1950s through the 1970s on lots of about a third of an acre. The trees are mature. Oak, maple, and pine share the eaves, and the lake-side run fills while the street side can look manageable. Alex writes those two runs separately and checks the outlet that stays in the shade."],
@@ -31,7 +31,7 @@ export const medfordSections = [
     p: [
       "Medford Township is a short drive from Cherry Hill, on the wooded side of Burlington County. The housing is not one style. Main Street is the historic village. Birchwood Lakes and Centennial Lake are mid-century houses under a full canopy. Deerbrook is 1970s colonials on larger lots. Taunton Lakes is a small colony of unmatched houses on the lake. Medford Lakes, the next borough over, is log houses in the pines. A village facade and a Centennial Lake rear eave do not share a gutter length or a debris load.",
       "The free estimate starts on that roof. Alex measures every run, checks fascia and hangers, and opens each downspout. Straight gutters that pitch to an open outlet get stainless micro-mesh. Anything loose, leaking, or pulling away is repaired first, on its own line. A screen that is already holding a mat of needles gets pulled off so the trough can be judged empty or packed.",
-      "Call 856-874-6640 or use the form. The estimate is free, on site, and written by the owner. People also type this search as gutter guards Medford NJ.",
+      "Call 856-874-6640 or use the form. The estimate is free, on site, and written by the owner.",
     ],
   },
   {
@@ -67,7 +67,7 @@ export const medfordFaqs = [
   },
   {
     q: "Do you offer gutter cleaning in Medford, NJ?",
-    a: "Yes. Gutter cleaning in Medford, NJ is a hand cleanout and a downspout flush, including the needle mat in a screened trough that has been holding water. Cleaning comes before a guard if the gutter is full. If you only want the cleaning, that is what the estimate says. Homeowners also type this as gutter cleaning Medford NJ. Details are on the gutter cleaning in Medford page.",
+    a: "Yes. Gutter cleaning in Medford, NJ is a hand cleanout and a downspout flush, including the needle mat in a screened trough that has been holding water. Cleaning comes before a guard if the gutter is full. If you only want the cleaning, that is what the estimate says. Details are on the gutter cleaning in Medford page.",
   },
   {
     q: "Which gutter guard handles pine needles and shingle grit in Medford?",
@@ -75,7 +75,7 @@ export const medfordFaqs = [
   },
   {
     q: "Are Medford Lakes and Taunton Lakes quoted the same way as Deerbrook?",
-    a: "No. Medford Lakes is a borough of log houses next door, and Taunton Lakes is a small colony of unmatched roofs on the lake. Deerbrook is 1970s colonials on larger lots, with longer, more regular runs. Each roof is measured. Landmarks are for scheduling, not for copying the last footage.",
+    a: "No. Medford Lakes is a borough of log houses next door, and Taunton Lakes is a small colony of unmatched roofs on the lake. Deerbrook is 1970s colonials on larger lots, with longer, more regular runs. Each roof is measured.",
   },
   {
     q: "Can gutter guards go on older gutters in the Medford village?",

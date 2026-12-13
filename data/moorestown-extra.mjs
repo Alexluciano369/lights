@@ -58,7 +58,7 @@ export const moorestownSections = [
       "Older houses downtown and near the lake often still have a gutter from the last few decades, or an older run on spikes, sometimes a half-round on the street facade. Laurel Creek and other late-1990s houses were built with seamless aluminum already: longer runs, more downspouts, and a garage or porch roof measured on its own. Lenola is often a lower ranch eave that is easy to reach and still fills because the tree sits on top of it.",
       "Micro-mesh goes on aluminum that is straight, tight and pitched to an open outlet. It does not straighten a sag or stop a leaking miter. Loose hangers are reset. A seam that drips is resealed or that section is replaced. When the spikes and the fascia say the old run is finished, a new seamless gutter comes first. That work is on <a href=\"/locations/moorestown-nj/seamless-gutters\">seamless gutters in Moorestown</a>, listed separately from the guard.",
       "Seasonal cleaning is the right call when the lot is open and the debris is light. Under Main Street oaks, a Stanwick canopy or the planted edge at Laurel Creek, most open gutters need a spring visit and a fall visit. Guards replace that cycle with an occasional rinse of the mesh. The comparison is in <a href=\"/gutter-cleaning-vs-guards-cost\">gutter guards vs. regular gutter cleaning</a>. Pricing is in the <a href=\"/gutter-guards-cost\">gutter guard cost guide</a>, and screens versus mesh are on <a href=\"/types-of-gutter-guards\">types of gutter guards</a>.",
-      "Moorestown is part of our <a href=\"/service-areas/county/burlington-county-nj\">Burlington County, NJ service area</a>. Next door are <a href=\"/service-areas/mount-laurel-nj\">Gutter guards in Mount Laurel, NJ</a> and <a href=\"/service-areas/maple-shade-nj\">Maple Shade</a>. People also type this search as gutter guards Moorestown NJ. It is the same township, the same 08057 roofs, and the same on-site estimate. Call 856-874-6640 or send the form.",
+      "Moorestown is part of our <a href=\"/service-areas/county/burlington-county-nj\">Burlington County, NJ service area</a>. Next door are <a href=\"/service-areas/mount-laurel-nj\">Gutter guards in Mount Laurel, NJ</a> and <a href=\"/service-areas/maple-shade-nj\">Maple Shade</a>. It is the same township, the same 08057 roofs, and the same on-site estimate. Call 856-874-6640 or send the form.",
     ],
   },
 ];
@@ -71,7 +71,7 @@ export const moorestownFaqs = [
   },
   {
     q: "Do you offer gutter cleaning in Moorestown, NJ?",
-    a: "Yes. Gutter cleaning in Moorestown, NJ is a hand cleanout and a downspout flush, including the seed pods and leaf mat in Main Street troughs that still have the old spikes. Cleaning comes before a guard if the gutter is full. If you only want the cleaning, that is what the estimate says. Homeowners also type this as gutter cleaning Moorestown NJ. Details are on the gutter cleaning in Moorestown page.",
+    a: "Yes. Gutter cleaning in Moorestown, NJ is a hand cleanout and a downspout flush, including the seed pods and leaf mat in Main Street troughs that still have the old spikes. Cleaning comes before a guard if the gutter is full. If you only want the cleaning, that is what the estimate says. Details are on the gutter cleaning in Moorestown page.",
   },
   {
     q: "What debris does micro-mesh keep out of a Moorestown gutter?",

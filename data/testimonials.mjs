@@ -11,7 +11,7 @@ export const testimonials = [
   { name: "Mike O'Connell", city: "Marlton, NJ", rating: 5, service: "gutter-guards",
     body: "Excellent company to do business with. No surprises. Alex made everything easy. My gutters look great and are clean! No more birds living in them right over my porch. I will recommend them to everyone I know." },
   { name: "Shekitka Boys", city: "Haddonfield, NJ", rating: 5, service: "seamless-gutters",
-    body: "From our initial consultation on our gutters to adding the amazing lights we added Alex were easy to work with. Delivered what was promised at good price and work was done quickly and flawlessly. Couldn't recommend higher." },
+    body: "From our initial consultation on our gutters to adding the amazing lights we added Alex and his team were easy to work with. Delivered what was promised at good price and work was done quickly and flawlessly. Couldn't recommend higher." },
   { name: "Dan Longenderfer", city: "Medford, NJ", rating: 5, service: "gutter-guards",
     body: "Great installation. Fast, efficient, but also good attention to detail. He even offered to trim a stray tree branch or two away from my chimney. I would highly recommend Clean Gutters Lighting." },
   { name: "Ed H", city: "Philadelphia, PA", rating: 5, service: "permanent-outdoor-lighting",
