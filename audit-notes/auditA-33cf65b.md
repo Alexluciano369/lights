@@ -1,0 +1,33 @@
+# Independent audit A — PR #23 at 33cf65b
+Sat Dec 12, 2026, ~9:15–9:55 PM ET. Read-only clone at /workspace/auditA. Nothing committed, pushed, merged or sent. Scripts/data in /workspace/site-audit-dec12/auditA-33cf65b/.
+
+**Verdict: NOT CLEAN — 3 must-fix (4 small edits), 1 optional.**
+
+## Build
+HEAD 33cf65bf. npm ci + npm run build passed (133 towns, sitemap 186). git status clean after build → committed dist/ = build. 191 HTML files.
+
+## Final-recheck-7ffe3c4 must-fixes: all 9 verified fixed in rendered dist
+1 Haddon Heights FAQ (visible + JSON-LD): "Haddon Heights borders Haddonfield, Audubon and Mount Ephraim, and all four are scheduled on the same days." True (Wikipedia). 2 Berlin: "Marlton is a short drive north." True (Marlton due north). 3 Beachwood: "Toms River, the larger town across the river" True. 4 gutters orphan "They keep leaves…" removed. 5 ", See our" gone. 6/7/8 hedges gone (0 hits for "Reduce Gutter Cleaning", "need less cleaning", "reduce ongoing maintenance"). 9 Marlton: "Marlton and Evesham are the same 08053 roofs and the same on-site estimate." FAQ "installed gutter guards on 1,000+ homes" applied. Build guards added.
+
+## New geographic claims in 7ffe3c4..33cf65b (Wikipedia borders + coordinates)
+- Haddonfield: "next towns over are Cherry Hill and Haddon Township" TRUE. routeLead "Cherry Hill, Barrington, and Haddon Township" TRUE.
+- Bellmawr FAQ "Deptford and Westville, the Gloucester County towns next door" TRUE.
+- Cherry Hill "Moorestown is a short drive north" OK (bearing ~29°). Collingswood "Haddonfield is a short drive east" OK (~120°, ESE). Moorestown "Haddonfield is a short drive southwest" TRUE. Maple Shade "Haddonfield is a short drive southwest" TRUE. Voorhees "Marlton shares the east line" TRUE (Wikipedia: Evesham to the east). Tabernacle "Marlton is a short drive west" OK (WNW). West Chester "Downingtown is farther along the Brandywine" OK.
+- **Maple Shade "sits between Mount Laurel and Moorestown" FALSE** → must-fix 1.
+- Site-wide border/next-door sweep (236 sentences) checked against Wikipedia for Haddon Heights, Bellmawr, Audubon, Mount Ephraim, Haddon Twp, Maple Shade, Moorestown, Mount Laurel, Evesham, Medford, Tabernacle, Voorhees, Berlin, Lindenwold, Gloucester Twp, Winslow, Galloway, Egg Harbor Twp, Lakewood, Cheltenham, Delran, Cinnaminson, Pittsgrove, Upper Deerfield, Vineland, Bridgeton, Penns Grove, Woodbury, Beachwood: all others consistent.
+
+## Programmatic sweep (passed)
+Links/assets 0 broken (10,890 a / 820 img / 339 script / 235 source), 0 dead anchors, 0 links to 301s; _redirects first-match 0 chains/loops/missing (only known shadow /gutter-guards-guide-south-jersey, decided). Sitemap 186: all exist, indexable, canonical-matching; all indexable pages listed. One H1, 0 empty headings, tags balanced, titles ≤60 / descriptions ≤155 unique. JSON-LD parses; no geo/postalCode/streetAddress/foundingDate; aggregateRating 4.98/47. FAQPage 910 Q/A visible after questions (only hit = faq "What type…" link-whitespace artifact). Adjacent duplicate words: 0 real (footer spans are flex-separated). Review quotes: 23 distinct quote texts, 0 not verbatim in 1b73bfb. Facts: no Licensed/LeafBlocker/street address/crew; no payback/mosquito/LED years/locked quotes.
+North Wales: name/phone/email required → lead-form.js validates required → POST submit-lead → only on res.ok && success===true calls window.cgLead = recordLead → conversion send_to AW-18146670851/HZx0COTCwqocEIPygM1D, value 150 USD from window.cgLeadAds. _headers CSP script/connect allow googletagmanager, googleadservices, google.com, doubleclick, supabase; no meta CSP; /privacy linked.
+Google: no raw search-phrase sentences (0 hits for "gutter guards <Town> NJ" without comma, 0 "people search"); "near me" only in 2 headings + 1 natural sentence (not stuffing). No hidden text/cloaking/sneaky redirects. Town-page similarity unchanged from 7ffe3c4 (mean 0.10 / max 0.41; only ~16 sentences changed). GBP: name, phone, "Cherry Hill, NJ" consistent.
+
+## MUST-FIX
+1. **Wrong geography** — service-areas/maple-shade-nj (source scripts/generate.mjs, "maple-shade-nj" entry). Quote: "Maple Shade sits between Mount Laurel and Moorestown." Moorestown and Mount Laurel border each other directly (Wikipedia Moorestown: "borders Maple Shade to the south … Mount Laurel to the east"); Maple Shade lies south/southwest of both, not between them. Fix: "Maple Shade borders Mount Laurel and Moorestown." Add guard "sits between Mount Laurel and Moorestown".
+2. **Duplicated sentences** — service-areas/moorestown-nj. Body paragraph (data/town-guard-copy.mjs line 47) ends "…a downspout that was added later. The estimate lists those corners. It does not assume a rectangle." and the "Reading a Moorestown roof" list (data/core-town-detail.mjs line 301) repeats "The estimate lists the corners. It does not assume a rectangle." (FAQ restates it a third time). Fix: delete "The estimate lists those corners. It does not assume a rectangle." from the body paragraph in data/town-guard-copy.mjs; keep the list item.
+3. **Duplicated sentences** — gutters.html (root source copied to dist). "How gutter guard installation works" paragraph: "He checks gutter condition, pitch, hangers, seams, fascia, and downspouts, and he notes the trees and debris around the house. You then hear whether cleaning, repair, replacement, or gutter guards make the most sense. Cleaning alone is always an option." repeats the next section's cards ("Alex checks gutter condition, pitch, hangers, seams, fascia, and downspouts, and notes the trees and debris around your home." / "You'll hear whether cleaning, repair, replacement, or gutter guards make the most sense. Cleaning alone is always an option."). Fix: in the "How gutter guard installation works" paragraph delete those three sentences so it reads "Alex starts with a free on-site inspection. The written estimate comes after that visit. There is no pressure and no obligation to buy." (rest of paragraph unchanged).
+
+## OPTIONAL
+- 133 town FAQ answers list towns without "and": e.g. voorhees "Nearby towns on the same days include Lindenwold, Marlton, Berlin." Template fix: join the last item with "and" ("…include Lindenwold, Marlton and Berlin."). Readable as-is; passed 7 prior audits.
+
+## Dropped in second pass
+Footer "Cherry Hill, NJ NJ HIC" (separate flex spans); CTA/form boilerplate repeats; Lakewood/Warminster/lighting FAQ restatements (decided); Galloway "other Atlantic County borders" (true, preceding sentence names the rest); Voorhees "Berlin" (Berlin Twp borders); Collingswood/Cherry Hill directions within ~30°; "near me" headings.
