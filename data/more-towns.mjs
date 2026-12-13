@@ -19,7 +19,7 @@ export const moreTowns = [
     paragraphs: [
       "Center Valley is an unincorporated community, so it has no borough lines to go by. It is the part of Upper Saucon Township one mile north of Coopersburg, built up around Stabler Corporate Center, Promenade Saucon Valley and the DeSales University and Penn State Lehigh Valley campuses. Much of the housing here is newer and larger than in the older Lehigh Valley boroughs, which usually means two-story walls, long gutter runs and tall gables that nobody wants to climb to clean.",
       "Many lots back onto the tree lines and open fields that give the Saucon Valley its look. Oak and maple leaves collect on the roof in fall and blow into valleys and corners, and the seeds and catkins that follow in spring are the fine debris that slips through a coarse screen. Stainless micro-mesh is fastened under the first course of shingles and keeps both on top while rain goes through, so the trough underneath stays clear.",
-      "Center Valley is about 45 miles from our Cherry Hill base, so estimates here are booked on Lehigh Valley days along with Coopersburg, Allentown and Bethlehem. The estimate is free, on site and written down before any work is scheduled. If a run is sagging or a hanger has pulled loose, that is repaired and itemized before a guard goes on.",
+      "Center Valley is about 45 miles from our Cherry Hill base, so estimates here are booked on Lehigh Valley days along with Coopersburg. The estimate is free, on site and written down before any work is scheduled. If a run is sagging or a hanger has pulled loose, that is repaired and itemized before a guard goes on.",
     ],
     faqs: [
       { q: "Do you cover all of Upper Saucon Township or just Center Valley?", a: "Both. Center Valley, Coopersburg and the neighborhoods around them are scheduled on the same Lehigh Valley days, and the estimate is free and on site." },
@@ -91,7 +91,7 @@ export const moreTowns = [
     paragraphs: [
       "Coopersburg covers just 0.9 square miles and had 2,447 residents in the 2020 Census, so it is mostly closely spaced streets rather than sprawling subdivisions. Pennsylvania Route 309 runs along Third Street through the eastern side of the borough. Because the borough is nearly encircled by Upper Saucon Township, many of our Coopersburg customers live a block or two from the line and are scheduled together with Center Valley.",
       "Smaller lots usually mean shared tree cover, and the gutters on older borough homes tend to be well worn. During the first visit, the runs are checked for pitch, loose hangers and seams that leak. Micro-mesh then gets fastened to the gutter and tucked under the first row of shingles, which lets leaves, seed pods and shingle grit blow off instead of building up on the troughs.",
-      "Coopersburg is about 45 miles from our Cherry Hill base, so estimates are grouped on Lehigh Valley days with Center Valley, Allentown and Bethlehem. The estimate is free and written before anything is booked.",
+      "Coopersburg is about 45 miles from our Cherry Hill base, so estimates are grouped on Lehigh Valley days with Center Valley. The estimate is free and written before anything is booked.",
     ],
     faqs: [
       { q: "Do you cover homes just outside the Coopersburg borough line?", a: "Yes. The surrounding Upper Saucon Township neighborhoods, including Center Valley, are on the same schedule as the borough." },
@@ -108,7 +108,7 @@ export const moreTowns = [
     lead: "Quakertown is the upper Bucks County borough that sits on the edge of both the Philadelphia area and the Lehigh Valley, surrounded by Richland Township.",
     paragraphs: [
       "Quakertown is 35 miles north of Philadelphia and 13 miles south of Allentown and Bethlehem, and the 2020 Census counted 9,359 people in its two square miles. Licking Run passes through the borough from west to east and drains into Tohickon Creek, which flows past its northeastern edge. The old Lehigh Valley Transit station still stands at Main and Broad streets, a reminder that the trolley once ran down Main Street.",
-      "The mix of homes is wide: older borough blocks near Main Street and the Red Lion Inn, and newer houses in Richland Township around the borough and along the busy Route 309 commercial strip. Older roofs tend to have long, worn gutter runs and newer ones tall gables. Both collect oak and maple leaves in the fall. Micro-mesh keeps that debris out of the trough so downspouts keep draining.",
+      "The mix of homes is wide: older borough blocks near Main Street and the Red Lion Inn, and newer houses in Richland Township around the borough and along the busy Route 309 retail strip. Older roofs tend to have long, worn gutter runs and newer ones tall gables. Both collect oak and maple leaves in the fall. Micro-mesh keeps that debris out of the trough so downspouts keep draining.",
       "Quakertown is roughly 40 miles from our Cherry Hill base, so estimates are booked on upper Bucks days along with Perkasie and Doylestown. Each estimate is free, on site and written down first.",
     ],
     faqs: [
@@ -200,7 +200,7 @@ export const moreTowns = [
     paragraphs: [
       "Marlboro was formed in 1848 from part of Freehold Township and was named for its marl, a clay-and-lime soil that farmers dug and spread on their fields. Its Lenape villages were in the Wickatunk and Crawford's Corner sections, and the township center is historically the crossing of Route 79 and School Road. The 2020 Census counted 41,502 residents, up 3.3% from 2010 and 16.3% the decade before, so many houses are relatively recent.",
       "A typical Marlboro estimate is a large two-story colonial on a lot cut out of former farmland, in a neighborhood such as Morganville, Robertsville or Wickatunk. Those houses have long, high gutter runs, deep roof valleys and tree lines left standing between properties. Leaves and twigs blow into the gutters from the edges of those lots as well as from the yard. Stainless micro-mesh sits flat under the shingles and keeps that debris out without trapping snow the way a hinged cover can.",
-      "Marlboro is about 50 miles from our Cherry Hill base, so estimates are booked on Monmouth County days with Freehold, Howell and Eatontown. The estimate is free, on site and written before any work is scheduled.",
+      "Marlboro is about 50 miles from our Cherry Hill base, so estimates are booked on Monmouth County days with Freehold and Howell. The estimate is free, on site and written before any work is scheduled.",
     ],
     faqs: [
       { q: "Do you cover Morganville, Robertsville and Wickatunk?", a: "Yes. They are part of Marlboro Township, and they are scheduled on the same Monmouth County days as Freehold and Manalapan." },
@@ -233,7 +233,7 @@ export const moreTowns = [
     landmarks: ["Route 38", "Route 73", "the Cherry Hill border", "Maple Shade Main Street"],
     lat: 39.9524, lng: -74.9949,
     heroAlt: "Micro-mesh gutter guards on a Maple Shade NJ home near Cherry Hill",
-    lead: "Maple Shade is the Burlington County township right on the Cherry Hill line, about as close to our shop as any Burlington County town gets.",
+    lead: "Maple Shade is the Burlington County township right on the Cherry Hill line, about as close to Cherry Hill as any Burlington County town gets.",
     paragraphs: [
       "Maple Shade started out as Chester Township in 1688 and took its current name by a vote in 1945. It covers 3.8 square miles, borders Cherry Hill and Pennsauken in Camden County and Moorestown, Cinnaminson and Mount Laurel in Burlington County, and had 19,980 residents in 2020. It is a small, built-out township where the Route 38 and Route 73 corridors carry traffic through, and most of the houses on the side streets are modest single-family homes from the 20th century.",
       "Those homes were built under shade trees, as the name suggests, and many streets now have large red maples, oaks and sycamores overhead. The roofs are often lower ranches, Cape Cods and split-levels, which makes the gutters accessible but also full: a low gutter under a big tree catches everything. Stainless micro-mesh keeps leaves, helicopter seeds and shingle grit out and lets rain through, so the trough and downspouts stay open.",
@@ -332,7 +332,7 @@ export const moreTowns = [
     ],
     faqs: [
       { q: "Do you work on older Haddon Heights Victorians and bungalows?", a: "Yes. Older homes get a careful check of the gutters and trim first. Repairs are quoted separately, and the guard goes on once the gutter is sound." },
-      { q: "Do you also cover Haddonfield and Audubon next door?", a: "Yes. Haddon Heights, Haddonfield, Audubon and Mount Ephraim all border each other and are scheduled on the same days." },
+      { q: "Do you also cover Haddonfield and Audubon next door?", a: "Yes. Haddon Heights borders Haddonfield, Audubon and Mount Ephraim, and all four are scheduled on the same days." },
     ],
   }),
   t({
@@ -381,11 +381,11 @@ export const moreTowns = [
     lead: "Bellmawr is a 3-square-mile Camden County borough that sits on the line with Gloucester County and has one of the state's largest post offices.",
     paragraphs: [
       "Bellmawr was authorized as a borough in 1926 from part of Centre Township, in the same two-day stretch that created Mount Ephraim, Runnemede and Lawnside, and it was named for Ernest C. Bell, who owned a farm here. It had 11,707 residents in 2020 and borders Barrington, Brooklawn, Gloucester City, Haddon Heights, Mount Ephraim and Runnemede in Camden County, and Deptford and Westville in Gloucester County. Its main post office handles an average of 4.5 million pieces of mail a day.",
-      "Housing is mostly single-family homes from the mid-1900s, including small ranches, Cape Cods and twins, on compact lots. Even with the highways and commercial areas nearby, the residential blocks have shade trees, and the gutters under them take a hit every October. A guard helps most on the low rooflines where leaves pile into the trough every year, and it saves the annual cleanup.",
+      "Housing is mostly single-family homes from the mid-1900s, including small ranches, Cape Cods and twins, on compact lots. Even with the highways and retail areas nearby, the residential blocks have shade trees, and the gutters under them take a hit every October. A guard helps most on the low rooflines where leaves pile into the trough every year, and it saves the annual cleanup.",
       "Bellmawr is about 5 miles from our Cherry Hill base, so it is easy to schedule, often with Mount Ephraim and Haddon Heights. The estimate is free, on site and written down before any work starts.",
     ],
     faqs: [
-      { q: "Do you serve Bellmawr and the nearby Gloucester County towns?", a: "Yes. Deptford, Westville and the other Gloucester County towns next door are on the same schedule as Bellmawr." },
+      { q: "Do you serve Bellmawr and the nearby Gloucester County towns?", a: "Yes. Deptford and Westville, the Gloucester County towns next door, are on the same schedule as Bellmawr." },
       { q: "Will micro-mesh handle the debris near the Black Horse Pike?", a: "It handles leaves, seeds and shingle grit, which are what most gutters collect, while letting rain through. Alex checks each downspout before and after." },
     ],
   }),
@@ -403,7 +403,7 @@ export const moreTowns = [
       "Lindenwold is about 10 miles from our Cherry Hill base and is on regular Camden County days with Voorhees, Berlin and Gloucester Township. The estimate is free, on site and written down before any work is booked.",
     ],
     faqs: [
-      { q: "Do you do multi-unit buildings and rental properties in Lindenwold?", a: "Yes. Each building is estimated on its own, and the written estimate lists every run, corner and downspout so a property owner can compare buildings." },
+      { q: "Do you install gutter guards on houses in Lindenwold, including a rental house?", a: "Yes. Alex installs on houses, including a house that is rented. Each house is estimated on its own, with every run, corner and downspout written down." },
       { q: "Does micro-mesh handle pine needles near the Pinelands edge?", a: "Yes. Needles rest on top of the fine mesh instead of passing through, which is why micro-mesh is the guard we install in this part of South Jersey." },
     ],
   }),

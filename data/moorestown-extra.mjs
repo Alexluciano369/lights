@@ -32,7 +32,7 @@ export const moorestownSections = [
   {
     h2: "Gutter guard installation across Moorestown's neighborhoods",
     p: [
-      "Moorestown is a short drive from our Cherry Hill shop. The township goes back to a 1682 Quaker settlement, and the houses are several eras at once. Main Street is the early stock. Stanwick is mid-century colonials under full-size street trees. Lenola mixes older homes, ranches and attached runs toward Route 38. Laurel Creek is the late-1990s golf-course build along Centerton Road. A Main Street corner and a Laurel Creek colonial do not share a gutter length or a debris load.",
+      "Moorestown is a short drive from Cherry Hill. The township goes back to a 1682 Quaker settlement, and the houses are several eras at once. Main Street is the early stock. Stanwick is mid-century colonials under full-size street trees. Lenola mixes older homes, ranches and attached runs toward Route 38. Laurel Creek is the late-1990s golf-course build along Centerton Road. A Main Street corner and a Laurel Creek colonial do not share a gutter length or a debris load.",
       "The free estimate is a walk around the house. Alex measures every run, counts inside corners, and checks fascia, hangers and each downspout. Straight gutters that pitch to an open downspout get stainless micro-mesh. Anything loose, leaking or pulling away is repaired first, on its own line. On a townhome or a campus roof, each unit's runs are written separately.",
       "Oaks, maples, sycamores and sweetgums line Main Street and the older lots, and pines show up on some larger and golf-course properties. Seed pods in late spring clog a trough the same way October leaves do. Micro-mesh keeps that mix on the roof surface. Call 856-874-6640 or use the form. The estimate is free, on site, and written by the owner.",
     ],
@@ -41,7 +41,7 @@ export const moorestownSections = [
     h2: "What to expect on install day in Moorestown",
     p: [
       "Alex cleans and flushes the gutters first, re-secures loose hangers, and checks the pitch so water runs to the downspouts. Historic spikes that have let go get called out before any mesh goes on. Then the micro-mesh is fitted section by section, trimmed around corners and miters, and fastened to the gutter lip. A low profile matters on Main Street, where the gutter shows from the curb. Before he leaves, he runs water through the system so you can see it working.",
-      "You get both warranties in writing the same day: CleanGutters' lifetime transferable workmanship warranty, including a free return if the guard clogs, and Gutterglove's 40-year limited parts warranty on the LeafBlaster Pro mesh.",
+      "You get both warranties in writing the same day: CleanGutters' lifetime transferable workmanship warranty, including a free return if the guard clogs, and the Gutterglove 40-year limited parts warranty on the LeafBlaster Pro mesh, transferable to the next owner.",
     ],
   },
   {
@@ -57,8 +57,8 @@ export const moorestownSections = [
     p: [
       "Older houses downtown and near the lake often still have a gutter from the last few decades, or an older run on spikes, sometimes a half-round on the street facade. Laurel Creek and other late-1990s houses were built with seamless aluminum already: longer runs, more downspouts, and a garage or porch roof measured on its own. Lenola is often a lower ranch eave that is easy to reach and still fills because the tree sits on top of it.",
       "Micro-mesh goes on aluminum that is straight, tight and pitched to an open outlet. It does not straighten a sag or stop a leaking miter. Loose hangers are reset. A seam that drips is resealed or that section is replaced. When the spikes and the fascia say the old run is finished, a new seamless gutter comes first. That work is on <a href=\"/locations/moorestown-nj/seamless-gutters\">seamless gutters in Moorestown</a>, listed separately from the guard.",
-      "Seasonal cleaning is the right call when the lot is open and the debris is light. Under Main Street oaks, a Stanwick canopy or the planted edge at Laurel Creek, most open gutters need a spring visit and a fall visit. Guards replace that cycle with an occasional rinse of the mesh. The comparison is in <a href=\"/gutter-cleaning-vs-guards-cost\">gutter guards vs. regular gutter cleaning</a>. Pricing is in the <a href=\"/gutter-guards-cost\">gutter guard cost guide</a>, and screens versus mesh are on <a href=\"/types-of-gutter-guards\">types of gutter guards</a>.",
-      "Moorestown is part of our <a href=\"/service-areas/county/burlington-county-nj\">Burlington County, NJ service area</a>. Next door are <a href=\"/service-areas/mount-laurel-nj\">Gutter guards in Mount Laurel, NJ</a> and <a href=\"/service-areas/maple-shade-nj\">Maple Shade</a>. People also type this search as gutter guards Moorestown NJ. It is the same township, the same 08057 roofs, and the same on-site estimate. Call 856-874-6640 or send the form.",
+      "Seasonal cleaning is the right call when the lot is open and the debris is light. Under Main Street oaks, a Stanwick canopy or the planted edge at Laurel Creek, most open gutters need a spring visit and a fall visit. Guards replace that cycle. The micro-mesh is maintenance-free. The comparison is in <a href=\"/gutter-cleaning-vs-guards-cost\">gutter guards vs. regular gutter cleaning</a>. Pricing is in the <a href=\"/gutter-guards-cost\">gutter guard cost guide</a>, and screens versus mesh are on <a href=\"/types-of-gutter-guards\">types of gutter guards</a>.",
+      "Next door are <a href=\"/service-areas/mount-laurel-nj\">Mount Laurel</a> and <a href=\"/service-areas/maple-shade-nj\">Maple Shade</a>. Call 856-874-6640 or send the form.",
     ],
   },
 ];
@@ -67,11 +67,11 @@ export const moorestownSections = [
 export const moorestownFaqs = [
   {
     q: "Do you install gutter guards in Moorestown, NJ?",
-    a: "Yes. Gutter guards in Moorestown, NJ are stainless micro-mesh, measured and installed by the owner. The visit covers Main Street and the historic district, Stanwick, Lenola, Moorestown Estates on North Church Street, and Laurel Creek along Centerton Road. People also search the same job as gutter guards Moorestown NJ. Call 856-874-6640 or use the form. The estimate is free and written on site.",
+    a: "Yes. Gutter guards in Moorestown, NJ are stainless micro-mesh, measured and installed by the owner. The visit covers Main Street and the historic district, Stanwick, Lenola, Moorestown Estates on North Church Street, and Laurel Creek along Centerton Road.  Call 856-874-6640 or use the form. The estimate is free and written on site.",
   },
   {
     q: "Do you offer gutter cleaning in Moorestown, NJ?",
-    a: "Yes. Gutter cleaning in Moorestown, NJ is a hand cleanout and a downspout flush, including the seed pods and leaf mat in Main Street troughs that still have the old spikes. Cleaning comes before a guard if the gutter is full. If you only want the cleaning, that is what the estimate says. Homeowners also type this as gutter cleaning Moorestown NJ. Details are on the gutter cleaning in Moorestown page.",
+    a: "Yes. Gutter cleaning in Moorestown, NJ is a hand cleanout and a downspout flush, including the seed pods and leaf mat in Main Street troughs that still have the old spikes. Cleaning comes before a guard if the gutter is full. If you only want the cleaning, that is what the estimate says. Details are on the gutter cleaning in Moorestown page.",
   },
   {
     q: "What debris does micro-mesh keep out of a Moorestown gutter?",

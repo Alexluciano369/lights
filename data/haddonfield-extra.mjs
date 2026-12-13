@@ -31,7 +31,7 @@ export const haddonfieldSections = [
   {
     h2: "Gutter guard installation on Haddonfield's older roofs",
     p: [
-      "Haddonfield is a few minutes from our Cherry Hill shop. The borough was set off from Haddon Township in 1875. Homes along Kings Highway go back to the 1700s and 1800s, and the Estates, Birdwood and West Haddonfield are mostly early-twentieth-century houses. Gutters on those roofs were often an add-on. Some runs are still half-round or an older K-style trough on spikes. Others were replaced with seamless aluminum. The estimate starts by saying which is which.",
+      "Haddonfield is a few minutes from Cherry Hill. The borough was set off from Haddon Township in 1875. Homes along Kings Highway go back to the 1700s and 1800s, and the Estates, Birdwood and West Haddonfield are mostly early-twentieth-century houses. Gutters on those roofs were often an add-on. Some runs are still half-round or an older K-style trough on spikes. Others were replaced with seamless aluminum. The estimate starts by saying which is which.",
       "A downtown facade and a Birdwood colonial do not share a ladder setup. Kings Highway eaves are short, and overflow hits brick, steps and window wells. Estate and Hopkins Pond lots keep a deeper canopy over a longer rear eave. Alex measures every run, including the kitchen ell, and checks the fascia before he talks about mesh.",
       "Stainless micro-mesh is the guard we fit when the aluminum is straight and pitched toward an open downspout. It stays low, which matters where the gutter shows from the sidewalk. Leaves, maple seeds, oak tassels and sweetgum balls stay on top of the mesh. Rain goes through. If the fascia is soft, the repair comes first and is listed on its own line. Call 856-874-6640 or use the form for a free on-site estimate.",
     ],
@@ -40,7 +40,7 @@ export const haddonfieldSections = [
     h2: "What to expect on install day in Haddonfield",
     p: [
       "Alex cleans and flushes the gutters first, resets loose hangers, and checks the pitch so water runs to the downspouts. On a borough house that can mean opening a short front trough and a separate rear ell that nobody has tied together. Then the micro-mesh is cut to each run, trimmed at inside corners and porch returns, and fastened to the gutter. Before he leaves, he runs water through the system so you can see it reach the outlet.",
-      "You get both warranties in writing the same day: CleanGutters' lifetime transferable workmanship warranty, including a free return if the guard clogs, and Gutterglove's 40-year limited parts warranty on the LeafBlaster Pro mesh. A warranty does not repair fascia that was soft on estimate day.",
+      "You get both warranties in writing the same day: CleanGutters' lifetime transferable workmanship warranty, including a free return if the guard clogs, and the Gutterglove 40-year limited parts warranty on the LeafBlaster Pro mesh, transferable to the next owner. A warranty does not repair fascia that was soft on estimate day.",
     ],
   },
   {
@@ -57,7 +57,7 @@ export const haddonfieldSections = [
       "Two gutter setups show up on the same block. The older one is a half-round or a spiked K-style trough on original wood fascia. The newer one is seamless aluminum, often hung when a kitchen was added or the old metal came down. Micro-mesh can go on either if the run is straight, tight to the fascia and pitched to an open downspout. It does not go on a trough that sags, leaks or has pulled away.",
       "Loose hangers get reset. A leaking seam is resealed or that section is replaced. Soft fascia is repaired before anything is fastened near it. When the whole run is finished, a new seamless gutter comes first and the guard is priced on the new metal. That work is on <a href=\"/locations/haddonfield-nj/seamless-gutters\">seamless gutters in Haddonfield</a>, on its own line of the estimate.",
       "Seasonal cleaning is the other path. A short eave under open sky may not need a guard, and Alex will say so. A house under oaks on Maple Avenue or facing Hopkins Pond usually fills in spring and again in fall. Comparing the two is in <a href=\"/gutter-cleaning-vs-guards-cost\">gutter guards vs. regular gutter cleaning</a>. Pricing is in the <a href=\"/gutter-guards-cost\">gutter guard cost guide</a>, and guard styles are on <a href=\"/types-of-gutter-guards\">types of gutter guards</a>.",
-      "Haddonfield is part of our <a href=\"/service-areas/county/camden-county-nj\">Camden County, NJ service area</a>. The next roofs over are <a href=\"/service-areas/cherry-hill-nj\">Gutter guards in Cherry Hill, NJ</a> and <a href=\"/service-areas/collingswood-nj\">Collingswood</a>. People also type this search as gutter guards Haddonfield NJ. It is the same borough, the same 08033 roofs, and the same on-site estimate. Call 856-874-6640 or send the form.",
+      "The next towns over are <a href=\"/service-areas/cherry-hill-nj\">Cherry Hill</a> and <a href=\"/service-areas/haddon-township-nj\">Haddon Township</a>. Call 856-874-6640 or send the form.",
     ],
   },
 ];
@@ -66,11 +66,11 @@ export const haddonfieldSections = [
 export const haddonfieldFaqs = [
   {
     q: "Do you install gutter guards in Haddonfield, NJ?",
-    a: "Yes. Gutter guards in Haddonfield, NJ are stainless micro-mesh, measured on site and installed by the owner. The visit covers the historic district along Kings Highway, the Estate Section, Birdwood, West Haddonfield, Hopkins Pond and the houses facing Tavistock. People also search the same job as gutter guards Haddonfield NJ. Call 856-874-6640 or use the form. The estimate is free and written down before any work is scheduled.",
+    a: "Yes. Gutter guards in Haddonfield, NJ are stainless micro-mesh, measured on site and installed by the owner. The visit covers the historic district along Kings Highway, the Estate Section, Birdwood, West Haddonfield, Hopkins Pond and the houses facing Tavistock.  Call 856-874-6640 or use the form. The estimate is free and written down before any work is scheduled.",
   },
   {
     q: "Do you offer gutter cleaning in Haddonfield, NJ?",
-    a: "Yes. Gutter cleaning in Haddonfield, NJ is a hand cleanout and a downspout flush, with notes on hangers, seams and fascia. That is the right first step when a Kings Highway trough or a rear ell is already packed. If the gutters are sound, micro-mesh can go on at the same visit. If you only want the cleaning, the estimate says that. Homeowners also type this as gutter cleaning Haddonfield NJ. Details are on the gutter cleaning in Haddonfield page.",
+    a: "Yes. Gutter cleaning in Haddonfield, NJ is a hand cleanout and a downspout flush, with notes on hangers, seams and fascia. That is the right first step when a Kings Highway trough or a rear ell is already packed. If the gutters are sound, micro-mesh can go on at the same visit. If you only want the cleaning, the estimate says that. Details are on the gutter cleaning in Haddonfield page.",
   },
   {
     q: "Which gutter guard handles oak leaves and maple seeds in Haddonfield?",

@@ -68,7 +68,7 @@ export const cherryHillFaqs = [
   },
   {
     q: "Are gutter guards worth it in Cherry Hill?",
-    a: "If trees hang over your roof, usually yes. Much of Cherry Hill has mature oak, maple, sycamore and sweetgum cover, and that debris fills an open gutter every spring and fall. Micro-mesh turns repeated cleanings into an occasional rinse. If your lot is open to the sky, Alex will tell you that regular cleaning may be enough.",
+    a: "If trees hang over your roof, usually yes. Much of Cherry Hill has mature oak, maple, sycamore and sweetgum cover, and that debris fills an open gutter every spring and fall. Micro-mesh gutter guards are maintenance-free. If your lot is open to the sky, Alex will tell you that regular cleaning may be enough.",
   },
   {
     q: "How soon can I get a gutter guard estimate in Cherry Hill?",

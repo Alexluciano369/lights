@@ -71,7 +71,7 @@ export const newTowns = [
     ],
     faqs: [
       { q: "Will gutter guards handle pine needles on my Randolph house?", a: "Micro-mesh is the guard type built for needles. The openings are too small for needles to drop through, so they stay on the surface and dry out. Foam and brush inserts tend to hold needles instead." },
-      { q: "Are guards worth it on a wooded Randolph lot?", a: "On a lot with trees on several sides, gutters can need cleaning more than once a season. A professionally installed micro-mesh system turns that into occasional rinsing, which is why most Randolph homeowners call." },
+      { q: "Are guards worth it on a wooded Randolph lot?", a: "On a lot with trees on several sides, gutters can need cleaning more than once a season. A professionally installed micro-mesh system is maintenance-free, which is why most Randolph homeowners call." },
     ],
   }),
   t({
@@ -156,7 +156,7 @@ export const newTowns = [
     ],
     faqs: [
       { q: "Can outbuildings like barns or carriage houses be included?", a: "Yes. Every structure with gutters can be measured on the same visit and listed separately on the estimate." },
-      { q: "Is it worth putting guards on very long gutter runs?", a: "Long runs are where guards pay off most, because they take the longest to clean and are usually the tallest. Micro-mesh makes them maintenance-free in normal use." },
+      { q: "Is it worth putting guards on very long gutter runs?", a: "Long runs are where the ladder work adds up, because they take the longest to clean and are usually the tallest. Micro-mesh cuts that work down." },
     ],
   }),
   t({
@@ -321,12 +321,12 @@ export const newTowns = [
     lead: "Kutztown sits between Reading and Allentown, and its older borough homes and rentals near the university carry a lot of tree debris.",
     paragraphs: [
       "Kutztown is about 18 miles southwest of Allentown and 17 miles northeast of Reading, with Kutztown University just outside the borough. The center has older brick and frame homes, many divided into apartments, under large street trees. Outside the center the homes are newer, often on lots that border farms.",
-      "For landlords, gutter guards are mostly about not having to schedule cleanings at multiple properties. For homeowners, it is about the ladder. Stainless micro-mesh solves both: it keeps leaves and seeds out of the gutter and the system needs little more than an occasional rinse. Berks County winters are colder than the Philadelphia suburbs, so the guard is fastened, not snapped in.",
+      "For landlords, gutter guards are mostly about not having to schedule cleanings at multiple properties. For homeowners, it is about the ladder. Stainless micro-mesh solves both: it keeps leaves and seeds out of the gutter, and the guards are maintenance-free. Berks County winters are colder than the Philadelphia suburbs, so the guard is fastened, not snapped in.",
       "Kutztown estimates are free and on site, scheduled with Reading, Hamburg and the Lehigh Valley.",
     ],
     faqs: [
       { q: "Do you install guards on rental properties near the university?", a: "Yes. Rentals are priced the same way as any home: by footage, height and condition, after a free on-site estimate." },
-      { q: "Do guards need cleaning?", a: "Very little. Most debris dries and blows off. In heavy-tree areas the surface may need an occasional rinse, which is far easier than cleaning an open gutter." },
+      { q: "Do guards need cleaning?", a: "No. The stainless micro-mesh guards are maintenance-free." },
     ],
   }),
   t({
@@ -524,7 +524,7 @@ export const newTowns = [
     heroAlt: "Professionally installed micro-mesh gutter guards on a King of Prussia PA home",
     lead: "King of Prussia is best known for its mall, but its Upper Merion neighborhoods are mid-century homes under tall oaks and maples.",
     paragraphs: [
-      "King of Prussia is a census-designated place in Upper Merion Township, about 15 miles northwest of Philadelphia, with roughly 24,700 residents. Away from the mall and office parks, the housing is mostly split-levels, ranches and colonials from the 1950s through the 1970s, many on lots near Valley Forge park or along wooded streams.",
+      "King of Prussia is a census-designated place in Upper Merion Township, about 20 miles from Cherry Hill, with roughly 24,700 residents. Away from the mall and office parks, the housing is mostly split-levels, ranches and colonials from the 1950s through the 1970s, many on lots near Valley Forge park or along wooded streams.",
       "Those houses are old enough that their trees now tower over the roof, and their original gutters were never meant to handle that leaf load. Stainless micro-mesh keeps leaves, seeds and needles out so the gutter drains. The free inspection checks pitch, hangers and downspout size first, and anything that needs repair is listed separately.",
       "King of Prussia estimates are free and on site, scheduled with Norristown, Plymouth Meeting and the Main Line.",
     ],

@@ -1,5 +1,5 @@
 import { mkdir, writeFile, readFile, readdir, stat, copyFile, rm } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { cities, REGION_NOTES, ECO_PROFILES } from "../data/cities.mjs";
@@ -63,7 +63,7 @@ async function copyTree(src, dst) {
 async function copyStaticAssets() {
   const entries = await readdir(ROOT, { withFileTypes: true });
   for (const entry of entries) {
-    if (SKIP_TOP.has(entry.name)) continue;
+    if (SKIP_TOP.has(entry.name) || entry.name === "site-health-report.json") continue;
     const from = join(ROOT, entry.name);
     const to = join(OUT, entry.name);
     if (entry.isDirectory()) {
@@ -108,6 +108,48 @@ function addServiceAreasNavLink(html) {
   return html.slice(0, target.index) + block + html.slice(target.index + target[0].length);
 }
 
+function addNjHicToFooter(html) {
+  const found = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i);
+  if (found && found[0].includes(NJ_HIC_REG)) return html;
+  if (!found) {
+    if (html.includes(NJ_HIC_REG)) return html;
+    return html.replace(
+      /<\/body>/i,
+      `<footer class="footer"><p class="footer-hic" style="margin:0;padding:1rem;text-align:center;font-size:.85rem">${NJ_HIC_FOOTER_TEXT} · Cherry Hill, NJ · <a href="tel:${PHONE_TEL}">${PHONE}</a></p></footer></body>`
+    );
+  }
+  let foot = found[0];
+  const legalSpan = "<span>Cherry Hill, NJ</span>";
+  const oldLegalSpan = "<span>Cherry Hill, NJ 08002</span>";
+  if (foot.includes(oldLegalSpan)) foot = foot.replaceAll(oldLegalSpan, legalSpan);
+  if (foot.includes(legalSpan) && !foot.includes(`<span>${NJ_HIC_FOOTER_TEXT}</span>`)) {
+    foot = foot.replace(legalSpan, `${legalSpan} <span>${NJ_HIC_FOOTER_TEXT}</span>`);
+  } else if (/856-874-6640<\/a>/.test(foot)) {
+    foot = foot.replace(/(856-874-6640<\/a>)/, `$1 · ${NJ_HIC_FOOTER_TEXT}`);
+  } else {
+    foot = foot.replace(/<\/footer>$/i, `<p class="footer-hic" style="margin-top:.6rem;text-align:center;font-size:.85rem">${NJ_HIC_FOOTER_TEXT} · Cherry Hill, NJ · <a href="tel:${PHONE_TEL}">${PHONE}</a></p></footer>`);
+  }
+  return html.replace(found[0], () => foot);
+}
+
+function addNjHicBadge(html, rel) {
+  if (html.includes(NJ_HIC_BADGE)) return html;
+  const citySlug = (rel.match(/^service-areas\/([^/]+)\.html$/) || [])[1];
+  const wants = rel === "index.html" || rel === "gutters.html" || cities.some((c) => c.slug === citySlug);
+  if (!wants) return html;
+  if (rel === "index.html" || rel === "gutters.html") {
+    if (!/<div class="hero-badge">/.test(html)) return html;
+    return html.replace(
+      /(<div class="hero-badge">[\s\S]*?<\/div>)/,
+      `$1<p class="hic-trust" style="margin:.35rem 0 1rem;font-weight:700;color:#fff">${NJ_HIC_BADGE}</p>`
+    );
+  }
+  return html.replace(
+    /(<p class="hero-rating">Free on-site estimate &middot; owner-installed since \d{4}<\/p>)/,
+    `$1<p class="hero-rating">${NJ_HIC_BADGE}</p>`
+  );
+}
+
 function addFooterLinks(html) {
   const found = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i);
   if (!found || found[0].includes("footer-towns")) return html;
@@ -125,6 +167,227 @@ function addFooterLinks(html) {
   return html.replace(found[0], () => foot);
 }
 
+function sameBizGeo(lat, lng) {
+  return Math.abs(Number(lat) - BIZ_GEO.lat) < 0.00015 && Math.abs(Number(lng) - BIZ_GEO.lng) < 0.00015;
+}
+
+function showsPublishedRating(html) {
+  const visible = html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ");
+  return /4\.98/.test(visible) && /(?:from\s+47\b|47\s+Google reviews|47\s+reviews)/i.test(visible);
+}
+
+function areaPlaceKept(place) {
+  if (!place || typeof place !== "object" || Array.isArray(place)) return true;
+  const name = typeof place.name === "string" ? place.name.trim() : "";
+  if (!name) return true;
+  if (/maryland/i.test(name)) return false;
+  if (DROPPED_TOWNS.some((town) => name === town.name || name === `${town.name}, ${town.state}`)) return false;
+  const county = name.match(/^(.+), ([A-Z]{2})$/);
+  if (county && /County$/i.test(county[1])) {
+    return KEPT_TOWNS.some((town) => town.county === county[1] && town.state === county[2]);
+  }
+  return true;
+}
+
+function sanitizeLd(node, keepRating) {
+  if (!node || typeof node !== "object") return;
+  if (Array.isArray(node)) {
+    node.forEach((item) => sanitizeLd(item, keepRating));
+    return;
+  }
+  if (node.address && typeof node.address === "object" && !Array.isArray(node.address)) delete node.address.streetAddress;
+  // Service-area business with a hidden address: no business coordinates, and 2009 is not the LLC founding year.
+  if (node.geo) delete node.geo;
+  if ("foundingDate" in node) delete node.foundingDate;
+  if (!keepRating && node.aggregateRating) delete node.aggregateRating;
+  if (typeof node.telephone === "string" && node.telephone.replace(/\D/g, "").endsWith("8568746640")) node.telephone = "+1-856-874-6640";
+  if (node.priceRange === "$") node.priceRange = "$$";
+  if (node.postalCode) delete node.postalCode;
+  if (node.credentialCategory === "license") node.credentialCategory = "registration";
+  if (Array.isArray(node.areaServed)) node.areaServed = node.areaServed.filter(areaPlaceKept);
+  else if (node.areaServed && !areaPlaceKept(node.areaServed)) delete node.areaServed;
+  const types = [].concat(node["@type"] || []);
+  const isBusiness = types.some((type) => type === "LocalBusiness" || type === "HomeAndConstructionBusiness");
+  const isCanonicalBusiness = node["@id"] === `${SITE}/#business`;
+  if ((isCanonicalBusiness || (isBusiness && node.address)) && !node.hasCredential) node.hasCredential = NJ_HIC_CREDENTIAL;
+  for (const value of Object.values(node)) sanitizeLd(value, keepRating);
+}
+
+// The owner installs the work. Published copy must not describe a crew, technicians, or employees.
+function rewriteStaffLanguage(text) {
+  let s = String(text);
+  const pairs = [
+    [/no mystery crew/gi, "no one else showing up"],
+    [/completed by our own crew/gi, "completed by the owner"],
+    [/See real installs by our own crew/gi, "See real installs by the owner"],
+    [/our own crew/gi, "the owner"],
+    [/by our crew/gi, "by the owner"],
+    [/Owner-installed, local crew/gi, "Owner-installed"],
+    [/local crew/gi, "the owner"],
+    [/we'll route the closest crew/gi, "we'll come to you"],
+    [/we&#39;ll route the closest crew/gi, "we&#39;ll come to you"],
+    [/closest crew/gi, "visit"],
+    [/same crew rotation/gi, "same days"],
+    [/The same crew also covers/g, "Alex also covers"],
+    [/the same crew also covers/gi, "Alex also covers"],
+    [/There is no second crew\.?/g, "Alex installs it himself."],
+    [/There is not a second crew\.?/g, "Alex installs it himself."],
+    [/no second crew/gi, "Alex installs it himself"],
+    [/a second crew/gi, "someone who had not seen the roof"],
+    [/a later crew/gi, "someone who had not measured it"],
+    [/the crew that serves them is the owner/gi, "Alex installs those houses himself"],
+    [/trained technicians/gi, "the owner"],
+    [/our technicians are trained to walk-avoid/gi, "we stay off"],
+    [/our technicians/gi, "we"],
+    [/one crew, not two/gi, "one person, not two companies"],
+    [/our team of [a-z]+/gi, "we"],
+    [/the owner, employees, or a subcontractor/gi, "the owner or a subcontractor"],
+    [/its own employees/gi, "its own people"],
+    [/uses employees, subcontractors, or both/gi, "uses its own people, subcontractors, or both"],
+    [/\bour employees\b/gi, "us"],
+    [/\bemployees\b/gi, "people"],
+  ];
+  for (const [re, to] of pairs) s = s.replace(re, to);
+  return s.replace(/[ \t]{2,}/g, " ");
+}
+
+// Runs on every built HTML file. Drops residential street addresses, per-town business
+// coordinates, and links to town or location URLs this build no longer publishes.
+function sentenceKey(text) {
+  return text.replace(/\s+/g, " ").trim().toLowerCase().replace(/[.!?]+$/g, "");
+}
+// Drops a second copy of a long sentence from ordinary paragraphs and list items.
+// Headings, forms, reviews, FAQ answers and footers are left alone, and a sentence
+// that the FAQ still needs is removed from the body so the answer stays intact.
+function dedupeCopyRegion(region, seen) {
+  return region.replace(/<(p|li)\b([^>]*)>([\s\S]*?)<\/\1>/gi, (full, tag, attrs, inner) => {
+    if (/review/i.test(attrs) || /What we recommend in/i.test(inner)) return full;
+    const pieces = inner.split(/(<[^>]+>)/);
+    let changed = false;
+    const nextInner = pieces
+      .map((piece) => {
+        if (piece.startsWith("<")) return piece;
+        const bits = piece.split(/(?<=[.!?])\s+/);
+        const kept = [];
+        for (const bit of bits) {
+          const key = sentenceKey(bit);
+          if (key.length < 40) {
+            kept.push(bit);
+            continue;
+          }
+          if (seen.has(key)) {
+            changed = true;
+            continue;
+          }
+          seen.add(key);
+          kept.push(bit);
+        }
+        return kept.join(" ").replace(/[ ]{2,}/g, " ");
+      })
+      .join("");
+    if (!changed) return full;
+    if (!nextInner.replace(/<[^>]+>/g, "").trim()) return "";
+    return `<${tag}${attrs}>${nextInner.replace(/^\s+|\s+$/g, "")}</${tag}>`;
+  });
+}
+function dedupeRepeatedSentences(html) {
+  const protectedRe = /<(?:script|style|h[1-6]|form|footer|blockquote|details)\b[\s\S]*?<\/(?:script|style|h[1-6]|form|footer|blockquote|details)>|<div\b[^>]*\bclass="[^"]*\bpseo-faq-item\b[^"]*"[^>]*>[\s\S]*?<\/div>|<article\b[^>]*\bclass="[^"]*\breview\b[^"]*"[\s\S]*?<\/article>|<p\b[^>]*\bclass="[^"]*\breview-text\b[^"]*"[\s\S]*?<\/p>/gi;
+  const seen = new Set();
+  for (const block of html.matchAll(/<(?:details|h[1-6])\b[\s\S]*?<\/(?:details|h[1-6])>|<div\b[^>]*\bclass="[^"]*\bpseo-faq-item\b[^"]*"[^>]*>[\s\S]*?<\/div>/gi)) {
+    for (const bit of block[0].replace(/<[^>]+>/g, " ").split(/(?<=[.!?])\s+/)) {
+      const key = sentenceKey(bit);
+      if (key.length >= 40) seen.add(key);
+    }
+  }
+  let out = "";
+  let last = 0;
+  for (const match of html.matchAll(protectedRe)) {
+    out += dedupeCopyRegion(html.slice(last, match.index), seen);
+    out += match[0];
+    last = match.index + match[0].length;
+  }
+  return out + dedupeCopyRegion(html.slice(last), seen);
+}
+
+function retargetDeadContactLinks(html) {
+  if (/id=["']contact["']/i.test(html)) return html;
+  return html.replace(/href=(["'])#contact\1/gi, "href=$1/#contact$1");
+}
+
+function sanitizePublishedHtml(html) {
+  const keepRating = showsPublishedRating(html);
+  html = rewriteStaffLanguage(html);
+  html = retargetDeadContactLinks(html);
+  html = dedupeRepeatedSentences(html);
+  html = html.replace(/<div>\s*<h3>(?:(?!<\/h3>)[\s\S])*<\/h3>\s*<div class="town-links">\s*<\/div>\s*<\/div>/gi, "");
+  html = html.replace(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi, (full, json) => {
+    try {
+      const data = JSON.parse(json);
+      const before = JSON.stringify(data);
+      sanitizeLd(data, keepRating);
+      if (JSON.stringify(data) === before) return full;
+      return `<script type="application/ld+json">${JSON.stringify(data)}</script>`;
+    } catch {
+      return full;
+    }
+  });
+  html = html.replace(/<span itemprop="streetAddress">[^<]*<\/span>,\s*/gi, "");
+  html = html.replace(/132 Cherry Parke,\s*/g, "");
+  html = html.replace(/<meta name="geo\.position" content="([^"]*)">\s*/gi, (full, val) => {
+    const [lat, lng] = val.split(";");
+    return sameBizGeo(lat, lng) ? full : "";
+  });
+  html = html.replace(/<meta name="ICBM" content="([^"]*)">\s*/gi, (full, val) => {
+    const [lat, lng] = val.split(",");
+    return sameBizGeo(lat, lng) ? full : "";
+  });
+  html = html.replace(/<a\b[^>]*href="(?:https:\/\/cleangutterslighting\.com)?\/?service-areas\/([a-z0-9-]+)(?:\.html)?"[^>]*>([\s\S]*?)<\/a>/gi, (full, slug, inner) => {
+    if (!DROPPED_SLUGS.has(slug)) return full;
+    const label = inner.replace(/<[^>]+>/g, "").trim();
+    if (/gutter guards in /i.test(label) || /class="chip"/i.test(full) || /display:\s*(inline-)?block/i.test(full) || /^[^,]{1,40},\s*[A-Z]{2}$/.test(label)) return "";
+    return inner;
+  });
+  html = html.replace(/<a\b([^>]*?)href="(?:https:\/\/cleangutterslighting\.com)?\/locations\/[a-z0-9-]+\/(gutter-cleaning|seamless-gutters|permanent-outdoor-lighting)(?:\.html|\/)?"([^>]*)>([\s\S]*?)<\/a>/gi, (full, pre, service, post, inner) => {
+    const dest = service === "permanent-outdoor-lighting" ? "/lighting" : `/${service}`;
+    return `<a${pre} href="${dest}"${post}>${inner}</a>`;
+  });
+  return html;
+}
+
+async function stripDroppedTownsFromHealthReport() {
+  for (const file of [join(OUT, "site-health-report.json"), join(ROOT, "site-health-report.json")]) {
+    if (!existsSync(file)) continue;
+    const data = JSON.parse(await readFile(file, "utf8"));
+    const mentionsDropped = (value) => DROPPED_SLUGS.size && [...DROPPED_SLUGS].some((slug) => String(value || "").includes(`/service-areas/${slug}`));
+    let removed = 0;
+    for (const key of Object.keys(data)) {
+      if (!Array.isArray(data[key])) continue;
+      const next = data[key].filter((item) => {
+        const blob = typeof item === "string" ? item : JSON.stringify(item);
+        return !mentionsDropped(blob);
+      });
+      removed += data[key].length - next.length;
+      data[key] = next;
+    }
+    if (removed) await writeFile(file, JSON.stringify(data, null, 2) + "\n");
+  }
+}
+
+async function rewritePublishedText(dir) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  for (const entry of entries) {
+    const abs = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      await rewritePublishedText(abs);
+      continue;
+    }
+    if (!entry.isFile() || !/\.(json|txt|md)$/i.test(entry.name)) continue;
+    const text = await readFile(abs, "utf8");
+    const next = rewriteStaffLanguage(text);
+    if (next !== text) await writeFile(abs, next, "utf8");
+  }
+}
+
 async function postProcessHtmlTree(dir) {
   const entries = await readdir(dir, { withFileTypes: true });
   for (const entry of entries) {
@@ -136,6 +399,7 @@ async function postProcessHtmlTree(dir) {
     if (!entry.isFile() || !entry.name.endsWith(".html")) continue;
 
     let html = await readFile(abs, "utf8");
+    html = sanitizePublishedHtml(html);
     html = html.replaceAll("G-XXXXXXXXXX", "G-E7NG44429T");
     html = html.replaceAll('href="/gutter-guards"', 'href="/gutters"');
     html = html.replaceAll('"url":"https://cleangutterslighting.com/gutter-guards"', '"url":"https://cleangutterslighting.com/gutters"');
@@ -146,6 +410,8 @@ async function postProcessHtmlTree(dir) {
       html = addServiceAreasNavLink(html);
       html = addFooterLinks(html);
     }
+    html = addNjHicBadge(html, rel);
+    html = addNjHicToFooter(html);
 
     if (cityMatch && countyForTown.has(cityMatch[1]) && !html.includes("/service-areas/county/")) {
       const county = countyForTown.get(cityMatch[1]);
@@ -166,8 +432,10 @@ async function postProcessHtmlTree(dir) {
         html = html.replace(/<\/head>/i, '<meta property="og:image" content="https://cleangutterslighting.com/hero-friendly-gutter-protection.webp"><meta property="og:image:alt" content="Owner-installed micro-mesh gutter protection on a local home"><meta name="twitter:card" content="summary_large_image"></head>');
       }
     } else if (rel === "service-areas.html") {
-      const title = "Gutter Guard Service Areas | 190+ NJ, PA & DE Towns";
-      const description = "Micro-mesh gutter guards installed by the owner in 190+ towns across NJ, PA and DE, from Cherry Hill to Morristown and Lancaster. Free estimate: 856-874-6640.";
+      const title = `Gutter Guard Service Areas | ${KEPT_TOWNS.length} NJ, PA & DE Towns`;
+      const description = `Micro-mesh gutter guards in ${KEPT_TOWNS.length} towns within 50 miles of Cherry Hill. South Jersey, Philadelphia, Southeastern PA and Delaware. Call 856-874-6640.`;
+      if (title.length > 60) throw new Error(`Service areas title is ${title.length} characters`);
+      if (description.length > 160) throw new Error(`Service areas description is ${description.length} characters`);
       html = html.replace(/<title>[^<]*<\/title>/i, `<title>${title}</title>`);
       html = html.replace(/<meta name="description" content="[^"]*">/i, `<meta name="description" content="${description}">`);
     }
@@ -187,6 +455,16 @@ const FOUNDING_DATE = "2009";
 const BIZ_NAME = "CleanGutters Lighting";
 const BIZ_ADDR = { city: "Cherry Hill", region: "NJ", postal: "08002", country: "US" };
 const BIZ_GEO = { lat: 39.9346, lng: -75.0307 };
+const NJ_HIC_REG = "13VH14394100";
+const NJ_HIC_FOOTER_TEXT = `NJ HIC #${NJ_HIC_REG}`;
+const NJ_HIC_BADGE = `NJ Registered Home Improvement Contractor #${NJ_HIC_REG} &middot; Fully Insured`;
+const NJ_HIC_CREDENTIAL = {
+  "@type": "EducationalOccupationalCredential",
+  credentialCategory: "registration",
+  identifier: NJ_HIC_REG,
+  name: "New Jersey Home Improvement Contractor registration",
+  recognizedBy: { "@type": "GovernmentOrganization", name: "New Jersey Division of Consumer Affairs" },
+};
 const SOCIAL_PROFILES = [
   "https://www.facebook.com/profile.php?id=61583698254672",
   "https://www.instagram.com/cleangutterslighting/",
@@ -261,23 +539,21 @@ function localBusinessSchema(city, canonical) {
     "@type": "HomeAndConstructionBusiness",
     "@id": SITE + "/#business",
     name: BIZ_NAME,
-    description: "Professionally installed micro-mesh gutter guards, gutter cleaning, seamless gutters and permanent LED roofline lighting across New Jersey, Eastern Pennsylvania and Delaware.",
+    description: "Professionally installed micro-mesh gutter guards, gutter cleaning, seamless gutters and permanent LED roofline lighting across South Jersey, Philadelphia and Southeastern Pennsylvania, and Delaware.",
     keywords: "gutter guards, gutter guard installation, micro mesh gutter guards, gutter guards near me, gutter cleaning, seamless gutters, permanent outdoor lighting",
     url: SITE,
     telephone: PHONE_INTL,
     email: EMAIL,
-    priceRange: "$",
-    foundingDate: FOUNDING_DATE,
+    priceRange: "$$",
+    hasCredential: NJ_HIC_CREDENTIAL,
     image: SITE + "/logo.png",
     logo: SITE + "/logo.png",
     address: {
       "@type": "PostalAddress",
       addressLocality: BIZ_ADDR.city,
       addressRegion: BIZ_ADDR.region,
-      postalCode: BIZ_ADDR.postal,
       addressCountry: BIZ_ADDR.country,
     },
-    geo: { "@type": "GeoCoordinates", latitude: city ? city.lat : BIZ_GEO.lat, longitude: city ? city.lng : BIZ_GEO.lng },
     openingHoursSpecification,
     areaServed,
     sameAs: SOCIAL_PROFILES,
@@ -318,7 +594,7 @@ function serviceSchema(service, city, canonical) {
     ? services.map((s) => ({
         "@type": "Offer",
         itemOffered: { "@type": "Service", name: s.shortName },
-        url: s.slug === "gutter-guards" ? `${SITE}/service-areas/${city.slug}` : `${SITE}/locations/${city.slug}/${s.slug}`,
+        url: s.slug === "gutter-guards" ? `${SITE}/service-areas/${city.slug}` : `${SITE}/${s.slug === "permanent-outdoor-lighting" ? "lighting" : s.slug}`,
       }))
     : services.map((s) => ({
         "@type": "Offer",
@@ -339,8 +615,7 @@ function serviceSchema(service, city, canonical) {
       "@type": "HomeAndConstructionBusiness",
       name: BIZ_NAME,
       telephone: PHONE_INTL,
-      foundingDate: FOUNDING_DATE,
-      priceRange: "$",
+      priceRange: "$$",
     },
     areaServed,
     url: canonical,
@@ -384,7 +659,6 @@ function head({ title, description, canonical, ogImage, jsonLdBlocks, geo }) {
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="${CSP}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#1e3a5f">
 <title>${esc(title)}</title>
@@ -530,7 +804,7 @@ function footer() {
 <div class="grid">
 <div>
 <h2>${esc(BIZ_NAME)}</h2>
-<p>Owner-installed micro-mesh gutter guards since 2009. Gutter cleaning, seamless gutters and permanent LED roofline lighting. Serving New Jersey, Eastern Pennsylvania and Delaware.</p>
+<p>Owner-installed micro-mesh gutter guards since 2009. Gutter cleaning, seamless gutters and permanent LED roofline lighting. Serving South Jersey, Philadelphia and Southeastern Pennsylvania, and Delaware.</p>
 <p style="margin-top:0.75rem"><a href="tel:${PHONE_TEL}" style="color:#ffd700;font-weight:800">${PHONE}</a></p>
 <p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
 </div>
@@ -562,8 +836,9 @@ ${cities.slice(0, 8).map((c) => `<li><a href="/service-areas/${c.slug}">${esc(c.
 </div>
 ${footerTownList({ onDark: true })}
 <div class="legal">
-<span>&copy; 2009&ndash;${new Date().getFullYear()} ${esc(BIZ_NAME)}. All rights reserved.</span>
-<span>Cherry Hill, NJ 08002</span>
+<span>&copy; 2026 ${esc(BIZ_NAME)}</span>
+<span>Cherry Hill, NJ</span>
+<span>${NJ_HIC_FOOTER_TEXT}</span>
 </div>
 </div>
 </footer>
@@ -666,7 +941,7 @@ function serviceCityPage(city, service) {
     `<section class="trust-strip"><div class="container row"><span><strong>${countyForTown.has(city.slug) ? `<a href="/service-areas/county/${countyForTown.get(city.slug).slug}" style="color:inherit;text-decoration:underline">${esc(city.county)}</a>` : esc(city.county || city.stateFull)}</strong>${city.county ? ` &middot; ${esc(city.stateFull)}` : ""}</span><span><strong>Zip codes:</strong> ${city.zips.map((z) => esc(z)).join(", ")}</span><span><strong>Neighborhoods:</strong> ${city.neighborhoods.slice(0, 3).map((n) => esc(n)).join(", ")}</span>${nearbyText ? `<span><strong>Also near:</strong> ${esc(nearbyText)}</span>` : ""}</div></section>` +
     `<main id="main">
 ${ecoContext(city)}
-${nearbyText ? `<section class="section"><div class="container"><p style="max-width:75ch">The same ${esc(city.name)} crew routes through nearby <strong>${esc(nearbyText)}</strong> most weeks, so ${esc(city.county || city.stateFull)} homeowners get consistent pricing and scheduling on ${esc(service.shortName.toLowerCase())} projects.</p></div></section>` : ""}
+${nearbyText ? `<section class="section"><div class="container"><p style="max-width:75ch">Alex also works nearby in <strong>${esc(nearbyText)}</strong> most weeks, so ${esc(city.county || city.stateFull)} homeowners get the same pricing and scheduling on ${esc(service.shortName.toLowerCase())} projects.</p></div></section>` : ""}
 
 <section class="section section-alt"><div class="container">
 <p class="eyebrow">Why ${esc(city.name)} homeowners choose us</p>
@@ -826,6 +1101,33 @@ function driveMiles(a, b) {
   if (pair === "DE-NJ") return milesBetween(a, DE_MEMORIAL_BRIDGE) + milesBetween(DE_MEMORIAL_BRIDGE, b);
   return milesBetween(a, b);
 }
+
+// Distance rule: great-circle miles from Cherry Hill, NJ.
+// Origin is BIZ_GEO (39.9346, -75.0307), the Cherry Hill point already used on this site.
+// Formula is milesBetween (haversine, earth radius 3958.8 statute miles).
+// A town page is kept when that distance is 50.0 miles or less, and dropped when it is greater.
+const MAX_SERVICE_MILES = 50;
+const KEPT_TOWNS = ALL_TOWNS.filter((t) => typeof t.lat === "number" && typeof t.lng === "number" && milesBetween(BIZ_GEO, t) <= MAX_SERVICE_MILES);
+const DROPPED_TOWNS = ALL_TOWNS.filter((t) => !KEPT_TOWNS.includes(t));
+const KEPT_SLUGS = new Set(KEPT_TOWNS.map((t) => t.slug));
+const DROPPED_SLUGS = new Set(DROPPED_TOWNS.map((t) => t.slug));
+function nearestKeptTown(city) {
+  let best = null;
+  let bestD = Infinity;
+  for (const t of KEPT_TOWNS) {
+    const d = milesBetween(city, t);
+    if (d < bestD - 1e-9 || (Math.abs(d - bestD) <= 1e-9 && (!best || t.slug < best.slug))) {
+      best = t;
+      bestD = d;
+    }
+  }
+  return best;
+}
+const LOCATION_SERVICE_DEST = {
+  "gutter-cleaning": "/gutter-cleaning",
+  "seamless-gutters": "/seamless-gutters",
+  "permanent-outdoor-lighting": "/lighting",
+};
 // Core-town detail fields often restate the intro paragraphs. Drop sentences that mostly repeat one already on the page.
 function dedupeAgainst(extra, base) {
   const words = (t) => new Set(String(t).toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter((w) => w.length > 3));
@@ -846,7 +1148,7 @@ function dedupeAgainst(extra, base) {
 }
 
 function nearestTowns(city, n = 6) {
-  return ALL_TOWNS.filter((t) => t.slug !== city.slug && t.lat && t.lng)
+  return KEPT_TOWNS.filter((t) => t.slug !== city.slug && t.lat && t.lng)
     .map((t) => ({ t, d: driveMiles(city, t) }))
     .sort((a, b) => a.d - b.d)
     .slice(0, n)
@@ -854,12 +1156,86 @@ function nearestTowns(city, n = 6) {
 }
 
 // Sentences in older copy that talked about the website itself rather than the town.
-const META_SENTENCE = /County is the county\.|are the landmarks\.|is the center people name\.|\bpage\b|is not written as|is written as|written from|\bpins?\b(?! oak)|shows up in searches|is not an? [A-Z][\w'-]*( [A-Z][\w'-]*)* (house|roof|address)|not a roof|landmark, not|describe a downspout|\bsheet\b(?!s over)|measurement|copy an? [A-Z][\w-]* note|separate notes|follows the ladder|follows (the inspection|repairs)\.|community name the caller|\bplaces (both|the old|Rockville)|is the address|the address he|writes (the|that) address|writes the [A-Z][\w ]* side|estimate names the address|is in the habit|not a citywide figure|Alex measures the one he is on|He measures each side\.|He will not\.|He traces that tie-in\.|He checks miters\.|He installs (it|that guard) himself\.|Call 856-874-6640\.?$|wants to see which stoop|another person reading a note/;
+const META_SENTENCE = /County is the county\.|are the landmarks\.|is the center people name\.|\bpage\b|is not written as|is written as|written from|\bpins?\b(?! oak)|shows up in searches|is not an? [A-Z][\w'-]*( [A-Z][\w'-]*)* (house|roof|address)|not a roof|landmark, not|describe a downspout|\bsheet\b(?!s over)|copy an? [A-Z][\w-]* note|separate notes|follows the ladder|follows (the inspection|repairs)\.|community name the caller|\bplaces (both|the old|Rockville)|is the address|the address he|writes (the|that) address|writes the [A-Z][\w ]* side|estimate names the address|is in the habit|not a citywide figure|Alex measures the one he is on|He measures each side\.|He will not\.|He traces that tie-in\.|He checks miters\.|He installs (it|that guard) himself\.|Call 856-874-6640\.?$|wants to see which stoop|another person reading a note|is the name on the (?:mailbox|mail)\b|is the county on the paperwork\b|is the name people use\.?$|is the named (?:lakes?|creeks?|trails?)\b/;
 const SHORT_HE = /^(He|Alex) \w+( \w+){0,3}\.$/;
-function cleanCopy(text) {
+function stripFillerSentences(text) {
   const parts = String(text || "").split(/(?<=[.!?])\s+(?=[A-Z0-9"'])/);
   return parts
-    .filter((s) => !META_SENTENCE.test(s) && !SHORT_HE.test(s.trim()))
+    .filter((s) => !/is the name on the (?:mailbox|mail)\b|is the county on the paperwork\b|is the name people use\.?$|is the named (?:lakes?|creeks?|trails?)\b/.test(s))
+    .join(" ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// Sentences the old broad "measurement" filter was hiding. These are filler, not the
+// install step "Free on-site assessment and roof pitch measurement".
+const JUNK_MEASUREMENT_SENTENCES = new Set([
+  "a glasgow appointment does not lend its measurements to a dutch neck house",
+  "their measurements stay on their own jobs",
+  "a willingboro roof is a separate measurement on a separate day",
+  "a wider parkside front and a tight east camden row keep separate measurements",
+  "access near the busier roads is planned with the measurements",
+  "a house by ash park and a house in the historic district are both coatesville, and they are not the same measurement",
+  "freeland and perkiomen bridge are the same modern borough and still not the same measurement when the houses differ",
+  "there is no later visit by someone else to reinterpret a measurement taken on a valley or a rear eave tucked into the pines",
+  "calling both streets one florence gutter problem is how a measurement goes wrong before anyone climbs",
+  "they are not a measurement he copies from one volunteer fire company district to the next",
+  "buckingham is not given a furlong measurement either",
+  "a havertown roof and a house on the bryn mawr side of the township are not the same measurement",
+  "they are not a measurement of the gutter",
+  "kenwood and lakeside do not share a measurement",
+  "a levels house with three inside corners and a downtown house with one short front are both on that calendar only as separate measurements",
+  "the ranch eaves are a different measurement, usually one long front run",
+  "southampton is the more open neighbor and not these measurements",
+  "a merchantville-edge house does not inherit a river-side measurement",
+  "how do western section inside corners change the measurement versus littlebrook",
+  "that is history, not a measurement",
+  "a salem visit does not pick up their measurements on the way out of town",
+  "the house still gets its own measurements",
+  "paoli is not given a chesterbrook measurement",
+  "none of those is a west chester measurement with the name changed",
+  "thorofare, colonial manor, crown point road, and the river lots are all in the township, and they are not one eave with one measurement",
+  "it is not a measurement we copy from one park section to the next",
+  "they are not a measurement alex copies from one side of the cdp to the other",
+  "a highlands house with a long eave and a smaller trolley square roof need different measurements and different access",
+  "each roof keeps its own measurement",
+  "lower makefield setbacks and a main street roof are different climbs, and 19067 does not make them one measurement",
+  "a house on the millville side of that line is not given a vineland measurement",
+  "palermo is not given a strathmere measurement",
+]);
+function isJunkMeasurementSentence(sentence) {
+  const key = String(sentence).replace(/\s+/g, " ").trim().replace(/[.!?]+$/g, "").toLowerCase();
+  return JUNK_MEASUREMENT_SENTENCES.has(key);
+}
+
+const AUDIT_DELETE_SENTENCES = new Set(
+  JSON.parse(readFileSync(new URL("../data/audit-delete-sentences.json", import.meta.url), "utf8")).map((s) =>
+    String(s).replace(/\s+/g, " ").trim().replace(/[.!?]+$/g, "").toLowerCase()
+  )
+);
+function isAuditDeleteSentence(sentence) {
+  const key = String(sentence).replace(/\s+/g, " ").trim().replace(/[.!?]+$/g, "").toLowerCase();
+  if (AUDIT_DELETE_SENTENCES.has(key)) return true;
+  if (/sits in (?:hardwood|pine-and-oak) country$/i.test(key)) return true;
+  for (const junk of AUDIT_DELETE_SENTENCES) {
+    if (junk.length > 40 && key.startsWith(junk)) return true;
+  }
+  return false;
+}
+function softenShopWording(text) {
+  return String(text)
+    .replace(/Proximity to the shop changes the drive\.?\s*/gi, "")
+    .replace(/Our shop is in Cherry Hill/gi, "Alex is based in Cherry Hill")
+    .replace(/our Cherry Hill shop/gi, "Cherry Hill")
+    .replace(/the shop in Cherry Hill/gi, "Cherry Hill")
+    .replace(/\bour shop\b/gi, "Cherry Hill")
+    .replace(/\bthe shop\b/gi, "Cherry Hill");
+}
+
+function cleanCopy(text) {
+  const parts = softenShopWording(text).split(/(?<=[.!?])\s+(?=[A-Z0-9"'])/);
+  return parts
+    .filter((s) => !META_SENTENCE.test(s) && !SHORT_HE.test(s.trim()) && !isJunkMeasurementSentence(s) && !isAuditDeleteSentence(s))
     .join(" ")
     .replace(/\s+/g, " ")
     .trim();
@@ -888,8 +1264,7 @@ function townFactsLine(city) {
   const county = city.county ? `${city.county}, ${city.stateFull}` : city.stateFull;
   const pop = f.pop2020 ? `, with about ${f.pop2020.toLocaleString("en-US")} residents in the 2020 Census` : "";
   const seat = f.countySeat ? ` It is the seat of ${city.county}.` : "";
-  const est = f.est ? ` Its history goes back to ${f.est}.` : "";
-  return `${city.name} is a ${kind} in ${county}${pop}.${seat}${est}`;
+  return `${city.name} is a ${kind} in ${county}${pop}.${seat}`;
 }
 
 function scheduleLine(city, miles) {
@@ -964,7 +1339,7 @@ function townDescription(city) {
   const lead = pick(leads, city.slug, "d");
   for (const t of tails) {
     const d = lead(t);
-    if (d.length <= 160) return d;
+    if (d.length <= 155) return d;
   }
   return `Micro-mesh gutter guards in ${loc}. Free estimate: ${PHONE}.`;
 }
@@ -1049,15 +1424,16 @@ const PROCESS_VARIANTS = [
 ];
 
 const BRAND_NOTES = [
-  "The guard Alex installs is Gutterglove's LeafBlaster Pro stainless micro-mesh, which carries the manufacturer's 40-year limited parts warranty. CleanGutters adds its own lifetime transferable workmanship warranty in writing, including a free return if the guard itself clogs. Both documents are reviewed with you before work is scheduled.",
-  "Two warranties come with the job. The mesh itself, Gutterglove's LeafBlaster Pro, has a 40-year limited parts warranty from the manufacturer. The installation has CleanGutters' lifetime transferable workmanship warranty, and if the guard clogs, Alex comes back at no charge. You get both in writing.",
-  "Every installation is covered in writing twice: by CleanGutters' lifetime transferable workmanship warranty, which includes a free return visit if the guard clogs, and by the 40-year limited parts warranty on the Gutterglove LeafBlaster Pro mesh. Alex goes over both before the job is booked.",
+  "The guard Alex installs is Gutterglove's LeafBlaster Pro stainless micro-mesh, which carries a 40-year limited parts warranty, transferable to the next owner. CleanGutters adds its own lifetime transferable workmanship warranty in writing, including a free return if the guard itself clogs. Both documents are reviewed with you before work is scheduled.",
+  "Two warranties come with the job. The mesh itself, Gutterglove's LeafBlaster Pro, has a 40-year limited parts warranty from Gutterglove, transferable to the next owner. The installation has CleanGutters' lifetime transferable workmanship warranty, and if the guard clogs, Alex comes back at no charge. You get both in writing.",
+  "Every installation is covered in writing twice: by CleanGutters' lifetime transferable workmanship warranty, which includes a free return visit if the guard clogs, and by the Gutterglove 40-year limited parts warranty, transferable to the next owner. Alex goes over both before the job is booked.",
 ];
 
 function neighborhoodCardSection(heading, intro, cards) {
+  const introText = cleanCopy(intro);
   return `<section class="section section-alt"><div class="container">
 <h2>${esc(heading)}</h2>
-<p style="max-width:75ch;margin-bottom:0.9rem">${esc(intro)}</p>
+${introText ? `<p style="max-width:75ch;margin-bottom:0.9rem">${esc(introText)}</p>` : ""}
 <div class="service-grid" style="margin-top:1.25rem">${cards.map(([n, t]) => `<article class="service-card"><h3>${esc(n)}</h3><p>${esc(t)}</p></article>`).join("")}</div>
 </div></section>`;
 }
@@ -1089,7 +1465,7 @@ const DEEP_TOWN = {
     neighborhoods: haddonfieldNeighborhoods,
     cards: haddonfieldNeighborhoodCards,
     cardHeading: "Gutter guards in Haddonfield, by neighborhood",
-    cardIntro: "Haddonfield is a small borough, and the gutter on Kings Highway is not the gutter facing Hopkins Pond. These are the neighborhoods we serve and what Alex checks first in each one.",
+    cardIntro: "Haddonfield is a small borough, but gutters on Kings Highway and near Hopkins Pond face different conditions. These are the neighborhoods we serve and what Alex checks first in each one.",
     faqs: haddonfieldFaqs,
     areaServed: haddonfieldAreaServed,
     placeName: "Haddonfield, NJ",
@@ -1109,7 +1485,7 @@ const DEEP_TOWN = {
     neighborhoods: marltonNeighborhoods,
     cards: marltonNeighborhoodCards,
     cardHeading: "Gutter guards in Marlton, by neighborhood",
-    cardIntro: "Marlton is the name on the mailbox. Evesham Township is the municipality, and the gutter at Kings Grant is not the gutter off Route 70. These are the neighborhoods we serve and what Alex checks first in each one.",
+    cardIntro: "Marlton is part of Evesham Township, and gutters in Kings Grant and along Route 70 face different debris. These are the neighborhoods we serve and what Alex checks first in each one.",
     faqs: marltonFaqs,
     areaServed: marltonAreaServed,
     placeName: "Marlton, NJ",
@@ -1148,12 +1524,55 @@ function priorityExtraSection(city) {
   const safe = (t) => esc(t).replace(/&lt;a href=&quot;(\/[a-z0-9\-\/]+)&quot;&gt;([^&<]+)&lt;\/a&gt;/g, '<a href="$1">$2</a>');
   const rendered = blocks.map((b) => `<section class="section"><div class="container">
 <h2>${esc(b.h2)}</h2>
-${b.p.map((t) => `<p style="max-width:75ch;margin-bottom:0.9rem">${safe(t)}</p>`).join("\n")}
+${b.p.map((t) => stripFillerSentences(t)).filter(Boolean).map((t) => `<p style="max-width:75ch;margin-bottom:0.9rem">${safe(t)}</p>`).join("\n")}
 </div></section>`);
   // Neighborhood cards go right after the first two hand-written sections.
   if (deep) rendered.splice(Math.min(2, rendered.length), 0, hoodCards);
   return rendered.join("\n");
 }
+
+const TOWN_RECOMMEND = {
+  "alloway-nj": "Micro-mesh, because oak leaves and sweetgum balls from the lake streets stay on the mesh instead of packing the gutter.",
+  "amity-pa": "Stainless micro-mesh, because oak leaves and maple seeds are what fill these gutters.",
+  "bear-de": "Stainless micro-mesh, because pine needles and sweetgum balls stay on top of it instead of filling the gutter.",
+  "blackwood-nj": "Micro-mesh, because oak leaves, maple seeds and sweetgum balls stay on the mesh while rain goes through.",
+  "brick-nj": "Fastened stainless micro-mesh, because salt air and wind-blown needles and grit get past a plastic screen.",
+  "bridgeton-nj": "Micro-mesh, because wet oak and maple debris stays on the mesh instead of sitting in the trough.",
+  "burlington-nj": "Micro-mesh, because street-tree leaves and seeds stay on the mesh and the downspout can still drain.",
+  "camden-nj": "Rigid micro-mesh for row houses, because short gutters fill with street-tree seeds and roof grit.",
+  "carneys-point-nj": "Micro-mesh, because oak leaves and maple seeds stay on the mesh instead of clogging the outlet.",
+  "chester-pa": "Rigid micro-mesh, because short runs fill with street-tree leaves and grit.",
+  "coopersburg-pa": "Rigid stainless micro-mesh, fastened down, because oak leaves and wind-blown seeds need a fine cover that can take snow.",
+  "deptford-nj": "Micro-mesh, because oak leaves, maple seeds and sweetgum balls stay on top while rain goes through.",
+  "florence-nj": "Micro-mesh, because shade-tree leaves and seeds stay on the mesh instead of packing a low gutter.",
+  "glassboro-nj": "Micro-mesh, because oak leaves and maple seeds are the debris on the residential streets.",
+  "haddon-township-nj": "Micro-mesh, because oak and maple debris from the street trees stays on the mesh.",
+  "haddonfield-nj": "Stainless micro-mesh, because the short historic eaves fill with oak leaves and maple seeds.",
+  "maple-shade-nj": "Micro-mesh, because oak leaves and maple seeds stay on the mesh while rain goes through.",
+  "maurice-river-nj": "Stainless micro-mesh, because pine needles stay on top instead of matting in the gutter.",
+  "middletown-de": "Stainless micro-mesh, because pine needles and sweetgum balls stay on the mesh.",
+  "millville-nj": "Stainless micro-mesh, because pine needles are small enough to pass a screen and mat in the gutter.",
+  "mount-ephraim-nj": "Micro-mesh, because oak leaves and maple seeds stay on the mesh instead of filling a short borough gutter.",
+  "mullica-hill-nj": "Micro-mesh, because oak leaves and sweetgum balls stay on the mesh while rain goes through.",
+  "new-castle-de": "Stainless micro-mesh, because pine needles and sweetgum balls stay on top of the mesh.",
+  "norristown-pa": "Rigid micro-mesh, because street-tree seeds and grit clog the short runs.",
+  "paulsboro-nj": "Micro-mesh, because wet oak and maple debris stays on the mesh instead of sitting in the trough.",
+  "pennsauken-nj": "Micro-mesh, because oak leaves, maple seeds and sweetgum balls stay on the mesh.",
+  "pennsville-nj": "Micro-mesh, because oak leaves and maple seeds stay on the mesh while rain goes through.",
+  "philadelphia-pa": "Rigid micro-mesh on houses with a real roof edge, because street-tree seeds and grit clog short gutters.",
+  "pilesgrove-nj": "Micro-mesh, because oak leaves and maple seeds stay on the mesh instead of packing the gutter.",
+  "pittsgrove-nj": "Micro-mesh, because oak and maple debris stays on the mesh while rain goes through.",
+  "pleasantville-nj": "Fastened stainless micro-mesh, because salt air and fine needles and grit get past a plastic screen.",
+  "salem-nj": "Micro-mesh, because wet oak and maple leaves stay on the mesh instead of sitting in the trough.",
+  "sewell-nj": "Micro-mesh, because oak leaves and maple seeds from the township streets stay on the mesh.",
+  "trenton-nj": "Rigid micro-mesh, because short gutters fill with street-tree seeds and grit.",
+  "upper-darby-pa": "Rigid micro-mesh, because short twin-house gutters fill with maple and oak leaves and grit.",
+  "upper-deerfield-nj": "Micro-mesh, because oak leaves and maple seeds stay on the mesh while rain goes through.",
+  "voorhees-nj": "Stainless micro-mesh, because oak leaves and pine needles both show up and a screen lets the needles through.",
+  "west-deptford-nj": "Micro-mesh, because oak leaves and maple seeds stay on the mesh instead of packing the gutter.",
+  "willingboro-nj": "Micro-mesh, because pin-oak debris and maple seeds stay on the mesh instead of holding water in the trough.",
+  "woodbury-nj": "Micro-mesh, because oak leaves and maple seeds pack the short downtown runs.",
+};
 
 function zoneSection(city) {
   const key = zoneFor(city);
@@ -1169,7 +1588,7 @@ function zoneSection(city) {
 <p style="max-width:75ch;margin-bottom:0.9rem">${esc(fill(trees))}</p>
 <p style="max-width:75ch;margin-bottom:0.9rem">${esc(fill(weather))}</p>
 ${climate ? `<p style="max-width:75ch;margin-bottom:0.9rem">${esc(climate)}</p>` : ""}
-<p style="max-width:75ch"><strong>What we recommend in ${esc(city.name)}:</strong> ${esc(z.bestGuard)} See how <a href="/types-of-gutter-guards">micro-mesh compares with screens, foam and brush guards</a>.</p>
+<p style="max-width:75ch"><strong>What we recommend in ${esc(city.name)}:</strong> ${esc(TOWN_RECOMMEND[city.slug] || z.bestGuard)} See how <a href="/types-of-gutter-guards">micro-mesh compares with screens, foam and brush guards</a>.</p>
 </div></section>`;
 }
 
@@ -1207,9 +1626,9 @@ function generatedFaqs(city, miles, copyFaqs) {
     {
       q: v("q1", [`What kind of gutter guard works best in ${T}?`, `Which gutter guard is best for ${T} homes?`, `What is the best gutter guard for ${loc}?`]),
       a: v("a1", [
-        `${z.bestGuard} Screens and foam inserts cost less up front but tend to let small debris through or hold it.`,
-        `${z.bestGuard} Cheaper screens, foam and brush inserts either let fine debris in or trap it, so they end up needing cleaning anyway.`,
-        `${z.bestGuard} The comparison with screens, foam and brushes is laid out in our guide to types of gutter guards.`,
+        `Micro-mesh is the guard we install on these roofs. Screens and foam inserts cost less up front but tend to let small debris through or hold it.`,
+        `Micro-mesh is the cover we fit here. Cheaper screens, foam and brush inserts either let fine debris in or trap it, so they end up needing cleaning anyway.`,
+        `We install micro-mesh on these roofs. The comparison with screens, foam and brushes is laid out in our guide to types of gutter guards.`,
       ]),
     },
     {
@@ -1219,9 +1638,9 @@ function generatedFaqs(city, miles, copyFaqs) {
     {
       q: v("q3", [`Are gutter guards worth it for ${indefArticle(T)} ${T} home?`, `Is it worth putting gutter guards on a house in ${T}?`, `Are micro-mesh gutter guards worth the money in ${T}?`]),
       a: v("a3", [
-        `If trees overhang the roof or the gutters are hard to reach, usually yes. Micro-mesh turns repeated gutter cleanings into occasional rinsing, and it keeps water moving to the downspouts during storms. If your gutters are in the open with little debris, cleaning may be the cheaper choice, and the estimate will say so.`,
+        `If trees overhang the roof or the gutters are hard to reach, usually yes. Micro-mesh ends repeated gutter cleanings, and it keeps water moving to the downspouts during storms. If your gutters are in the open with little debris, cleaning may be the cheaper choice, and the estimate will say so.`,
         `For most homes with trees nearby, yes. Paying for cleanings twice a year or more adds up, and every cleaning is another ladder trip. If your house has little debris, regular cleaning can be the better deal, and Alex will tell you that at the estimate.`,
-        `It depends on the trees and the height of the house. Under heavy canopy or on two-story homes, guards usually pay for themselves compared with repeated cleanings. On an open lot with few trees, cleaning may be enough. Our guards-vs-cleaning comparison walks through the math.`,
+        `It depends on the trees and the height of the house. Under heavy canopy or on two-story homes, guards end the ladder cleanings. On an open lot with few trees, cleaning may be enough.`,
       ]),
     },
     {
@@ -1263,7 +1682,7 @@ function generatedFaqs(city, miles, copyFaqs) {
 // Inbound links for the second batch of town pages (data/more-towns.mjs) and for three pages Google has not
 // indexed yet (Lakewood NJ, Newark DE, Cape May NJ). Each target is linked from its nearest existing town
 // pages, even when it falls outside their six nearest-town chips, so crawlers always find it.
-const FEATURED_SLUGS = ["lakewood-nj", "newark-de", "cape-may-nj"];
+const FEATURED_SLUGS = ["lakewood-nj", "newark-de", "cape-may-nj"].filter((slug) => KEPT_SLUGS.has(slug));
 const NEW_BATCH_SLUGS = new Set(moreTowns.map((t) => t.slug));
 const INBOUND = (() => {
   const map = new Map();
@@ -1282,83 +1701,97 @@ const INBOUND = (() => {
   return map;
 })();
 
+// Real borders, checked by hand. "Next town over" and "next door" may only link these towns.
+const NEXT_TOWN = {
+  "berkeley-township-nj": ["toms-river-nj"],
+  "carneys-point-nj": ["penns-grove-nj"],
+};
+const NEXT_DOOR_OK = {
+  "index.html": ["haddonfield-nj"],
+  "service-areas/berkeley-township-nj.html": ["toms-river-nj"],
+  "service-areas/carneys-point-nj.html": ["penns-grove-nj"],
+  "service-areas/marlton-nj.html": ["medford-nj", "mount-laurel-nj", "voorhees-nj", "cherry-hill-nj"],
+  "service-areas/moorestown-nj.html": ["mount-laurel-nj", "maple-shade-nj"],
+  "service-areas/voorhees-nj.html": ["cherry-hill-nj", "marlton-nj", "berlin-nj"],
+};
+
 const FEATURED_LEADS = [
   (a) => `Working near here? Alex also installs micro-mesh gutter guards in ${a}.`,
-  (a) => `Next town over? See gutter guards in ${a}.`,
-  (a) => `The same crew also covers ${a}.`,
+  (a) => `Alex also takes jobs in ${a}.`,
+  (a) => `Alex also covers ${a}.`,
 ];
 
 // Descriptive anchors on the town pages that sit next to Mount Laurel or Cherry Hill.
 // Chip text stays a place name except for these pairs, where the keyword anchor is the link.
 const NEARBY_KEYWORD_ANCHORS = {
-  "moorestown-nj": { "mount-laurel-nj": "Gutter guards in Mount Laurel, NJ" },
+  "moorestown-nj": { "mount-laurel-nj": "Mount Laurel" },
   "marlton-nj": {
-    "mount-laurel-nj": "Gutter guards in Mount Laurel, NJ",
-    "cherry-hill-nj": "Gutter guards in Cherry Hill, NJ",
-    "moorestown-nj": "Gutter guards in Moorestown, NJ",
-    "haddonfield-nj": "Gutter guards in Haddonfield, NJ",
-    "medford-nj": "Gutter guards in Medford, NJ",
-    "voorhees-nj": "Gutter guards in Voorhees, NJ",
+    "mount-laurel-nj": "Mount Laurel",
+    "cherry-hill-nj": "Cherry Hill",
+    "moorestown-nj": "Moorestown",
+    "haddonfield-nj": "Haddonfield",
+    "medford-nj": "Medford",
+    "voorhees-nj": "Voorhees",
   },
   "medford-nj": {
-    "mount-laurel-nj": "Gutter guards in Mount Laurel, NJ",
-    "marlton-nj": "Gutter guards in Marlton, NJ",
-    "voorhees-nj": "Gutter guards in Voorhees, NJ",
+    "mount-laurel-nj": "Mount Laurel",
+    "marlton-nj": "Marlton",
+    "voorhees-nj": "Voorhees",
   },
   "maple-shade-nj": {
-    "mount-laurel-nj": "Gutter guards in Mount Laurel, NJ",
-    "moorestown-nj": "Gutter guards in Moorestown, NJ",
-    "haddonfield-nj": "Gutter guards in Haddonfield, NJ",
+    "mount-laurel-nj": "Mount Laurel",
+    "moorestown-nj": "Moorestown",
+    "haddonfield-nj": "Haddonfield",
   },
   "voorhees-nj": {
-    "cherry-hill-nj": "Gutter guards in Cherry Hill, NJ",
-    "haddonfield-nj": "Gutter guards in Haddonfield, NJ",
-    "marlton-nj": "Gutter guards in Marlton, NJ",
+    "cherry-hill-nj": "Cherry Hill",
+    "haddonfield-nj": "Haddonfield",
+    "marlton-nj": "Marlton",
   },
-  "haddonfield-nj": { "cherry-hill-nj": "Gutter guards in Cherry Hill, NJ" },
+  "haddonfield-nj": { "cherry-hill-nj": "Cherry Hill" },
   "cherry-hill-nj": {
-    "haddonfield-nj": "Gutter guards in Haddonfield, NJ",
-    "voorhees-nj": "Gutter guards in Voorhees, NJ",
-    "marlton-nj": "Gutter guards in Marlton, NJ",
+    "haddonfield-nj": "Haddonfield",
+    "voorhees-nj": "Voorhees",
+    "marlton-nj": "Marlton",
   },
   "mount-laurel-nj": {
-    "moorestown-nj": "Gutter guards in Moorestown, NJ",
-    "marlton-nj": "Gutter guards in Marlton, NJ",
-    "medford-nj": "Gutter guards in Medford, NJ",
+    "moorestown-nj": "Moorestown",
+    "marlton-nj": "Marlton",
+    "medford-nj": "Medford",
   },
-  "collingswood-nj": { "haddonfield-nj": "Gutter guards in Haddonfield, NJ" },
+  "collingswood-nj": { "haddonfield-nj": "Haddonfield" },
   "berlin-nj": {
-    "voorhees-nj": "Gutter guards in Voorhees, NJ",
-    "marlton-nj": "Gutter guards in Marlton, NJ",
-    "medford-nj": "Gutter guards in Medford, NJ",
+    "voorhees-nj": "Voorhees",
+    "marlton-nj": "Marlton",
+    "medford-nj": "Medford",
   },
   "lindenwold-nj": {
-    "voorhees-nj": "Gutter guards in Voorhees, NJ",
-    "marlton-nj": "Gutter guards in Marlton, NJ",
+    "voorhees-nj": "Voorhees",
+    "marlton-nj": "Marlton",
   },
   "tabernacle-nj": {
-    "medford-nj": "Gutter guards in Medford, NJ",
-    "marlton-nj": "Gutter guards in Marlton, NJ",
+    "medford-nj": "Medford",
+    "marlton-nj": "Marlton",
   },
 };
 
 const NEARBY_KEYWORD_LINES = {
-  "moorestown-nj": `Moorestown shares a line with Mount Laurel. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> for micro-mesh on Bridlewood, Larchmont, Ramblewood and Rancocas Woods roofs. The borough to the southwest is a different roof. See <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for Kings Highway, the Estate Section and Birdwood. East of here, <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> covers Kings Grant, Brush Hollow and Greentree, and <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a> covers Taunton Lakes, Birchwood Lakes and Centennial Lake.`,
-  "marlton-nj": `Marlton borders both townships next door. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> and <a href="/service-areas/cherry-hill-nj">Gutter guards in Cherry Hill, NJ</a>. The Pine Barrens side is <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a>, from the Medford Lakes border to Centennial Lake. Across the county line, <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon. Also nearby: <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> for Main Street and Laurel Creek, and <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for the historic district and West Haddonfield.`,
-  "medford-nj": `Mount Laurel is the neighboring township on the way toward Cherry Hill. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> for Ramblewood, Rancocas Woods and the rest of that township. Marlton, which is Evesham Township, is the next suburb west. See <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> for Kings Grant, Brush Hollow, Marlton Lakes and Greentree. <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> is the Camden County township past Marlton, for Sturbridge Lakes and Ashland.`,
-  "maple-shade-nj": `Maple Shade sits between these towns. See <a href="/service-areas/mount-laurel-nj">Gutter guards in Mount Laurel, NJ</a> for Larchmont to Rancocas Woods, <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> for Main Street, Lenola and Laurel Creek, and <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for Kings Highway and Birdwood. Farther east, <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> covers Kings Grant and Greentree, and <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a> covers the pines at Taunton Lakes and Centennial Lake.`,
-  "voorhees-nj": `Cherry Hill is the next township over and our home base. See <a href="/service-areas/cherry-hill-nj">Gutter guards in Cherry Hill, NJ</a> for Kingston Estates, Barclay Farm, Woodcrest and Erlton. West of Cherry Hill, see <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for the historic district and West Haddonfield. Marlton shares the north line. See <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> for Kings Grant, Marlton Lakes, Brush Hollow and the Greentree corridor. <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> covers the Burlington County side, from Lenola to Laurel Creek.`,
-  "haddonfield-nj": `Cherry Hill wraps around this borough. See <a href="/service-areas/cherry-hill-nj">Gutter guards in Cherry Hill, NJ</a> for micro-mesh installation in Kingston Estates, Barclay Farm, Woodcrest and Erlton. North of Maple Shade, see <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> for Main Street, Stanwick, Lenola and Laurel Creek. East of Cherry Hill, <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon, and <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> covers Kings Grant and Greentree in Evesham.`,
-  "cherry-hill-nj": `Haddonfield is the borough on this township's west side. See <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for Kings Highway, the Estate Section, Birdwood, West Haddonfield and Hopkins Pond. <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> is the next township north, for Main Street, Stanwick, Lenola and Laurel Creek. East of here, <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon. <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> is Evesham Township, from Kings Grant and Brush Hollow to Marlton Lakes and Greentree.`,
-  "mount-laurel-nj": `Moorestown shares the west line. See <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> for Main Street, Stanwick, Lenola, Moorestown Estates and Laurel Creek. <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> is the Camden County borough past Cherry Hill, with short historic eaves along Kings Highway. Marlton is the next township south. See <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> for Kings Grant, Brush Hollow, Marlton Lakes and Greentree. <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a> is the wooded township past Marlton, from Taunton Lakes to Centennial Lake.`,
-  "collingswood-nj": `Haddonfield is the next borough east. See <a href="/service-areas/haddonfield-nj">Gutter guards in Haddonfield, NJ</a> for Kings Highway, West Haddonfield and Birdwood. <a href="/service-areas/moorestown-nj">Gutter guards in Moorestown, NJ</a> is the Burlington County township north of Maple Shade, from Lenola to Laurel Creek. Farther east, <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> covers Sturbridge Lakes, Kirkwood and Echelon, and <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> covers Kings Grant and the Greentree corridor.`,
-  "berlin-nj": `Voorhees is the township on the way back toward Cherry Hill. See <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> for Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon. Marlton is the next town north. See <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> for Kings Grant, Brush Hollow, Marlton Lakes and Greentree. <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a> stays in the pines, from the Medford Lakes border to Centennial Lake.`,
-  "lindenwold-nj": `Voorhees wraps the north side of this borough. See <a href="/service-areas/voorhees-nj">Gutter guards in Voorhees, NJ</a> for Kirkwood, Ashland, Sturbridge Lakes and the Echelon streets around Voorhees Town Center. <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> is the Evesham Township page, for Kings Grant, Marlton Lakes and Greentree.`,
-  "tabernacle-nj": `Medford is the township between here and the suburbs. See <a href="/service-areas/medford-nj">Gutter guards in Medford, NJ</a> for the Medford Lakes border, Taunton Lakes, Birchwood Lakes, Deerbrook and Centennial Lake. <a href="/service-areas/marlton-nj">Gutter guards in Marlton, NJ</a> is the next township west, for Kings Grant and Brush Hollow on the Pinelands edge.`,
+  "moorestown-nj": `Moorestown shares a line with Mount Laurel. See <a href="/service-areas/mount-laurel-nj">Mount Laurel</a> for micro-mesh on Bridlewood, Larchmont, Ramblewood and Rancocas Woods roofs. Haddonfield is a short drive southwest and a different roof. See <a href="/service-areas/haddonfield-nj">Haddonfield</a> for Kings Highway, the Estate Section and Birdwood. East of here, <a href="/service-areas/marlton-nj">Marlton</a> covers Kings Grant, Brush Hollow and Greentree, and <a href="/service-areas/medford-nj">Medford</a> covers Taunton Lakes, Birchwood Lakes and Centennial Lake.`,
+  "marlton-nj": `<a href="/service-areas/mount-laurel-nj">Mount Laurel</a> and <a href="/service-areas/cherry-hill-nj">Cherry Hill</a> are the townships next door. The Pine Barrens side is <a href="/service-areas/medford-nj">Medford</a>, from the Medford Lakes border to Centennial Lake. Across the county line, <a href="/service-areas/voorhees-nj">Voorhees</a> covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon. Also nearby: <a href="/service-areas/moorestown-nj">Moorestown</a> for Main Street and Laurel Creek, and <a href="/service-areas/haddonfield-nj">Haddonfield</a> for the historic district and West Haddonfield.`,
+  "medford-nj": `Mount Laurel is the neighboring township on the way toward Cherry Hill. See <a href="/service-areas/mount-laurel-nj">Mount Laurel</a> for Ramblewood, Rancocas Woods and the rest of that township. Marlton, which is Evesham Township, is the next suburb west. See <a href="/service-areas/marlton-nj">Marlton</a> for Kings Grant, Brush Hollow, Marlton Lakes and Greentree. <a href="/service-areas/voorhees-nj">Voorhees</a> is the Camden County township past Marlton, for Sturbridge Lakes and Ashland.`,
+  "maple-shade-nj": `Maple Shade borders Mount Laurel and Moorestown. See <a href="/service-areas/mount-laurel-nj">Mount Laurel</a> for Larchmont to Rancocas Woods and <a href="/service-areas/moorestown-nj">Moorestown</a> for Main Street, Lenola and Laurel Creek. Haddonfield is a short drive southwest. See <a href="/service-areas/haddonfield-nj">Haddonfield</a> for Kings Highway and Birdwood. Farther east, <a href="/service-areas/marlton-nj">Marlton</a> covers Kings Grant and Greentree, and <a href="/service-areas/medford-nj">Medford</a> covers the pines at Taunton Lakes and Centennial Lake.`,
+  "voorhees-nj": `Cherry Hill is the next township over and our home base. See <a href="/service-areas/cherry-hill-nj">Cherry Hill</a> for Kingston Estates, Barclay Farm, Woodcrest and Erlton. West of Cherry Hill, see <a href="/service-areas/haddonfield-nj">Haddonfield</a> for the historic district and West Haddonfield. Marlton shares the east line. See <a href="/service-areas/marlton-nj">Marlton</a> for Kings Grant, Marlton Lakes, Brush Hollow and the Greentree corridor. <a href="/service-areas/moorestown-nj">Moorestown</a> covers the Burlington County side, from Lenola to Laurel Creek.`,
+  "haddonfield-nj": `Cherry Hill wraps around this borough. See <a href="/service-areas/cherry-hill-nj">Cherry Hill</a> for micro-mesh installation in Kingston Estates, Barclay Farm, Woodcrest and Erlton. North of Maple Shade, see <a href="/service-areas/moorestown-nj">Moorestown</a> for Main Street, Stanwick, Lenola and Laurel Creek. East of Cherry Hill, <a href="/service-areas/voorhees-nj">Voorhees</a> covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon, and <a href="/service-areas/marlton-nj">Marlton</a> covers Kings Grant and Greentree in Evesham.`,
+  "cherry-hill-nj": `Haddonfield is the borough on this township's west side. See <a href="/service-areas/haddonfield-nj">Haddonfield</a> for Kings Highway, the Estate Section, Birdwood, West Haddonfield and Hopkins Pond. <a href="/service-areas/moorestown-nj">Moorestown</a> is a short drive north, for Main Street, Stanwick, Lenola and Laurel Creek. East of here, <a href="/service-areas/voorhees-nj">Voorhees</a> covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon. <a href="/service-areas/marlton-nj">Marlton</a> is Evesham Township, from Kings Grant and Brush Hollow to Marlton Lakes and Greentree.`,
+  "mount-laurel-nj": `Moorestown shares the west line. See <a href="/service-areas/moorestown-nj">Moorestown</a> for Main Street, Stanwick, Lenola, Moorestown Estates and Laurel Creek. <a href="/service-areas/haddonfield-nj">Haddonfield</a> is the Camden County borough past Cherry Hill, with short historic eaves along Kings Highway. Marlton is the next township south. See <a href="/service-areas/marlton-nj">Marlton</a> for Kings Grant, Brush Hollow, Marlton Lakes and Greentree. <a href="/service-areas/medford-nj">Medford</a> is the wooded township past Marlton, from Taunton Lakes to Centennial Lake.`,
+  "collingswood-nj": `Haddonfield is a short drive east. See <a href="/service-areas/haddonfield-nj">Haddonfield</a> for Kings Highway, West Haddonfield and Birdwood. <a href="/service-areas/moorestown-nj">Moorestown</a> is the Burlington County township north of Maple Shade, from Lenola to Laurel Creek. Farther east, <a href="/service-areas/voorhees-nj">Voorhees</a> covers Sturbridge Lakes, Kirkwood and Echelon, and <a href="/service-areas/marlton-nj">Marlton</a> covers Kings Grant and the Greentree corridor.`,
+  "berlin-nj": `Voorhees is the township on the way back toward Cherry Hill. See <a href="/service-areas/voorhees-nj">Voorhees</a> for Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon. Marlton is a short drive north. See <a href="/service-areas/marlton-nj">Marlton</a> for Kings Grant, Brush Hollow, Marlton Lakes and Greentree. <a href="/service-areas/medford-nj">Medford</a> stays in the pines, from the Medford Lakes border to Centennial Lake.`,
+  "lindenwold-nj": `Voorhees wraps the north side of this borough. See <a href="/service-areas/voorhees-nj">Voorhees</a> for Kirkwood, Ashland, Sturbridge Lakes and the Echelon streets around Voorhees Town Center. <a href="/service-areas/marlton-nj">Marlton</a> is the Evesham Township page, for Kings Grant, Marlton Lakes and Greentree.`,
+  "tabernacle-nj": `Medford is the township between here and the suburbs. See <a href="/service-areas/medford-nj">Medford</a> for the Medford Lakes border, Taunton Lakes, Birchwood Lakes, Deerbrook and Centennial Lake. <a href="/service-areas/marlton-nj">Marlton</a> is a short drive west, for Kings Grant and Brush Hollow on the Pinelands edge.`,
 };
 
-function nearbyChipLabel(fromSlug, town) {
-  return NEARBY_KEYWORD_ANCHORS[fromSlug]?.[town.slug] || `${town.name}, ${town.state}`;
+function nearbyChipLabel(_fromSlug, town) {
+  return town.name;
 }
 
 function nearbyKeywordLine(fromSlug, links) {
@@ -1373,11 +1806,15 @@ function nearbyLinksSection(city, county) {
   const near = nearestTowns(city, 6);
   const named = (city.nearbyTowns || [])
     .map((n) => TOWN_BY_NAME.get(n.toLowerCase()))
-    .filter((t) => t && t.slug !== city.slug && !near.includes(t));
+    .filter((t) => t && KEPT_SLUGS.has(t.slug) && t.slug !== city.slug && !near.includes(t));
   const base = [...near, ...named].slice(0, 8);
-  const inbound = (INBOUND.get(city.slug) || []).map((slug) => TOWN_BY_SLUG.get(slug)).filter((t) => t && !base.includes(t));
+  const inbound = (INBOUND.get(city.slug) || []).map((slug) => TOWN_BY_SLUG.get(slug)).filter((t) => t && KEPT_SLUGS.has(t.slug) && !base.includes(t));
   const links = [...base, ...inbound];
   const featured = links.filter((t) => FEATURED_SLUGS.includes(t.slug));
+  const nextTowns = (NEXT_TOWN[city.slug] || []).map((slug) => TOWN_BY_SLUG.get(slug)).filter(Boolean);
+  const nextTownLine = nextTowns.length
+    ? `<p style="max-width:75ch;margin-bottom:1rem">Next town over? See ${nextTowns.map((t) => `<a href="/service-areas/${t.slug}">${esc(t.name)}, ${esc(t.state)}</a>`).join(" and ")}.</p>\n`
+    : "";
   const featuredLine = featured.length
     ? `<p style="max-width:75ch;margin-bottom:1rem">${pick(FEATURED_LEADS, city.slug, "fl")(featured.map((t) => `<a href="/service-areas/${t.slug}">${esc(t.name)}, ${esc(t.state)}</a>`).join(" and "))}</p>\n`
     : "";
@@ -1393,7 +1830,7 @@ ${(city.zips || []).length ? `<p style="font-weight:700;color:var(--brand-navy);
 <div class="zip-list" style="margin-bottom:1.5rem">${city.zips.map((z) => `<span>${esc(z)}</span>`).join("")}</div>` : ""}
 <p style="font-weight:700;color:var(--brand-navy);margin-bottom:0.5rem">Gutter guards in nearby towns:</p>
 ${nearbyKeywordLine(city.slug, links)}<div class="chip-list" style="margin-bottom:1rem">${links.map((t) => `<a class="chip" href="/service-areas/${t.slug}">${esc(nearbyChipLabel(city.slug, t))}</a>`).join("")}</div>
-${featuredLine}<p style="max-width:75ch">${county ? `${esc(city.name)} is part of our <a href="/service-areas/county/${county.slug}">${esc(county.name)}, ${esc(county.state)} service area</a>. ` : ""}<a href="/locations">See every town we serve</a>.</p>
+${nextTownLine}${featuredLine}<p style="max-width:75ch">${county ? `${esc(city.name)} is part of our <a href="/service-areas/county/${county.slug}">${esc(county.name)}, ${esc(county.state)} service area</a>. ` : ""}<a href="/locations">See every town we serve</a>.</p>
 </div></section>`;
 }
 
@@ -1432,11 +1869,11 @@ function townGuardPage(city) {
   if (CORE_CTR_META[city.slug]) {
     if (title.length < 50 || title.length > 60) throw new Error(`CTR title length ${title.length} for ${city.slug}: ${title}`);
     if (metaDescription.length < 140 || metaDescription.length > 155) throw new Error(`CTR description length ${metaDescription.length} for ${city.slug}: ${metaDescription}`);
-    if (/insured|leafblaster|\$99/i.test(`${title} ${metaDescription}`) || /13VH14394100/.test(`${title} ${metaDescription}`)) {
+    if (/leafblaster|\$99/i.test(`${title} ${metaDescription}`)) {
       throw new Error(`Forbidden wording in CTR meta for ${city.slug}`);
     }
   }
-  if (description.length > 160) throw new Error(`Description over 160 for ${city.slug}: ${description.length}`);
+  if (description.length > 155) throw new Error(`Description over 155 for ${city.slug}: ${description.length}`);
   const county = countyForTown.get(city.slug);
   const miles = milesBetween(BIZ_GEO, city);
   const crumbs = [
@@ -1494,7 +1931,7 @@ function townGuardPage(city) {
   const eyebrow = detail ? copy.eyebrow : `${city.county || city.stateFull} · professionally installed micro-mesh`;
 
   return (
-    head({ title, description: metaDescription, canonical, ogImage: `${SITE}/${city.hero}`, jsonLdBlocks, geo: city }) +
+    head({ title, description: metaDescription, canonical, ogImage: `${SITE}/${city.hero}`, jsonLdBlocks }) +
     header() +
     breadcrumbs(crumbs.map((c) => ({ name: c.name, href: c.href }))) +
     `<section class="hero hero-guard"><div class="container"><div>
@@ -1506,12 +1943,13 @@ function townGuardPage(city) {
 <a href="#quote" class="btn btn-outline">Get Free Estimate</a>
 </div>
 <p class="hero-rating">Free on-site estimate &middot; owner-installed since ${FOUNDING_DATE}</p>
+${cities.some((c) => c.slug === city.slug) ? `<p class="hero-rating">${NJ_HIC_BADGE}</p>` : ""}
 </div></div></section>
 <main id="main">
 <section class="section"><div class="container">
 <h2>Gutter guard installation for ${esc(city.name)} homes</h2>
 ${[...paragraphs, ...coreExtra].map((p) => `<p style="max-width:75ch;margin-bottom:0.9rem">${esc(p)}</p>`).join("\n")}
-<p style="max-width:75ch;margin-bottom:0.9rem">${esc(townFactsLine(city))}${city.lead && city.paragraphs || city.slug === MOUNT_LAUREL_SLUG ? "" : ` ${esc(scheduleLine(city, miles))}`}</p>${CORE_CTR_META[city.slug] ? `<p style="max-width:75ch;margin-bottom:0.9rem">Comparing options for your ${esc(city.name)} home? Our <a href="/gutters">gutter guard installation</a> page covers the micro-mesh we install, typical pricing, financing and warranties, and Alex gives every ${esc(city.name)} homeowner a free written estimate.</p>` : ""}
+<p style="max-width:75ch;margin-bottom:0.9rem">${esc(townFactsLine(city))}${city.lead && city.paragraphs || city.slug === MOUNT_LAUREL_SLUG ? "" : ` ${esc(scheduleLine(city, miles))}`}</p><p style="max-width:75ch;margin-bottom:0.9rem">Comparing options for your ${esc(city.name)} home? Our <a href="/gutters">gutter guard installation</a> page covers guard types, typical pricing, Acorn financing and warranties. Alex gives every ${esc(city.name)} homeowner a free written estimate.</p>
 ${glanceSection(city, miles)}
 </div></section>
 ${zoneSection(city)}
@@ -1541,9 +1979,8 @@ ${steps.map((step) => `<li>${esc(cleanCopy(step))}</li>`).join("")}
 ${services
   .map((s) => {
     const isGuards = s.slug === "gutter-guards";
-    const hasLocal = cities.some((c) => c.slug === city.slug) && !isGuards;
-    const href = isGuards ? "/gutters" : hasLocal ? `/locations/${city.slug}/${s.slug}` : s.slug === "permanent-outdoor-lighting" ? "/lighting" : `/${s.slug}`;
-    const label = isGuards ? "Gutter guard installation" : hasLocal ? `${s.shortName} in ${city.name}` : s.shortName;
+    const href = isGuards ? "/gutters" : s.slug === "permanent-outdoor-lighting" ? "/lighting" : `/${s.slug}`;
+    const label = isGuards ? "Gutter guard installation" : s.shortName;
     const blurb = detail && copy.serviceBlurbs?.[s.slug] ? cleanCopy(copy.serviceBlurbs[s.slug]) : pick(SERVICE_BLURBS[s.slug] || [s.tagline], city.slug, "sb" + s.slug);
     return `<article class="service-card"><h3>${esc(s.shortName)}</h3><p>${esc(blurb)}</p><a class="link" href="${href}">${esc(label)} &rarr;</a></article>`;
   })
@@ -1580,37 +2017,31 @@ function serviceAreaTownHub(city) {
 function countyIntroParagraphs(county) {
   const bits = [];
   if (county.slug === "camden-county-nj" && county.towns.includes(CHERRY_HILL_SLUG)) {
-    bits.push(`CleanGutters Lighting is based in Cherry Hill. See <a href="/service-areas/${CHERRY_HILL_SLUG}">Gutter guards in Cherry Hill</a> for micro-mesh installation in Kingston Estates, Barclay Farm, Woodcrest, Erlton and the rest of the township.`);
+    bits.push(`CleanGutters Lighting is based in Cherry Hill. See the <a href="/service-areas/${CHERRY_HILL_SLUG}">Cherry Hill page</a> for micro-mesh installation in Kingston Estates, Barclay Farm, Woodcrest, Erlton and the rest of the township.`);
   }
   if (county.slug === "camden-county-nj" && county.towns.includes(HADDONFIELD_SLUG)) {
-    bits.push(`Haddonfield is the borough on the west side of that route. See <a href="/service-areas/${HADDONFIELD_SLUG}">Gutter guards in Haddonfield, NJ</a> for micro-mesh on Kings Highway, the Estate Section, Birdwood, West Haddonfield, and the streets around Hopkins Pond and Tavistock.`);
+    bits.push(`Haddonfield is the borough on the west side of that route. See <a href="/service-areas/${HADDONFIELD_SLUG}">Haddonfield</a> for micro-mesh on Kings Highway, the Estate Section, Birdwood, West Haddonfield, and the streets around Hopkins Pond and Tavistock.`);
   }
   if (county.slug === "camden-county-nj" && county.towns.includes(VOORHEES_SLUG)) {
-    bits.push(`Voorhees is the township east of Cherry Hill. See <a href="/service-areas/${VOORHEES_SLUG}">Gutter guards in Voorhees, NJ</a> for Sturbridge Lakes, Alluvium, Kirkwood, Ashland, and the Echelon streets around Voorhees Town Center.`);
+    bits.push(`Voorhees is the township east of Cherry Hill. See <a href="/service-areas/${VOORHEES_SLUG}">Voorhees</a> for Sturbridge Lakes, Alluvium, Kirkwood, Ashland, and the Echelon streets around Voorhees Town Center.`);
   }
   if (county.slug === "burlington-county-nj" && county.towns.includes(MOUNT_LAUREL_SLUG)) {
-    bits.push(`Mount Laurel is the large township in the middle of this route. See <a href="/service-areas/${MOUNT_LAUREL_SLUG}">Gutter guards in Mount Laurel, NJ</a> for micro-mesh installation in Bridlewood, Larchmont, Ramblewood, Rancocas Woods, Holiday Village and Laurel Acres.`);
+    bits.push(`Mount Laurel is the large township in the middle of this route. See <a href="/service-areas/${MOUNT_LAUREL_SLUG}">Mount Laurel</a> for micro-mesh installation in Bridlewood, Larchmont, Ramblewood, Rancocas Woods, Holiday Village and Laurel Acres.`);
   }
   if (county.slug === "burlington-county-nj" && county.towns.includes(MOORESTOWN_SLUG)) {
-    bits.push(`Moorestown is the older township on the west side of the same county. See <a href="/service-areas/${MOORESTOWN_SLUG}">Gutter guards in Moorestown, NJ</a> for Main Street, Stanwick, Lenola, Moorestown Estates, and Laurel Creek along Centerton Road.`);
+    bits.push(`Moorestown is the older township on the west side of the same county. See <a href="/service-areas/${MOORESTOWN_SLUG}">Moorestown</a> for Main Street, Stanwick, Lenola, Moorestown Estates, and Laurel Creek along Centerton Road.`);
   }
   if (county.slug === "burlington-county-nj" && county.towns.includes(MARLTON_SLUG)) {
-    bits.push(`Marlton is the Evesham Township post office in the middle of this route. See <a href="/service-areas/${MARLTON_SLUG}">Gutter guards in Marlton, NJ</a> for Kings Grant, Brush Hollow, Marlton Lakes, Heritage Village, and the Greentree corridor at Routes 70 and 73.`);
+    bits.push(`Marlton is the Evesham Township post office in the middle of this route. See <a href="/service-areas/${MARLTON_SLUG}">Marlton</a> for Kings Grant, Brush Hollow, Marlton Lakes, Heritage Village, and the Greentree corridor at Routes 70 and 73.`);
   }
   if (county.slug === "burlington-county-nj" && county.towns.includes(MEDFORD_SLUG)) {
-    bits.push(`Medford is the wooded township on the Pine Barrens side. See <a href="/service-areas/${MEDFORD_SLUG}">Gutter guards in Medford, NJ</a> for the Medford Lakes border, Taunton Lakes, Main Street, Birchwood Lakes, Deerbrook, and Centennial Lake.`);
+    bits.push(`Medford is the wooded township on the Pine Barrens side. See <a href="/service-areas/${MEDFORD_SLUG}">Medford</a> for the Medford Lakes border, Taunton Lakes, Main Street, Birchwood Lakes, Deerbrook, and Centennial Lake.`);
   }
   return bits.map((p) => `<p style="max-width:75ch;margin-bottom:1.25rem">${p}</p>`).join("");
 }
 
-function countyTownLabel(county, town) {
-  if (county.slug === "burlington-county-nj" && town.slug === MOUNT_LAUREL_SLUG) return "Gutter guards in Mount Laurel, NJ";
-  if (county.slug === "burlington-county-nj" && town.slug === MOORESTOWN_SLUG) return "Gutter guards in Moorestown, NJ";
-  if (county.slug === "camden-county-nj" && town.slug === HADDONFIELD_SLUG) return "Gutter guards in Haddonfield, NJ";
-  if (county.slug === "camden-county-nj" && town.slug === VOORHEES_SLUG) return "Gutter guards in Voorhees, NJ";
-  if (county.slug === "burlington-county-nj" && town.slug === MARLTON_SLUG) return "Gutter guards in Marlton, NJ";
-  if (county.slug === "burlington-county-nj" && town.slug === MEDFORD_SLUG) return "Gutter guards in Medford, NJ";
-  return `Gutter guards in ${town.name}`;
+function countyTownLabel(_county, town) {
+  return town.name;
 }
 
 function countyHub(county) {
@@ -1622,7 +2053,7 @@ function countyHub(county) {
     { name: "Service Areas", href: "/locations", item: `${SITE}/locations` },
     { name: label, href: canonical, item: canonical },
   ];
-  const towns = county.towns.map((slug) => {
+  const towns = county.towns.filter((slug) => KEPT_SLUGS.has(slug)).map((slug) => {
     const city = cities.find((c) => c.slug === slug);
     const name = city ? city.name : placeFromServiceAreaSlug(slug).replace(/, [A-Z]{2}$/, "");
     return { slug, name, city };
@@ -1663,7 +2094,7 @@ function locationGroups() {
   const listed = [];
   const seen = new Set();
   for (const city of [...cities, ...extraTowns.filter((c) => c.localFactsOnly), ...moreTowns]) {
-    if (seen.has(city.slug)) continue;
+    if (!KEPT_SLUGS.has(city.slug) || seen.has(city.slug)) continue;
     seen.add(city.slug);
     listed.push(city);
   }
@@ -1700,7 +2131,7 @@ ${group
 function locationsIndex() {
   const canonical = `${SITE}/locations`;
   const title = `Service Areas | ${BIZ_NAME}`;
-  const description = `Gutter guards, seamless gutters, cleaning, and permanent LED lighting across ${cities.length}+ priority cities in South Jersey, Eastern PA, and Delaware.`;
+  const description = `Gutter guards, seamless gutters, cleaning, and permanent LED lighting in ${KEPT_TOWNS.length} towns within 50 miles of Cherry Hill. Free estimate: ${PHONE}.`;
   const crumbs = [
     { name: "Home", href: "/", item: `${SITE}/` },
     { name: "Locations", href: canonical, item: canonical },
@@ -1716,9 +2147,9 @@ function locationsIndex() {
     `<section class="hero"><div class="container"><div>
 <p class="eyebrow">Priority service areas</p>
 <h1>Cities we serve across NJ, PA &amp; DE</h1>
-<p class="lead">Dedicated crews cover ${cities.length} priority cities and 60+ surrounding towns. Pick your city for local pricing, reviews, and a free written estimate.</p>
-<div class="cta-row"><a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a><a href="/service-areas" class="btn btn-outline">All 60+ towns</a></div>
-</div><div>${quoteForm({ city: null, service: null, heading: "Not sure which city?", sub: "Tell us your address and we'll route the closest crew." })}</div></div></section>
+<p class="lead">These ${KEPT_TOWNS.length} town pages cover South Jersey, Philadelphia and Southeastern Pennsylvania, and Delaware, within 50 miles of our Cherry Hill base. Each one links to <a href="/gutters">gutter guard installation</a> for guard types, cost and financing.</p>
+<div class="cta-row"><a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a><a href="/service-areas" class="btn btn-outline">All ${KEPT_TOWNS.length} towns</a></div>
+</div><div>${quoteForm({ city: null, service: null, heading: "Not sure which city?", sub: "Tell us your address and we'll come to you." })}</div></div></section>
 <main id="main"><section class="section"><div class="container">
 <h2>Choose your city</h2>
 ${locationGroups()}
@@ -1760,7 +2191,7 @@ function blogGutterGuardsVsCleaning() {
     head({ title, description, canonical, ogImage, jsonLdBlocks }) +
     header() +
     breadcrumbs(crumbs.map((c) => ({ name: c.name, href: c.href }))) +
-    `<article class="section"><div class="container" style="max-width:820px">
+    `<article class="section" id="main"><div class="container" style="max-width:820px">
 <p class="eyebrow">Gutter guards &middot; Buyer's guide</p>
 <h1>Best Gutter Guards Near Me: Why South Jersey Homeowners Are Upgrading</h1>
 <p class="lead">Between heavy oak pollen in the spring, severe summer storms, and thick autumn leaves across Camden and Burlington counties, South Jersey homes demand serious exterior maintenance. For homeowners in Cherry Hill, Voorhees, Marlton, and surrounding areas, the choice comes down to two options: paying for recurring manual cleanings or installing permanent <a href="/gutters">micro-mesh gutter guards</a>.</p>
@@ -1769,9 +2200,9 @@ function blogGutterGuardsVsCleaning() {
 <h2>The True Cost of Manual Gutter Cleaning</h2>
 <p>Most single-family homes in South Jersey require at least two thorough gutter cleanings per year \u2014 late spring after seed drop and late autumn after defoliation.</p>
 <ul>
-<li><strong>Average Cleaning Cost:</strong> $150 to $250 per visit (depending on home height and linear footage).</li>
-<li><strong>Annual Cost:</strong> $300 to $500+ every single year.</li>
-<li><strong>10-Year Out-of-Pocket:</strong> $3,000 to $5,000+ \u2014 with zero equity added to your home and recurring ladder hazard risks.</li>
+<li><strong>Average Cleaning Cost:</strong> $150 to $300 per visit (depending on home height and linear footage).</li>
+<li><strong>Annual Cost:</strong> $300 to $600 a year for two cleanings.</li>
+<li><strong>10-Year Out-of-Pocket:</strong> several thousand dollars, with no equity added to the home and a ladder trip every visit.</li>
 </ul>
 <p>If heavy pine needles or maple helicopters drop between visits, an unexpected downpour can still overflow clogged gutters, leading to fascia rot, landscape erosion, and basement seepage before the next scheduled visit.</p>
 
@@ -1779,19 +2210,19 @@ function blogGutterGuardsVsCleaning() {
 <p>Not all <a href="/gutters">gutter guards</a> perform equally. Cheap plastic covers, slotted vinyl shields, and large-gap wire mesh often trap debris on top or let fine pine needles and roof grit slip directly into the channel.</p>
 
 <h3>1. Zero-Maintenance Filtration</h3>
-<p>Medical-grade stainless steel micro-mesh \u2014 like <strong>LeafBlaster Pro by GutterGlove</strong> \u2014 blocks everything down to roof grit, pine needles, and pests while accepting heavy rainfall loads without overflowing.</p>
+<p>Medical-grade stainless steel micro-mesh \u2014 like <strong>LeafBlaster Pro by GutterGlove</strong> \u2014 blocks roof grit, pine needles and leaves and handles heavy rain.</p>
 
 <h3>2. Eliminating Ladder Hazards</h3>
-<p>Over 500,000 ladder-related injuries occur annually in the U.S. Installing a permanent, heavy-duty guard system ends dangerous climbs to clear wet, rotting sludge.</p>
+<p>A guard system ends the climbs to clear wet, rotting sludge.</p>
 
 <h3>3. Preventing Costly Water Damage</h3>
 <p>When gutters overflow in winter, water pools around foundations and freezes into destructive ice dams along the eaves. Micro-mesh guards ensure unrestricted flow directly to downspouts, preventing soffit rot and foundation cracking.</p>
 
-<h2>The Verdict: Long-Term ROI</h2>
-<p>While regular cleaning spreads costs out in recurring increments, professional micro-mesh <a href="/gutters">gutter guard installation</a> pays for itself in roughly 4 to 6 years \u2014 all while providing permanent peace of mind, a lifetime warranty, and lasting curb appeal.</p>
+<h2>The Verdict</h2>
+<p>While regular cleaning spreads costs out in recurring increments, professional micro-mesh <a href="/gutters">gutter guard installation</a> is a one-time job. Homes that need frequent cleanings are the ones that notice the difference.</p>
 
 <h2>Protect Your Home Today</h2>
-<p>Ready to retire your ladder? <strong>${esc(BIZ_NAME)}</strong> provides professional micro-mesh gutter guard installation across New Jersey, Eastern PA and Delaware.</p>
+<p>Ready to retire your ladder? <strong>${esc(BIZ_NAME)}</strong> provides professional micro-mesh gutter guard installation across South Jersey, Philadelphia and Southeastern Pennsylvania, and Delaware.</p>
 <p>Call <a href="tel:${PHONE_TEL}"><strong>${PHONE}</strong></a> or <a href="#quote" class="btn btn-primary" style="margin-left:0.5rem">Request a free estimate</a> today.</p>
 
 <div id="quote" style="margin-top:2rem">${quoteForm({ city: null, service: serviceMap["gutter-guards"], heading: "Get my free gutter guard estimate", sub: "Micro-mesh gutter guards \u2014 firm written quote." })}</div>
@@ -2079,6 +2510,21 @@ const REWRITE_DEC9 = new Set(
   ["/", "/gutters", "/service-areas", "/locations", "/gutter-cleaning", "/gutter-cleaning-vs-guards-cost", "/best-gutter-guards-pine-needles-nj", "/gutter-guards-cost", "/types-of-gutter-guards"].map((p) => (p === "/" ? SITE + "/" : SITE + p))
 );
 
+// Pages retired because they were cost or ROI articles built on unsourced figures.
+const RETIRED_SITEMAP_LOCS = new Set(
+  [
+    "/permanent-lights-cost-south-jersey",
+    "/permanent-lights-vs-christmas-lights",
+    "/gutter-guard-roi-south-jersey",
+    "/permanent-lighting-home-value",
+    "/led-outdoor-lighting-energy-savings-guide",
+    "/hurricane-season-gutter-guards-nj-2026",
+    "/gutter-guards-mosquito-prevention",
+    "/ladder-safety-gutters-lighting",
+    "/south-jersey-storm-season-gutter-prep",
+  ].map((path) => SITE + path)
+);
+
 const SITEMAP_TOUCHED_PATHS = [
   "/gutter-services",
   "/services",
@@ -2164,7 +2610,7 @@ ${relatedHtml}
 <section class="section section-alt" id="quote"><div class="container split">
 <div>
 <h2>Get a free gutter guard estimate</h2>
-<p>Alex inspects and measures your gutters, explains the options and writes the price before anything is scheduled. Serving New Jersey, Eastern Pennsylvania and Delaware. Call ${PHONE}.</p>
+<p>Alex inspects and measures your gutters, explains the options and writes the price before anything is scheduled. Serving South Jersey, Philadelphia and Southeastern Pennsylvania, and Delaware. Call ${PHONE}.</p>
 <div class="cta-row" style="margin-top:1rem">
 <a href="tel:${PHONE_TEL}" class="btn btn-primary">Call ${PHONE}</a>
 <a href="/service-areas" class="btn btn-outline" style="color:var(--brand-navy);border-color:var(--brand-navy)">Find your town</a>
@@ -2187,21 +2633,21 @@ const TABLE = (head, rows) =>
     .map((r) => `<tr>${r.map((c) => `<td style="padding:0.6rem;border-bottom:1px solid #e5e7eb;vertical-align:top">${c}</td>`).join("")}</tr>`)
     .join("")}</tbody></table></div>`;
 
-const TOWN_LINKS = `<p style="max-width:75ch">Local pages: <a href="/service-areas/cherry-hill-nj">Cherry Hill</a>, <a href="/service-areas/mount-laurel-nj">Mount Laurel</a>, <a href="/service-areas/princeton-nj">Princeton</a>, <a href="/service-areas/morristown-nj">Morristown</a>, <a href="/service-areas/philadelphia-pa">Philadelphia</a>, <a href="/service-areas/doylestown-pa">Doylestown</a>, <a href="/service-areas/wilmington-de">Wilmington</a> and <a href="/service-areas">every other town we serve</a>.</p>`;
+const TOWN_LINKS = `<p style="max-width:75ch">Local pages: <a href="/service-areas/cherry-hill-nj">Cherry Hill</a>, <a href="/service-areas/mount-laurel-nj">Mount Laurel</a>, <a href="/service-areas/princeton-nj">Princeton</a>, <a href="/service-areas/philadelphia-pa">Philadelphia</a>, <a href="/service-areas/doylestown-pa">Doylestown</a>, <a href="/service-areas/wilmington-de">Wilmington</a> and <a href="/service-areas">every other town we serve</a>.</p>`;
 
 function costGuidePage() {
   const faqs = [
     { q: "How much do gutter guards cost?", a: "For an average home with about 200 to 250 feet of gutter, professionally installed micro-mesh usually costs around $2,000 to $4,000 in New Jersey, Pennsylvania and Delaware. Taller homes, steep roofs, complicated rooflines and gutters that need repair cost more. The exact price comes from an on-site measurement." },
     { q: "Why do gutter guard quotes vary so much?", a: "Quotes differ in footage measured, guard type, whether repairs and downspout work are included, and how the price is presented. Ask every company for the measured footage, the guard material, what repairs are included and what the warranty covers, in writing." },
-    { q: "Are cheaper gutter guards worth it?", a: "Screens, foam and brush inserts cost much less up front, but they let fine debris through or hold it, so the gutters still need cleaning. Micro-mesh costs more because it is meant to make the gutters close to maintenance-free." },
+    { q: "Are cheaper gutter guards worth it?", a: "Screens, foam and brush inserts cost much less up front, but they let fine debris through or hold it, so the gutters still need cleaning. Micro-mesh costs more because it makes the gutters maintenance-free." },
     { q: "Is the gutter guard estimate free?", a: "Yes. CleanGutters Lighting estimates are free and done on site. Alex inspects the gutters, measures every run and writes the price before anything is scheduled." },
     { q: "Do I need new gutters before getting guards?", a: "Usually not. If the gutters pitch correctly and are firmly attached, guards go on the existing gutters. Sections that are failing are repaired or replaced first and listed separately on the estimate." },
-    { q: "How long until gutter guards pay for themselves?", a: "It depends on how often your gutters need cleaning. At $150 to $300 per professional cleaning, two cleanings a year cost $300 to $600. A $2,000 to $4,000 guard installation would take several years to break even on cost alone. Homes under heavy trees that need more frequent cleaning break even sooner, and the ladder trips you no longer make are part of the value." },
+    { q: "How should I compare gutter guards with cleaning?", a: "It depends on how often the gutters need cleaning. Cleaning is a recurring visit and a ladder trip each time. A guard is a one-time installation. If the trees are light and one cleaning a year is enough, cleaning can be the better choice, and Alex will say so." },
   ];
   const body =
     SEC(
       "The short answer",
-      P("For a typical house with about 200 to 250 feet of gutter, professionally installed stainless micro-mesh gutter guards usually cost around <strong>$2,000 to $4,000</strong>. That range covers most homes we see across South Jersey, central and north Jersey, the Philadelphia suburbs, the Lehigh Valley, Lancaster and Berks, and northern Delaware.") +
+      P("For a typical house with about 200 to 250 feet of gutter, professionally installed stainless micro-mesh gutter guards usually cost around <strong>$2,000 to $4,000</strong>. That range covers most homes we see across South Jersey, the Philadelphia suburbs, the Lehigh Valley and Berks, and Delaware.") +
         P("No honest installer can give you an exact number over the phone, because gutter guard pricing depends on the house. What follows are the things that move the price, so you can read any estimate, ours or anyone else's, and know what you are paying for.") +
         P("Want the number for your house? The <a href=\"#quote\">estimate is free</a> and done on site.")
     ) +
@@ -2224,7 +2670,7 @@ function costGuidePage() {
         TABLE(
           ["Guard type", "Up-front cost", "Fine debris and pine needles", "Ongoing maintenance"],
           [
-            ["Stainless micro-mesh, professionally installed", "Highest of the common types", "Blocks them", "Occasional rinse in heavy-tree areas"],
+            ["Stainless micro-mesh, professionally installed", "Highest of the common types", "Blocks them", "None (maintenance-free)"],
             ["Reverse-curve / solid cover", "High", "Can let fine debris in at the lip", "Debris can build inside over time"],
             ["Perforated aluminum or vinyl screen", "Low to moderate", "Needles and seeds pass through", "Regular cleaning still needed"],
             ["Foam insert", "Low", "Debris sits on and in the foam", "Needs removal and cleaning"],
@@ -2245,7 +2691,7 @@ function costGuidePage() {
         "Ask for the measured footage, so you are comparing the same house.",
         "Ask what the guard is made of: stainless micro-mesh, aluminum screen, plastic or foam.",
         "Ask whether cleaning, repairs and downspout work are included or extra.",
-        "Ask who will do the installation: the person who measured, or a crew you have not met.",
+        "Ask who will do the installation: the person who measured, or someone you have not met.",
         "Get the warranty terms in writing, both for the product and for the workmanship.",
       ]) +
         P("Every CleanGutters Lighting estimate is free, on site and written by the owner, Alex, who also does the installation. Micro-mesh jobs carry a lifetime transferable workmanship warranty in writing and the manufacturer's limited parts warranty on the mesh.") +
@@ -2255,7 +2701,7 @@ function costGuidePage() {
   return topicPage({
     path: "gutter-guards-cost",
     title: "Gutter Guards Cost in NJ, PA & DE | 2026 Price Guide",
-    description: "How much do gutter guards cost? Micro-mesh usually runs $2,000-$4,000 for an average home in NJ, PA and DE. See what drives price. Free estimate: 856-874-6640.",
+    description: "How much do gutter guards cost? Most homes run $2,000-$4,000 installed in NJ, PA and DE. Free estimate: 856-874-6640.",
     h1: "How Much Do Gutter Guards Cost in New Jersey, Pennsylvania and Delaware?",
     eyebrow: "Gutter guard cost guide · 2026",
     lead: "Most homes with 200 to 250 feet of gutter pay about $2,000 to $4,000 for professionally installed micro-mesh. Here is what moves that number, and how to compare quotes.",
@@ -2272,7 +2718,7 @@ function costGuidePage() {
 
 function typesPage() {
   const faqs = [
-    { q: "What is the best type of gutter guard?", a: "For most homes under trees, stainless steel micro-mesh. It blocks leaves, pine needles, seeds and roof grit while letting rain through, so the gutter stays close to maintenance-free. Cheaper types cost less up front but usually still need cleaning." },
+    { q: "What is the best type of gutter guard?", a: "For most homes under trees, stainless steel micro-mesh. It blocks leaves, pine needles, seeds and roof grit while letting rain through, so the gutter stays maintenance-free. Cheaper types cost less up front but usually still need cleaning." },
     { q: "What is a micro-mesh gutter guard?", a: "A panel of fine stainless steel mesh on a rigid frame that is fastened to the gutter and tucked under the edge of the roof. The openings are small enough to keep out pine needles and shingle grit, and water passes through by surface tension." },
     { q: "Do foam gutter guards work?", a: "Foam inserts keep large leaves out at first, but small debris settles on and into the foam, and seeds can sprout in it. Most foam inserts need to be pulled out and cleaned or replaced." },
     { q: "Are brush gutter guards any good?", a: "Brush inserts are cheap and easy to install, but leaves and needles tangle in the bristles. They have to be pulled and cleaned, which is close to the work of cleaning the gutter." },
@@ -2285,7 +2731,7 @@ function typesPage() {
       TABLE(
         ["Type", "How it works", "Pine needles and seeds", "Winter", "Typical maintenance"],
         [
-          ["<strong>Stainless micro-mesh</strong>", "Fine stainless mesh on a rigid frame, fastened to the gutter", "Blocked", "Rigid; snow slides off", "Occasional rinse"],
+          ["<strong>Stainless micro-mesh</strong>", "Fine stainless mesh on a rigid frame, fastened to the gutter", "Blocked", "Rigid; snow slides off", "None (maintenance-free)"],
           ["Reverse-curve / solid cover", "Water follows a curved lip into a slot", "Fine debris can enter at the slot", "Can ice at the lip", "Periodic cleaning inside"],
           ["Screen (aluminum or vinyl)", "Perforated sheet over the gutter", "Pass through", "Plastic can crack", "Regular cleaning"],
           ["Foam insert", "Foam block sits in the gutter", "Collect on and in foam", "Holds water and ice", "Remove and clean"],
@@ -2296,7 +2742,7 @@ function typesPage() {
     SEC(
       "Micro-mesh gutter guards",
       P("Micro-mesh is the type we install, and it is the type most homeowners in tree-heavy parts of New Jersey, Pennsylvania and Delaware end up with after trying something cheaper. A stainless steel mesh with very small openings sits on a rigid aluminum frame. The frame screws to the front of the gutter and tucks under the first course of shingles, so the guard follows the roof line and does not lift in wind.") +
-        P("Because the openings are so small, pine needles, maple seeds, oak flowers and shingle grit stay on top, where they dry and blow off. Water passes through the mesh and into the gutter. That is what makes micro-mesh close to maintenance-free rather than just lower-maintenance.") +
+        P("Because the openings are so small, pine needles, maple seeds, oak flowers and shingle grit stay on top, where they dry and blow off. Water passes through the mesh and into the gutter. That is what makes micro-mesh maintenance-free.") +
         P("The trade-off is cost: professionally installed micro-mesh costs more than screens or inserts. See the <a href=\"/gutter-guards-cost\">gutter guard cost guide</a> for typical ranges.")
     ) +
     SEC(
@@ -2351,9 +2797,9 @@ function pineNeedlesPage() {
   const faqs = [
     { q: "What is the best gutter guard for pine needles?", a: "Stainless steel micro-mesh. Its openings are smaller than a pine needle, so needles stay on top and blow or wash off instead of falling into the gutter or tangling in the guard." },
     { q: "Do gutter guards work with pine trees?", a: "The right type does. Screens let needles through, foam holds them, and brushes tangle them. Micro-mesh is the type that keeps needles out." },
-    { q: "Will needles pile up on top of micro-mesh?", a: "On low-pitch roofs under heavy pines, some needles can rest on the mesh until wind or rain moves them. A rinse with a hose from the ground or a soft brush clears them. That is far less work than cleaning an open gutter." },
+    { q: "Will needles pile up on top of micro-mesh?", a: "On low-pitch roofs under heavy pines, some needles can rest on the mesh until wind or rain moves them." },
     { q: "When do pine trees drop needles?", a: "Pines shed some needles all year, with heavier drops in late summer and fall. That is why homes under pines often need gutter cleaning more than twice a year." },
-    { q: "Do you install pine-needle gutter guards outside the Pinelands?", a: "Yes. We install micro-mesh across New Jersey, Eastern Pennsylvania and Delaware, including north Jersey towns with white pines and hemlocks and Delaware towns with loblolly pines." },
+    { q: "Do you install pine-needle gutter guards outside the Pinelands?", a: "Yes. We install micro-mesh across South Jersey, Philadelphia and Southeastern Pennsylvania, and northern Delaware, including shore towns with pines and Delaware towns with loblolly pines." },
   ];
   const body =
     SEC(
@@ -2379,9 +2825,8 @@ function pineNeedlesPage() {
       "Where pine needles are the main problem",
       UL([
         "<strong>South Jersey Pinelands:</strong> pitch pine and scrub oak around <a href=\"/service-areas/medford-nj\">Medford</a>, <a href=\"/service-areas/marlton-nj\">Marlton</a>, <a href=\"/service-areas/hammonton-nj\">Hammonton</a>, <a href=\"/service-areas/jackson-nj\">Jackson</a> and <a href=\"/service-areas/toms-river-nj\">Toms River</a>.",
-        "<strong>Jersey Shore:</strong> yard pines and wind-blown needles in <a href=\"/service-areas/brick-nj\">Brick</a>, <a href=\"/service-areas/point-pleasant-beach-nj\">Point Pleasant Beach</a> and <a href=\"/service-areas/eatontown-nj\">Eatontown</a>.",
-        "<strong>North Jersey hills:</strong> white pines and hemlocks in <a href=\"/service-areas/randolph-nj\">Randolph</a>, <a href=\"/service-areas/mount-olive-nj\">Mount Olive</a>, <a href=\"/service-areas/sparta-nj\">Sparta</a> and <a href=\"/service-areas/mahwah-nj\">Mahwah</a>.",
-        "<strong>Delaware:</strong> loblolly pines in <a href=\"/service-areas/dover-de\">Dover</a> and <a href=\"/service-areas/middletown-de\">Middletown</a>.",
+        "<strong>Jersey Shore and the bay towns we publish:</strong> yard pines and wind-blown needles in <a href=\"/service-areas/brick-nj\">Brick</a>, <a href=\"/service-areas/howell-nj\">Howell</a> and <a href=\"/service-areas/toms-river-nj\">Toms River</a>.",
+        "<strong>Delaware:</strong> loblolly pines in <a href=\"/service-areas/middletown-de\">Middletown</a> and <a href=\"/service-areas/newark-de\">Newark</a>.",
       ])
     ) +
     SEC(
@@ -2417,7 +2862,7 @@ function guardsVsCleaningPage() {
   const faqs = [
     { q: "Are gutter guards worth it?", a: "For most homes under trees, yes. Micro-mesh replaces repeated cleanings and ladder trips and keeps gutters draining in storms. For a house in the open with little debris, regular cleaning can be the cheaper choice." },
     { q: "How often should gutters be cleaned without guards?", a: "At least twice a year for most homes with trees nearby, usually late spring and late fall. Homes under pines or heavy oak canopy may need more." },
-    { q: "Do gutter guards mean I never clean my gutters?", a: "Micro-mesh makes gutters close to maintenance-free. In heavy-tree areas, the top of the mesh may need an occasional rinse, which is much easier than cleaning an open gutter. Guards are not a reason to skip looking at your gutters after a big storm." },
+    { q: "Do gutter guards end routine gutter cleaning?", a: "Yes. Micro-mesh gutter guards are maintenance-free." },
     { q: "How much does gutter cleaning cost compared with guards?", a: "Professional cleaning in our area usually runs about $150 to $300 per visit. Professionally installed micro-mesh for an average home usually runs about $2,000 to $4,000 once." },
     { q: "Can you clean my gutters now and quote guards later?", a: "Yes. Gutter cleaning is a separate service, and we can quote guards at the same visit if you want to compare." },
   ];
@@ -2429,7 +2874,7 @@ function guardsVsCleaningPage() {
           ["", "Regular cleaning", "Micro-mesh gutter guards"],
           [
             ["Up-front cost", "None", "About $2,000 to $4,000 for an average home, installed"],
-            ["Ongoing cost", "About $150 to $300 per professional visit", "Occasional rinse in heavy-tree areas"],
+            ["Ongoing cost", "About $150 to $300 per professional visit", "None"],
             ["Visits per year", "At least 2 for most homes with trees; more under pines", "None needed in normal use"],
             ["Between visits", "Gutters fill again; storms can overflow", "Gutters stay open"],
             ["Ladder trips", "Every cleaning", "Installation day"],
@@ -2439,7 +2884,7 @@ function guardsVsCleaningPage() {
     SEC(
       "Doing the math for your house",
       P("Start with what you spend now. Two professional cleanings a year at $150 to $300 each is $300 to $600 a year. Three or four cleanings, common under pines or big oaks, is $450 to $1,200 a year.") +
-        P("Compare that with a one-time micro-mesh installation in the $2,000 to $4,000 range. The more often your gutters need cleaning, the sooner guards pay for themselves. If you only need one light cleaning a year, guards may never pay off on cost alone, and we will tell you that.") +
+        P("Compare that with a one-time micro-mesh installation in the $2,000 to $4,000 range. The more often your gutters need cleaning, the more ladder trips a guard replaces. If you only need one light cleaning a year, cleaning can be the better choice, and we will tell you that.") +
         P("Cost is not the only factor. Overflowing gutters drop water at the foundation, soak fascia boards and, in winter, freeze at the eaves. And every cleaning is a ladder trip, which is the reason many homeowners call in the first place.") +
         P("The full breakdown of what drives guard pricing is in the <a href=\"/gutter-guards-cost\">gutter guard cost guide</a>."),
       true
@@ -2468,7 +2913,7 @@ function guardsVsCleaningPage() {
   return topicPage({
     path: "gutter-cleaning-vs-guards-cost",
     title: "Are Gutter Guards Worth It? Guards vs. Gutter Cleaning",
-    description: "Gutter guards vs. regular gutter cleaning: real costs, how often cleaning is needed, and when micro-mesh pays off. Free estimate in NJ, PA and DE: 856-874-6640.",
+    description: "Gutter guards vs. regular cleaning: what each costs and when cleaning is enough. Free estimate: 856-874-6640.",
     h1: "Are Gutter Guards Worth It? Gutter Guards vs. Regular Gutter Cleaning",
     eyebrow: "Guards vs. cleaning",
     lead: "Paying for cleanings every season or installing micro-mesh once: here is how the costs and the work compare, and when each one makes more sense.",
@@ -2490,6 +2935,292 @@ const TOPIC_PAGES = [
   ["gutter-cleaning-vs-guards-cost", guardsVsCleaningPage],
 ];
 
+function assertNoRedirectChains(redirectText) {
+  const rules = [];
+  for (const raw of redirectText.split("\n")) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#") || line.includes("=")) continue;
+    const parts = line.split(/\s+/);
+    if (parts.length < 3) continue;
+    const code = parts[parts.length - 1].replace("!", "");
+    if (code !== "301") continue;
+    const from = parts[0].replace(/\/+$/, "") || "/";
+    const to = parts[1].replace(/\/+$/, "") || "/";
+    if (from.includes("*")) continue;
+    rules.push({ from, to });
+  }
+  const first = new Map();
+  for (const rule of rules) {
+    if (!first.has(rule.from)) first.set(rule.from, rule.to);
+  }
+  const pageExists = (urlPath) => {
+    const rel = urlPath.replace(/^\//, "");
+    const candidates = !rel ? ["index.html"] : urlPath.endsWith(".html") ? [rel] : [`${rel}.html`, `${rel}/index.html`];
+    return candidates.some((file) => existsSync(join(OUT, file)));
+  };
+  for (const [from, to] of first) {
+    if (to === from) throw new Error(`Redirect loop at ${from}`);
+    if (first.has(to)) throw new Error(`Redirect chain ${from} -> ${to} -> ${first.get(to)}`);
+    if (!pageExists(to)) throw new Error(`Redirect ${from} targets ${to}, which is not a 200 page in dist`);
+  }
+}
+
+async function assertBuiltSite(builtLocs) {
+  const redirectBody = await readFile(join(OUT, "_redirects"), "utf8");
+  assertNoRedirectChains(redirectBody);
+  const redirectSources = new Set(
+    redirectBody
+      .split("\n")
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith("#") && /\s301!?$/.test(line) && !line.includes("="))
+      .map((line) => line.split(/\s+/)[0].replace(/\/+$/, "") || "/")
+  );
+  const missing = [];
+  for (const loc of builtLocs) {
+    const path = loc.slice(SITE.length) || "/";
+    const rel = path === "/" ? "index.html" : `${path.replace(/^\//, "")}.html`;
+    if (!existsSync(join(OUT, rel))) missing.push(`${loc} -> ${rel}`);
+  }
+  if (missing.length) throw new Error(`Sitemap URL is not a file in dist/: ${missing.slice(0, 8).join("; ")}`);
+  for (const slug of DROPPED_SLUGS) {
+    if (builtLocs.has(`${SITE}/service-areas/${slug}`)) throw new Error(`Removed town still in sitemap: ${slug}`);
+    if (existsSync(join(OUT, "service-areas", `${slug}.html`))) throw new Error(`Removed town file still in dist/: ${slug}`);
+  }
+  for (const city of cities) {
+    for (const service of services) {
+      if (service.slug === "gutter-guards") continue;
+      const loc = `${SITE}/locations/${city.slug}/${service.slug}`;
+      if (builtLocs.has(loc)) throw new Error(`Thin location page still in sitemap: ${loc}`);
+      if (existsSync(join(OUT, "locations", city.slug, `${service.slug}.html`))) throw new Error(`Thin location file still in dist/: ${loc}`);
+    }
+  }
+  if (existsSync(join(OUT, "gutter-guards"))) throw new Error("dist/gutter-guards is shadowed by the /gutter-guards redirect and should not be built");
+    if (existsSync(join(OUT, "content/blog"))) throw new Error("dist/content/blog JSON must not be published");
+    if (existsSync(join(OUT, "site-health-report.json"))) throw new Error("dist/site-health-report.json must not be published");
+  for (const abs of await listHtml(OUT)) {
+    const rel = relative(OUT, abs).replaceAll("\\", "/");
+    const html = await readFile(abs, "utf8");
+    if (/132 Cherry Parke|Cherry Parke|streetAddress|LeafBlocker/i.test(html)) throw new Error(`Street address or forbidden brand in ${rel}`);
+    if (/\blicensed\b/i.test(html)) throw new Error(`Licensed claim in ${rel}`);
+    for (const match of html.matchAll(/href="(?:https:\/\/cleangutterslighting\.com)?\/?service-areas\/([a-z0-9-]+)"/gi)) {
+      if (DROPPED_SLUGS.has(match[1])) throw new Error(`Link to removed town /service-areas/${match[1]} in ${rel}`);
+    }
+    if (/href="(?:https:\/\/cleangutterslighting\.com)?\/locations\/[a-z0-9-]+\/(?:gutter-cleaning|seamless-gutters|permanent-outdoor-lighting)/i.test(html)) {
+      throw new Error(`Link to a removed location service page in ${rel}`);
+    }
+    if (/Northeastern Maryland/i.test(html)) throw new Error(`Northeastern Maryland is still claimed in ${rel}`);
+    if (/in business since 2009/i.test(html)) throw new Error(`"in business since 2009" is still in ${rel}`);
+    if (/foundingDate/i.test(html)) throw new Error(`foundingDate is still in ${rel}`);
+    if (/\b(?:a|an|our|the|trained|dedicated|lighting|assigned|subcontractor|rotating|professional|gutter)\s+Alex\b/i.test(html) || /runs Alex|someone different each visit|Our Alex|better than Alex/i.test(html)) {
+      throw new Error(`Ungrammatical Alex wording in ${rel}`);
+    }
+    const contentHtml = html.replace(/<p\b[^>]*\bform-status\b[^>]*>\s*<\/p>/gi, "");
+    if (/<li\b[^>]*>\s*<\/li>/i.test(contentHtml) || /<p\b[^>]*>\s*<\/p>/i.test(contentHtml)) throw new Error(`Empty list item or paragraph in ${rel}`);
+    if (/<h[1-6]\b[^>]*>\s*<\/h[1-6]>/i.test(html)) throw new Error(`Empty heading in ${rel}`);
+    const staffScope = html
+      .replace(/<article\b[^>]*\bclass="[^"]*\breview\b[^"]*"[\s\S]*?<\/article>/gi, "")
+      .replace(/<p\b[^>]*\bclass="[^"]*\breview-text\b[^"]*"[\s\S]*?<\/p>/gi, "")
+      .replace(/<blockquote\b[\s\S]*?<\/blockquote>/gi, "")
+      .replace(/"reviewBody"\s*:\s*"(?:\\.|[^"\\])*"/g, "");
+    if (/\b(crews?|technicians?|staff)\b|\bteam of\b|\bteam\b/i.test(staffScope)) throw new Error(`Staff wording in ${rel}`);
+    if (/\bfamily business\b/i.test(html)) throw new Error(`Family business wording in ${rel}`);
+    if (/\bcommercial\b/i.test(html.replace(/Commercial Township/g, ""))) throw new Error(`Commercial wording in ${rel}`);
+    if (/\bshop\b/i.test(html)) throw new Error(`Shop wording in ${rel}`);
+    if (/\b18 years\b/i.test(html)) throw new Error(`18 years wording in ${rel}`);
+    const visibleSentences = html
+      .replace(/<script[\s\S]*?<\/script>/gi, "\n")
+      .replace(/<style[\s\S]*?<\/style>/gi, "\n")
+      .split(/<[^>]+>/)
+      .flatMap((chunk) => chunk.split(/(?<=[.!?])\s+/));
+    for (const sentence of visibleSentences) {
+      if (!/since 2009/i.test(sentence)) continue;
+      if (/\bAlex\b/.test(sentence)) continue;
+      if (/\b(CleanGutters|we|we've|company)\b/i.test(sentence)) throw new Error(`since 2009 is attached to the business in ${rel}: ${sentence.slice(0, 140)}`);
+    }
+    if (/\$\s?(?:0\.34|1,400|1,500|2,300|2,500|2,600|3,000|3,150|3,200|3,500|4,250|4,500|5,000|5,500|5,650|6,000|7,000|8,000|10,000|15,000|20,000|32,000|48,000|50,000)\b/.test(html)) {
+      throw new Error(`Price other than $2,000–$4,000 in ${rel}`);
+    }
+    if (/500\+\s*(?:satisfied\s+)?homeowners|39%|120%\+\s*ROI|30% of state cases|80% of burglaries|50,000\+\s*hours|premier regional expert|10-year ROI|National average ROI/i.test(html)) {
+      throw new Error(`Unsourced statistic in ${rel}`);
+    }
+    const metaDesc = (html.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || "";
+    if (metaDesc.length > 155 && !/noindex/i.test(html)) throw new Error(`Meta description is ${metaDesc.length} characters in ${rel}`);
+    const visibleForGuards = html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ");
+    if (/NJ 08002\b/.test(visibleForGuards)) throw new Error(`Visible business ZIP in ${rel}`);
+    if (/<meta[^>]+http-equiv=["']Content-Security-Policy["']/i.test(html)) throw new Error(`Page-level CSP meta tag in ${rel}`);
+    for (const match of html.matchAll(/href="([^"]+)"/gi)) {
+      let href = match[1].split(/[?#]/)[0];
+      if (/^https?:\/\//i.test(href) && !href.includes("cleangutterslighting.com")) continue;
+      href = href.replace(/^https:\/\/cleangutterslighting\.com/i, "");
+      if (!href.startsWith("/")) href = `/${href}`;
+      href = href.replace(/\/+$/, "") || "/";
+      if (redirectSources.has(href)) {
+        throw new Error(`Link to a redirected URL ${href} in ${rel}`);
+      }
+    }
+    if (/What we recommend in [^:]+:\s*See how/i.test(visibleForGuards)) throw new Error(`Empty recommendation line in ${rel}`);
+    for (const rec of visibleForGuards.matchAll(/What we recommend in ([A-Za-z][^:<]{1,40}?):\s*([^<]{0,140})/gi)) {
+      const town = rec[1].trim();
+      const rest = rec[2];
+      const townPattern = town.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      if (new RegExp(`\\bfor ${townPattern}\\b`, "i").test(rest)) throw new Error(`Recommendation repeats the town in ${rel}`);
+    }
+    for (const para of html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
+      const anchors = [...para[1].matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map((a) => a[1].replace(/<[^>]+>/g, "").trim());
+      if (!anchors.some((text) => /^Gutter guards in /i.test(text))) continue;
+      const rest = para[1].replace(/<a\b[\s\S]*?<\/a>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      if (rest) throw new Error(`Link text used as a place name in ${rel}`);
+    }
+    if (/\bSee Gutter guards in \b|\bare Gutter guards in \b|\band Gutter guards in \b/i.test(visibleForGuards)) {
+      throw new Error(`Link text used as a place name in ${rel}`);
+    }
+    if (/adds curb appeal and adds curb appeal|very little electricity — very little electricity|800,000\+|eliminate the need for gutter cleaning entirely|Pre-summer discounts|price quotes locked in for a full year|priced to hold|locked in|all border each other|next town north|larger town next door|Reduce Gutter Cleaning|need less cleaning|reduce ongoing maintenance|People search this work|4 to 6 years|50,000\+ gallons|99% water flow|20-30%|600\+ hours/i.test(visibleForGuards)) {
+      throw new Error(`Removed claim still visible in ${rel}`);
+    }
+    if (/, See our/.test(visibleForGuards)) throw new Error(`Capitalized mid-sentence See in ${rel}`);
+    if (/sits between Mount Laurel and Moorestown|The estimate lists those corners|He checks gutter condition, pitch, hangers, seams, fascia, and downspouts, and he notes the trees|You then hear whether cleaning, repair, replacement|Soft wood is repaired, or the guard is fitted to sound aluminum another way|The school is in Pike Creek|5-10x more rainfall|Schuylkill is the northern edge|Deerfield Township are the other Cumberland neighbors/i.test(visibleForGuards)) {
+      throw new Error(`Removed sentence still visible in ${rel}`);
+    }
+    const claimScope = visibleForGuards
+      .replace(/<blockquote\b[\s\S]*?<\/blockquote>/gi, " ")
+      .replace(/<p\b[^>]*\bclass="[^"]*\breview-text\b[^"]*"[\s\S]*?<\/p>/gi, " ")
+      .replace(/<article\b[^>]*\bclass="[^"]*\breview\b[^"]*"[\s\S]*?<\/article>/gi, " ");
+    if (/payback|pay for themselves|pay for itself|break even|lifetime clog-free|emergency room|5-star/i.test(claimScope)) {
+      throw new Error(`Removed claim still visible in ${rel}`);
+    }
+    if (rel !== "north-wales-pa-gutter-guards.html" && /\bdiscount|\bpromotion|10%\s*off|\$250\b/i.test(claimScope)) {
+      throw new Error(`Removed claim still visible in ${rel}`);
+    }
+    if (/No gutter guard is maintenance-free/i.test(html)) throw new Error(`Maintenance-free contradiction in ${rel}`);
+    if (/occasional rinse|occasional rinsing|Lower, Not Zero|eliminates every form of maintenance/i.test(html)) {
+      throw new Error(`Maintenance contradiction in ${rel}`);
+    }
+    if (/mosquito breeding|breeding mold, mosquitoes|mosquitoes breed/i.test(html)) throw new Error(`Mosquito-breeding claim in ${rel}`);
+    if (/Gutterglove offers a Gutterglove|a Gutterglove 40-year/i.test(html)) throw new Error(`Doubled Gutterglove warranty wording in ${rel}`);
+    if (/\d+,\d{3}\+? .*injur/i.test(html)) throw new Error(`Unsourced injury statistic in ${rel}`);
+    if (/\bROI\b/.test(html)) throw new Error(`ROI claim in ${rel}`);
+    if (/\b([A-Z][a-z]+(?: [A-Z][a-z]+)*),? (?:NJ|PA|DE)\. See \1\b/.test(visibleForGuards) || /\b([A-Z][a-z]+(?: [A-Z][a-z]+)*)\. See \1\b/.test(visibleForGuards)) {
+      throw new Error(`Repeated town name in ${rel}`);
+    }
+    if (/(?:lifespan|equates to|approximately)\s[^.]{0,40}\d+\s+years|\d+\s+years of (?:\d+-hour|nightly|8-hour)|100,000\+?\s*hours[^.]{0,50}\d+\s+years/i.test(html)) throw new Error(`LED lifespan in years in ${rel}`);
+    if (/Oelo[\s\S]{0,160}(?:7|5)[-\s]years?|(?:7|5)[-\s]years?[\s\S]{0,160}Oelo/i.test(html)) throw new Error(`Oelo warranty length in ${rel}`);
+    for (const para of html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
+      for (const sentence of para[1].split(/(?<=[.?!])\s+/)) {
+        if (!/Next town over\?|(?:^|>)\s*Next door are |are the townships next door|borough next door is/i.test(sentence)) continue;
+        const slugs = [...sentence.matchAll(/\/service-areas\/(?!county\/)([a-z0-9-]+)/g)].map((m) => m[1]);
+        if (!slugs.length) continue;
+        const allowed = NEXT_DOOR_OK[rel];
+        if (!allowed) throw new Error(`Unlisted next-town sentence in ${rel}`);
+        for (const slug of slugs) {
+          const state = slug.slice(-2);
+          const pageState = rel.includes("-pa.") ? "pa" : rel.includes("-de.") ? "de" : "nj";
+          if (state !== pageState) throw new Error(`Cross-state next town ${slug} in ${rel}`);
+          if (!allowed.includes(slug)) throw new Error(`Next town ${slug} is not a neighbor in ${rel}`);
+        }
+      }
+    }
+    const duplicateScope = html
+      .replace(/<script[\s\S]*?<\/script>/gi, "\n")
+      .replace(/<style[\s\S]*?<\/style>/gi, "\n")
+      .replace(/<form\b[\s\S]*?<\/form>/gi, "\n")
+      .replace(/<[^>]*\bthank-you-message\b[^>]*>[\s\S]*?<\/(?:div|p)>/gi, "\n")
+      .replace(/<p\b[^>]*>[\s\S]*?What we recommend in[\s\S]*?<\/p>/gi, "\n");
+    const seenSentences = new Map();
+    for (const sentence of duplicateScope.split(/<[^>]+>/).flatMap((chunk) => chunk.split(/(?<=[.!?])\s+/))) {
+      const key = sentence.replace(/\s+/g, " ").trim().toLowerCase().replace(/[.!?]+$/g, "");
+      if (key.length < 40) continue;
+      seenSentences.set(key, (seenSentences.get(key) || 0) + 1);
+    }
+    for (const [sentence, count] of seenSentences) {
+      if (count > 1) throw new Error(`Duplicate sentence in ${rel}: ${sentence.slice(0, 120)}`);
+    }
+    if (/<div class="town-links">\s*<\/div>/i.test(html)) throw new Error(`Empty town-links block in ${rel}`);
+    const localRefs = [];
+    for (const match of html.matchAll(/\b(?:src|poster)=["']([^"']+)["']/gi)) localRefs.push(match[1]);
+    for (const match of html.matchAll(/\bsrcset=["']([^"']+)["']/gi)) {
+      for (const part of match[1].split(",")) localRefs.push(part.trim().split(/\s+/)[0]);
+    }
+    for (const match of html.matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/gi)) localRefs.push(match[1]);
+    for (const ref of localRefs) {
+      if (!ref || /^(https?:|data:|mailto:|tel:|#|\/\/)/i.test(ref)) continue;
+      const clean = decodeURIComponent(ref.split(/[?#]/)[0]);
+      if (!clean || clean.endsWith("/")) continue;
+      const file = clean.startsWith("/") ? join(OUT, clean.slice(1)) : join(dirname(abs), clean);
+      if (!existsSync(file)) throw new Error(`Missing local image ${ref} referenced by ${rel}`);
+    }
+    const footerBlock = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/i);
+    if (!footerBlock || !footerBlock[0].includes(NJ_HIC_REG)) throw new Error(`Footer missing NJ HIC number on ${rel}`);
+    const citySlug = (rel.match(/^service-areas\/([^/]+)\.html$/) || [])[1];
+    const needsBadge = rel === "index.html" || rel === "gutters.html" || cities.some((c) => c.slug === citySlug);
+    if (needsBadge && !html.includes(NJ_HIC_BADGE)) throw new Error(`Trust badge missing on ${rel}`);
+    for (const block of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)) {
+      const data = JSON.parse(block[1]);
+      const walk = (node) => {
+        if (!node || typeof node !== "object") return;
+        if (Array.isArray(node)) {
+          node.forEach(walk);
+          return;
+        }
+        if (node.streetAddress) throw new Error(`streetAddress in JSON-LD of ${rel}`);
+        if (node.foundingDate) throw new Error(`foundingDate in JSON-LD of ${rel}`);
+        if (typeof node.telephone === "string" && node.telephone !== "+1-856-874-6640") throw new Error(`Schema telephone is ${node.telephone} in ${rel}`);
+        if (node.aggregateRating && !showsPublishedRating(html)) throw new Error(`aggregateRating is not visible as 4.98 from 47 reviews on ${rel}`);
+        const types = [].concat(node["@type"] || []);
+        if (types.includes("GeoCoordinates") || node.geo) throw new Error(`Business GeoCoordinates in ${rel}`);
+        if (types.includes("FAQPage") && Array.isArray(node.mainEntity)) {
+          const norm = (value) =>
+            String(value || "")
+              .replace(/<[^>]+>/g, " ")
+              .replace(/&amp;/g, "&")
+              .replace(/&#39;|&apos;/g, "'")
+              .replace(/&quot;/g, '"')
+              .replace(/\s+/g, " ")
+              .replace(/\s+([.,;:!?])/g, "$1")
+              .trim();
+          const visible = norm(html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " "));
+          for (const q of node.mainEntity) {
+            const question = norm(q?.name);
+            const answer = norm(q?.acceptedAnswer?.text);
+            if (question && !visible.includes(question)) throw new Error(`FAQ schema question is not visible on ${rel}: ${question}`);
+            if (answer && !visible.includes(answer)) throw new Error(`FAQ schema answer is not visible on ${rel}: ${question}`);
+          }
+        }
+        const area = node.areaServed;
+        const areas = Array.isArray(area) ? area : area ? [area] : [];
+        for (const place of areas) {
+          const name = typeof place?.name === "string" ? place.name : "";
+          if (/maryland/i.test(name)) throw new Error(`Maryland is still in areaServed on ${rel}`);
+        }
+        for (const value of Object.values(node)) walk(value);
+      };
+      walk(data);
+    }
+  }
+  const gutters = await readFile(join(OUT, "gutters.html"), "utf8");
+  const title = (gutters.match(/<title>([^<]*)<\/title>/i) || [])[1] || "";
+  const description = (gutters.match(/<meta name="description" content="([^"]*)"/i) || [])[1] || "";
+  if (/leafblaster/i.test(title) || /leafblaster/i.test(description)) throw new Error(`Gutters title or meta still names LeafBlaster: ${title}`);
+  if (!/gutter guard installation/i.test(title)) throw new Error(`Gutters title does not target installation: ${title}`);
+  const faq = [...gutters.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)]
+    .map((match) => JSON.parse(match[1]))
+    .find((block) => block["@type"] === "FAQPage");
+  if (!faq) throw new Error("Gutters page has no FAQPage schema");
+  const visible = gutters.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<[^>]+>/g, " ");
+  for (const q of faq.mainEntity) {
+    if (!visible.includes(q.name)) throw new Error(`FAQ schema does not match visible text: ${q.name}`);
+    for (const sentence of String(q.acceptedAnswer.text).split(/(?<=[.!?])\s+/)) {
+      const bit = sentence.trim();
+      if (bit && !visible.includes(bit)) throw new Error(`FAQ schema does not match visible text: ${q.name}`);
+    }
+  }
+  if (!/Acorn Finance/.test(gutters) || !/types of gutter guards/i.test(gutters)) {
+    throw new Error("Gutters page is missing financing or guard types");
+  }
+  if (!gutters.includes('href="/blog/leafblaster-pro-product-review"')) throw new Error("Gutters page does not link to the LeafBlaster Pro review");
+  if (/Northeastern Maryland/i.test(await readFile(join(OUT, "gutters.html"), "utf8"))) throw new Error("Gutters page still claims Northeastern Maryland");
+  console.log(`Checks passed. Kept ${KEPT_TOWNS.length} towns within ${MAX_SERVICE_MILES} miles, removed ${DROPPED_TOWNS.length} towns, sitemap ${builtLocs.size} URLs, no business geo.`);
+}
+
 async function run() {
   let previousLastmod = new Map();
   const prevSitemap = join(OUT, "sitemap.xml");
@@ -2510,6 +3241,15 @@ async function run() {
   if (existsSync(OUT)) await rm(OUT, { recursive: true, force: true });
   await mkdir(OUT, { recursive: true });
   await copyStaticAssets();
+  await rm(join(OUT, "content/blog"), { recursive: true, force: true });
+  for (const outline of ["gutters.outline.txt", "lighting.outline.txt", "services.outline.txt"]) {
+    await rm(join(OUT, outline), { force: true });
+  }
+  await rm(join(OUT, "site-health-report.json"), { force: true });
+  await stripDroppedTownsFromHealthReport();
+  // /gutter-guards already 301s to /gutters. The old directory page is not served and links to removed URLs.
+  await rm(resolve(OUT, "gutter-guards"), { recursive: true, force: true });
+  await rm(resolve(ROOT, "gutter-guards"), { recursive: true, force: true });
   const blogDir = join(OUT, "content/blog");
   if (existsSync(blogDir) && keptBlogJson.size) {
     for (const name of await readdir(blogDir)) {
@@ -2538,44 +3278,74 @@ async function run() {
     count++;
     htmlRedirects.push(`/locations/${city.slug}/gutter-guards /service-areas/${city.slug} 301!`);
     htmlRedirects.push(`/locations/${city.slug}/gutter-guards.html /service-areas/${city.slug} 301!`);
-    await rm(resolve(OUT, "locations", city.slug, "gutter-guards.html"), { force: true });
-    await rm(resolve(OUT, "locations", city.slug, "gutter-guards"), { recursive: true, force: true });
+    // /locations/{town}/{service} is the same template with the city name swapped.
+    // Merge each one into the matching service page. The town hub already 301s to /service-areas/{town}.
     for (const service of services) {
       if (service.slug === "gutter-guards") continue;
-      htmlRedirects.push(await writePage(`locations/${city.slug}/${service.slug}`, serviceCityPage(city, service)));
-      count++;
+      const dest = LOCATION_SERVICE_DEST[service.slug];
+      htmlRedirects.push(`/locations/${city.slug}/${service.slug} ${dest} 301!`);
+      htmlRedirects.push(`/locations/${city.slug}/${service.slug}.html ${dest} 301!`);
+      htmlRedirects.push(`/locations/${city.slug}/${service.slug}/ ${dest} 301!`);
     }
+    await rm(resolve(OUT, "locations", city.slug), { recursive: true, force: true });
+    await rm(resolve(ROOT, "locations", city.slug), { recursive: true, force: true });
   }
   for (const city of [...extraTowns, ...newTowns, ...moreTowns]) {
+    if (!KEPT_SLUGS.has(city.slug)) continue;
     await write(`service-areas/${city.slug}.html`, serviceAreaTownHub(city));
     count++;
+  }
+  for (const city of DROPPED_TOWNS) {
+    const nearest = nearestKeptTown(city);
+    const dest = nearest ? `/service-areas/${nearest.slug}` : "/gutters";
+    htmlRedirects.push(`/service-areas/${city.slug} ${dest} 301!`);
+    htmlRedirects.push(`/service-areas/${city.slug}.html ${dest} 301!`);
+    await rm(resolve(OUT, `service-areas/${city.slug}.html`), { force: true });
+    await rm(resolve(ROOT, `service-areas/${city.slug}.html`), { force: true });
   }
   for (const [path, build] of TOPIC_PAGES) {
     htmlRedirects.push(await writePage(path, build()));
     count++;
   }
+  htmlRedirects.push("/content/blog/* /404.html 404");
   const redirectsFile = join(OUT, "_redirects");
   const redirects = (await readFile(redirectsFile, "utf8")).replace(/\s*$/, "\n");
-  await writeFile(redirectsFile, redirects + htmlRedirects.join("\n") + "\n", "utf8");
+  const have = new Set(redirects.split("\n").map((line) => line.trim()).filter(Boolean));
+  const extraRedirects = htmlRedirects.filter((line) => !have.has(line.trim()));
+  const redirectBody = redirects + extraRedirects.join("\n") + (extraRedirects.length ? "\n" : "");
+  await writeFile(redirectsFile, redirectBody, "utf8");
+  // Root _redirects is the file Netlify reads if the repo root is published. Keep it identical.
+  await writeFile(join(ROOT, "_redirects"), redirectBody, "utf8");
   await write("robots.txt", robotsTxt());
   await postProcessHtmlTree(OUT);
+  await rewritePublishedText(OUT);
+  await mkdir(join(ROOT, "locations"), { recursive: true });
+  await writeFile(join(ROOT, "locations", "index.html"), await readFile(join(OUT, "locations.html"), "utf8"));
   for (const rel of ["best-gutter-guards-pine-needles-nj.html", "gutter-cleaning-vs-guards-cost.html"]) {
     await writeFile(join(ROOT, rel), await readFile(join(OUT, rel), "utf8"));
   }
   for (const city of [...extraTowns, ...newTowns, ...moreTowns]) {
+    if (!KEPT_SLUGS.has(city.slug)) continue;
     const rel = `service-areas/${city.slug}.html`;
     await writeFile(join(ROOT, rel), await readFile(join(OUT, rel), "utf8"));
   }
+  const removedLocs = new Set([
+    ...DROPPED_TOWNS.map((city) => `${SITE}/service-areas/${city.slug}`),
+    ...cities.flatMap((city) =>
+      services.filter((service) => service.slug !== "gutter-guards").map((service) => `${SITE}/locations/${city.slug}/${service.slug}`)
+    ),
+  ]);
   const sitemap = await sitemapXml(previousLastmod, touchedLocs);
   const builtLocs = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]));
   if (previousLastmod.size) {
     for (const loc of previousLastmod.keys()) {
-      if (!builtLocs.has(loc)) throw new Error(`Sitemap dropped ${loc}`);
+      if (!builtLocs.has(loc) && !removedLocs.has(loc) && !RETIRED_SITEMAP_LOCS.has(loc)) throw new Error(`Sitemap dropped ${loc}`);
     }
     for (const loc of builtLocs) {
       if (!previousLastmod.has(loc) && !NEW_SITEMAP_LOCS.has(loc)) throw new Error(`Sitemap added ${loc}`);
     }
   }
+  await assertBuiltSite(builtLocs);
   await write("sitemap.xml", sitemap);
   // Keep the root copy in sync so the repo never carries a stale sitemap next to dist/.
   await writeFile(join(ROOT, "sitemap.xml"), sitemap, "utf8");

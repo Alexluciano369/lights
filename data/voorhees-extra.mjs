@@ -20,7 +20,7 @@ export const voorheesNeighborhoodCards = [
   ["Sturbridge Lakes", "Sturbridge Lakes is the large lake community in the southeast of the township, entered from Signal Hill Drive and William Feather Drive. Most of the houses went up in the late 1970s and 1980s: colonials, split-levels, and contemporaries around a string of private lakes. A house on the water takes pines mixed with oak. A house one street in takes the planted maples. Alex measures the lake-side run and the street run separately, and he checks the outlet under the heavier canopy first."],
   ["Alluvium", "Alluvium is the 1970s and 1980s single-family section off Cooper Road and Kresson-Gibbsboro Road, on streets such as Victor Boulevard, Eastwood Drive, and Bradford Way. Lots are larger than a townhouse court, and the oaks and maples now reach both eaves. Alluvium Woods sits next door. Lakes at Alluvium is the attached section by the water, and those shorter runs are not the same footage as the detached colonials. Alex writes them as different roofs."],
   ["Kirkwood", "Kirkwood is one of the older parts of Voorhees, the houses that grew up near Kirkwood Lake, many of them early twentieth-century cottages that have been added onto. Eaves are shorter than a Sturbridge colonial, and a rear addition often brought a gutter that was never tied to the front. Original fascia is the constraint. Alex looks at the wood before he fastens anything, and he traces the ell as its own run."],
-  ["Ashland", "Ashland is the early section around Burnt Mill Road and Evesham Road, where the railroad stop was and where the Ashland PATCO station is now. A lot of these houses still have the original 5-inch aluminum from the first build-out, including the Eagle Point streets nearby. If the run is straight, tight to the fascia, and draining, micro-mesh can go on it. An open miter gets said before any guard. Alex does not cover a leaking corner and call it done."],
+  ["Ashland", "Ashland is the early section around Burnt Mill Road and Evesham Road, where the railroad stop was and where the Ashland PATCO station is now. A lot of these houses still have the original 5-inch aluminum from the first build-out, including the Eagle Point streets nearby. If the run is straight, tight to the fascia, and draining, micro-mesh can go on it. An open miter is repaired before any guard. Alex does not cover a leaking corner and call it done."],
   ["Echelon and Voorhees Town Center", "Echelon is the west side of the township. The old Echelon Mall is now Voorhees Town Center, and the houses and the golf course sit around Somerdale Road and Laurel Road. The roofs are a mix: older colonials, later courts, and attached runs that look shared from the parking lot and are not. Oak and maple shed is heavy on the planted streets. Alex measures each unit's gutters on their own lines when the roof is a row."],
 ];
 
@@ -28,16 +28,16 @@ export const voorheesSections = [
   {
     h2: "Gutter guard installation across Voorhees neighborhoods",
     p: [
-      "Voorhees Township is the next town east of our Cherry Hill shop, in Camden County, one zip, 08043. It was set off in 1899, and the houses people live in now are mostly later than that. Ashland and Kirkwood are the older sections. Sturbridge Lakes and Alluvium are the 1970s and 1980s build-out, much of it against water and woods. Echelon is the Town Center side. A Kirkwood cottage and a Sturbridge colonial do not share a gutter length, and the estimate should not pretend they do.",
+      "Voorhees Township is the next town east of Cherry Hill, in Camden County, one zip, 08043. It was set off in 1899, and the houses people live in now are mostly later than that. Ashland and Kirkwood are the older sections. Sturbridge Lakes and Alluvium are the 1970s and 1980s build-out, much of it against water and woods. Echelon is the Town Center side. A Kirkwood cottage and a Sturbridge colonial do not share a gutter length, and the estimate should not pretend they do.",
       "The free estimate is a walk of that roofline. Alex measures every run, counts inside corners, and checks fascia, hangers, and each downspout. Straight aluminum that pitches to an open outlet gets stainless micro-mesh. A sag, an open miter, or a downspout packed solid is repaired or replaced first, on its own line. On an attached row near the Town Center, each unit is written separately.",
-      "People also type this search as gutter guards Voorhees NJ. It is the same township and the same on-site estimate. Call 856-874-6640 or use the form.",
+      "Call 856-874-6640 or use the form.",
     ],
   },
   {
     h2: "What to expect on install day in Voorhees",
     p: [
       "Alex cleans and flushes the gutters first, resets loose hangers, and checks the pitch so water runs to the downspouts. On a Voorhees house that can mean pulling pine needles and an oak mat out of a lake-lot outlet, or opening an Ashland downspout that has been silted with shingle grit. Then the micro-mesh is cut to each run, trimmed at miters and porch returns, and fastened to the gutter. Before he leaves, he runs water through the system so you can see it reach the outlet.",
-      "You get both warranties in writing the same day: CleanGutters' lifetime transferable workmanship warranty, including a free return if the guard clogs, and Gutterglove's 40-year limited parts warranty on the LeafBlaster Pro mesh. The price is the written one from the ladder, not a phone quote.",
+      "You get both warranties in writing the same day: CleanGutters' lifetime transferable workmanship warranty, including a free return if the guard clogs, and the Gutterglove 40-year limited parts warranty on the LeafBlaster Pro mesh, transferable to the next owner. The price is the written one from the ladder, not a phone quote.",
     ],
   },
   {
@@ -53,8 +53,8 @@ export const voorheesSections = [
     p: [
       "Ashland and the Eagle Point streets often still have the original 5-inch runs. Sturbridge and Alluvium were built with seamless aluminum already: longer runs, more downspouts, and a garage or porch roof measured on its own. Kirkwood is the short eave, sometimes an add-on trough over a later ell. Micro-mesh goes on aluminum that is straight, tight, and pitched to an open outlet. It does not close an open miter or straighten a sag.",
       "Loose hangers are reset. A seam that drips is resealed or that section is replaced. When the original Ashland trough has opened at the corners and is not worth keeping, a new seamless gutter comes first. That work is on <a href=\"/locations/voorhees-nj/seamless-gutters\">seamless gutters in Voorhees</a>, on its own line of the estimate.",
-      "Seasonal cleaning is the right call when the lot is open and the trees are small. Under Sturbridge oaks, an Alluvium canopy, or the maples off Echelon, most open gutters need a spring visit and a fall visit. Guards replace that cycle with an occasional rinse of the mesh. The comparison is in <a href=\"/gutter-cleaning-vs-guards-cost\">gutter guards vs. regular gutter cleaning</a>. Pricing is in the <a href=\"/gutter-guards-cost\">gutter guard cost guide</a>.",
-      "Voorhees is part of our <a href=\"/service-areas/county/camden-county-nj\">Camden County, NJ service area</a>. Next door are <a href=\"/service-areas/cherry-hill-nj\">Gutter guards in Cherry Hill, NJ</a>, <a href=\"/service-areas/marlton-nj\">Gutter guards in Marlton, NJ</a>, and Berlin. Call 856-874-6640 or send the form.",
+      "Seasonal cleaning is the right call when the lot is open and the trees are small. Under Sturbridge oaks, an Alluvium canopy, or the maples off Echelon, most open gutters need a spring visit and a fall visit. Guards replace that cycle. The micro-mesh is maintenance-free. The comparison is in <a href=\"/gutter-cleaning-vs-guards-cost\">gutter guards vs. regular gutter cleaning</a>. Pricing is in the <a href=\"/gutter-guards-cost\">gutter guard cost guide</a>.",
+      "Next door are <a href=\"/service-areas/cherry-hill-nj\">Cherry Hill</a>, <a href=\"/service-areas/marlton-nj\">Marlton</a>, and Berlin. Call 856-874-6640 or send the form.",
     ],
   },
 ];
@@ -62,11 +62,11 @@ export const voorheesSections = [
 export const voorheesFaqs = [
   {
     q: "Do you install gutter guards in Voorhees, NJ?",
-    a: "Yes. Gutter guards in Voorhees, NJ are stainless micro-mesh, measured on site and installed by the owner. The visit covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland, and Echelon around Voorhees Town Center. People also search the same job as gutter guards Voorhees NJ. Call 856-874-6640 or use the form. The estimate is free and written down before any work is scheduled.",
+    a: "Yes. Gutter guards in Voorhees, NJ are stainless micro-mesh, measured on site and installed by the owner. The visit covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland, and Echelon around Voorhees Town Center.  Call 856-874-6640 or use the form. The estimate is free and written down before any work is scheduled.",
   },
   {
     q: "Do you offer gutter cleaning in Voorhees, NJ?",
-    a: "Yes. Gutter cleaning in Voorhees, NJ is a hand cleanout and a downspout flush, with notes on hangers, seams, and fascia. That is the right first step when a Sturbridge outlet is packed with needles and oak leaves, or an Ashland downspout is silted with grit. If the gutters are sound, micro-mesh can go on at the same visit. If you only want the cleaning, the estimate says that. Homeowners also type this as gutter cleaning Voorhees NJ.",
+    a: "Yes. Gutter cleaning in Voorhees, NJ is a hand cleanout and a downspout flush, with notes on hangers, seams, and fascia. That is the right first step when a Sturbridge outlet is packed with needles and oak leaves, or an Ashland downspout is silted with grit. If the gutters are sound, micro-mesh can go on at the same visit. If you only want the cleaning, the estimate says that.",
   },
   {
     q: "Why does oak and maple debris get through a screen in Voorhees?",

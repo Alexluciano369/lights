@@ -22,7 +22,7 @@ export const priorityTownExtra = {
     {
       h2: "Gutter guard installation across Mount Laurel's developments",
       p: [
-        "Mount Laurel is about a 15-minute drive from our Cherry Hill shop. Much of the township was built out between the 1970s and the 2000s, in developments such as Ramblewood, Larchmont, Birchfield, Laurel Acres and Holiday Village, and the houses in each one tend to share the same roof lines and gutter sizes. That makes the estimate straightforward: Alex measures the runs, counts the corners and downspouts, and checks the condition of the existing gutters.",
+        "Mount Laurel is about a 15-minute drive from Cherry Hill. Much of the township was built out between the 1970s and the 2000s, in developments such as Ramblewood, Larchmont, Birchfield, Laurel Acres and Holiday Village, and the houses in each one tend to share the same roof lines and gutter sizes. That makes the estimate straightforward: Alex measures the runs, counts the corners and downspouts, and checks the condition of the existing gutters.",
         "Two-story colonials with long back runs over a deck are common, along with townhome rows where the gutters are shared between units. On townhomes, check with your association before scheduling; many allow gutter guards but want them to match. Alex can write the estimate so it is easy to hand to the HOA.",
         "The tree mix around Laurel Acres Park, Rancocas Creek and the older Masonville area is mostly oak, maple and some pines. Pine needles are the one debris type that beats cheap screens, because they slide through the holes and lodge in the gutter. Micro-mesh openings are small enough to stop them.",
       ],
@@ -39,7 +39,7 @@ export const priorityTownExtra = {
       h2: "Gutter guards for Philadelphia rowhomes, twins and singles",
       p: [
         "Philadelphia housing is different from the suburbs, and gutter guard installation has to account for it. Many rowhomes in neighborhoods such as Fishtown, Port Richmond, Mayfair and South Philadelphia have a flat or low-slope main roof that drains to a rear gutter or an internal drain, with a small front gutter or none at all. On those homes, a guard only makes sense on the runs that actually collect debris, usually the rear gutter under a street tree or a neighbor's tree. Alex will tell you if a guard is not worth it on your house.",
-        "Twins and singles in the Northeast, Roxborough, Manayunk, Mount Airy, Chestnut Hill and East Falls are a different story. These houses often sit under large, old trees, with pitched roofs, long gutter runs and sometimes original box or half-round gutters. Here micro-mesh pays off quickly, because the alternative is a ladder on a steep, narrow lot two or three times a year.",
+        "Twins and singles in the Northeast, Roxborough, Manayunk, Mount Airy, Chestnut Hill and East Falls are a different story. These houses often sit under large, old trees, with pitched roofs, long gutter runs and sometimes original box or half-round gutters. Here the cover is micro-mesh, because the alternative is a ladder on a steep, narrow lot two or three times a year.",
         "Street trees are a big part of the debris load in the city. London planetrees, maples, oaks, ginkgos and honey locusts drop leaves, seed balls and fine material that clogs open gutters and cheap screens. The small openings in stainless micro-mesh keep that debris on the surface, where rain and wind clear most of it.",
       ],
     },

@@ -22,6 +22,15 @@
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       if (form.dataset.sending === "1") return;
+      var missing = false;
+      form.querySelectorAll("[required]").forEach(function (field) {
+        if (!String(field.value || "").trim()) missing = true;
+      });
+      if (missing) {
+        var status = form.querySelector(".form-status");
+        if (status) { status.className = "form-status err"; status.textContent = "Please fill in every required field."; }
+        return;
+      }
       form.dataset.sending = "1";
       var status = form.querySelector(".form-status");
       var button = form.querySelector('button[type="submit"]');
@@ -47,7 +56,7 @@
       submitLead(payload)
         .then(function (accepted) {
           if (accepted) {
-            if (status) { status.className = "form-status ok"; status.textContent = "Thank you—Alex will text or call you within 5 minutes."; }
+            if (status) { status.className = "form-status ok"; status.textContent = "Thank you—Alex will text or call you within 24 hours."; }
             try {
               if (typeof window.cgLead === "function") {
                 window.cgLead(form, { event_category: "lead", event_label: payload.service || "unknown", form_name: "service_page_form" });

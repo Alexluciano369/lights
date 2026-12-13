@@ -29,7 +29,7 @@ export const coreTownDetail = {
     eyebrow: "Camden County · postwar colonials and split-levels",
     housing: "Cherry Hill took its name in 1961, when Delaware Township renamed itself, and most of the houses people still live in went up in that postwar wave. Barclay Farm and Kingston Estates are colonials and split-levels with long front eaves. Woodcrest and Chapel Hill mix ranches with two-story sections. Erlton sits tighter to the older roads, and a lot of those troughs have been rehung at least once. A guard visit starts by saying which of those runs is straight enough to keep and which hanger has let go.",
     trees: "The clog is shade trees, not a mystery product problem. Oaks and maples stand over those lots. Fall lays down a leaf mat, and the maples throw helicopter seeds in spring that slip through a coarse screen and then glue the leaves on top. Wooded streets east of the mall also drop acorns into the same trough. Once the outlet is packed, a summer thunderstorm overtops the gutter onto the foundation plantings. Mesh belongs on a trough that still pitches toward an open downspout.",
-    places: "People locate the house with Cherry Hill Mall, the Barclay Farmstead, Croft Farm, or the Route 70 corridor. Kings Highway's older blocks shed more roof grit from aging shingles than the deeper lots in Woodcrest. The mailing zips on this route are 08002, 08003, and 08034. Camden County is the county on the paperwork.",
+    places: "People locate the house with Cherry Hill Mall, the Barclay Farmstead, Croft Farm, or the Route 70 corridor. Kings Highway's older blocks shed more roof grit from aging shingles than the deeper lots in Woodcrest. The mailing zips on this route are 08002, 08003, and 08034.",
     installBefore: "Chapel Hill colonials and Erlton split-levels do not share a footage number. How the mesh, the pitch check, and the written warranties work is on the ",
     installAfter: " page. This page is only the Cherry Hill roof.",
     workTitle: "Job photos from guard installations",
@@ -109,9 +109,9 @@ export const coreTownDetail = {
       "Look at the original aluminum: straight and tight to the fascia, or open at a miter.",
       "Pull the pine needles and leaf mat out of the outlet so the downspout can be judged empty or packed.",
       "Put micro-mesh on the runs that still drain. Say so, out loud, if a repair comes first.",
-      "Leave a written number. The owner installs it. There is not a second crew.",
+      "Leave a written number. The owner installs it himself.",
     ],
-    warranty: "You will see two papers before work is booked in Voorhees. One is CleanGutters' transferable workmanship warranty, in writing, with a free return if the guard itself clogs. The other is Gutterglove's 40-year limited parts warranty on the LeafBlaster Pro mesh. The price is the written one from the ladder, not a phone quote.",
+    warranty: "You will see two papers before work is booked in Voorhees. One is CleanGutters' transferable workmanship warranty, in writing, with a free return if the guard itself clogs. The other is Gutterglove 40-year limited parts warranty, transferable to the next owner on the LeafBlaster Pro mesh. The price is the written one from the ladder, not a phone quote.",
     servicesTitle: "Other services that come up on Voorhees roofs",
     serviceBlurbs: {
       "gutter-guards": "Micro-mesh where pine needles and oak leaves hit the same eave.",
@@ -174,7 +174,7 @@ export const coreTownDetail = {
       "Repair a sagging section or a tired outlet before mesh is discussed.",
       "Install on the sound aluminum. The written estimate is the one from that inspection.",
     ],
-    warranty: "Mount Laurel paperwork names CleanGutters' lifetime transferable workmanship warranty, including the free re-fix if the guard clogs, and the separate 40-year limited parts warranty Gutterglove provides on LeafBlaster Pro. Alex goes through both on site. Mesh does not straighten a gutter, and the estimate does not say that it does.",
+    warranty: "Mount Laurel paperwork names CleanGutters' lifetime transferable workmanship warranty, including the free re-fix if the guard clogs, and the Gutterglove 40-year limited parts warranty, transferable to the next owner. Alex goes through both on site. Mesh does not straighten a gutter, and the estimate does not say that it does.",
     servicesTitle: "Cleaning, new gutters, and lighting in Mount Laurel",
     serviceBlurbs: {
       "gutter-guards": "Micro-mesh for oak, twig, and pine mix on gutters that still drain.",
@@ -215,9 +215,9 @@ export const coreTownDetail = {
 
   "marlton-nj": {
     eyebrow: "Evesham Township · oaks along Route 70 and the Pinelands edge",
-    housing: "Marlton is the name on the mailbox. Evesham Township is the municipality, in Burlington County. The established streets along Route 70 and Marlton Pike are older colonials and ranches under mature oaks. Sanctuary, Kings Grant, Heritage Village, and Willowbrook are later sections: some open to the road, some backed into woods the builder did not clear. Long front gutters and a shorter rear run under leftover trees are a common pair on 08053, and both get measured.",
+    housing: "Evesham Township is the municipality, in Burlington County. The established streets along Route 70 and Marlton Pike are older colonials and ranches under mature oaks. Sanctuary, Kings Grant, Heritage Village, and Willowbrook are later sections: some open to the road, some backed into woods the builder did not clear. Long front gutters and a shorter rear run under leftover trees are a common pair on 08053, and both get measured.",
     trees: "Acorns are the local problem people underestimate. Oak leaves are obvious. Acorns and small twigs ride in with them and sit in the outlet. This is also the Pinelands edge, so pine needles and oak tassels show up on streets that look like ordinary suburb. A wide screen lets the needles through and then holds the leaf-and-acorn mix on top. The inspection is how those roofs get told apart: pitch, outlet size, and whether the aluminum is worth keeping.",
-    places: "The Promenade at Sagemore, Marlton Lakes, and the Route 70 corridor are the landmarks. Marlton Pike is the older commercial spine, with houses just off it that take the heaviest oak drop. Medford, Mount Laurel, Voorhees, and Cherry Hill are the next towns over. Burlington County is the county. The rear run under the trees is usually the one that has pulled off the fascia, and that is the line the estimate leads with.",
+    places: "The Promenade at Sagemore, Marlton Lakes, and the Route 70 corridor are the landmarks. Marlton Pike is the older business corridor, with houses just off it that take the heaviest oak drop. Medford, Mount Laurel, Voorhees, and Cherry Hill are the next towns over. Burlington County is the county. The rear run under the trees is usually the one that has pulled off the fascia, and that is the line the estimate leads with.",
     installBefore: "If the rear run has left the fascia, the written order is repair, then guard. Product details and the warranty sheets live on the ",
     installAfter: " page.",
     workTitle: "Before and after on a tree-lined gutter",
@@ -362,7 +362,7 @@ export const coreTownDetail = {
       "Fit a low mesh to the sound aluminum only.",
       "Write the Haddonfield note for that fascia and those trees. The owner does the install.",
     ],
-    warranty: "Haddonfield's papers are the written CleanGutters lifetime transferable workmanship warranty, with a free re-fix if the guard clogs, and Gutterglove's 40-year limited parts warranty on the LeafBlaster Pro mesh. Alex covers both before the job is put on the calendar. A warranty does not repair fascia that was soft on the day of the estimate.",
+    warranty: "Haddonfield's papers are the written CleanGutters lifetime transferable workmanship warranty, with a free re-fix if the guard clogs, and the Gutterglove 40-year limited parts warranty on the LeafBlaster Pro mesh, transferable to the next owner. Alex covers both before the job is put on the calendar. A warranty does not repair fascia that was soft on the day of the estimate.",
     servicesTitle: "What else borough houses ask for",
     serviceBlurbs: {
       "gutter-guards": "Low mesh that stops oak and maple debris without chewing up original fascia.",
@@ -378,7 +378,7 @@ export const coreTownDetail = {
     },
     reviewTitle: "A Haddonfield note on an older house",
     placesTitle: "Kings Highway, the tavern, Tavistock, Central School",
-    routeLead: "Cherry Hill, Collingswood, Barrington, and Haddon Township are the next boroughs and townships over. They are listed from the",
+    routeLead: "Cherry Hill, Barrington, and Haddon Township are the next boroughs and townships over. They are listed from the",
     countyAnchor: "Camden County page",
     nearbyLead: "Often on the same day as Haddonfield:",
     moreLead: "Other Camden County pages:",
@@ -386,7 +386,7 @@ export const coreTownDetail = {
     faqs: [
       {
         q: "Can micro-mesh go on without fastening through original fascia?",
-        a: "The fastening follows the fascia we find. Soft or original wood that should not be pierced gets repaired or the guard is fitted to sound aluminum another way. We do not bolt through rotten fascia to finish the visit.",
+        a: "The fastening follows the fascia we find. Soft or original wood that should not be pierced gets repaired or the guard is fitted to sound aluminum another way.",
       },
       {
         q: "Why does overflow on a borough house show up on the walk instead of in the backyard?",
@@ -424,7 +424,7 @@ export const coreTownDetail = {
       "If the gutter is sound and pitched, fit micro-mesh. If a repair comes first, the paper says that.",
       "Clean the site before leaving. Alex handles the estimate and the installation.",
     ],
-    warranty: "The Medford documents are CleanGutters' lifetime transferable workmanship warranty, written, with a free return if the guard clogs, plus Gutterglove's 40-year limited parts warranty covering the LeafBlaster Pro mesh. Needle load does not change those papers. It changes whether the existing gutter is fit to receive them.",
+    warranty: "The Medford documents are CleanGutters' lifetime transferable workmanship warranty, written, with a free return if the guard clogs, plus Gutterglove 40-year limited parts warranty, transferable to the next owner covering the LeafBlaster Pro mesh. Needle load does not change those papers. It changes whether the existing gutter is fit to receive them.",
     servicesTitle: "Guards and the work that sometimes comes first",
     serviceBlurbs: {
       "gutter-guards": "Stainless micro-mesh for pitch-pine needles and oak drop on sound gutters.",
@@ -465,7 +465,7 @@ export const coreTownDetail = {
 
   "philadelphia-pa": {
     eyebrow: "Philadelphia County · twins, rows, and park-edge roofs",
-    housing: "The Philadelphia work we take is houses with a real roof edge: Chestnut Hill and Mount Airy twins and detached houses, Manayunk and Roxborough rows, and Northeast houses with trees over a short eave. Center City towers are not the job. A three-story row with a party wall is. Those roofs are often short, the gutters are often older, and a shared wall changes how the ladder goes up. A Mount Airy twin and a Manayunk row do not get the same footage or the same access note.",
+    housing: "The Philadelphia work we take is houses with a real roof edge: Chestnut Hill and Mount Airy twins and detached houses, Manayunk and Roxborough rows, and Northeast houses with trees over a short eave. A three-story row with a party wall is. Those roofs are often short, the gutters are often older, and a shared wall changes how the ladder goes up. A Mount Airy twin and a Manayunk row do not get the same footage or the same access note.",
     trees: "Fairmount Park and the Wissahickon Valley put a deep hardwood load on the houses along their edges. Street trees do the same on the blocks just off the park. Oak and maple leaves mix with grit from aging shingles. Overflow stains brick before anyone sees it from the sidewalk, because a short downspout dumps straight to the walk. A guard that lets grit through will pack the outlet even if the big leaves stay on top.",
     places: "Chestnut Hill's business district, the Wissahickon, and Fairmount Park are the landmarks. The zips on the schedule are 19118, 19119, 19127, and 19128, plus 19102, 19103, 19106, and 19147 where the building is a house. Philadelphia County is the county. Cheltenham, Bala Cynwyd, Jenkintown, and Bensalem are the nearby calls outside the city.",
     installBefore: "Access on a row is part of the price, and it is written down, not guessed from the curb. Mesh and warranties are explained on the ",
@@ -487,7 +487,7 @@ export const coreTownDetail = {
       "Repair or replace a crushed trough before any mesh. Brick staining means the water is already missing the gutter.",
       "Fit micro-mesh to sound gutters. The owner is the installer. The number is written after he has been up there.",
     ],
-    warranty: "Philadelphia jobs get CleanGutters' written lifetime transferable workmanship warranty, including a free re-fix if the guard clogs, and Gutterglove's 40-year limited parts warranty on LeafBlaster Pro. A row house does not get a thinner version of those papers. It gets a clearer note about access.",
+    warranty: "Philadelphia jobs get CleanGutters' written lifetime transferable workmanship warranty, including a free re-fix if the guard clogs, and Gutterglove 40-year limited parts warranty, transferable to the next owner on LeafBlaster Pro. A row house does not get a thinner version of those papers. It gets a clearer note about access.",
     servicesTitle: "Guards, repairs, and lighting on city houses",
     serviceBlurbs: {
       "gutter-guards": "Micro-mesh on short park-edge eaves where grit and leaves share the outlet.",
@@ -529,8 +529,8 @@ export const coreTownDetail = {
   "bensalem-pa": {
     eyebrow: "Bucks County · colonials, ranches, and woodland edges",
     housing: "Bensalem's houses are a mix of older colonials, postwar ranches, and later streets that back up to woods. Andalusia, Cornwells Heights, and Eddington carry the heavier tree load. Trevose is another pocket of mature trees over gutters that were hung for a lighter yard. An open lot by Street Road does not collect what a woodland-edge colonial collects. Zip 19020 covers that whole range, so the estimate is written from the ladder.",
-    trees: "Leaves and seed debris are steady, and they are heavier near the Delaware and along the wooded belts than on the commercial strip. Twigs come off the woodland lots. Houses closer to the stores pick up grit and the occasional wind-blown mat from trees a block away. A sagging run toward a foundation planting, or a seam that has been leaking onto brick, gets written down before a guard is discussed. Water that misses the gutter has already defeated the cover.",
-    places: "Neshaminy State Park, the Parx corridor, and Street Road are how people give directions. They are not identical roofs. Feasterville, Bristol, and Levittown are the neighboring calls, and Trevose sits inside the same conversation as the township. Bucks County is the county. The Delaware side and the Street Road side are different debris stories on the same zip.",
+    trees: "Leaves and seed debris are steady, and they are heavier near the Delaware and along the wooded belts than on the retail strip. Twigs come off the woodland lots. Houses closer to the stores pick up grit and the occasional wind-blown mat from trees a block away. A sagging run toward a foundation planting, or a seam that has been leaking onto brick, gets written down before a guard is discussed. Water that misses the gutter has already defeated the cover.",
+    places: "Neshaminy State Park, the Parx corridor, and Street Road are landmarks, not identical roofs. Feasterville, Bristol, and Levittown are the neighboring calls, and Trevose sits inside the same conversation as the township. Bucks County is the county. The Delaware side and the Street Road side are different debris stories on the same zip.",
     installBefore: "Existing aluminum gets kept when it is straight, hung properly, and open at the outlet. The mesh we use and the papers that come with it are on the ",
     installAfter: " page.",
     workTitle: "Covered and uncovered gutters from recent jobs",
@@ -550,7 +550,7 @@ export const coreTownDetail = {
       "Keep the aluminum that is sound. Micro-mesh goes on that aluminum.",
       "Write the estimate on site. Alex installs the guard himself.",
     ],
-    warranty: "Bensalem estimates name the warranties in writing before the date is set: CleanGutters' lifetime transferable workmanship warranty, with a free re-fix if the guard clogs, and the 40-year limited parts warranty from Gutterglove on LeafBlaster Pro. A leaking seam is a repair line, not a warranty claim waiting to happen.",
+    warranty: "Bensalem estimates name the warranties in writing before the date is set: CleanGutters' lifetime transferable workmanship warranty, with a free re-fix if the guard clogs, and the Gutterglove 40-year limited parts warranty, transferable to the next owner. A leaking seam is a repair line, not a warranty claim waiting to happen.",
     servicesTitle: "The other Bensalem services on the same truck",
     serviceBlurbs: {
       "gutter-guards": "Micro-mesh on sound aluminum along the wooded edges and the older colonials.",
@@ -574,7 +574,7 @@ export const coreTownDetail = {
     faqs: [
       {
         q: "Why do Andalusia and Cornwells Heights gutters fill when Street Road lots do not?",
-        a: "The woodland edge and the Delaware side drop leaves, seeds, and twigs onto the eave. An open lot by the commercial strip mostly sees wind-blown scraps. The zip code is the same. The roof is not.",
+        a: "The woodland edge and the Delaware side drop leaves, seeds, and twigs onto the eave. An open lot by the retail strip mostly sees wind-blown scraps. The zip code is the same, and the roof is not.",
       },
       {
         q: "What should happen if a seam has been leaking onto the brick?",
@@ -612,7 +612,7 @@ export const coreTownDetail = {
       "Keep the profile low. A tall guard on these facades is a no.",
       "Walk the written warranties before the work is scheduled. Alex does the inspection and the installation.",
     ],
-    warranty: "In Wilmington the warranty talk is part of the estimate, on the documents: CleanGutters' lifetime transferable workmanship warranty in writing, including a free re-fix if the guard clogs, and Gutterglove's 40-year limited parts warranty on the LeafBlaster Pro mesh. Slate and copper do not get a slogan in place of those pages.",
+    warranty: "In Wilmington the warranty talk is part of the estimate, on the documents: CleanGutters' lifetime transferable workmanship warranty in writing, including a free re-fix if the guard clogs, and the Gutterglove 40-year limited parts warranty on the LeafBlaster Pro mesh, transferable to the next owner. Slate and copper do not get a slogan in place of those pages.",
     servicesTitle: "Guards and the repairs Brandywine roofs often need first",
     serviceBlurbs: {
       "gutter-guards": "Low-profile micro-mesh when the gutter is sound and the facade needs to stay quiet.",
@@ -643,7 +643,7 @@ export const coreTownDetail = {
         a: "Trolley Square and Wawaset are often smaller roofs with tighter access. The Highlands, Greenville, and Hockessin edges are longer eaves under the same canopy. They are measured as different jobs.",
       },
       {
-        q: "What gets said before mesh goes on a gutter that should be replaced?",
+        q: "What happens if a gutter should be replaced instead of covered?",
         a: "That it should be replaced. A cover does not rescue a tired trough, and we will say when a run should stay and when it should come off first.",
       },
     ],
@@ -676,7 +676,7 @@ export const coreTownDetail = {
       "When the metal is sound, fit a low micro-mesh that will not fight the slate.",
       "Write the repair lines first. Alex installs what the paper says.",
     ],
-    warranty: "Princeton paperwork is handed over as papers, not as a pitch: the CleanGutters lifetime transferable workmanship warranty, in writing, with a free re-fix if the guard clogs, and Gutterglove's 40-year limited parts warranty on LeafBlaster Pro. Slate and copper the owner wants kept are called out on the same page as the mesh.",
+    warranty: "Princeton paperwork is handed over as papers, not as a pitch: the CleanGutters lifetime transferable workmanship warranty, in writing, with a free re-fix if the guard clogs, and Gutterglove 40-year limited parts warranty, transferable to the next owner on LeafBlaster Pro. Slate and copper the owner wants kept are called out on the same page as the mesh.",
     servicesTitle: "Cleaning and repair are part of a Princeton call",
     serviceBlurbs: {
       "gutter-guards": "Low micro-mesh once the existing gutter is sound and the corners are measured.",
@@ -703,8 +703,8 @@ export const coreTownDetail = {
         a: "Because the trough may be full, leaking, or off the fascia. It needs to be opened, the outlet cleared, and the metal judged. A cover on a failed gutter does not move the water away from the foundation.",
       },
       {
-        q: "How do Western Section inside corners change the measurement versus Littlebrook?",
-        a: "Corners add footage and they add miters that leak on their own. A simpler Littlebrook roof is closer to a measured rectangle. They are written as different estimates.",
+        q: "Are gutter guards worth it for a Princeton home?",
+        a: "For most homes with trees nearby, yes. Paying for cleanings twice a year or more adds up, and every cleaning is another ladder trip. If your house has little debris, regular cleaning can be the better deal, and Alex will tell you that at the estimate.",
       },
       {
         q: "What has to stay untouched on a house with original slate?",
@@ -738,7 +738,7 @@ export const coreTownDetail = {
       "Use stainless micro-mesh when the gutter is sound enough to keep. Salt air is why the mesh is stainless.",
       "Write the estimate on site. Alex installs it, including when the ladder sits over sand, shrubs, or a tight side yard.",
     ],
-    warranty: "Toms River jobs carry CleanGutters' written lifetime transferable workmanship warranty, with a free re-fix if the guard clogs, and Gutterglove's 40-year limited parts warranty on the LeafBlaster Pro stainless mesh. Salt air is a reason to be specific about those papers. It is not a reason to skip a failed trough.",
+    warranty: "Toms River jobs carry CleanGutters' written lifetime transferable workmanship warranty, with a free re-fix if the guard clogs, and the Gutterglove 40-year limited parts warranty on the LeafBlaster Pro stainless mesh, transferable to the next owner. Salt air is a reason to be specific about those papers. It is not a reason to skip a failed trough.",
     servicesTitle: "Guards, re-pitching, and lighting at the shore",
     serviceBlurbs: {
       "gutter-guards": "Stainless micro-mesh for pine needles and salt air, on gutters that still drain.",
