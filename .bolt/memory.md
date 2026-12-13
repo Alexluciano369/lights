@@ -6,7 +6,8 @@
 - Core SEO goal: one strong page per town per service, interlinked (hub-and-spoke; `/locations` master hub). Pages reinforce, not compete.
 - Tracking stack on every page: GA4 (G-E7NG44429T), Google Ads (AW-18146670851) with conversion label, shared `seo-tracking.js`, phone 856-874-6640 (also SMS/text links). Ads-only sites off-limits (e.g., North Wales ads page).
 - Owner "Alex" installs every job; lifetime transferable warranty is the differentiator. Alex install photos preferred as hero imagery.
-- GitHub repo (Alexluciano369/lights, main) is source of truth; user pulls into Bolt and forbids hand edits/unauthorized changes. Rebuild-on-publish is fine now (see Decisions).
+- GitHub repo (Alexluciano369/lights, main) is source of truth; user pulls into Bolt and forbids hand edits/unauthorized changes. Rebuild-on-publish is safe (see Decisions).
+- Form UX: thank-you message must stay visible after successful submit (PR #24).
 
 ## Brand personality & voice
 
@@ -24,8 +25,9 @@
 
 ## Decisions, constraints & rationale
 
-- Latest sync (this turn): project matches GitHub main at bab6a88; no edits made. Rebuild-on-publish is now safe — a test rebuild on a copy reproduced every page byte-for-byte, including the "Gutter Guards vs. Cleaning" blog page. No build changes needed; user told to tap Publish and re-submit sitemap in Search Console.
-- Prior syncs: 38309c5 (dist/ had `_headers`/`_redirects`; rebuild regression on that blog page — since resolved in main); ddaa99d strengthened /gutters + new /blog/leafblaster-pro-product-review (old blog link 301s to it); 2265e71 refocused Cherry Hill guard *cost* page on pricing; 655db08 added 24 `/service-areas/` guard town pages.
+- Latest sync (this turn): project matches GitHub main at merge commit 16e20ba (PR #24, form thank-you message stays visible after submit). 13 files updated: homepage, gutters, FAQ, lighting, service areas, three town pages. No other edits. Test rebuild on a copy reproduced every page byte-for-byte — safe to publish.
+- User instructed not to change anything else this turn; publish is user action.
+- Prior syncs: bab6a88 (no edits; established rebuild-on-publish safety); 38309c5 (dist/ `_headers`/`_redirects`; old rebuild regression since resolved); ddaa99d strengthened /gutters + new /blog/leafblaster-pro-product-review (old blog link 301s to it); 2265e71 refocused Cherry Hill guard cost page on pricing; 655db08 added 24 `/service-areas/` guard town pages.
 - Footer change (commit 784296a / PR #19, live): footer town-list block replaced with "Serving South Jersey, Eastern PA and Delaware." on 16 pages + dist/ copies. Keep nav links, Gutter Services links, address (132 Cherry Parke, Cherry Hill, NJ 08002), phone, email, social icons, copyright; no "insured"/license number; don't touch JSON-LD or Terms body.
 - Home page is hand-written, not generated; edits made directly, hand fixes mirrored in generator. Generator is single source of truth for generated pages; stale static folders deleted/regenerated.
 - Review stats normalization (47/4.98) complete sitewide; star glyphs removed from rating boxes.
@@ -35,7 +37,7 @@
 
 ## Open questions & assumptions
 
-- Awaiting publish and sitemap.xml re-submission in Search Console.
+- Awaiting publish of 16e20ba and sitemap.xml re-submission in Search Console.
 - Hero approval unconfirmed (dark navy left panel, left-aligned desktop text); mobile view unverified.
 - Pending approval: repoint 16 old `/service-areas/<town>/<service>` links to `/locations/<town>/<service>`.
 - Discrepancy: the 16 edited footers had no "Gutter Guards by Town" 12-town links row (user asked to keep it) — confirm no other footers still have the old town-list block or that row elsewhere.
