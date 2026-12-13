@@ -291,9 +291,9 @@ function dedupeCopyRegion(region, seen) {
   });
 }
 function dedupeRepeatedSentences(html) {
-  const protectedRe = /<(?:script|style|h[1-6]|form|footer|blockquote|details)\b[\s\S]*?<\/(?:script|style|h[1-6]|form|footer|blockquote|details)>|<article\b[^>]*\bclass="[^"]*\breview\b[^"]*"[\s\S]*?<\/article>|<p\b[^>]*\bclass="[^"]*\breview-text\b[^"]*"[\s\S]*?<\/p>/gi;
+  const protectedRe = /<(?:script|style|h[1-6]|form|footer|blockquote|details)\b[\s\S]*?<\/(?:script|style|h[1-6]|form|footer|blockquote|details)>|<div\b[^>]*\bclass="[^"]*\bpseo-faq-item\b[^"]*"[^>]*>[\s\S]*?<\/div>|<article\b[^>]*\bclass="[^"]*\breview\b[^"]*"[\s\S]*?<\/article>|<p\b[^>]*\bclass="[^"]*\breview-text\b[^"]*"[\s\S]*?<\/p>/gi;
   const seen = new Set();
-  for (const block of html.matchAll(/<(?:details|h[1-6])\b[\s\S]*?<\/(?:details|h[1-6])>/gi)) {
+  for (const block of html.matchAll(/<(?:details|h[1-6])\b[\s\S]*?<\/(?:details|h[1-6])>|<div\b[^>]*\bclass="[^"]*\bpseo-faq-item\b[^"]*"[^>]*>[\s\S]*?<\/div>/gi)) {
     for (const bit of block[0].replace(/<[^>]+>/g, " ").split(/(?<=[.!?])\s+/)) {
       const key = sentenceKey(bit);
       if (key.length >= 40) seen.add(key);
@@ -1638,9 +1638,9 @@ function generatedFaqs(city, miles, copyFaqs) {
     {
       q: v("q3", [`Are gutter guards worth it for ${indefArticle(T)} ${T} home?`, `Is it worth putting gutter guards on a house in ${T}?`, `Are micro-mesh gutter guards worth the money in ${T}?`]),
       a: v("a3", [
-        `If trees overhang the roof or the gutters are hard to reach, usually yes. Micro-mesh turns repeated gutter cleanings into occasional rinsing, and it keeps water moving to the downspouts during storms. If your gutters are in the open with little debris, cleaning may be the cheaper choice, and the estimate will say so.`,
+        `If trees overhang the roof or the gutters are hard to reach, usually yes. Micro-mesh ends repeated gutter cleanings, and it keeps water moving to the downspouts during storms. If your gutters are in the open with little debris, cleaning may be the cheaper choice, and the estimate will say so.`,
         `For most homes with trees nearby, yes. Paying for cleanings twice a year or more adds up, and every cleaning is another ladder trip. If your house has little debris, regular cleaning can be the better deal, and Alex will tell you that at the estimate.`,
-        `It depends on the trees and the height of the house. Under heavy canopy or on two-story homes, guards cut out most of the ladder cleanings. On an open lot with few trees, cleaning may be enough.`,
+        `It depends on the trees and the height of the house. Under heavy canopy or on two-story homes, guards end the ladder cleanings. On an open lot with few trees, cleaning may be enough.`,
       ]),
     },
     {
@@ -2213,7 +2213,7 @@ function blogGutterGuardsVsCleaning() {
 <p>Medical-grade stainless steel micro-mesh \u2014 like <strong>LeafBlaster Pro by GutterGlove</strong> \u2014 blocks roof grit, pine needles and leaves and handles heavy rain.</p>
 
 <h3>2. Eliminating Ladder Hazards</h3>
-<p>A guard system cuts out most of the climbs to clear wet, rotting sludge.</p>
+<p>A guard system ends the climbs to clear wet, rotting sludge.</p>
 
 <h3>3. Preventing Costly Water Damage</h3>
 <p>When gutters overflow in winter, water pools around foundations and freezes into destructive ice dams along the eaves. Micro-mesh guards ensure unrestricted flow directly to downspouts, preventing soffit rot and foundation cracking.</p>
@@ -2670,7 +2670,7 @@ function costGuidePage() {
         TABLE(
           ["Guard type", "Up-front cost", "Fine debris and pine needles", "Ongoing maintenance"],
           [
-            ["Stainless micro-mesh, professionally installed", "Highest of the common types", "Blocks them", "Occasional rinse in heavy-tree areas"],
+            ["Stainless micro-mesh, professionally installed", "Highest of the common types", "Blocks them", "None (maintenance-free)"],
             ["Reverse-curve / solid cover", "High", "Can let fine debris in at the lip", "Debris can build inside over time"],
             ["Perforated aluminum or vinyl screen", "Low to moderate", "Needles and seeds pass through", "Regular cleaning still needed"],
             ["Foam insert", "Low", "Debris sits on and in the foam", "Needs removal and cleaning"],
@@ -2731,7 +2731,7 @@ function typesPage() {
       TABLE(
         ["Type", "How it works", "Pine needles and seeds", "Winter", "Typical maintenance"],
         [
-          ["<strong>Stainless micro-mesh</strong>", "Fine stainless mesh on a rigid frame, fastened to the gutter", "Blocked", "Rigid; snow slides off", "Occasional rinse"],
+          ["<strong>Stainless micro-mesh</strong>", "Fine stainless mesh on a rigid frame, fastened to the gutter", "Blocked", "Rigid; snow slides off", "None (maintenance-free)"],
           ["Reverse-curve / solid cover", "Water follows a curved lip into a slot", "Fine debris can enter at the slot", "Can ice at the lip", "Periodic cleaning inside"],
           ["Screen (aluminum or vinyl)", "Perforated sheet over the gutter", "Pass through", "Plastic can crack", "Regular cleaning"],
           ["Foam insert", "Foam block sits in the gutter", "Collect on and in foam", "Holds water and ice", "Remove and clean"],
@@ -2797,7 +2797,7 @@ function pineNeedlesPage() {
   const faqs = [
     { q: "What is the best gutter guard for pine needles?", a: "Stainless steel micro-mesh. Its openings are smaller than a pine needle, so needles stay on top and blow or wash off instead of falling into the gutter or tangling in the guard." },
     { q: "Do gutter guards work with pine trees?", a: "The right type does. Screens let needles through, foam holds them, and brushes tangle them. Micro-mesh is the type that keeps needles out." },
-    { q: "Will needles pile up on top of micro-mesh?", a: "On low-pitch roofs under heavy pines, some needles can rest on the mesh until wind or rain moves them. A rinse with a hose from the ground or a soft brush clears them. That is far less work than cleaning an open gutter." },
+    { q: "Will needles pile up on top of micro-mesh?", a: "On low-pitch roofs under heavy pines, some needles can rest on the mesh until wind or rain moves them." },
     { q: "When do pine trees drop needles?", a: "Pines shed some needles all year, with heavier drops in late summer and fall. That is why homes under pines often need gutter cleaning more than twice a year." },
     { q: "Do you install pine-needle gutter guards outside the Pinelands?", a: "Yes. We install micro-mesh across South Jersey, Philadelphia and Southeastern Pennsylvania, and northern Delaware, including shore towns with pines and Delaware towns with loblolly pines." },
   ];
@@ -2874,7 +2874,7 @@ function guardsVsCleaningPage() {
           ["", "Regular cleaning", "Micro-mesh gutter guards"],
           [
             ["Up-front cost", "None", "About $2,000 to $4,000 for an average home, installed"],
-            ["Ongoing cost", "About $150 to $300 per professional visit", "Occasional rinse in heavy-tree areas"],
+            ["Ongoing cost", "About $150 to $300 per professional visit", "None"],
             ["Visits per year", "At least 2 for most homes with trees; more under pines", "None needed in normal use"],
             ["Between visits", "Gutters fill again; storms can overflow", "Gutters stay open"],
             ["Ladder trips", "Every cleaning", "Installation day"],
@@ -3085,6 +3085,10 @@ async function assertBuiltSite(builtLocs) {
       throw new Error(`Removed claim still visible in ${rel}`);
     }
     if (/No gutter guard is maintenance-free/i.test(html)) throw new Error(`Maintenance-free contradiction in ${rel}`);
+    if (/occasional rinse|occasional rinsing|Lower, Not Zero|eliminates every form of maintenance/i.test(html)) {
+      throw new Error(`Maintenance contradiction in ${rel}`);
+    }
+    if (/mosquito breeding|breeding mold, mosquitoes|mosquitoes breed/i.test(html)) throw new Error(`Mosquito-breeding claim in ${rel}`);
     if (/Gutterglove offers a Gutterglove|a Gutterglove 40-year/i.test(html)) throw new Error(`Doubled Gutterglove warranty wording in ${rel}`);
     if (/\d+,\d{3}\+? .*injur/i.test(html)) throw new Error(`Unsourced injury statistic in ${rel}`);
     if (/\bROI\b/.test(html)) throw new Error(`ROI claim in ${rel}`);

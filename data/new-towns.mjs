@@ -71,7 +71,7 @@ export const newTowns = [
     ],
     faqs: [
       { q: "Will gutter guards handle pine needles on my Randolph house?", a: "Micro-mesh is the guard type built for needles. The openings are too small for needles to drop through, so they stay on the surface and dry out. Foam and brush inserts tend to hold needles instead." },
-      { q: "Are guards worth it on a wooded Randolph lot?", a: "On a lot with trees on several sides, gutters can need cleaning more than once a season. A professionally installed micro-mesh system turns that into occasional rinsing, which is why most Randolph homeowners call." },
+      { q: "Are guards worth it on a wooded Randolph lot?", a: "On a lot with trees on several sides, gutters can need cleaning more than once a season. A professionally installed micro-mesh system is maintenance-free, which is why most Randolph homeowners call." },
     ],
   }),
   t({
