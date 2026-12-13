@@ -29,7 +29,7 @@ export const marltonSections = [
     p: [
       "Evesham Township is the municipality, in Burlington County, a short drive from Cherry Hill. The roofs are several eras at once. Brush Hollow and the streets off Marlton Pike and Route 70 are older colonials under mature oaks. Kings Grant and Marlton Lakes put houses against water, pines, and a golf course. Heritage Village is established colonials. Greentree is the Route 70 and 73 corner, where a side-street house sits a block from the stores. Those are not one gutter length.",
       "The free estimate is a walk around the house. Alex measures every run, including the porch and the rear ell, and he checks fascia, hangers, pitch, and each downspout. Straight aluminum that pitches to an open outlet gets stainless micro-mesh. A sag, an open miter, or a run that has pulled off the fascia is repaired first and listed on its own line. On a Kings Grant townhome row, each unit is written separately.",
-      "People search this work as gutter guards Marlton NJ and as gutter guards Evesham NJ. It is the same 08053 roofs and the same on-site estimate. Call 856-874-6640 or use the form.",
+      "Marlton and Evesham are the same 08053 roofs and the same on-site estimate. Call 856-874-6640 or use the form.",
     ],
   },
   {

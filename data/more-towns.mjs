@@ -332,7 +332,7 @@ export const moreTowns = [
     ],
     faqs: [
       { q: "Do you work on older Haddon Heights Victorians and bungalows?", a: "Yes. Older homes get a careful check of the gutters and trim first. Repairs are quoted separately, and the guard goes on once the gutter is sound." },
-      { q: "Do you also cover Haddonfield and Audubon next door?", a: "Yes. Haddon Heights, Haddonfield, Audubon and Mount Ephraim all border each other and are scheduled on the same days." },
+      { q: "Do you also cover Haddonfield and Audubon next door?", a: "Yes. Haddon Heights borders Haddonfield, Audubon and Mount Ephraim, and all four are scheduled on the same days." },
     ],
   }),
   t({
@@ -385,7 +385,7 @@ export const moreTowns = [
       "Bellmawr is about 5 miles from our Cherry Hill base, so it is easy to schedule, often with Mount Ephraim and Haddon Heights. The estimate is free, on site and written down before any work starts.",
     ],
     faqs: [
-      { q: "Do you serve Bellmawr and the nearby Gloucester County towns?", a: "Yes. Deptford, Westville and the other Gloucester County towns next door are on the same schedule as Bellmawr." },
+      { q: "Do you serve Bellmawr and the nearby Gloucester County towns?", a: "Yes. Deptford and Westville, the Gloucester County towns next door, are on the same schedule as Bellmawr." },
       { q: "Will micro-mesh handle the debris near the Black Horse Pike?", a: "It handles leaves, seeds and shingle grit, which are what most gutters collect, while letting rain through. Alex checks each downspout before and after." },
     ],
   }),

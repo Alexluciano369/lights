@@ -378,7 +378,7 @@ export const coreTownDetail = {
     },
     reviewTitle: "A Haddonfield note on an older house",
     placesTitle: "Kings Highway, the tavern, Tavistock, Central School",
-    routeLead: "Cherry Hill, Collingswood, Barrington, and Haddon Township are the next boroughs and townships over. They are listed from the",
+    routeLead: "Cherry Hill, Barrington, and Haddon Township are the next boroughs and townships over. They are listed from the",
     countyAnchor: "Camden County page",
     nearbyLead: "Often on the same day as Haddonfield:",
     moreLead: "Other Camden County pages:",
