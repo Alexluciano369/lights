@@ -3074,7 +3074,7 @@ async function assertBuiltSite(builtLocs) {
     if (/\bSee Gutter guards in \b|\bare Gutter guards in \b|\band Gutter guards in \b/i.test(visibleForGuards)) {
       throw new Error(`Link text used as a place name in ${rel}`);
     }
-    if (/adds curb appeal and adds curb appeal|very little electricity — very little electricity|800,000\+|eliminate the need for gutter cleaning entirely|Pre-summer discounts|price quotes locked in for a full year|4 to 6 years|50,000\+ gallons|99% water flow|20-30%|600\+ hours/i.test(visibleForGuards)) {
+    if (/adds curb appeal and adds curb appeal|very little electricity — very little electricity|800,000\+|eliminate the need for gutter cleaning entirely|Pre-summer discounts|price quotes locked in for a full year|priced to hold|locked in|4 to 6 years|50,000\+ gallons|99% water flow|20-30%|600\+ hours/i.test(visibleForGuards)) {
       throw new Error(`Removed claim still visible in ${rel}`);
     }
     const claimScope = visibleForGuards
