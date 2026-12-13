@@ -41,7 +41,7 @@ export const moorestownSections = [
     h2: "What to expect on install day in Moorestown",
     p: [
       "Alex cleans and flushes the gutters first, re-secures loose hangers, and checks the pitch so water runs to the downspouts. Historic spikes that have let go get called out before any mesh goes on. Then the micro-mesh is fitted section by section, trimmed around corners and miters, and fastened to the gutter lip. A low profile matters on Main Street, where the gutter shows from the curb. Before he leaves, he runs water through the system so you can see it working.",
-      "You get both warranties in writing the same day: CleanGutters' lifetime transferable workmanship warranty, including a free return if the guard clogs, and Gutterglove's 40-year limited parts warranty on the LeafBlaster Pro mesh.",
+      "You get both warranties in writing the same day: CleanGutters' lifetime transferable workmanship warranty, including a free return if the guard clogs, and Gutterglove 40-year limited parts warranty, transferable to the next owner on the LeafBlaster Pro mesh.",
     ],
   },
   {

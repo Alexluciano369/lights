@@ -156,7 +156,7 @@ export const newTowns = [
     ],
     faqs: [
       { q: "Can outbuildings like barns or carriage houses be included?", a: "Yes. Every structure with gutters can be measured on the same visit and listed separately on the estimate." },
-      { q: "Is it worth putting guards on very long gutter runs?", a: "Long runs are where guards pay off most, because they take the longest to clean and are usually the tallest. Micro-mesh makes them maintenance-free in normal use." },
+      { q: "Is it worth putting guards on very long gutter runs?", a: "Long runs are where the ladder work adds up, because they take the longest to clean and are usually the tallest. Micro-mesh cuts that work down." },
     ],
   }),
   t({

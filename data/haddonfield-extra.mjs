@@ -40,7 +40,7 @@ export const haddonfieldSections = [
     h2: "What to expect on install day in Haddonfield",
     p: [
       "Alex cleans and flushes the gutters first, resets loose hangers, and checks the pitch so water runs to the downspouts. On a borough house that can mean opening a short front trough and a separate rear ell that nobody has tied together. Then the micro-mesh is cut to each run, trimmed at inside corners and porch returns, and fastened to the gutter. Before he leaves, he runs water through the system so you can see it reach the outlet.",
-      "You get both warranties in writing the same day: CleanGutters' lifetime transferable workmanship warranty, including a free return if the guard clogs, and Gutterglove's 40-year limited parts warranty on the LeafBlaster Pro mesh. A warranty does not repair fascia that was soft on estimate day.",
+      "You get both warranties in writing the same day: CleanGutters' lifetime transferable workmanship warranty, including a free return if the guard clogs, and Gutterglove 40-year limited parts warranty, transferable to the next owner on the LeafBlaster Pro mesh. A warranty does not repair fascia that was soft on estimate day.",
     ],
   },
   {

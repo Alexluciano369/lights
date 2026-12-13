@@ -403,7 +403,7 @@ export const moreTowns = [
       "Lindenwold is about 10 miles from our Cherry Hill base and is on regular Camden County days with Voorhees, Berlin and Gloucester Township. The estimate is free, on site and written down before any work is booked.",
     ],
     faqs: [
-      { q: "Do you do multi-unit buildings and rental properties in Lindenwold?", a: "Yes. Each building is estimated on its own, and the written estimate lists every run, corner and downspout so a property owner can compare buildings." },
+      { q: "Do you install gutter guards on houses in Lindenwold, including a rental house?", a: "Yes. Alex installs on houses, including a house that is rented. Each house is estimated on its own, with every run, corner and downspout written down." },
       { q: "Does micro-mesh handle pine needles near the Pinelands edge?", a: "Yes. Needles rest on top of the fine mesh instead of passing through, which is why micro-mesh is the guard we install in this part of South Jersey." },
     ],
   }),

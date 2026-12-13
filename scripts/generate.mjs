@@ -1424,9 +1424,9 @@ const PROCESS_VARIANTS = [
 ];
 
 const BRAND_NOTES = [
-  "The guard Alex installs is Gutterglove's LeafBlaster Pro stainless micro-mesh, which carries the manufacturer's 40-year limited parts warranty. CleanGutters adds its own lifetime transferable workmanship warranty in writing, including a free return if the guard itself clogs. Both documents are reviewed with you before work is scheduled.",
-  "Two warranties come with the job. The mesh itself, Gutterglove's LeafBlaster Pro, has a 40-year limited parts warranty from the manufacturer. The installation has CleanGutters' lifetime transferable workmanship warranty, and if the guard clogs, Alex comes back at no charge. You get both in writing.",
-  "Every installation is covered in writing twice: by CleanGutters' lifetime transferable workmanship warranty, which includes a free return visit if the guard clogs, and by the 40-year limited parts warranty on the Gutterglove LeafBlaster Pro mesh. Alex goes over both before the job is booked.",
+  "The guard Alex installs is Gutterglove's LeafBlaster Pro stainless micro-mesh, which carries the Gutterglove 40-year limited parts warranty, transferable to the next owner. CleanGutters adds its own lifetime transferable workmanship warranty in writing, including a free return if the guard itself clogs. Both documents are reviewed with you before work is scheduled.",
+  "Two warranties come with the job. The mesh itself, Gutterglove's LeafBlaster Pro, has a Gutterglove 40-year limited parts warranty, transferable to the next owner. The installation has CleanGutters' lifetime transferable workmanship warranty, and if the guard clogs, Alex comes back at no charge. You get both in writing.",
+  "Every installation is covered in writing twice: by CleanGutters' lifetime transferable workmanship warranty, which includes a free return visit if the guard clogs, and by the Gutterglove 40-year limited parts warranty, transferable to the next owner. Alex goes over both before the job is booked.",
 ];
 
 function neighborhoodCardSection(heading, intro, cards) {
@@ -1532,46 +1532,46 @@ ${b.p.map((t) => stripFillerSentences(t)).filter(Boolean).map((t) => `<p style="
 }
 
 const TOWN_RECOMMEND = {
-  "alloway-nj": "Micro-mesh for Alloway, because oak leaves and sweetgum balls from the lake streets stay on the mesh instead of packing the gutter.",
-  "amity-pa": "Stainless micro-mesh for Amity, because oak leaves and maple seeds are what fill these gutters.",
-  "bear-de": "Stainless micro-mesh for Bear, because pine needles and sweetgum balls stay on top of it instead of filling the gutter.",
-  "blackwood-nj": "Micro-mesh for Blackwood, because oak leaves, maple seeds and sweetgum balls stay on the mesh while rain goes through.",
-  "brick-nj": "Fastened stainless micro-mesh for Brick, because salt air and wind-blown needles and grit get past a plastic screen.",
-  "bridgeton-nj": "Micro-mesh for Bridgeton, because wet oak and maple debris stays on the mesh instead of sitting in the trough.",
-  "burlington-nj": "Micro-mesh for Burlington, because street-tree leaves and seeds stay on the mesh and the downspout can still drain.",
-  "camden-nj": "Rigid micro-mesh for Camden row houses, because short gutters fill with street-tree seeds and roof grit.",
-  "carneys-point-nj": "Micro-mesh for Carneys Point, because oak leaves and maple seeds stay on the mesh instead of clogging the outlet.",
-  "chester-pa": "Rigid micro-mesh for Chester, because short runs fill with street-tree leaves and grit.",
-  "coopersburg-pa": "Rigid stainless micro-mesh for Coopersburg, fastened down, because oak leaves and wind-blown seeds need a fine cover that can take snow.",
-  "deptford-nj": "Micro-mesh for Deptford, because oak leaves, maple seeds and sweetgum balls stay on top while rain goes through.",
-  "florence-nj": "Micro-mesh for Florence, because shade-tree leaves and seeds stay on the mesh instead of packing a low gutter.",
-  "glassboro-nj": "Micro-mesh for Glassboro houses, because oak leaves and maple seeds are the debris on the residential streets.",
-  "haddon-township-nj": "Micro-mesh for Haddon Township, because oak and maple debris from the street trees stays on the mesh.",
-  "haddonfield-nj": "Stainless micro-mesh for Haddonfield, because the short historic eaves fill with oak leaves and maple seeds.",
-  "maple-shade-nj": "Micro-mesh for Maple Shade, because oak leaves and maple seeds stay on the mesh while rain goes through.",
-  "maurice-river-nj": "Stainless micro-mesh for Maurice River, because pine needles stay on top instead of matting in the gutter.",
-  "middletown-de": "Stainless micro-mesh for Middletown, because pine needles and sweetgum balls stay on the mesh.",
-  "millville-nj": "Stainless micro-mesh for Millville, because pine needles are small enough to pass a screen and mat in the gutter.",
-  "mount-ephraim-nj": "Micro-mesh for Mount Ephraim, because oak leaves and maple seeds stay on the mesh instead of filling a short borough gutter.",
-  "mullica-hill-nj": "Micro-mesh for Mullica Hill, because oak leaves and sweetgum balls stay on the mesh while rain goes through.",
-  "new-castle-de": "Stainless micro-mesh for New Castle, because pine needles and sweetgum balls stay on top of the mesh.",
-  "norristown-pa": "Rigid micro-mesh for Norristown, because street-tree seeds and grit clog the short runs.",
-  "paulsboro-nj": "Micro-mesh for Paulsboro, because wet oak and maple debris stays on the mesh instead of sitting in the trough.",
-  "pennsauken-nj": "Micro-mesh for Pennsauken, because oak leaves, maple seeds and sweetgum balls stay on the mesh.",
-  "pennsville-nj": "Micro-mesh for Pennsville, because oak leaves and maple seeds stay on the mesh while rain goes through.",
-  "philadelphia-pa": "Rigid micro-mesh for Philadelphia houses with a real roof edge, because street-tree seeds and grit clog short gutters.",
-  "pilesgrove-nj": "Micro-mesh for Pilesgrove, because oak leaves and maple seeds stay on the mesh instead of packing the gutter.",
-  "pittsgrove-nj": "Micro-mesh for Pittsgrove, because oak and maple debris stays on the mesh while rain goes through.",
-  "pleasantville-nj": "Fastened stainless micro-mesh for Pleasantville, because salt air and fine needles and grit get past a plastic screen.",
-  "salem-nj": "Micro-mesh for Salem, because wet oak and maple leaves stay on the mesh instead of sitting in the trough.",
-  "sewell-nj": "Micro-mesh for Sewell, because oak leaves and maple seeds from the township streets stay on the mesh.",
-  "trenton-nj": "Rigid micro-mesh for Trenton houses, because short gutters fill with street-tree seeds and grit.",
-  "upper-darby-pa": "Rigid micro-mesh for Upper Darby, because short twin-house gutters fill with maple and oak leaves and grit.",
-  "upper-deerfield-nj": "Micro-mesh for Upper Deerfield, because oak leaves and maple seeds stay on the mesh while rain goes through.",
-  "voorhees-nj": "Stainless micro-mesh for Voorhees, because oak leaves and pine needles both show up and a screen lets the needles through.",
-  "west-deptford-nj": "Micro-mesh for West Deptford, because oak leaves and maple seeds stay on the mesh instead of packing the gutter.",
-  "willingboro-nj": "Micro-mesh for Willingboro, because pin-oak debris and maple seeds stay on the mesh instead of holding water in the trough.",
-  "woodbury-nj": "Micro-mesh for Woodbury, because oak leaves and maple seeds pack the short downtown runs.",
+  "alloway-nj": "Micro-mesh, because oak leaves and sweetgum balls from the lake streets stay on the mesh instead of packing the gutter.",
+  "amity-pa": "Stainless micro-mesh, because oak leaves and maple seeds are what fill these gutters.",
+  "bear-de": "Stainless micro-mesh, because pine needles and sweetgum balls stay on top of it instead of filling the gutter.",
+  "blackwood-nj": "Micro-mesh, because oak leaves, maple seeds and sweetgum balls stay on the mesh while rain goes through.",
+  "brick-nj": "Fastened stainless micro-mesh, because salt air and wind-blown needles and grit get past a plastic screen.",
+  "bridgeton-nj": "Micro-mesh, because wet oak and maple debris stays on the mesh instead of sitting in the trough.",
+  "burlington-nj": "Micro-mesh, because street-tree leaves and seeds stay on the mesh and the downspout can still drain.",
+  "camden-nj": "Rigid micro-mesh for row houses, because short gutters fill with street-tree seeds and roof grit.",
+  "carneys-point-nj": "Micro-mesh, because oak leaves and maple seeds stay on the mesh instead of clogging the outlet.",
+  "chester-pa": "Rigid micro-mesh, because short runs fill with street-tree leaves and grit.",
+  "coopersburg-pa": "Rigid stainless micro-mesh, fastened down, because oak leaves and wind-blown seeds need a fine cover that can take snow.",
+  "deptford-nj": "Micro-mesh, because oak leaves, maple seeds and sweetgum balls stay on top while rain goes through.",
+  "florence-nj": "Micro-mesh, because shade-tree leaves and seeds stay on the mesh instead of packing a low gutter.",
+  "glassboro-nj": "Micro-mesh, because oak leaves and maple seeds are the debris on the residential streets.",
+  "haddon-township-nj": "Micro-mesh, because oak and maple debris from the street trees stays on the mesh.",
+  "haddonfield-nj": "Stainless micro-mesh, because the short historic eaves fill with oak leaves and maple seeds.",
+  "maple-shade-nj": "Micro-mesh, because oak leaves and maple seeds stay on the mesh while rain goes through.",
+  "maurice-river-nj": "Stainless micro-mesh, because pine needles stay on top instead of matting in the gutter.",
+  "middletown-de": "Stainless micro-mesh, because pine needles and sweetgum balls stay on the mesh.",
+  "millville-nj": "Stainless micro-mesh, because pine needles are small enough to pass a screen and mat in the gutter.",
+  "mount-ephraim-nj": "Micro-mesh, because oak leaves and maple seeds stay on the mesh instead of filling a short borough gutter.",
+  "mullica-hill-nj": "Micro-mesh, because oak leaves and sweetgum balls stay on the mesh while rain goes through.",
+  "new-castle-de": "Stainless micro-mesh, because pine needles and sweetgum balls stay on top of the mesh.",
+  "norristown-pa": "Rigid micro-mesh, because street-tree seeds and grit clog the short runs.",
+  "paulsboro-nj": "Micro-mesh, because wet oak and maple debris stays on the mesh instead of sitting in the trough.",
+  "pennsauken-nj": "Micro-mesh, because oak leaves, maple seeds and sweetgum balls stay on the mesh.",
+  "pennsville-nj": "Micro-mesh, because oak leaves and maple seeds stay on the mesh while rain goes through.",
+  "philadelphia-pa": "Rigid micro-mesh on houses with a real roof edge, because street-tree seeds and grit clog short gutters.",
+  "pilesgrove-nj": "Micro-mesh, because oak leaves and maple seeds stay on the mesh instead of packing the gutter.",
+  "pittsgrove-nj": "Micro-mesh, because oak and maple debris stays on the mesh while rain goes through.",
+  "pleasantville-nj": "Fastened stainless micro-mesh, because salt air and fine needles and grit get past a plastic screen.",
+  "salem-nj": "Micro-mesh, because wet oak and maple leaves stay on the mesh instead of sitting in the trough.",
+  "sewell-nj": "Micro-mesh, because oak leaves and maple seeds from the township streets stay on the mesh.",
+  "trenton-nj": "Rigid micro-mesh, because short gutters fill with street-tree seeds and grit.",
+  "upper-darby-pa": "Rigid micro-mesh, because short twin-house gutters fill with maple and oak leaves and grit.",
+  "upper-deerfield-nj": "Micro-mesh, because oak leaves and maple seeds stay on the mesh while rain goes through.",
+  "voorhees-nj": "Stainless micro-mesh, because oak leaves and pine needles both show up and a screen lets the needles through.",
+  "west-deptford-nj": "Micro-mesh, because oak leaves and maple seeds stay on the mesh instead of packing the gutter.",
+  "willingboro-nj": "Micro-mesh, because pin-oak debris and maple seeds stay on the mesh instead of holding water in the trough.",
+  "woodbury-nj": "Micro-mesh, because oak leaves and maple seeds pack the short downtown runs.",
 };
 
 function zoneSection(city) {
@@ -1626,9 +1626,9 @@ function generatedFaqs(city, miles, copyFaqs) {
     {
       q: v("q1", [`What kind of gutter guard works best in ${T}?`, `Which gutter guard is best for ${T} homes?`, `What is the best gutter guard for ${loc}?`]),
       a: v("a1", [
-        `${z.bestGuard} Screens and foam inserts cost less up front but tend to let small debris through or hold it.`,
-        `${z.bestGuard} Cheaper screens, foam and brush inserts either let fine debris in or trap it, so they end up needing cleaning anyway.`,
-        `${z.bestGuard} The comparison with screens, foam and brushes is laid out in our guide to types of gutter guards.`,
+        `Micro-mesh is the guard we install on these roofs. Screens and foam inserts cost less up front but tend to let small debris through or hold it.`,
+        `Micro-mesh is the cover we fit here. Cheaper screens, foam and brush inserts either let fine debris in or trap it, so they end up needing cleaning anyway.`,
+        `We install micro-mesh on these roofs. The comparison with screens, foam and brushes is laid out in our guide to types of gutter guards.`,
       ]),
     },
     {
@@ -1640,7 +1640,7 @@ function generatedFaqs(city, miles, copyFaqs) {
       a: v("a3", [
         `If trees overhang the roof or the gutters are hard to reach, usually yes. Micro-mesh turns repeated gutter cleanings into occasional rinsing, and it keeps water moving to the downspouts during storms. If your gutters are in the open with little debris, cleaning may be the cheaper choice, and the estimate will say so.`,
         `For most homes with trees nearby, yes. Paying for cleanings twice a year or more adds up, and every cleaning is another ladder trip. If your house has little debris, regular cleaning can be the better deal, and Alex will tell you that at the estimate.`,
-        `It depends on the trees and the height of the house. Under heavy canopy or on two-story homes, guards usually pay for themselves compared with repeated cleanings. On an open lot with few trees, cleaning may be enough. Our guards-vs-cleaning comparison walks through the math.`,
+        `It depends on the trees and the height of the house. Under heavy canopy or on two-story homes, guards cut out most of the ladder cleanings. On an open lot with few trees, cleaning may be enough.`,
       ]),
     },
     {
@@ -1703,67 +1703,67 @@ const INBOUND = (() => {
 
 const FEATURED_LEADS = [
   (a) => `Working near here? Alex also installs micro-mesh gutter guards in ${a}.`,
-  (a) => `Next town over? See gutter guards in ${a}.`,
+  (a) => `Next town over? See ${a}.`,
   (a) => `Alex also covers ${a}.`,
 ];
 
 // Descriptive anchors on the town pages that sit next to Mount Laurel or Cherry Hill.
 // Chip text stays a place name except for these pairs, where the keyword anchor is the link.
 const NEARBY_KEYWORD_ANCHORS = {
-  "moorestown-nj": { "mount-laurel-nj": "Gutter guards in Mount Laurel, NJ" },
+  "moorestown-nj": { "mount-laurel-nj": "Mount Laurel" },
   "marlton-nj": {
-    "mount-laurel-nj": "Gutter guards in Mount Laurel, NJ",
-    "cherry-hill-nj": "Gutter guards in Cherry Hill, NJ",
-    "moorestown-nj": "Gutter guards in Moorestown, NJ",
-    "haddonfield-nj": "Gutter guards in Haddonfield, NJ",
-    "medford-nj": "Gutter guards in Medford, NJ",
-    "voorhees-nj": "Gutter guards in Voorhees, NJ",
+    "mount-laurel-nj": "Mount Laurel",
+    "cherry-hill-nj": "Cherry Hill",
+    "moorestown-nj": "Moorestown",
+    "haddonfield-nj": "Haddonfield",
+    "medford-nj": "Medford",
+    "voorhees-nj": "Voorhees",
   },
   "medford-nj": {
-    "mount-laurel-nj": "Gutter guards in Mount Laurel, NJ",
-    "marlton-nj": "Gutter guards in Marlton, NJ",
-    "voorhees-nj": "Gutter guards in Voorhees, NJ",
+    "mount-laurel-nj": "Mount Laurel",
+    "marlton-nj": "Marlton",
+    "voorhees-nj": "Voorhees",
   },
   "maple-shade-nj": {
-    "mount-laurel-nj": "Gutter guards in Mount Laurel, NJ",
-    "moorestown-nj": "Gutter guards in Moorestown, NJ",
-    "haddonfield-nj": "Gutter guards in Haddonfield, NJ",
+    "mount-laurel-nj": "Mount Laurel",
+    "moorestown-nj": "Moorestown",
+    "haddonfield-nj": "Haddonfield",
   },
   "voorhees-nj": {
-    "cherry-hill-nj": "Gutter guards in Cherry Hill, NJ",
-    "haddonfield-nj": "Gutter guards in Haddonfield, NJ",
-    "marlton-nj": "Gutter guards in Marlton, NJ",
+    "cherry-hill-nj": "Cherry Hill",
+    "haddonfield-nj": "Haddonfield",
+    "marlton-nj": "Marlton",
   },
-  "haddonfield-nj": { "cherry-hill-nj": "Gutter guards in Cherry Hill, NJ" },
+  "haddonfield-nj": { "cherry-hill-nj": "Cherry Hill" },
   "cherry-hill-nj": {
-    "haddonfield-nj": "Gutter guards in Haddonfield, NJ",
-    "voorhees-nj": "Gutter guards in Voorhees, NJ",
-    "marlton-nj": "Gutter guards in Marlton, NJ",
+    "haddonfield-nj": "Haddonfield",
+    "voorhees-nj": "Voorhees",
+    "marlton-nj": "Marlton",
   },
   "mount-laurel-nj": {
-    "moorestown-nj": "Gutter guards in Moorestown, NJ",
-    "marlton-nj": "Gutter guards in Marlton, NJ",
-    "medford-nj": "Gutter guards in Medford, NJ",
+    "moorestown-nj": "Moorestown",
+    "marlton-nj": "Marlton",
+    "medford-nj": "Medford",
   },
-  "collingswood-nj": { "haddonfield-nj": "Gutter guards in Haddonfield, NJ" },
+  "collingswood-nj": { "haddonfield-nj": "Haddonfield" },
   "berlin-nj": {
-    "voorhees-nj": "Gutter guards in Voorhees, NJ",
-    "marlton-nj": "Gutter guards in Marlton, NJ",
-    "medford-nj": "Gutter guards in Medford, NJ",
+    "voorhees-nj": "Voorhees",
+    "marlton-nj": "Marlton",
+    "medford-nj": "Medford",
   },
   "lindenwold-nj": {
-    "voorhees-nj": "Gutter guards in Voorhees, NJ",
-    "marlton-nj": "Gutter guards in Marlton, NJ",
+    "voorhees-nj": "Voorhees",
+    "marlton-nj": "Marlton",
   },
   "tabernacle-nj": {
-    "medford-nj": "Gutter guards in Medford, NJ",
-    "marlton-nj": "Gutter guards in Marlton, NJ",
+    "medford-nj": "Medford",
+    "marlton-nj": "Marlton",
   },
 };
 
 const NEARBY_KEYWORD_LINES = {
   "moorestown-nj": `Moorestown shares a line with Mount Laurel. See <a href="/service-areas/mount-laurel-nj">Mount Laurel</a> for micro-mesh on Bridlewood, Larchmont, Ramblewood and Rancocas Woods roofs. The borough to the southwest is a different roof. See <a href="/service-areas/haddonfield-nj">Haddonfield</a> for Kings Highway, the Estate Section and Birdwood. East of here, <a href="/service-areas/marlton-nj">Marlton</a> covers Kings Grant, Brush Hollow and Greentree, and <a href="/service-areas/medford-nj">Medford</a> covers Taunton Lakes, Birchwood Lakes and Centennial Lake.`,
-  "marlton-nj": `Marlton borders both townships next door. See <a href="/service-areas/mount-laurel-nj">Mount Laurel</a> and <a href="/service-areas/cherry-hill-nj">Cherry Hill</a>. The Pine Barrens side is <a href="/service-areas/medford-nj">Medford</a>, from the Medford Lakes border to Centennial Lake. Across the county line, <a href="/service-areas/voorhees-nj">Voorhees</a> covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon. Also nearby: <a href="/service-areas/moorestown-nj">Moorestown</a> for Main Street and Laurel Creek, and <a href="/service-areas/haddonfield-nj">Haddonfield</a> for the historic district and West Haddonfield.`,
+  "marlton-nj": `<a href="/service-areas/mount-laurel-nj">Mount Laurel</a> and <a href="/service-areas/cherry-hill-nj">Cherry Hill</a> are the townships next door. The Pine Barrens side is <a href="/service-areas/medford-nj">Medford</a>, from the Medford Lakes border to Centennial Lake. Across the county line, <a href="/service-areas/voorhees-nj">Voorhees</a> covers Sturbridge Lakes, Alluvium, Kirkwood, Ashland and Echelon. Also nearby: <a href="/service-areas/moorestown-nj">Moorestown</a> for Main Street and Laurel Creek, and <a href="/service-areas/haddonfield-nj">Haddonfield</a> for the historic district and West Haddonfield.`,
   "medford-nj": `Mount Laurel is the neighboring township on the way toward Cherry Hill. See <a href="/service-areas/mount-laurel-nj">Mount Laurel</a> for Ramblewood, Rancocas Woods and the rest of that township. Marlton, which is Evesham Township, is the next suburb west. See <a href="/service-areas/marlton-nj">Marlton</a> for Kings Grant, Brush Hollow, Marlton Lakes and Greentree. <a href="/service-areas/voorhees-nj">Voorhees</a> is the Camden County township past Marlton, for Sturbridge Lakes and Ashland.`,
   "maple-shade-nj": `Maple Shade sits between these towns. See <a href="/service-areas/mount-laurel-nj">Mount Laurel</a> for Larchmont to Rancocas Woods, <a href="/service-areas/moorestown-nj">Moorestown</a> for Main Street, Lenola and Laurel Creek, and <a href="/service-areas/haddonfield-nj">Haddonfield</a> for Kings Highway and Birdwood. Farther east, <a href="/service-areas/marlton-nj">Marlton</a> covers Kings Grant and Greentree, and <a href="/service-areas/medford-nj">Medford</a> covers the pines at Taunton Lakes and Centennial Lake.`,
   "voorhees-nj": `Cherry Hill is the next township over and our home base. See <a href="/service-areas/cherry-hill-nj">Cherry Hill</a> for Kingston Estates, Barclay Farm, Woodcrest and Erlton. West of Cherry Hill, see <a href="/service-areas/haddonfield-nj">Haddonfield</a> for the historic district and West Haddonfield. Marlton shares the north line. See <a href="/service-areas/marlton-nj">Marlton</a> for Kings Grant, Marlton Lakes, Brush Hollow and the Greentree corridor. <a href="/service-areas/moorestown-nj">Moorestown</a> covers the Burlington County side, from Lenola to Laurel Creek.`,
@@ -2201,7 +2201,7 @@ function blogGutterGuardsVsCleaning() {
 <p>When gutters overflow in winter, water pools around foundations and freezes into destructive ice dams along the eaves. Micro-mesh guards ensure unrestricted flow directly to downspouts, preventing soffit rot and foundation cracking.</p>
 
 <h2>The Verdict: Long-Term ROI</h2>
-<p>While regular cleaning spreads costs out in recurring increments, professional micro-mesh <a href="/gutters">gutter guard installation</a> can pay for itself over several years for homes that need frequent cleanings.</p>
+<p>While regular cleaning spreads costs out in recurring increments, professional micro-mesh <a href="/gutters">gutter guard installation</a> is a one-time job. Homes that need frequent cleanings are the ones that notice the difference.</p>
 
 <h2>Protect Your Home Today</h2>
 <p>Ready to retire your ladder? <strong>${esc(BIZ_NAME)}</strong> provides professional micro-mesh gutter guard installation across South Jersey, Philadelphia and Southeastern Pennsylvania, and Delaware.</p>
@@ -2624,7 +2624,7 @@ function costGuidePage() {
     { q: "Are cheaper gutter guards worth it?", a: "Screens, foam and brush inserts cost much less up front, but they let fine debris through or hold it, so the gutters still need cleaning. Micro-mesh costs more because it is meant to make the gutters close to maintenance-free." },
     { q: "Is the gutter guard estimate free?", a: "Yes. CleanGutters Lighting estimates are free and done on site. Alex inspects the gutters, measures every run and writes the price before anything is scheduled." },
     { q: "Do I need new gutters before getting guards?", a: "Usually not. If the gutters pitch correctly and are firmly attached, guards go on the existing gutters. Sections that are failing are repaired or replaced first and listed separately on the estimate." },
-    { q: "How long until gutter guards pay for themselves?", a: "It depends on how often your gutters need cleaning. At $150 to $300 per professional cleaning, two cleanings a year cost $300 to $600. A $2,000 to $4,000 guard installation would take several years to break even on cost alone. Homes under heavy trees that need more frequent cleaning break even sooner, and the ladder trips you no longer make are part of the value." },
+    { q: "How should I compare gutter guards with cleaning?", a: "It depends on how often the gutters need cleaning. Cleaning is a recurring visit and a ladder trip each time. A guard is a one-time installation. If the trees are light and one cleaning a year is enough, cleaning can be the better choice, and Alex will say so." },
   ];
   const body =
     SEC(
@@ -2844,7 +2844,7 @@ function guardsVsCleaningPage() {
   const faqs = [
     { q: "Are gutter guards worth it?", a: "For most homes under trees, yes. Micro-mesh replaces repeated cleanings and ladder trips and keeps gutters draining in storms. For a house in the open with little debris, regular cleaning can be the cheaper choice." },
     { q: "How often should gutters be cleaned without guards?", a: "At least twice a year for most homes with trees nearby, usually late spring and late fall. Homes under pines or heavy oak canopy may need more." },
-    { q: "Do gutter guards mean I never clean my gutters?", a: "Micro-mesh makes gutters close to maintenance-free. In heavy-tree areas, the top of the mesh may need an occasional rinse, which is much easier than cleaning an open gutter. Guards are not a reason to skip looking at your gutters after a big storm." },
+    { q: "Do gutter guards end routine gutter cleaning?", a: "Micro-mesh makes gutters close to maintenance-free. In heavy-tree areas, the top of the mesh may need an occasional rinse, which is much easier than cleaning an open gutter. Guards are not a reason to skip looking at your gutters after a big storm." },
     { q: "How much does gutter cleaning cost compared with guards?", a: "Professional cleaning in our area usually runs about $150 to $300 per visit. Professionally installed micro-mesh for an average home usually runs about $2,000 to $4,000 once." },
     { q: "Can you clean my gutters now and quote guards later?", a: "Yes. Gutter cleaning is a separate service, and we can quote guards at the same visit if you want to compare." },
   ];
@@ -2866,7 +2866,7 @@ function guardsVsCleaningPage() {
     SEC(
       "Doing the math for your house",
       P("Start with what you spend now. Two professional cleanings a year at $150 to $300 each is $300 to $600 a year. Three or four cleanings, common under pines or big oaks, is $450 to $1,200 a year.") +
-        P("Compare that with a one-time micro-mesh installation in the $2,000 to $4,000 range. The more often your gutters need cleaning, the sooner guards pay for themselves. If you only need one light cleaning a year, guards may never pay off on cost alone, and we will tell you that.") +
+        P("Compare that with a one-time micro-mesh installation in the $2,000 to $4,000 range. The more often your gutters need cleaning, the more ladder trips a guard replaces. If you only need one light cleaning a year, cleaning can be the better choice, and we will tell you that.") +
         P("Cost is not the only factor. Overflowing gutters drop water at the foundation, soak fascia boards and, in winter, freeze at the eaves. And every cleaning is a ladder trip, which is the reason many homeowners call in the first place.") +
         P("The full breakdown of what drives guard pricing is in the <a href=\"/gutter-guards-cost\">gutter guard cost guide</a>."),
       true
@@ -2895,7 +2895,7 @@ function guardsVsCleaningPage() {
   return topicPage({
     path: "gutter-cleaning-vs-guards-cost",
     title: "Are Gutter Guards Worth It? Guards vs. Gutter Cleaning",
-    description: "Gutter guards vs. regular cleaning: what each costs and when micro-mesh pays off. Free estimate: 856-874-6640.",
+    description: "Gutter guards vs. regular cleaning: what each costs and when cleaning is enough. Free estimate: 856-874-6640.",
     h1: "Are Gutter Guards Worth It? Gutter Guards vs. Regular Gutter Cleaning",
     eyebrow: "Guards vs. cleaning",
     lead: "Paying for cleanings every season or installing micro-mesh once: here is how the costs and the work compare, and when each one makes more sense.",
@@ -2917,9 +2917,41 @@ const TOPIC_PAGES = [
   ["gutter-cleaning-vs-guards-cost", guardsVsCleaningPage],
 ];
 
+function assertNoRedirectChains(redirectText) {
+  const rules = [];
+  for (const raw of redirectText.split("\n")) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#") || line.includes("=")) continue;
+    const parts = line.split(/\s+/);
+    if (parts.length < 3) continue;
+    const code = parts[parts.length - 1].replace("!", "");
+    if (code !== "301") continue;
+    const from = parts[0].replace(/\/+$/, "") || "/";
+    const to = parts[1].replace(/\/+$/, "") || "/";
+    if (from.includes("*")) continue;
+    rules.push({ from, to });
+  }
+  const first = new Map();
+  for (const rule of rules) {
+    if (!first.has(rule.from)) first.set(rule.from, rule.to);
+  }
+  const pageExists = (urlPath) => {
+    const rel = urlPath.replace(/^\//, "");
+    const candidates = !rel ? ["index.html"] : urlPath.endsWith(".html") ? [rel] : [`${rel}.html`, `${rel}/index.html`];
+    return candidates.some((file) => existsSync(join(OUT, file)));
+  };
+  for (const [from, to] of first) {
+    if (to === from) throw new Error(`Redirect loop at ${from}`);
+    if (first.has(to)) throw new Error(`Redirect chain ${from} -> ${to} -> ${first.get(to)}`);
+    if (!pageExists(to)) throw new Error(`Redirect ${from} targets ${to}, which is not a 200 page in dist`);
+  }
+}
+
 async function assertBuiltSite(builtLocs) {
+  const redirectBody = await readFile(join(OUT, "_redirects"), "utf8");
+  assertNoRedirectChains(redirectBody);
   const redirectSources = new Set(
-    (await readFile(join(OUT, "_redirects"), "utf8"))
+    redirectBody
       .split("\n")
       .map((line) => line.trim())
       .filter((line) => line && !line.startsWith("#") && /\s301!?$/.test(line) && !line.includes("="))
@@ -3009,10 +3041,29 @@ async function assertBuiltSite(builtLocs) {
       }
     }
     if (/What we recommend in [^:]+:\s*See how/i.test(visibleForGuards)) throw new Error(`Empty recommendation line in ${rel}`);
-    if (/\bis\s*<a\b[^>]*>\s*Gutter guards in /i.test(html) || /next door is Gutter guards/i.test(visibleForGuards)) {
+    for (const rec of visibleForGuards.matchAll(/What we recommend in ([A-Za-z][^:<]{1,40}?):\s*([^<]{0,140})/gi)) {
+      const town = rec[1].trim();
+      const rest = rec[2];
+      const townPattern = town.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      if (new RegExp(`\\bfor ${townPattern}\\b`, "i").test(rest)) throw new Error(`Recommendation repeats the town in ${rel}`);
+    }
+    for (const para of html.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)) {
+      const anchors = [...para[1].matchAll(/<a\b[^>]*>([\s\S]*?)<\/a>/gi)].map((a) => a[1].replace(/<[^>]+>/g, "").trim());
+      if (!anchors.some((text) => /^Gutter guards in /i.test(text))) continue;
+      const rest = para[1].replace(/<a\b[\s\S]*?<\/a>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+      if (rest) throw new Error(`Link text used as a place name in ${rel}`);
+    }
+    if (/\bSee Gutter guards in \b|\bare Gutter guards in \b|\band Gutter guards in \b/i.test(visibleForGuards)) {
       throw new Error(`Link text used as a place name in ${rel}`);
     }
     if (/adds curb appeal and adds curb appeal|very little electricity — very little electricity|800,000\+|eliminate the need for gutter cleaning entirely|Pre-summer discounts|price quotes locked in for a full year|4 to 6 years|50,000\+ gallons|99% water flow|20-30%|600\+ hours/i.test(visibleForGuards)) {
+      throw new Error(`Removed claim still visible in ${rel}`);
+    }
+    const claimScope = visibleForGuards
+      .replace(/<blockquote\b[\s\S]*?<\/blockquote>/gi, " ")
+      .replace(/<p\b[^>]*\bclass="[^"]*\breview-text\b[^"]*"[\s\S]*?<\/p>/gi, " ")
+      .replace(/<article\b[^>]*\bclass="[^"]*\breview\b[^"]*"[\s\S]*?<\/article>/gi, " ");
+    if (/payback|pay for themselves|pay for itself|break even|never clean|never climb|lifetime clog-free|\bdiscount|\bpromotion|emergency room|5-star/i.test(claimScope)) {
       throw new Error(`Removed claim still visible in ${rel}`);
     }
     const duplicateScope = html

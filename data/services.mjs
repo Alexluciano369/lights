@@ -150,7 +150,7 @@ export const services = [
  ".027-gauge aluminum, roll-formed on site into one continuous run per side of your home — zero mid-run seams to leak. Available in 5-inch and 6-inch profiles in 30+ baked-enamel colors.",
  benefits: [
  { title: "No mid-run seams", body: "One continuous piece per side means no seams to leak, sag, or separate." },
- { title: "5\" and 6\" oversized options", body: "6-inch gutters carry 40% more water than 5-inch — critical for large rooflines and short downspouts." },
+ { title: "5\" and 6\" oversized options", body: "6-inch gutters carry more water than 5-inch gutters, which helps on large rooflines and short downspout runs." },
  { title: "30+ baked-enamel colors", body: "Match trim, siding, brick, or copper accents. Baked-enamel finish resists fading in {{state}} sun." },
  { title: "Hidden hangers, 24\" on center", body: "Modern hidden hangers with concealed screws — no ugly spikes to work loose." },
  ],

@@ -38,7 +38,7 @@ export const medfordSections = [
     h2: "What to expect on install day in Medford",
     p: [
       "Alex cleans and flushes the gutters first. On a Medford roof that usually means pulling a needle mat out of the outlet, not only scooping oak leaves. Loose hangers are reset and the pitch is checked so water runs to the downspout. Then the micro-mesh is fitted run by run, trimmed at inside corners on the village houses, and fastened to the gutter. A low profile matters on Main Street, where the gutter shows from the sidewalk. Before he leaves, he runs water through the system.",
-      "You get both warranties in writing the same day: CleanGutters' lifetime transferable workmanship warranty, including a free return if the guard clogs, and Gutterglove's 40-year limited parts warranty on the LeafBlaster Pro mesh. Needle load does not change those papers. It changes whether the existing gutter is fit to receive them.",
+      "You get both warranties in writing the same day: CleanGutters' lifetime transferable workmanship warranty, including a free return if the guard clogs, and Gutterglove 40-year limited parts warranty, transferable to the next owner on the LeafBlaster Pro mesh. Needle load does not change those papers. It changes whether the existing gutter is fit to receive them.",
     ],
   },
   {
@@ -55,7 +55,7 @@ export const medfordSections = [
       "Lake cabins and inland colonials do not share a gutter detail. A Medford Lakes log house may have a short eave and an older trough. A Deerbrook colonial is a longer seamless run from the 1970s or a replacement since. Main Street houses sometimes still have spikes, or a half-round on the street facade. Micro-mesh goes on aluminum that is straight, tight, and pitched to an open outlet. It does not stop a leaking miter or lift a gutter back onto the fascia.",
       "When the old aluminum is finished, a new seamless gutter comes first and the guard is priced on the new metal. That work is on <a href=\"/locations/medford-nj/seamless-gutters\">seamless gutters in Medford</a>, listed separately. Soft fascia is repaired before anything is fastened near it.",
       "Seasonal cleaning is the right call on an open lot with little debris. Under the pines at Centennial Lake, Taunton Lakes, or the Medford Lakes border, an open gutter fills more than twice a year. Guards replace that cycle with an occasional rinse of the mesh. The comparison is in <a href=\"/gutter-cleaning-vs-guards-cost\">gutter guards vs. regular gutter cleaning</a>. Pricing is in the <a href=\"/gutter-guards-cost\">gutter guard cost guide</a>.",
-      "Medford is part of our <a href=\"/service-areas/county/burlington-county-nj\">Burlington County, NJ service area</a>. The suburban neighbors are <a href=\"/service-areas/marlton-nj\">Gutter guards in Marlton, NJ</a> and <a href=\"/service-areas/mount-laurel-nj\">Gutter guards in Mount Laurel, NJ</a>. The Pine Barrens side continues into Tabernacle. Call 856-874-6640 or send the form.",
+      "Medford is part of our <a href=\"/service-areas/county/burlington-county-nj\">Burlington County, NJ service area</a>. The suburban neighbors are <a href=\"/service-areas/marlton-nj\">Marlton</a> and <a href=\"/service-areas/mount-laurel-nj\">Mount Laurel</a>. The Pine Barrens side continues into Tabernacle. Call 856-874-6640 or send the form.",
     ],
   },
 ];
