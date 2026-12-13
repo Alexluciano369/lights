@@ -567,7 +567,7 @@ export const njGuardPages = {
     paragraphs: [
       `Bridgeton is a city and the county seat of Cumberland County, on the Cohansey River near Delaware Bay. The name is a corruption of Bridge Town, for that bridge. Sunset Lake, East Lake, and Mary Elmer Lake are the named lakes in the city. ZIP code 08302 is the postal code. The courthouse square can orient a caller. The gutter is on the house, not on the courthouse.`,
       `Upper Deerfield Township borders the city and uses Bridgeton mailing in places, including the Seabrook ZIP. A Seabrook address is Upper Deerfield. A house inside the city limits is Bridgeton. Alex keeps those sheets apart even when the mail says 08302 for both.`,
-      `Fairfield, Hopewell Township, and Deerfield Township are the other Cumberland neighbors. He does not borrow a Fairfield note, where Sea Breeze and Fairton are the centers, and apply it to a Bridgeton block beside Sunset Lake.`,
+      `Fairfield and Hopewell Township are the other Cumberland neighbors. He does not borrow a Fairfield note, where Sea Breeze and Fairton are the centers, and apply it to a Bridgeton block beside Sunset Lake.`,
       `He inspects hangers, pitch, and outlets, and he writes repairs before any cover. Stainless micro-mesh is for the runs that drain. Gutter cleaning and gutter repair are separate quotes when they have to come first. Call 856-874-6640.`,
     ],
     faqs: [

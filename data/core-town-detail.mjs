@@ -386,7 +386,7 @@ export const coreTownDetail = {
     faqs: [
       {
         q: "Can micro-mesh go on without fastening through original fascia?",
-        a: "The fastening follows the fascia we find. Soft or original wood that should not be pierced gets repaired or the guard is fitted to sound aluminum another way. Soft wood is repaired, or the guard is fitted to sound aluminum another way.",
+        a: "The fastening follows the fascia we find. Soft or original wood that should not be pierced gets repaired or the guard is fitted to sound aluminum another way.",
       },
       {
         q: "Why does overflow on a borough house show up on the walk instead of in the backyard?",

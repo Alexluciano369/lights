@@ -444,7 +444,7 @@ export const paGuardPages = {
     lead: `Radnor Township is the Main Line township the Welsh Quakers settled under John Roberts, with Wayne, Villanova, and Garrett Hill inside it.`,
     paragraphs: [
       `Radnor Township is in Delaware County and is part of the Main Line. It was founded in the Welsh Tract. The original settlers were Welsh-speaking Quakers led by John Roberts, who had asked William Penn for land where they could conduct their affairs in Welsh. Wayne, Villanova, Garrett Hill, and Strafford are the communities. Strafford, Bryn Mawr, and Villanova are split across municipal lines, so a Radnor address is written as Radnor even when the neighbor uses the same village name.`,
-      `Ithan Creek, Darby Creek, and Gulph Creek are the named waters, and the Schuylkill is the northern edge of this part of the Main Line. He does not copy a Tredyffrin note, where Valley Forge sits, onto a Garrett Hill house.`,
+      `Ithan Creek, Darby Creek, and Gulph Creek are the named waters. He does not copy a Tredyffrin note, where Valley Forge sits, onto a Garrett Hill house.`,
       `The inspection is the roof. Stainless micro-mesh follows repairs that have to come first. Gutter cleaning and gutter repair are separate lines. Call 856-874-6640.`,
     ],
     faqs: [
