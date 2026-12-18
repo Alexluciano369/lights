@@ -218,9 +218,12 @@ main p a:not(.btn), main li a:not(.btn) {
 .ba-chip-after { background: #0969b3; }
 .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
 .photo-grid-two { grid-template-columns: 1fr 1fr; max-width: 720px; }
+.photo-grid-one { grid-template-columns: 1fr; max-width: 720px; }
+.photo-grid-one .ba-card img { aspect-ratio: 16 / 9; }
 @media (max-width: 700px) {
   .ba-grid { grid-template-columns: 1fr; }
   .photo-grid { grid-template-columns: 1fr 1fr; }
+  .photo-grid-one { grid-template-columns: 1fr; }
 }
 @media (max-width: 767px) {
   .breadcrumbs { padding: 0.4rem 0; }
