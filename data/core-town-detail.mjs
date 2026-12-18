@@ -412,7 +412,6 @@ export const coreTownDetail = {
     photos: {
       ...pair2,
       more: [
-        img("/alex-owner-installer-on-roof-safety-harness.jpg", 1174, 1200, "Installer in a safety harness working at a roof edge"),
         img("/leafblaster-pro-gutter-guard-installed-tree-lined-home-hero-1920x1200.jpg", 1920, 1200, "Micro-mesh gutter guard on a house under a heavy tree canopy"),
       ],
     },
@@ -475,7 +474,6 @@ export const coreTownDetail = {
     photos: {
       ...pairReal,
       more: [
-        img("/alex-owner-installing-gutter-guards.jpg", 1200, 1600, "Owner in a safety harness on a residential roof"),
         img("/install-2.jpg", 800, 600, "Micro-mesh guard tucked under the shingle edge"),
       ],
     },

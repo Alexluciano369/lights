@@ -1961,7 +1961,7 @@ ${priorityExtraSection(city)}
 <figure class="ba-card">${jobImg(pair.after)}<span class="ba-chip ba-chip-after">After</span></figure>
 </div>
 ${pair.sameRoofline || pair.same ? `<p style="max-width:75ch">Same roofline, before and after micro-mesh gutter guards.</p>` : ""}
-<div class="photo-grid photo-grid-two">
+<div class="${grid.length === 1 ? "photo-grid photo-grid-one" : "photo-grid photo-grid-two"}">
 ${grid.map((photo) => `<figure class="ba-card">${jobImg(photo)}</figure>`).join("")}
 </div>
 </div></section>
