@@ -35,14 +35,20 @@
 .hero .cta-button,.hero .cta-primary,.hero .cta-secondary{padding:.7rem .85rem;font-size:1rem}
 .hero-feature{font-size:.95rem}
 }
-@media (min-width:701px){
-.job-grid{display:flex;flex-wrap:wrap;justify-content:center}
-.job-grid .job-card{width:calc((100% - 2rem) / 3)}
-}
-@media (max-width:700px){
-.job-grid{display:flex;flex-wrap:wrap;justify-content:center}
-.job-grid .job-card{width:calc((100% - 1rem) / 2)}
-}
+.job-ba{display:grid;grid-template-columns:1fr 1fr;gap:1rem;max-width:960px;margin:0 auto 1.25rem}
+.job-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;max-width:1100px;margin:1.25rem auto 0}
+.job-card{position:relative;margin:0}
+.job-card img{width:100%;height:auto;object-fit:cover;aspect-ratio:3/4;border-radius:12px;display:block}
+.job-chip{position:absolute;left:12px;top:12px;background:rgba(0,0,0,.82);color:#fff;padding:.4rem .8rem;border-radius:999px;font-weight:800;font-size:.85rem}
+.job-chip.after{background:#0969b3}
+.job-copy{max-width:800px;margin:0 auto}
+.job-copy p{color:#374151;line-height:1.75;margin:0 0 1rem}
+.job-copy h2{color:#1a1a2e;font-size:1.7rem;margin:2rem 0 .75rem}
+.town-groups{max-width:960px;margin:0 auto;display:grid;gap:1.25rem}
+.town-groups h3{color:#1a1a2e;font-size:1.05rem;margin:0 0 .4rem}
+.town-links{display:flex;flex-wrap:wrap;gap:.5rem}
+.town-links a{display:inline-block;padding:.45rem .9rem;background:#fff;border:1px solid #dee2e6;border-radius:8px;color:#0969b3;text-decoration:none;font-weight:600}
+@media(max-width:700px){.job-ba{grid-template-columns:1fr}.job-grid{grid-template-columns:1fr 1fr}}
 </style><script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "FAQPage",
